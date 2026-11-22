@@ -44,4 +44,4 @@ simular de novo. A semente de cada realização é a mesma em todos os experimen
 
 ## Licença
 
-A definir pelo autor (sugestão: MIT para o código e CC BY 4.0 para o texto e os dados).
+MIT para o código e CC BY 4.0 para o texto e os dados.
