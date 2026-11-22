@@ -1,0 +1,28 @@
+============================================================================================
+SEÇÃO 4.2 — primeiros passos das 30 sementes da validação com b = 1.65 (L = 100)
+============================================================================================
+  evolução isolada do retângulo 2x3: número de cooperadores em t = 0..5: [6, 12, 26, 44, 70, 84]
+  evolução isolada do quadrado 3x3: número de cooperadores em t = 0..5: [9, 21, 37, 61, 73, 81]
+
+(1) cooperadores em t = 1: de 75 a 141 (dos 5000 iniciais)
+(2) sementes extintas: 7
+      semente 3188260: zera em t = 3  (cooperadores em t = 0..3: [5000, 111, 8, 0])
+      semente 3678209: zera em t = 2  (cooperadores em t = 0..3: [5000, 84, 0, 0])
+      semente 3872076: zera em t = 3  (cooperadores em t = 0..3: [5000, 90, 6, 0])
+      semente 6554160: zera em t = 3  (cooperadores em t = 0..3: [5000, 95, 4, 0])
+      semente 7069071: zera em t = 3  (cooperadores em t = 0..3: [5000, 92, 2, 0])
+      semente 8391197: zera em t = 3  (cooperadores em t = 0..3: [5000, 112, 2, 0])
+      semente 9418158: zera em t = 3  (cooperadores em t = 0..3: [5000, 113, 4, 0])
+(3) sementes que coexistem: 22; com um único núcleo de 6 ou 9 (ou estado da evolução de um deles) em t = 2 ou 3: 11
+      semente 1811914: em t = 3, 26 cooperadores = retângulo 2x3 após 2 passo(s) isolado(s)
+      semente 2669784: em t = 3, 6 cooperadores = retângulo 2x3 após 0 passo(s) isolado(s)
+      semente 2874456: em t = 2, 12 cooperadores = retângulo 2x3 após 1 passo(s) isolado(s)
+      semente 3422351: em t = 3, 26 cooperadores = retângulo 2x3 após 2 passo(s) isolado(s)
+      semente 3958373: em t = 2, 12 cooperadores = retângulo 2x3 após 1 passo(s) isolado(s)
+      semente 5183284: em t = 3, 26 cooperadores = retângulo 2x3 após 2 passo(s) isolado(s)
+      semente 5208107: em t = 3, 37 cooperadores = quadrado 3x3 após 2 passo(s) isolado(s)
+      semente 5785198: em t = 3, 6 cooperadores = retângulo 2x3 após 0 passo(s) isolado(s)
+      semente 5907853: em t = 3, 26 cooperadores = retângulo 2x3 após 2 passo(s) isolado(s)
+      semente 6609052: em t = 3, 26 cooperadores = retângulo 2x3 após 2 passo(s) isolado(s)
+      semente 8315265: em t = 2, 6 cooperadores = retângulo 2x3 após 0 passo(s) isolado(s)
+============================================================================================

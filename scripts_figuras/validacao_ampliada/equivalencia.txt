@@ -1,0 +1,23 @@
+L = 31, mu = 0, b = 1.15: 300 passos, estados diferentes em 0
+L = 31, mu = 0, b = 1.45: 300 passos, estados diferentes em 0
+L = 31, mu = 0, b = 1.65: 300 passos, estados diferentes em 0
+L = 31, mu = 0.001, b = 1.15: 300 passos, estados diferentes em 0
+L = 31, mu = 0.001, b = 1.45: 300 passos, estados diferentes em 0
+L = 31, mu = 0.001, b = 1.65: 300 passos, estados diferentes em 0
+L = 31, mu = 0.02, b = 1.15: 300 passos, estados diferentes em 0
+L = 31, mu = 0.02, b = 1.45: 300 passos, estados diferentes em 0
+L = 31, mu = 0.02, b = 1.65: 300 passos, estados diferentes em 0
+L = 41, mu = 0, b = 1.15: 300 passos, estados diferentes em 0
+L = 41, mu = 0, b = 1.45: 300 passos, estados diferentes em 0
+L = 41, mu = 0, b = 1.65: 300 passos, estados diferentes em 0
+L = 41, mu = 0.001, b = 1.15: 300 passos, estados diferentes em 0
+L = 41, mu = 0.001, b = 1.45: 300 passos, estados diferentes em 0
+L = 41, mu = 0.001, b = 1.65: 300 passos, estados diferentes em 0
+L = 41, mu = 0.02, b = 1.15: 300 passos, estados diferentes em 0
+L = 41, mu = 0.02, b = 1.45: 300 passos, estados diferentes em 0
+L = 41, mu = 0.02, b = 1.65: 300 passos, estados diferentes em 0
+núcleos idênticos bit a bit
+aviso — b sobre um limiar (b = 1,2): OK (1 aviso(s))
+aviso — epsilon grande demais (0,05): OK (1 aviso(s))
+aviso — p de von Neumann com Moore (0,407254): OK (1 aviso(s))
+aviso — controle sem nenhum aviso esperado: OK (0 aviso(s))

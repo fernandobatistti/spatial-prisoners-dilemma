@@ -1,0 +1,51 @@
+====================================================================================================
+PERÍODOS DOS ATRATORES — condição inicial aleatória, detector por assinatura sem limite de período (T_MAX = 20000)
+====================================================================================================
+(1) as sementes da validação (dados/resumo_validacao.csv), L = 100
+  b = 1.070: 30 sementes | períodos: 2 (29x), 4
+             mais frequente: 2 | maior: 4 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 14 (máximo 18)
+               CSV (rho, máx. 64): período de rho divide o do estado em 30/30; sem período no CSV: 0   (1 s)
+  b = 1.155: 30 sementes | períodos: 4 (10x), 8, 12 (19x)
+             mais frequente: 12 | maior: 12 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 22 (máximo 33)
+               CSV (rho, máx. 64): período de rho divide o do estado em 30/30; sem período no CSV: 0   (1 s)
+  b = 1.183: 30 sementes | períodos: 4 (3x), 8, 12 (8x), 20, 24 (14x), 60, 84, 120
+             mais frequente: 24 | maior: 120 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 27 (máximo 43)
+               CSV (rho, máx. 64): período de rho divide o do estado em 28/28; sem período no CSV: 2   (2 s)
+  b = 1.225: 30 sementes | períodos: 6, 12 (13x), 24, 36 (2x), 48, 60 (8x), 84, 120, 180, 720
+             mais frequente: 12 | maior: 720 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 40 (máximo 59)
+               CSV (rho, máx. 64): período de rho divide o do estado em 26/26; sem período no CSV: 4   (3 s)
+  b = 1.290: 30 sementes | períodos: 3 (13x), 6 (16x), 12
+             mais frequente: 6 | maior: 12 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 27 (máximo 68)
+               CSV (rho, máx. 64): período de rho divide o do estado em 30/30; sem período no CSV: 0   (4 s)
+  b = 1.367: 30 sementes | períodos: 36 (14x), 72 (3x), 84, 180 (11x), 1260
+             mais frequente: 36 | maior: 1260 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 132 (máximo 265)
+               CSV (rho, máx. 64): período de rho divide o do estado em 14/14; sem período no CSV: 16   (9 s)
+  b = 1.450: 30 sementes | períodos: 12 (14x), 24 (4x), 60 (8x), 84, 120 (2x), 180
+             mais frequente: 12 | maior: 180 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 56 (máximo 85)
+               CSV (rho, máx. 64): período de rho divide o do estado em 26/26; sem período no CSV: 4   (12 s)
+  b = 1.550: 30 sementes | períodos: 2, 4 (2x), 6, 12 (15x), 18, 20, 30 (3x), 60 (5x), 84
+             mais frequente: 12 | maior: 84 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 102 (máximo 138)
+               CSV (rho, máx. 64): período de rho divide o do estado em 29/29; sem período no CSV: 1   (15 s)
+  b = 1.633: 30 sementes | períodos: 1 (8x), 100 (2x)
+             mais frequente: 1 | maior: 100 | sem ciclo até T_MAX = 20000: 20 | transiente mediano 3 (máximo 4)
+               CSV (rho, máx. 64): período de rho divide o do estado em 10/10; sem período no CSV: 20   (299 s)
+  b = 1.650: 30 sementes | períodos: 1 (7x), 100
+             mais frequente: 1 | maior: 100 | sem ciclo até T_MAX = 20000: 22 | transiente mediano 3 (máximo 3)
+               CSV (rho, máx. 64): período de rho divide o do estado em 8/8; sem período no CSV: 22   (654 s)
+  b = 1.708: 30 sementes | períodos: 1 (30x)
+             mais frequente: 1 | maior: 1 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 3 (máximo 3)
+               CSV (rho, máx. 64): período de rho divide o do estado em 30/30; sem período no CSV: 0   (654 s)
+  b = 1.875: 30 sementes | períodos: 1 (30x)
+             mais frequente: 1 | maior: 1 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 2 (máximo 3)
+               CSV (rho, máx. 64): período de rho divide o do estado em 30/30; sem período no CSV: 0   (654 s)
+
+(2) teste avulso: L = 61 e 100, b = 1,15 e 1,24, sementes 1 a 20
+  L = 61, b = 1.15: 20 sementes | períodos: 2 (2x), 4 (12x), 6 (3x), 12 (3x)
+                    mais frequente: 4 | maior: 12 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 18 (máximo 29)
+  L = 61, b = 1.24: 20 sementes | períodos: 3, 6 (7x), 12 (9x), 24, 36, 60
+                    mais frequente: 12 | maior: 60 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 36 (máximo 52)
+  L = 100, b = 1.15: 20 sementes | períodos: 4 (4x), 6, 12 (15x)
+                     mais frequente: 12 | maior: 12 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 21 (máximo 36)
+  L = 100, b = 1.24: 20 sementes | períodos: 12 (13x), 48, 60 (4x), 132, 180
+                     mais frequente: 12 | maior: 180 | sem ciclo até T_MAX = 20000: 0 | transiente mediano 39 (máximo 71)
+====================================================================================================

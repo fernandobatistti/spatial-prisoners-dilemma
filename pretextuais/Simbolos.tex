@@ -1,0 +1,131 @@
+\chapter*{Lista de Símbolos}\markboth{\textit{Lista de Símbolos}}{}
+\pdfbookmark[0]{Lista de Símbolos}{simbolos}
+% Apenas os símbolos usados em mais de uma seção, cada um com um único significado no texto.
+% Símbolos de uso local (numa única dedução ou exemplo) são definidos onde aparecem.
+\newcommand{\grupoSimb}[1]{\multicolumn{2}{@{}l}{\rule{0pt}{1.6em}\textbf{#1}} \\*[0.2em]}
+\noindent Estão listados os símbolos usados em mais de uma seção do texto. Símbolos usados
+numa única dedução ou num único exemplo são definidos no próprio trecho em que aparecem.
+
+\begin{longtable}{@{}p{2.8cm}p{11.0cm}@{}}
+\toprule
+\textbf{Símbolo} & \textbf{Significado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Símbolo} & \textbf{Significado} \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+%
+\grupoSimb{Jogo e dinâmica evolutiva}
+$t$              & Tempo (em passos, no modelo espacial) \\
+$n$              & Número de tipos (estratégias) da população \\
+$N_i$, $N$       & Número de indivíduos do tipo $i$; tamanho da população \\
+$x_i$, $\bm{x}$  & Frequência do tipo $i$ na população; vetor das frequências \\
+$x$              & Frequência de cooperadores no campo médio \\
+$x^*$            & Frequência de cooperadores no atrator do campo médio com mutação \\
+$\mathcal{S}_n$  & Simplex das composições possíveis da população \\
+$f_i$            & Aptidão do tipo $i$ \\
+$\phi$           & Aptidão média da população \\
+$A$              & Matriz de ganhos \\
+$\estC$, $\estD$ & Estratégias cooperar e desertar \\
+$R, S, T, P$     & Recompensa pela cooperação mútua, ganho de quem coopera sozinho (\textit{sucker's payoff}), tentação e punição \\
+$\Tent$          & Tentação a desertar ($T=\Tent$) \\
+$\epsP$          & Punição ($P=\epsP$), pequena e não negativa \\
+$Q_{ji}$         & Probabilidade de um descendente do tipo $j$ ser do tipo $i$ \\
+$\taxamut$       & Taxa de mutação (erro de cópia) por sítio e por passo \\
+$\taxamut_{\estC}$, $\taxamut_{\estD}$ & Taxas de mutação de sítios cooperadores e desertores; neste trabalho, ambas iguais a $\taxamut$ \\
+%
+\grupoSimb{Rede, regra de imitação e atualização}
+$L$              & Lado da rede quadrada ($L\times L$ sítios) \\
+$r_1$, $r_2$     & Coordenadas de um sítio na rede \\
+$\Delta\bm{r}$, $\Delta r_1$, $\Delta r_2$ & Deslocamento entre dois sítios e suas componentes (com índice; sem índice, $\Delta r$ é o raio ganho numa avalanche) \\
+$\Omega_i$       & Vizinhança do sítio $i$ \\
+$h$ & Profundidade da vizinhança \\
+$z$              & Número de coordenação (número de vizinhos); $z=8$ na vizinhança de Moore com $h=1$ \\
+$N_a$            & Número de sítios ativos (não vazios) da rede \\
+$s_i$            & Estratégia do sítio $i$ \\
+$\payoff_i$      & Ganho acumulado do sítio $i$ num passo \\
+$K$              & Ruído da regra de Fermi \\
+$g$              & Grau de determinismo da regra de vitória probabilística \\
+$\omega$         & Fração dos sítios atualizados a cada passo; $\omega=1$ é a atualização síncrona \\
+$k$              & Número de vizinhos cooperadores de um cooperador \\
+$m$, $d$         & Números de vizinhos cooperadores e desertores de um desertor \\
+$k/m$            & Limiar da tentação: razão entre números de vizinhos na qual se inverte a ordem entre os ganhos de um cooperador e de um desertor \\
+$\epsP_{\max}(\Tent)$ & Maior punição que preserva a ordem entre os ganhos \\
+$\hat{k}_i$, $\hat{m}_i$ & Maiores valores de $k$ entre os cooperadores e de $m$ entre os desertores da vizinhança fechada do sítio $i$ \\
+$\hat{b}_i$      & Razão crítica do sítio $i$, $\hat{b}_i=\hat{k}_i/\hat{m}_i$ \\
+%
+\grupoSimb{Percolação e geometria do substrato}
+$\pbur$          & Fração de buracos (sítios vazios) \\
+$q$              & Fração de sítios ocupados, $q=1-\pbur$ \\
+$N_h$            & Número de buracos da rede \\
+$q_c$, $\pc$     & Limiar geométrico de percolação, em ocupação e em fração de buracos ($\pc=1-q_c$) \\
+$P_\infty$       & Probabilidade de um sítio pertencer ao aglomerado infinito \\
+$\chi$           & Tamanho médio dos aglomerados finitos \\
+$\xicorr$        & Comprimento de correlação da percolação \\
+$r$              & Distância euclidiana \\
+$M$, $M_j$       & Massa (número de sítios) de um aglomerado, ou da parte dele contida numa região de tamanho linear dado; $M_j$, a do $j$-ésimo aglomerado finito \\
+$\nu,\beta,\gamma$ & Expoentes críticos da percolação: $4/3$, $5/36$ e $43/18$ em duas dimensões \\
+$\gamma_\Phi$    & Expoente de uma grandeza $\Phi$ perto do limiar, $\Phi\simeq c\,|q-q_c|^{-\gamma_\Phi}$ \\
+$\mathcal{H}$, $\mathcal{F}$ & Função de correção de tamanho finito e função de escala de uma grandeza $\Phi$ \\
+$R_L(q)$         & Probabilidade de cruzamento de uma rede $L\times L$ \\
+$\df$            & Dimensão fractal \\
+$\ellq$          & Distância química: número de passos do menor caminho entre dois sítios por sítios ocupados \\
+$\ellq_0$        & Distância entre dois sítios na rede sem buracos: de Chebyshev (Moore) ou de Manhattan (von Neumann) \\
+$\dmin$          & Dimensão do menor caminho \\
+$d_w$            & Dimensão da caminhada aleatória no aglomerado de percolação \\
+$\alpha$, $\alphaeff$ & Expoente de espalhamento, $\media{r^2}\propto t^{\alpha}$, e o seu valor efetivo; como índice, $\alpha$ numera as realizações \\
+$d_\ellq$        & Dimensão química \\
+$N_{\mathrm{queima}}$ & Número de sítios a uma distância química de até $\ellq$; na queima, sítios queimados até $t=\ellq$ \\
+$N_{\mathrm{cam}}$ & Número de sítios da camada química $\ellq=t$ \\
+$v$              & Velocidade euclidiana da frente de queima fora do limiar, $v=\dd r/\dd t$ \\
+%
+\grupoSimb{Espalhamento e observáveis da colônia}
+$N_{\mathrm{at}}$ & Número de sítios em atividade no protocolo de espalhamento \\
+$\Ps$ & Probabilidade de sobrevivência: de a atividade (na invasão, a colônia) ainda existir no instante $t$ \\
+$\Rdois$         & Distância quadrática média à origem dos sítios em atividade (da colônia, na invasão) \\
+$z_{\mathrm{din}}$ & Expoente dinâmico do espalhamento \\
+$\eta$, $\delta$ & Expoentes de crescimento de $N_{\mathrm{at}}$ e de decaimento de $\Ps$ \\
+$\alphaeff$      & Expoente efetivo de crescimento de $\Rdois$ \\
+$n_0$            & Lado da colônia inicial quadrada \\
+$X$, $Y$         & Coordenadas desembrulhadas de um sítio, relativas à origem \\
+$\mathcal{C}$    & Conjunto dos sítios da colônia \\
+$\Ncol$          & Número de sítios (massa) da colônia \\
+$\Rg^2$          & Raio de giração ao quadrado \\
+$\mathbf{G}$     & Tensor de giração da colônia \\
+$\ellq_{\max}$   & Maior distância química entre a colônia inicial e um sítio da colônia \\
+$\mathrm{alc}$   & Alcance: maior afastamento de um sítio da colônia em relação à origem, ao longo de cada eixo, Eq.~\eqref{eq:alcance} \\
+$\rhoC$          & Fração de cooperadores entre os sítios ativos \\
+$\kappa$         & Expoente de crescimento da massa média da colônia \\
+%
+\grupoSimb{Limiar dinâmico de invasão}
+$\pcdin(\Tent)$  & Limiar dinâmico de invasão, em fração de buracos \\
+$P_\infty^{\mathrm{din}}$ & Probabilidade de a colônia alcançar distâncias arbitrariamente grandes, no sistema infinito \\
+$\xicorr^*$      & Distância típica em que a invasão para, acima de $\pcdin$ \\
+$\nu^*$, $\beta^*$ & Expoentes críticos da transição de invasão \\
+$T_{\max}$       & Número máximo de passos por realização \\
+$P_{\mathrm{alc}}$ & Probabilidade de alcance: probabilidade de a colônia atingir a distância $L/2-1$ da origem \\
+$\pbur_{1/2}(L)$ & Ponto de meia altura: fração de buracos em que $P_{\mathrm{alc}}=1/2$ \\
+$a$, $\psi$ & Amplitude e expoente da extrapolação de $\pbur_{1/2}(L)$ \\
+$u$, $u_{1/2}$ & Variável de escala $(q-q_c)\,L^{1/\nu}$ do escalonamento de tamanho finito; seu valor na meia altura \\
+$\mathrm{SQR}$ & Soma dos quadrados dos resíduos de um ajuste \\
+$\mathcal{T}$, $\media{\mathcal{T}}$ & Território: fração do aglomerado da colônia inicial ocupada pela colônia no instante da decisão (alcance, ciclo ou $T_{\max}$); território médio: sua média sobre as sementes \\
+%
+\grupoSimb{Mutação e evento raro}
+$N_f$ & Número de candidatos de fronteira: desertores do aglomerado da colônia inicial com ao menos um vizinho na colônia ancorada \\
+$\varphi$        & Fração das mutações de fronteira que destravam a frente \\
+$\tau_a$         & Duração de uma avalanche, em passos \\
+$\Gamma$         & Taxa de mutações destravadoras por passo \\
+$\Delta\Ncol$, $\Delta r$ & Massa e raio ganhos pela colônia numa avalanche ($\Delta r$ sem índice) \\
+$n_{\mathrm{alc}}$ & Número de mutações isoladas até o alcance \\
+$t_{\mathrm{alc}}$ & Tempo de alcance: instante em que a colônia atinge a distância $L/2-1$ da origem, num protocolo com mutação \\
+$\lambda$        & Densidade, por sítio, de núcleos capazes de crescer (validação, Cap.~\ref{cap:validacao}) \\
+$\hat\theta$     & Grandeza estimada a partir das realizações, na reamostragem \\
+%
+\grupoSimb{Estatística}
+$n_r$            & Número de realizações \\
+$B$              & Número de reamostragens \emph{bootstrap} \\
+$\sigma$ & Desvio-padrão \\
+$\sigma_t(\rhoC)$ & Flutuação temporal: desvio-padrão de $\rhoC$ nos passos finais de uma realização \\
+$\zeta$, $\zeta_{0{,}95}$ & Quantil da distribuição normal padrão, num intervalo de confiança; o de $0{,}95$ \\
+\end{longtable}

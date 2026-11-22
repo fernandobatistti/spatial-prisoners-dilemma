@@ -1,0 +1,10 @@
+================================================================================================
+SEÇÃO 5.2.1 — critério b < k^/m^ contra o motor (todos os sítios ativos, passo a passo)
+L = 101, sementes 2000-2009, 40 passos, epsilon = 1e-05
+================================================================================================
+  b = 1.07   p = 0.38: sítios avaliados   2530000 | decisões   59031 | mudanças   6759 | discordâncias 0 (na zona: 0)
+  b = 1.45   p = 0.24: sítios avaliados   3101200 | decisões  108832 | mudanças  16952 | discordâncias 0 (na zona: 0)
+  b = 1.633  p = 0.18: sítios avaliados   3346000 | decisões   83204 | mudanças  12368 | discordâncias 0 (na zona: 0)
+------------------------------------------------------------------------------------------------
+  total: sítios avaliados 8977200 | decisões 251067 | mudanças 36079 | discordâncias 0   OK
+================================================================================================

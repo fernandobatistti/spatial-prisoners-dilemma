@@ -1,0 +1,130 @@
+====================================================================================================
+TESTE SEM AJUSTE — classificação de cada p por saturação/decaimento de P_alc entre L = 201 e L = 401
+====================================================================================================
+estimativa pontual de p*_c (deve coincidir com a Tabela 5.1):
+  b = 1.07  : 0.3559   (indecisos como alcance: 0.3559)
+  b = 1.155 : 0.3559   (indecisos como alcance: 0.3559)
+  b = 1.183 : 0.3558   (indecisos como alcance: 0.3558)
+  b = 1.225 : 0.3563   (indecisos como alcance: 0.3563)
+  b = 1.24  : 0.3563   (indecisos como alcance: 0.3563)
+  b = 1.29  : 0.3468   (indecisos como alcance: 0.3470)
+  b = 1.367 : 0.2030   (indecisos como alcance: 0.2036)
+  b = 1.45  : 0.2076   (indecisos como alcance: 0.2110)
+  b = 1.55  : 0.1309   (indecisos como alcance: 0.1329)
+  b = 1.633 : 0.1403   (indecisos como alcance: 0.1478)
+
+--- critério razao_0.95 | indecisos = ancorados ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3468  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2030  contém
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2076  contém
+  b = 1.55   intervalo    (0.12; 0.14)  p*_c = 0.1309  contém
+  b = 1.633  intervalo    (0.14; 0.16)  p*_c = 0.1403  contém
+  => contém p*_c em 10 de 10 valores de b
+
+--- critério razao_0.95 | indecisos = alcance ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3470  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2036  contém
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2110  contém
+  b = 1.55   intervalo    (0.12; 0.14)  p*_c = 0.1329  contém
+  b = 1.633  intervalo    (0.16; 0.18)  p*_c = 0.1478  NÃO contém
+  => contém p*_c em 9 de 10 valores de b
+
+--- critério wilson_z1 | indecisos = ancorados ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3468  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2030  contém
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2076  contém
+  b = 1.55   intervalo    (0.08; 0.10)  p*_c = 0.1309  NÃO contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1403  NÃO contém   [não monotônico]
+  => contém p*_c em 8 de 10 valores de b
+
+--- critério wilson_z1 | indecisos = alcance ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3470  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2036  contém
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2110  contém
+  b = 1.55   intervalo    (0.08; 0.10)  p*_c = 0.1329  NÃO contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1478  NÃO contém   [não monotônico]
+  => contém p*_c em 8 de 10 valores de b
+
+--- critério dif_2sigma | indecisos = ancorados ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3468  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2030  contém
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2076  contém
+  b = 1.55   intervalo    (0.12; 0.14)  p*_c = 0.1309  contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1403  NÃO contém   [não monotônico]
+  => contém p*_c em 9 de 10 valores de b
+
+--- critério dif_2sigma | indecisos = alcance ----------------------------------------
+  b = 1.07   intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.155  intervalo    (0.34; 0.36)  p*_c = 0.3559  contém
+  b = 1.183  intervalo    (0.34; 0.36)  p*_c = 0.3558  contém
+  b = 1.225  intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.24   intervalo    (0.34; 0.36)  p*_c = 0.3563  contém
+  b = 1.29   intervalo    (0.34; 0.36)  p*_c = 0.3470  contém
+  b = 1.367  intervalo    (0.20; 0.22)  p*_c = 0.2036  contém
+  b = 1.45   intervalo    (0.22; 0.24)  p*_c = 0.2110  NÃO contém
+  b = 1.55   intervalo    (0.12; 0.14)  p*_c = 0.1329  contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1478  NÃO contém   [não monotônico]
+  => contém p*_c em 8 de 10 valores de b
+
+--- critério dif_1sigma | indecisos = ancorados ----------------------------------------
+  b = 1.07   intervalo    (0.28; 0.30)  p*_c = 0.3559  NÃO contém   [não monotônico]
+  b = 1.155  intervalo    (0.28; 0.30)  p*_c = 0.3559  NÃO contém   [não monotônico]
+  b = 1.183  intervalo    (0.28; 0.30)  p*_c = 0.3558  NÃO contém   [não monotônico]
+  b = 1.225  intervalo    (0.28; 0.30)  p*_c = 0.3563  NÃO contém   [não monotônico]
+  b = 1.24   intervalo    (0.28; 0.30)  p*_c = 0.3563  NÃO contém   [não monotônico]
+  b = 1.29   intervalo    (0.28; 0.30)  p*_c = 0.3468  NÃO contém   [não monotônico]
+  b = 1.367  intervalo    (0.14; 0.16)  p*_c = 0.2030  NÃO contém   [não monotônico]
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2076  contém
+  b = 1.55   intervalo    (0.08; 0.10)  p*_c = 0.1309  NÃO contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1403  NÃO contém   [não monotônico]
+  => contém p*_c em 1 de 10 valores de b
+
+--- critério dif_1sigma | indecisos = alcance ----------------------------------------
+  b = 1.07   intervalo    (0.28; 0.30)  p*_c = 0.3559  NÃO contém   [não monotônico]
+  b = 1.155  intervalo    (0.28; 0.30)  p*_c = 0.3559  NÃO contém   [não monotônico]
+  b = 1.183  intervalo    (0.28; 0.30)  p*_c = 0.3558  NÃO contém   [não monotônico]
+  b = 1.225  intervalo    (0.28; 0.30)  p*_c = 0.3563  NÃO contém   [não monotônico]
+  b = 1.24   intervalo    (0.28; 0.30)  p*_c = 0.3563  NÃO contém   [não monotônico]
+  b = 1.29   intervalo    (0.28; 0.30)  p*_c = 0.3470  NÃO contém   [não monotônico]
+  b = 1.367  intervalo    (0.14; 0.16)  p*_c = 0.2036  NÃO contém   [não monotônico]
+  b = 1.45   intervalo    (0.20; 0.22)  p*_c = 0.2110  contém
+  b = 1.55   intervalo    (0.08; 0.10)  p*_c = 0.1329  NÃO contém   [não monotônico]
+  b = 1.633  intervalo    (0.08; 0.10)  p*_c = 0.1478  NÃO contém   [não monotônico]
+  => contém p*_c em 1 de 10 valores de b
+
+detalhe em b = 1,633 (P_alc com indecisos como ancorados | como alcance):
+  p = 0.08:  L=201: 1.00 | 1.00   L=401: 1.00 | 1.00   indecisos: 0 e 0
+  p = 0.10:  L=201: 1.00 | 1.00   L=401: 0.99 | 0.99   indecisos: 0 e 0
+  p = 0.12:  L=201: 0.99 | 0.99   L=401: 0.98 | 0.98   indecisos: 0 e 0
+  p = 0.14:  L=201: 0.93 | 0.94   L=401: 0.89 | 0.91   indecisos: 2 e 7
+  p = 0.16:  L=201: 0.26 | 0.51   L=401: 0.04 | 0.52   indecisos: 99 e 189
+  p = 0.18:  L=201: 0.01 | 0.09   L=401: 0.00 | 0.07   indecisos: 32 e 27
+  p = 0.20:  L=201: 0.00 | 0.01   L=401: 0.00 | 0.01   indecisos: 5 e 3
+  p = 0.22:  L=201: 0.00 | 0.01   L=401: 0.00 | 0.00   indecisos: 2 e 0
+  p = 0.24:  L=201: 0.00 | 0.00   L=401: 0.00 | 0.00   indecisos: 0 e 0
+====================================================================================================

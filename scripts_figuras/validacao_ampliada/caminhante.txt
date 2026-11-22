@@ -1,0 +1,7 @@
+b = 1.45: cooperadores entre t = 0 e 200: mínimo 10, máximo 3228; conserva os 10: False; translação a cada 2 passos (linhas, colunas): None
+b = 1.52: cooperadores entre t = 0 e 200: mínimo 10, máximo 10; conserva os 10: True; translação a cada 2 passos (linhas, colunas): (-2, 0)
+b = 1.55: cooperadores entre t = 0 e 200: mínimo 10, máximo 10; conserva os 10: True; translação a cada 2 passos (linhas, colunas): (-2, 0)
+b = 1.58: cooperadores entre t = 0 e 200: mínimo 10, máximo 10; conserva os 10: True; translação a cada 2 passos (linhas, colunas): (-2, 0)
+b = 1.62: cooperadores entre t = 0 e 200: mínimo 10, máximo 10; conserva os 10: True; translação a cada 2 passos (linhas, colunas): (-2, 0)
+b = 1.65: cooperadores entre t = 0 e 200: mínimo 10, máximo 10; conserva os 10: True; translação a cada 2 passos (linhas, colunas): (-2, 0)
+b = 1.7: cooperadores entre t = 0 e 200: mínimo 0, máximo 10; conserva os 10: False; translação a cada 2 passos (linhas, colunas): None

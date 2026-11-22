@@ -1,0 +1,555 @@
+\chapter{Validação do Modelo}
+\label{cap:validacao}
+
+Antes de usar o modelo para estudar redes diluídas, é preciso estabelecer que ele
+reproduz o que já se conhece. Este capítulo reúne cinco grupos de verificações: as
+estruturas determinísticas do modelo de Nowak e May, a fração estacionária de
+cooperadores a partir de condições iniciais aleatórias, a reprodução das figuras do
+capítulo de jogos espaciais de \citet{nowak2006evolutionary}, o crescimento de uma colônia
+na rede sem buracos e os testes de consistência da implementação. Todos os resultados
+foram obtidos com os parâmetros do Capítulo~\ref{cap:metodos} e podem ser reproduzidos
+com os programas do Apêndice~\apref[ap:codigo]{ap:codigo}.
+
+%==========================================================
+\section{Estruturas determinísticas de Nowak e May}
+\label{sec:val-estruturas}
+
+A primeira verificação usa estruturas simples cuja evolução pode ser calculada à mão, a começar
+por um desertor único numa rede de cooperadores, e compara essa evolução, passo a passo, com a
+produzida pelo motor.
+
+\subsection{Desertor único}
+
+Um desertor isolado numa rede de cooperadores converte seus oito vizinhos no primeiro
+passo e, em seguida, segue um dos destinos previstos na
+Seção~\ref{subsec:estruturas}. A Tabela~\ref{tab:val-desertor} compara a previsão
+analítica do Apêndice~\apref[ap:desertor-unico]{ap:desertor-unico} com o resultado da simulação, tomando um
+valor de $\Tent$ no interior de cada intervalo. Os quatro regimes são reproduzidos
+exatamente, com as transições nos valores previstos $6/5$, $7/5$ e $8/5$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Destino de um único desertor numa rede $81\times81$ de cooperadores, com
+    $\epsP=10^{-4}$. A previsão vem do Apêndice~\ref{ap:desertor-unico}; a sequência
+    mostra o número de desertores nos primeiros passos.
+    \codigo{verificacoes\_apendices.py}}
+    \label{tab:val-desertor}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        intervalo & previsão & sequência observada \\
+        \midrule
+        $1<\Tent<6/5$   & ciclo de período 2 & $1\to9\to1\to9$ \\
+        $6/5<\Tent<7/5$ & ciclo de período 3 & $1\to9\to5\to1$ \\
+        $7/5<\Tent<8/5$ & quadrado estável   & $1\to9\to9\to9$ \\
+        $8/5<\Tent<5/3$ & crescimento        & $1\to9\to25\to41$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Entre $5/3$ e $7/4$ o desertor invade a rede inteira; em algumas redes, como $L=101$ e
+$L=301$, restam apenas cooperadores isolados nas linhas em que as frentes se encontram
+depois de dar a volta no toro (Figura~\ref{fig:invasao-cruz}a). Entre $7/4$ e $2$, porém, o modelo
+produz um regime que não é descrito no livro: o desertor gera uma cruz diagonal fina, que
+cresce até se fechar sobre si mesma no toro e congela. A fração final de desertores decai
+com o tamanho da rede ($0{,}107$, $0{,}086$, $0{,}071$ e $0{,}054$ para $L=81$, $101$,
+$121$ e $161$), como esperado de uma estrutura unidimensional numa rede bidimensional.
+
+\subsection{Caminhante}
+
+O caminhante de dez cooperadores (Seção~\ref{subsec:estruturas}) foi montado com as
+coordenadas da Figura~9.8 de \citet[p.~159]{nowak2006evolutionary} e acompanhado por $200$
+passos numa rede $60\times60$, em sete valores de $\Tent$. De $\Tent=1{,}52$ a $1{,}65$, ele
+conserva os dez cooperadores e reaparece, a cada dois passos, deslocado de dois sítios: avança
+um sítio por passo, com a perna alternando de lado a cada geração. Em $\Tent=1{,}45$, o mesmo
+agrupamento cresce, e em $\Tent=1{,}70$, desaparece. O caminhante existe, portanto, em todo o
+intervalo $3/2<\Tent<5/3$ dado pelo texto e pela legenda do livro, e não só no intervalo mais
+estreito, $8/5<\Tent<5/3$, escrito no próprio desenho da Figura~9.8, provavelmente por erro tipográfico. O programa que reproduz o caminhante está listado no Apêndice~\apref[ap:codigo]{ap:codigo}.
+
+\subsection{Pequenos agrupamentos de cooperadores}
+
+As previsões do Apêndice~\apref[ap:nucleos]{ap:nucleos} também se confirmam: um cooperador isolado, um
+par e um trio em L desaparecem em um passo para todo $\Tent>1$, enquanto o bloco
+$2\times2$ sobrevive e cresce um sítio por lado a cada passo quando $\Tent<3/2$
+(atingindo $14\times14$ em seis passos para $\Tent=1{,}2$ e $1{,}45$) e desaparece para
+$\Tent=1{,}55$.
+
+%==========================================================
+\section{Fração estacionária de cooperadores}
+\label{sec:val-fracao}
+
+A segunda verificação parte de uma condição inicial aleatória, como na Figura~9.2 de
+\citet{nowak2006evolutionary}: rede $100\times100$ sem buracos, metade cooperadores e
+metade desertores, sem mutação, $\epsP=10^{-4}$, $300$ realizações por valor de $\Tent$ e
+$2000$ passos. Como a dinâmica é constante por partes em $\Tent$
+(Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}), basta um valor por intervalo entre limiares
+$k/m$; os dois valores tomados no intervalo $8/5<\Tent<5/3$, $1{,}633$ e $1{,}650$, dão
+resultados idênticos semente a semente, como deve ser. A fração estacionária $\rhoC$ é a
+média sobre os $500$ passos finais. Ao fim, cada semente é classificada pelo seu estado:
+\emph{extinção}, sem nenhum cooperador; \emph{aglomerados estáticos}, com menos de $1\%$ de
+cooperadores num estado que não muda mais; \emph{caminhante}; e \emph{cooperação}, que reúne a
+dominância dos cooperadores e a coexistência dinâmica.
+
+A Figura~\ref{fig:validacao-rho} e a Tabela~\ref{tab:val-desfechos} mostram o resultado. Na Figura~\ref{fig:validacao-rho}a, os pontos de cada semente estão deslocados horizontalmente ao acaso, só para não se sobreporem: todos os pontos de um grupo têm o mesmo $\Tent$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estado final das $300$ realizações de cada valor de $\Tent$, com condição inicial
+    aleatória ($L=100$, metade de cooperadores, $2000$ passos). $\rhoC$ é a média dos $500$
+    passos finais, sobre todas as realizações e sobre as classificadas como cooperação.
+    \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-desfechos}
+    \begin{tabular}{@{}cccccccc@{}}
+        \toprule
+        & & \multicolumn{4}{c}{realizações} & \multicolumn{2}{c}{$\rhoC$} \\
+        \cmidrule(lr){3-6}\cmidrule(l){7-8}
+        $\Tent$ & intervalo & extinção & estáticos & caminhante & cooperação & todas & cooperação \\
+        \midrule
+        $1{,}070$ & $1$--$8/7$ & 0 & 0 & 0 & 300 & $0{,}937$ & $0{,}937$ \\
+        $1{,}155$ & $8/7$--$7/6$ & 0 & 0 & 0 & 300 & $0{,}883$ & $0{,}883$ \\
+        $1{,}183$ & $7/6$--$6/5$ & 0 & 0 & 0 & 300 & $0{,}879$ & $0{,}879$ \\
+        $1{,}225$ & $6/5$--$5/4$ & 0 & 0 & 0 & 300 & $0{,}894$ & $0{,}894$ \\
+        $1{,}290$ & $5/4$--$4/3$ & 0 & 0 & 0 & 300 & $0{,}903$ & $0{,}903$ \\
+        $1{,}367$ & $4/3$--$7/5$ & 0 & 0 & 0 & 300 & $0{,}874$ & $0{,}874$ \\
+        $1{,}450$ & $7/5$--$3/2$ & 0 & 0 & 0 & 300 & $0{,}880$ & $0{,}880$ \\
+        $1{,}550$ & $3/2$--$8/5$ & 2 & 0 & 0 & 298 & $0{,}886$ & $0{,}892$ \\
+        $1{,}633$ & $8/5$--$5/3$ & 83 & 0 & 4 & 213 & $0{,}213$ & $0{,}300$ \\
+        $1{,}650$ & $8/5$--$5/3$ & 83 & 0 & 4 & 213 & $0{,}213$ & $0{,}300$ \\
+        $1{,}708$ & $5/3$--$7/4$ & 245 & 55 & 0 & 0 & $0{,}000$ & --- \\
+        $1{,}875$ & $7/4$--$2$ & 287 & 13 & 0 & 0 & $0{,}000$ & --- \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{validacao_rho_b}
+    \caption{
+    Validação com condição inicial aleatória ($L=100$, $300$ realizações por $\Tent$). (a)~Fração
+    estacionária de cooperadores: realizações individuais (cinza), média de todas (círculos) e das
+    classificadas como cooperação (quadrados); as linhas verticais marcam os limiares $k/m$.
+    (b)~Estado final das realizações. (c) a (e)~Tamanho finito, em $\Tent=1{,}55$ e $1{,}65$:
+    (c)~extinção e a Eq.~\eqref{eq:val-extincao}, com triângulos onde não há nenhuma;
+    (d)~$\rhoC$ médio; (e)~flutuação temporal $\sigma_t(\rhoC)$. Os números estão nas
+    Tabelas~\ref{tab:val-desfechos} e~\ref{tab:val-tamanho}.
+    \codigo[validacao\_ampliada.py]{fig\_4\_01\_validacao\_nowak.py}}
+    \label{fig:validacao-rho}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Para todo $\Tent<8/5$, a cooperação domina em praticamente todas as realizações, com $\rhoC$
+perto de $0{,}9$. Isso contrasta com a previsão de campo médio da
+Seção~\ref{subsec:campo-medio}, segundo a qual a cooperação seria extinta para qualquer
+$\Tent>1$: é o efeito da reciprocidade de rede.
+
+No intervalo $8/5<\Tent<5/3$, as realizações em que a cooperação sobrevive convergem para uma
+coexistência dinâmica com $\rhoC=0{,}300\pm0{,}001$, o valor próximo de $30\%$ relatado por
+\citet[p.~151]{nowak2006evolutionary} para essa região. A média sobre todas as realizações é
+menor, porque em pouco mais de um quarto delas a cooperação se extingue e em algumas sobra
+apenas um caminhante. Os dois desfechos são efeitos de tamanho finito, como se mostra adiante.
+
+O destino de cada semente se decide nos primeiros passos
+(Figura~\ref{fig:validacao-aleatoria}). O primeiro passo elimina quase todos os cooperadores:
+com $\Tent=1{,}65$, restam de $75$ a $141$ dos $5000$. Quando a cooperação se extingue, os
+últimos desaparecem até $t=3$. Quando ela sobrevive, os cooperadores que restam em $t=2$ ou
+$t=3$ formam muitas vezes um único núcleo isolado, um retângulo de seis ou um aglomerado
+$3\times3$ (em metade das realizações que coexistem, numa amostra de $30$), a partir do qual a
+cooperação se expande como no \emph{big bang} da Seção~\ref{subsec:estruturas}. A
+sobrevivência depende, portanto, de que ao menos um desses núcleos resista aos primeiros
+passos.
+
+Isso dá uma previsão quantitativa. Se cada região da rede produz um núcleo capaz de crescer de
+forma independente, com uma densidade $\lambda$ por sítio, a probabilidade de que nenhuma o
+produza, isto é, de extinção, é
+\begin{equation}
+    P_{\mathrm{ext}}(L)=\mathrm{e}^{-\lambda L^2} .
+    \label{eq:val-extincao}
+\end{equation}
+Com os valores de $L=100$, a Eq.~\eqref{eq:val-extincao} permite prever a extinção nos outros
+tamanhos, antes de simulá-los. A previsão foi testada com $300$ realizações em cada tamanho, de
+$L=50$ a $400$, em $\Tent=1{,}55$ e $1{,}65$, e se confirma em todos
+(Tabela~\ref{tab:val-tamanho} e Figura~\ref{fig:validacao-rho}c). O ajuste conjunto dá
+$\lambda=(1{,}26\pm0{,}07)\times10^{-4}$ em $\Tent=1{,}65$: um núcleo capaz de crescer a cada
+região de cerca de $89\times89$ sítios. Sem extinção, as duas médias coincidem
+(Figura~\ref{fig:validacao-rho}d), e em $L=400$ a fração estacionária é $0{,}2995$ sobre
+todas as realizações, o valor do livro, agora sem nenhuma condição sobre a sobrevivência. A
+flutuação temporal $\sigma_t(\rhoC)$, o desvio padrão de $\rhoC$ ao longo dos $500$ passos
+finais de cada realização, cai como $1/L$ a partir de $L=200$
+(Figura~\ref{fig:validacao-rho}e), como se espera de uma média sobre regiões que flutuam de
+modo independente. É a afirmação do livro de que, \emph{num arranjo suficientemente grande}, a
+frequência de cooperadores é quase constante \citep[p.~154]{nowak2006evolutionary}, que o
+livro não quantifica: aqui, a partir de $L\approx200$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Tamanho finito, com $300$ realizações em cada $L$. A extinção prevista vem da
+    Eq.~\eqref{eq:val-extincao} com o $\lambda$ estimado só em $L=100$; o ajuste conjunto dos
+    quatro tamanhos dá $\lambda=(1{,}26\pm0{,}07)\times10^{-4}$ em $\Tent=1{,}65$ e
+    $\lambda=(5{,}0\pm0{,}3)\times10^{-4}$ em $\Tent=1{,}55$. $\sigma_t(\rhoC)$: desvio padrão de
+    $\rhoC$ nos $500$ passos finais, em média sobre as realizações classificadas como
+    cooperação.
+    \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-tamanho}
+    \begin{tabular}{@{}ccccccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{extinção} & \multicolumn{2}{c}{$\rhoC$} & \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+        $\Tent$ & $L$ & prevista & medida & cooperação & todas & $\sigma_t(\rhoC)$ \\
+        \midrule
+        $1{,}65$ & $50$ & $0{,}725$ & $0{,}727$ & $0{,}3105$ & $0{,}0818$ & $0{,}0614$ \\
+        $1{,}65$ & $100$ & --- & $0{,}277$ & $0{,}2999$ & $0{,}2130$ & $0{,}0277$ \\
+        $1{,}65$ & $200$ & $0{,}006$ & $0{,}010$ & $0{,}2996$ & $0{,}2966$ & $0{,}0092$ \\
+        $1{,}65$ & $400$ & $\approx0$ & $0$ & $0{,}2995$ & $0{,}2995$ & $0{,}0045$ \\
+        \midrule
+        $1{,}55$ & $50$ & $0{,}286$ & $0{,}283$ & $0{,}8913$ & $0{,}6269$ & $0{,}0074$ \\
+        $1{,}55$ & $100$ & --- & $0{,}007$ & $0{,}8917$ & $0{,}8858$ & $0{,}0008$ \\
+        $1{,}55$ & $200$ & $\approx0$ & $0$ & $0{,}8907$ & $0{,}8907$ & $0{,}0003$ \\
+        $1{,}55$ & $400$ & $\approx0$ & $0$ & $0{,}8910$ & $0{,}8910$ & $0{,}0002$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{validacao_aleatoria}
+    \caption{
+    Condição inicial aleatória com $\Tent=1{,}65$ ($L=100$, metade desertores,
+    $\epsP=10^{-4}$): três realizações com destinos diferentes,
+    coexistência, extinção e caminhante. Os círculos marcam os cooperadores quando restam
+    poucos.
+    \codigo{fig\_4\_02\_aleatoria.py}}
+    \label{fig:validacao-aleatoria}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Acima de $5/3$, não há coexistência dinâmica em nenhuma semente: a cooperação se extingue na
+grande maioria delas, e nas outras sobram aglomerados estáticos isolados, quase sempre um
+único aglomerado $3\times3$, que o livro prevê estável para $5/3<\Tent<8/3$
+\citep[p.~154]{nowak2006evolutionary}. A fronteira entre a coexistência e esse regime está,
+portanto, em $5/3$, já que entre $1{,}650$, que coexiste, e $1{,}708$ não há outro limiar
+$k/m$; isso é consistente com o fato de que é em $5/3$ que uma fronteira reta deixa de avançar
+em favor dos cooperadores (Apêndice~\apref[ap:frente-reta]{ap:frente-reta}). Com mais
+cooperadores no início, os aglomerados estáticos são muito mais numerosos
+(Seção~\ref{sec:val-livro}).
+
+Em quatro das $300$ realizações com
+$8/5<\Tent<5/3$, o estado final tem exatamente dez cooperadores e atividade constante de
+dez sítios por passo, que é a assinatura do caminhante: partindo de uma configuração
+aleatória, todo o resto da rede foi tomado pelos desertores, e sobrou um único caminhante
+percorrendo o toro indefinidamente (Figura~\ref{fig:validacao-aleatoria}, terceira linha).
+
+%==========================================================
+\section{As figuras do livro de Nowak}
+\label{sec:val-livro}
+
+As verificações anteriores comparam números. Esta compara imagens: o motor da simulação foi
+configurado para cada figura do capítulo de jogos espaciais de
+\citet{nowak2006evolutionary}, com os tamanhos de rede e os números de passos estimados a
+partir das próprias imagens, e o que o texto do livro afirma sobre cada figura foi conferido
+por programa. Para isso, o motor tem um modo de validação que desenha cada sítio com o
+código de cores do livro \citep[p.~149]{nowak2006evolutionary}, que compara o estado atual com
+o do passo anterior: azul para o cooperador que já era cooperador, vermelho para o desertor
+que já era desertor, verde para o cooperador que era desertor e amarelo para o desertor que
+era cooperador. A dinâmica é a mesma do restante da dissertação; o programa de validação
+apenas escolhe a configuração, chama o motor e lê o que ele grava
+(Apêndice~\apref[ap:codigo]{ap:codigo}).
+
+As figuras do livro que o Capítulo~\ref{cap:fundamentacao} já reproduz (o desertor único, o
+fractal dinâmico, o caminhante e o big bang, Figuras~\ref{fig:desertor-unico}
+a~\ref{fig:big-bang}) não são repetidas aqui, mas as afirmações do livro sobre elas também
+foram conferidas, assim como as sobre um aglomerado $3\times3$ de cooperadores
+\citep[p.~153]{nowak2006evolutionary}, cujos ganhos a Figura~\ref{fig:ganhos-3x3} mostra: com
+$\Tent<3/2$ ele cresce em quadrados de $25$ e
+$49$ cooperadores; com $3/2<\Tent<5/3$, cresce ao longo das linhas, com $21$ cooperadores no
+passo seguinte; com $5/3<\Tent<8/3$, fica estável; e com $\Tent>8/3$, desaparece em dois
+passos.
+
+A primeira comparação é a da condição inicial aleatória. A Figura~9.2 do livro mostra padrões típicos a partir
+de condições iniciais aleatórias, em sete valores de $\Tent$. O livro é inconsistente quanto a
+essa condição inicial: o texto diz que metade dos indivíduos é cooperadora
+\citep[p.~148]{nowak2006evolutionary}, e a legenda da figura, que a configuração inicial tem
+$10\%$ de cooperadores, exceto em $\Tent=1{,}70$, com $50\%$
+\citep[p.~151]{nowak2006evolutionary}. A Tabela~\ref{tab:val-livro-ci} mostra o que acontece em cada leitura, com $100$ realizações por
+valor de $\Tent$. Partindo de $10\%$ de cooperadores, a cooperação se extingue em parte das
+realizações já para $\Tent<4/3$ e em quase todas a partir de $1{,}55$, e em $\Tent=1{,}65$ fica
+longe dos $0{,}30$ do livro. Partindo de metade, os seis primeiros painéis são reproduzidos, e
+o de $\Tent=1{,}70$ é discutido abaixo. Partindo de $90\%$ de cooperadores, isto é, de $10\%$
+de desertores, os sete painéis são reproduzidos (Figura~\ref{fig:val-livro-92}), inclusive o
+valor próximo de $0{,}30$ em $\Tent=1{,}65$, alcançado por todas as realizações. A leitura mais
+provável é que a legenda troque cooperadores por desertores. O erro padrão das médias da Tabela~\ref{tab:val-livro-ci} é de no máximo $0{,}001$ nas linhas de $50\%$ e $90\%$, exceto em $\Tent=1{,}65$ com $50\%$ ($0{,}014$), e chega a $0{,}05$ na de $10\%$, em que parte das realizações se extingue e parte é dominada pelos cooperadores.
+
+\begin{table}[htbp]
+    \centering
+    \caption{
+    As três leituras da condição inicial da Figura~9.2 de \citet{nowak2006evolutionary}, com
+    $100$ realizações por célula, $L=100$ e $300$ passos: fração média de cooperadores nos $100$
+    passos finais (acima) e fração das realizações em que a cooperação se extingue (abaixo).
+    \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-livro-ci}
+    \begin{tabular}{@{}lccccccc@{}}
+        \toprule
+        & \multicolumn{7}{c}{tentação $\Tent$} \\
+        \cmidrule(l){2-8}
+        cooperadores no início & $1{,}10$ & $1{,}15$ & $1{,}24$ & $1{,}35$ & $1{,}55$ & $1{,}65$ & $1{,}70$ \\
+        \midrule
+        $10\%$ & $0{,}645$ & $0{,}645$ & $0{,}641$ & $0{,}209$ & $0{,}009$ & $0{,}003$ & $0{,}000$ \\
+        $50\%$ & $0{,}936$ & $0{,}882$ & $0{,}894$ & $0{,}875$ & $0{,}891$ & $0{,}221$ & $0{,}000$ \\
+        $90\%$ & $0{,}918$ & $0{,}860$ & $0{,}848$ & $0{,}790$ & $0{,}743$ & $0{,}299$ & $0{,}058$ \\
+        \midrule
+        & \multicolumn{7}{c}{realizações em que a cooperação se extingue} \\
+        \cmidrule(l){2-8}
+        $10\%$ & $33\%$ & $33\%$ & $33\%$ & $67\%$ & $99\%$ & $99\%$ & $100\%$ \\
+        $50\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $25\%$ & $75\%$ \\
+        $90\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{nowak_fig9_2}
+    \caption{Reprodução da Figura~9.2 de \citet{nowak2006evolutionary}: o estado em $t=300$
+    numa rede $100\times100$ a partir de uma configuração aleatória com $90\%$ de
+    cooperadores, para sete valores de $\Tent$, no código de cores do livro.
+    \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
+    \label{fig:val-livro-92}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O painel de $\Tent=1{,}70$ pede um comentário, e foi conferido com $1000$ realizações
+(Tabela~\ref{tab:val-b170}). O livro mostra dezenas de aglomerados estáticos de cooperadores e
+diz que a simulação partiu de metade de cooperadores. Partindo de metade, a cooperação se
+extingue na maioria das realizações, e nas outras sobram uns poucos aglomerados estáticos.
+Partindo de $90\%$, todas as realizações terminam com aglomerados, em número próximo ao da figura
+do livro. Os valores $1{,}70$ e $1{,}708$ estão no mesmo intervalo entre limiares e dão
+resultados idênticos semente a semente. O modelo reproduz, portanto, a natureza do painel com
+as duas condições iniciais: aglomerados estáticos, que o livro prevê estáveis para
+$5/3<\Tent<8/3$ e cuja abundância, segundo ele, depende fortemente da condição inicial
+\citep[p.~154]{nowak2006evolutionary}. A quantidade de aglomerados da figura, porém, só aparece
+com $90\%$ de cooperadores. Não se pode excluir que a diferença venha de detalhes do programa
+usado para as figuras do livro, o VirtualLabs \citep[p.~165]{nowak2006evolutionary}, cujos
+parâmetros não são informados; com a condição inicial escrita na legenda, de todo modo, a
+figura não é reproduzida.
+
+\begin{table}[htbp]
+    \centering
+    \caption{O painel de $\Tent=1{,}70$ da Figura~9.2 de \citet{nowak2006evolutionary}, com
+    $1000$ realizações, $L=100$ e $2000$ passos. Os ciclos curtos têm período $3$ a $5$; os
+    cooperadores são a média sobre as realizações em que algum sobrevive.
+    \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-b170}
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        & \multicolumn{3}{c}{realizações} & & \\
+        \cmidrule(lr){2-4}
+        cooperadores no início & extinção & estado parado & ciclo curto & cooperadores & $\rhoC$ \\
+        \midrule
+        $50\%$ & 819 & 181 & 0 & $10$ & $0{,}0002$ \\
+        $90\%$ & 0 & 966 & 34 & $578$ & $0{,}0578$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Num tabuleiro $69\times69$ com contorno periódico, um único
+desertor com $\Tent=1{,}65$ gera um caleidoscópio (Figura~\ref{fig:val-livro-97}), como na
+Figura~9.7 do livro. O padrão muda a cada passo, mas conserva a simetria do estado inicial:
+em $t=2000$ ele ainda é invariante por rotações de $90^\circ$ e por reflexões em torno do
+centro, como o livro afirma \citep[p.~155]{nowak2006evolutionary}. Com a vizinhança de von
+Neumann e $\Tent=1{,}35$, no intervalo $4/3<\Tent<3/2$ indicado pelo livro, o mesmo
+acontece (Figura~\ref{fig:val-livro-912}), como na Figura~9.12, e o padrão continua simétrico
+e mudando em $t=20\,000$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{nowak_fig9_7}
+    \caption{Reprodução da Figura~9.7 de \citet{nowak2006evolutionary}: o caleidoscópio
+    gerado por um único desertor com $\Tent=1{,}65$ numa rede $69\times69$ com contorno
+    periódico, vizinhança de Moore.
+    \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
+    \label{fig:val-livro-97}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Um aglomerado $3\times3$ de cooperadores num mar de desertores
+invade a rede em duas faixas de $\Tent$ (Figura~\ref{fig:val-livro-910}), como nas
+Figuras~9.10 e 9.11 do livro. Com $8/5<\Tent<5/3$, ele cresce como um padrão fractal, e com
+$3/2<\Tent<8/5$, como um aglomerado compacto; em $t=151$, numa rede $301\times301$, os nove
+cooperadores viram $12\,396$ e $20\,901$, respectivamente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{nowak_fig9_10_11}
+    \caption{Reprodução das Figuras~9.10 e 9.11 de \citet{nowak2006evolutionary}: um quadrado
+        $3\times3$ de cooperadores num mar de desertores, numa rede $301\times301$, em $t=151$.
+    (a)~$\Tent=1{,}65$, no intervalo $8/5<\Tent<5/3$. (b)~$\Tent=1{,}55$, no intervalo
+    $3/2<\Tent<8/5$.
+    \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
+    \label{fig:val-livro-910}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{nowak_fig9_12}
+    \caption{Reprodução da Figura~9.12 de \citet{nowak2006evolutionary}: o caleidoscópio
+    gerado por um único desertor com $\Tent=1{,}35$ numa rede $69\times69$ com contorno
+    periódico e vizinhança de von Neumann.
+    \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
+    \label{fig:val-livro-912}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+%==========================================================
+\section{Controle balístico na rede sem buracos}
+\label{sec:val-balistico}
+
+O quarto teste verifica os observáveis de espalhamento do
+Capítulo~\ref{cap:metodos} num caso em que o resultado é conhecido exatamente. Sem
+buracos e com $\Tent$ abaixo de $3/2$, uma colônia quadrada de lado $n_0$ cresce um sítio
+por lado a cada passo, permanecendo quadrada, de modo que seu raio de giração é
+\begin{equation}
+    \Rg^2(t) = \frac{(n_0+2t)^2-1}{6} ,
+    \label{eq:balistico}
+\end{equation}
+pois um quadrado com $n_0+2t$ sítios de lado tem, em cada coordenada, variância $[(n_0+2t)^2-1]/12$
+(a dedução está na Seção~\ref{ap:diag-controle}). A Figura~\ref{fig:controle-balistico}
+mostra a comparação, numa colônia de lado $n_0=9$ com $\Tent=1{,}07$ e $L=201$, simulada pelo
+próprio motor. Dentro da janela de validade, até $t=94$, o $\Rg^2$ e o $R^2$ coincidem com a
+Eq.~\eqref{eq:balistico} até a precisão de máquina (maior diferença de $5\times10^{-13}$), a
+massa vale $(n_0+2t)^2$ e a frente química avança exatamente uma camada por passo,
+$\ellq_{\max}=t$, saturando o cone de luz do Apêndice~\apref[ap:cone-luz]{ap:cone-luz}. O
+expoente efetivo segue a expressão exata
+\begin{equation}
+    \alphaeff(t)=\frac{\mathrm{d}\ln\Rg^2}{\mathrm{d}\ln t}=\frac{4t\,(n_0+2t)}{(n_0+2t)^2-1} ,
+\end{equation}
+que tende a $2$, o valor balístico: vale $1{,}38$ em $t=10$ e $1{,}91$ em $t=94$. A
+aproximação de $2$ é lenta porque o lado inicial $n_0$ só fica desprezível diante de $2t$ em
+tempos longos, e é por isso que um expoente efetivo medido em tempos curtos não deve ser lido
+como assintótico. Esse teste valida simultaneamente a definição da colônia, as coordenadas
+desembrulhadas e o cálculo do raio de giração.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{controle_balistico}
+    \caption{Controle balístico: colônia $9\times9$ de cooperadores numa rede $201\times201$
+    sem buracos, $\Tent=1{,}07$, simulada pelo próprio motor, até o fim da janela de
+    validade. (a)~$\Rg^2$ e $R^2$ da simulação e a Eq.~\eqref{eq:balistico}. (b)~Expoente
+    efetivo da simulação e a expressão exata, que tende a $2$. (c)~Frente química, sobre a
+    reta $\ellq_{\max}=t$.
+    \codigo[validacao\_ampliada.py]{fig\_4\_07\_controle\_balistico.py}}
+    \label{fig:controle-balistico}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+%==========================================================
+\section{Testes de consistência numérica}
+\label{sec:val-consistencia}
+
+Os testes abaixo verificam a implementação, e não a física. Todos são automatizados e
+foram repetidos após cada modificação do programa.
+
+O primeiro teste é a equivalência com uma implementação independente: os núcleos compilados foram comparados, passo a passo, com uma implementação vetorizada escrita de forma independente
+em NumPy. Em redes $31\times31$ e $41\times41$, com taxas de mutação $0$, $10^{-3}$ e
+$2\times10^{-2}$ e com $\Tent=1{,}15$, $1{,}45$ e $1{,}65$, as duas recebem os mesmos números
+aleatórios para a mutação e produzem \emph{a mesma sequência de configurações}, bit a bit, em
+todos os $300$ passos das $18$ combinações, e portanto os mesmos observáveis. Essa
+implementação independente é a usada nos programas de apoio do
+Apêndice~\apref[ap:codigo]{ap:codigo}.
+
+Quanto à reprodutibilidade, duas execuções com a mesma semente produzem arquivos de
+dados idênticos, inclusive com a regra de Fermi ativa, o que confirma que nenhum sorteio
+escapa ao controle da semente (Seção~\ref{sec:implementacao}).
+
+Uma simulação interrompida e retomada a partir do ponto de gravação
+produz exatamente a mesma série que uma execução contínua. O teste foi feito
+interrompendo em $t=170$ uma série de $300$ passos.
+
+Quando o programa detecta um ciclo e completa a série
+repetindo-o, o resultado é idêntico ao de simular todos os passos sem parada antecipada.
+Verificou-se também que o estado gravado no ponto de retomada corresponde à fase correta
+do instante final, de modo que uma continuação posterior não fica defasada.
+
+A detecção de ciclos fornece, como subproduto, a distribuição dos períodos dos atratores
+(Tabela~\ref{tab:val-periodos}). Para medi-la sem o limite de período usado nas séries, trinta realizações em $L=100$, foram reprocessadas por um programa de
+verificação (Apêndice~\apref[ap:codigo]{ap:codigo}) que guarda a assinatura de cada estado e
+detecta repetições de qualquer período num horizonte de $20\,000$ passos. Abaixo de $8/5$,
+todas as realizações entram em ciclo, com períodos que podem chegar a centenas de passos e
+transientes que crescem com $\Tent$ até $1{,}367$. Em $8/5<\Tent<5/3$, a maioria não entra em
+ciclo dentro do horizonte: é a coexistência dinâmica; as demais terminam em período $1$, com a
+cooperação extinta, ou $100$, com dez cooperadores, o caminhante dando a volta no toro de lado
+$100$. Acima de $5/3$, todas terminam paradas. Os períodos altos são múltiplos dos períodos das
+estruturas locais, e por isso a detecção usada nas séries precisa cobrir uma faixa larga
+(usou-se período máximo $64$). Realizações cujo período excede esse limite simplesmente rodam
+até o tempo final, sem prejuízo para os resultados; em todas as realizações em que a série de
+$\rho$ tem período detectado, esse período divide o do estado.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Períodos dos atratores com condição inicial aleatória: $30$ realizações por valor de
+    $\Tent$, $L=100$, detecção de qualquer período num horizonte de $20\,000$ passos. O
+    transiente é o número de passos até o estado entrar no ciclo (mediana).
+    \codigo[periodos\_atratores.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-periodos}
+    \small
+    \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{5.6cm}ccc@{}}
+        \toprule
+        $\Tent$ & períodos encontrados & mais frequente & sem ciclo & transiente \\
+        \midrule
+        $1{,}070$ & 2, 4 & $2$ & $0$ & $14$ \\
+        $1{,}155$ & 4, 8, 12 & $12$ & $0$ & $22$ \\
+        $1{,}183$ & 4, 8, 12, 20, 24, 60, 84, 120 & $24$ & $0$ & $27$ \\
+        $1{,}225$ & 6, 12, 24, 36, 48, 60, 84, 120, 180, 720 & $12$ & $0$ & $39$ \\
+        $1{,}290$ & 3, 6, 12 & $6$ & $0$ & $27$ \\
+        $1{,}367$ & 36, 72, 84, 180, 1260 & $36$ & $0$ & $132$ \\
+        $1{,}450$ & 12, 24, 60, 84, 120, 180 & $12$ & $0$ & $56$ \\
+        $1{,}550$ & 2, 4, 6, 12, 18, 20, 30, 60, 84 & $12$ & $0$ & $101$ \\
+        $1{,}633$ & 1, 100 & $1$ & $20$ & $3$ \\
+        $1{,}650$ & 1, 100 & $1$ & $22$ & $3$ \\
+        $1{,}708$ & 1 & $1$ & $0$ & $3$ \\
+        $1{,}875$ & 1 & $1$ & $0$ & $2$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Os três avisos descritos na
+Seção~\ref{sec:implementacao} foram testados com valores que os disparam ($\Tent=1{,}2$, sobre
+o limiar $6/5$; $\epsP=0{,}05$; e $\pbur=0{,}407254$ com a vizinhança de Moore), e cada um
+disparou; um caso de controle, sem nenhum desses problemas, não disparou nenhum.
+
+Quanto ao custo computacional, na máquina usada (processador Intel de 16 \emph{threads},
+Windows 11, Python 3.12, NumPy 2.5 e Numba 0.67), a compilação inicial leva cerca de $5$~s,
+e o custo por passo está na Tabela~\ref{tab:val-custo}. O custo por sítio diminui com $L$, de
+modo que o tempo por passo não cresce mais depressa que o número de sítios, como se espera de
+um custo $\order{L^2}$, e os observáveis geométricos respondem por $27\%$ a $48\%$ do custo do
+protocolo de invasão. Uma realização de $20\,000$ passos em $L=201$ leva cerca de $2$~min. No
+protocolo determinístico com parada antecipada, cada realização custa cerca de $0{,}4$~s, tanto
+em $L=101$ quanto em $L=201$, porque trava em poucas dezenas de passos (mediana de $46$ em dez
+realizações), o que torna viáveis as varreduras do Capítulo~\ref{cap:resultados}. Os tempos
+são de uma única execução do programa de medida (Apêndice~\apref[ap:codigo]{ap:codigo}), cuja
+saída acompanha os dados.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Custo por passo do motor, numa única execução do programa de medida. O protocolo
+    de invasão calcula os observáveis geométricos; o de condição inicial aleatória, não; a
+    última coluna é a fração do custo da invasão gasta com esses observáveis.
+    \codigo[benchmark\_engine.py]{tab\_4\_tabelas.py}}
+    \label{tab:val-custo}
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{invasão} & \multicolumn{2}{c}{condição inicial aleatória} & \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        $L$ & ms/passo & ns/sítio & ms/passo & ns/sítio & observáveis \\
+        \midrule
+        $101$ & $3{,}21$ & $314$ & $2{,}34$ & $230$ & $27\%$ \\
+        $201$ & $10{,}65$ & $264$ & $5{,}55$ & $137$ & $48\%$ \\
+        $401$ & $33{,}98$ & $211$ & $17{,}79$ & $111$ & $48\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}

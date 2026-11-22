@@ -1,0 +1,155 @@
+\chapter{Introdução}
+\label{cap:introducao}
+
+\section{Motivação e contexto}
+\label{sec:motivacao}
+Há situações em que o proveito de cada um, buscado com toda a racionalidade, produz um
+resultado pior para todos. O Dilema do Prisioneiro é a formulação mínima dessa situação: a
+deserção rende mais do que a cooperação qualquer que seja a escolha do adversário, e ainda
+assim dois cooperadores saem-se melhor do que dois desertores. Se os encontros são únicos e a
+população é bem misturada, a conclusão é implacável: a deserção invade, a cooperação
+desaparece, e a pergunta passa a ser por que existe cooperação no mundo
+\citep{nowak2006five}. A resposta clássica para encontros repetidos é a reciprocidade
+direta \citep{axelrod1981evolution}; aqui o interesse é outro, o da reciprocidade que
+nasce apenas da posição no espaço.
+
+Entre os mecanismos que respondem a essa pergunta, um dos mais econômicos é também o mais
+concreto: o espaço. Se os jogadores ocupam posições fixas numa rede e interagem apenas com os
+vizinhos, os cooperadores formam aglomerados em que a vantagem mútua compensa a exploração
+sofrida na fronteira. \citet{nowak1992evolutionary} mostraram que essa \emph{reciprocidade
+espacial} basta para sustentar cooperação num jogo em que ela seria extinta sem estrutura, e
+que a dinâmica resultante exibe padrões persistentes e sensíveis à razão entre os ganhos. O
+tema deu origem a uma literatura extensa sobre jogos evolutivos em grafos e redes
+\citep{szabo2007evolutionary}.
+
+A rede quadrada perfeita, porém, é uma idealização. Em qualquer sistema real, como tecidos,
+populações microbianas ou comunidades separadas por barreiras geográficas, há sítios vazios,
+obstáculos e regiões inabitáveis. Perguntar o que acontece com a cooperação quando se removem
+sítios ao acaso não é um refinamento técnico: é perguntar se o mecanismo espacial sobrevive à
+imperfeição do espaço. \citet{vainstein2001disordered} mostraram que a resposta não é
+monotônica: uma diluição moderada pode até favorecer a cooperação, ao quebrar os caminhos por
+onde a deserção se propaga.
+
+A diluição aleatória tem, por sua vez, uma teoria própria e madura, a percolação
+\citep{stauffer1994introduction}. Removendo ao acaso uma fração $\pbur$ dos sítios, existe um
+valor crítico $\pc$ acima do qual o meio se fragmenta e deixa de haver caminho de um lado a outro
+do sistema. Daí surge uma expectativa natural: enquanto o meio percolar, a cooperação teria
+por onde se espalhar, e o limiar da cooperação seria o limiar geométrico. Essa expectativa é
+razoável, e é justamente o que este trabalho põe à prova.
+
+A lacuna que esta dissertação ataca está entre as duas literaturas. Uma colônia de
+cooperadores precisa de duas coisas para atravessar um substrato diluído: um \emph{caminho},
+que a percolação garante enquanto $\pbur<\pc$, e uma \emph{vizinhança favorável} ao longo
+desse caminho, que a regra de imitação exige e que a geometria não garante. Um corredor
+estreito conecta, mas um cooperador isolado nele tem poucos vizinhos cooperadores com quem
+somar ganho, e nenhum vizinho tem motivo para imitá-lo. Se isso acontece depende da
+tentação a desertar, $\Tent$, e depende de um modo peculiar: como a regra de imitação só
+compara ganhos, e os ganhos são proporcionais a números de vizinhos, a dinâmica só muda
+quando $\Tent$ atravessa certas razões entre números inteiros, os \emph{limiares $k/m$}
+(Seção~\ref{subsec:nowak-may}). A frente pode, portanto, ficar
+aprisionada muito antes de faltar caminho, e é onde isso acontece que se mede aqui.
+
+Esse aprisionamento, porém, supõe cópias perfeitas. A regra de imitar o melhor é
+determinística: uma frente aprisionada fica presa num ponto fixo ou num ciclo curto, e
+nada a tira de lá. Em populações reais, a cópia de estratégias está sujeita a erros, as
+\emph{mutações} \citep{eigen1971selforganization}, e cada erro reintroduz um cooperador ou um
+desertor onde a seleção não o colocaria. Um cooperador que surge por acaso na borda de uma
+frente parada pode completar a vizinhança que faltava e destravá-la; um desertor que surge
+dentro da colônia pode abrir uma brecha. Não é óbvio qual dos dois efeitos prevalece, nem
+se a mutação basta para levar a invasão até o limiar geométrico.
+
+\section{Trabalhos relacionados}
+\label{sec:relacionados}
+
+O efeito de um meio diluído sobre a cooperação foi estudado primeiro por
+\citet{vainstein2001disordered}, no Dilema do Prisioneiro com a regra de Nowak e May, vizinhança de von Neumann sem autointeração e condição inicial aleatória. A diluição pode aumentar a fração de cooperadores,
+em até cerca de $40\%$ no intervalo $4/3<\Tent<3/2$, e o sistema apresenta uma transição
+dinâmica numa densidade de ocupação próxima de $0{,}95$: abaixo dela, as regiões em que as
+estratégias ainda mudam ficam presas pelos sítios vazios, embora a rede, com uma densidade de ocupação muito acima do limiar de percolação, isto é, com $\pbur\ll\pc$, tenha um aglomerado conectado que a atravessa. A conectividade, portanto, não
+garante que a dinâmica se propague. \citet{vainstein2007mobility} permitiram que os indivíduos se movessem ao acaso para sítios vazios vizinhos (mobilidade aleatória), e \citet{helbing2009outbreak}, que se mudassem para o sítio vazio próximo que lhes prometesse o maior ganho (migração orientada pelo sucesso), numa
+rede com metade dos sítios vazios e com mutações de estratégia: nesse caso, a cooperação surge de
+um núcleo que se forma pela coincidência de mutações em sítios vizinhos. No jogo dos bens
+públicos, \citet{wang2012percolation} encontraram a densidade ótima para a cooperação um pouco
+acima do limiar de percolação da rede, e associaram o ótimo à conectividade do substrato. Uma
+revisão ampla da física estatística da cooperação está em \citet{perc2017statistical}.
+
+A invasão de um mundo de desertores a partir de um aglomerado de cooperadores foi estudada por
+\citet{langer2008spatial} e por \citet{fu2010invasion}, numa rede sem buracos, com vizinhança de
+Moore e imitação probabilística. Um aglomerado precisa ter ao menos $3\times3$ sítios para
+sobreviver, e, depois de uma fase de acomodação local, o número de cooperadores cresce com o
+quadrado do tempo, como numa expansão uniforme. Do lado determinístico,
+\citet{schweitzer2002evolution} derivaram, a partir das configurações locais de ganho, as condições
+críticas para a invasão e para a coexistência de cooperadores e desertores, e organizaram os
+regimes resultantes num diagrama de fases.
+
+Nenhum desses trabalhos mede até que fração de buracos uma colônia de cooperadores consegue
+invadir, nem compara esse limite com o limiar geométrico do substrato. É o que este trabalho faz,
+na vizinhança de Moore e com a regra determinística de imitar o melhor: mede o limiar dinâmico da
+invasão em função da tentação, identifica as razões $k/m$ que o determinam e compara a invasão com
+a queima do mesmo substrato, que separa o que é geometria do que é dinâmica.
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo geral}
+Caracterizar a transição entre invasão e aprisionamento de uma colônia de cooperadores
+no Dilema do Prisioneiro espacial jogado em redes quadradas diluídas.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+    \item Implementar e validar um autômato celular para o Dilema do Prisioneiro espacial,
+          reproduzindo resultados conhecidos da literatura;
+    \item Determinar o limiar dinâmico de invasão $\pcdin(\Tent)$ por meio de análise de
+          tamanho finito;
+    \item Identificar as configurações locais que determinam quais limiares $k/m$
+          deslocam $\pcdin(\Tent)$;
+    \item Caracterizar a dinâmica e a geometria da frente de invasão, em particular nas
+          proximidades do limiar;
+    \item Quantificar o papel da mutação no desbloqueio de frentes aprisionadas.
+\end{enumerate}
+
+\section{Hipóteses}
+\label{sec:hipoteses}
+\begin{enumerate}
+    \item[H1.] A invasão da cooperação cessa num limiar dinâmico $\pcdin(\Tent)$
+               estritamente inferior ao limiar geométrico de percolação $\pc$.
+    \item[H2.] Apenas uma minoria dos limiares $k/m$ desloca o limiar dinâmico de forma
+               mensurável; nos demais, ele permanece praticamente o mesmo.
+    \item[H3.] Quando as mutações são raras o bastante para que cada avalanche de rearranjos
+               termine antes da mutação seguinte, o crescimento de uma colônia aprisionada
+               ocorre na escala de tempo $1/\taxamut$, em que $\taxamut$ é a taxa de mutação
+               por sítio e por passo: as mutações que destravam a frente chegam a uma taxa
+               proporcional a $\taxamut$, e o crescimento se torna uma sequência de avalanches
+               separadas por esperas da ordem de $1/\taxamut$
+               (Seção~\ref{subsec:desancoramento}).
+\end{enumerate}
+
+\section{Contribuições}
+\label{sec:contribuicoes}
+As contribuições deste trabalho podem ser resumidas em cinco pontos.
+
+\begin{enumerate}
+    \item Uma medida do limiar dinâmico cercada por duas estimativas que se aproximam dele
+          por lados opostos, com a incerteza incluindo a distância entre elas e a sensibilidade
+          à forma da extrapolação.
+    \item A cooperação para muito antes de faltar caminho. Para a invasão de uma colônia,
+          mesmo no caso mais favorável, o limiar dinâmico fica em $\pcdin\approx0{,}356$, enquanto
+          o substrato permanece conectado até $\pc\approx0{,}593$;
+          \citet{vainstein2001disordered} já haviam observado, para a atividade a partir de uma
+          condição inicial aleatória, que a conectividade não garante a propagação da dinâmica.
+    \item A identificação dos limiares $k/m$ que importam. Dos nove limiares $k/m$
+          que a varredura atravessa, três deslocam o limiar dinâmico de forma apreciável e
+          outros dois, pouco, e as configurações locais responsáveis são identificadas.
+    \item O efeito da mutação sobre a frente aprisionada, medido separando o
+          destravamento da frente do surgimento espontâneo de cooperadores longe dela.
+    \item Uma previsão sem parâmetros livres para o regime de mutações raras,
+          construída a partir de duas grandezas medidas diretamente numa frente ancorada.
+\end{enumerate}
+
+\section{Organização do trabalho}
+\label{sec:organizacao}
+O Capítulo~\ref{cap:fundamentacao} apresenta os fundamentos teóricos de jogos evolutivos,
+jogos espaciais e percolação. O Capítulo~\ref{cap:metodos} descreve o modelo, sua
+implementação e os protocolos de medida. O Capítulo~\ref{cap:validacao} valida o código
+frente a resultados conhecidos. O Capítulo~\ref{cap:resultados} apresenta e discute os
+resultados, e o Capítulo~\ref{cap:conclusoes} traz as conclusões e perspectivas.

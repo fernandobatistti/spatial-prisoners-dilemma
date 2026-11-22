@@ -1,0 +1,196 @@
+\chapter{Análise dos motivos locais}
+\label{ap:motivos}
+% Material de partida adicional: rascunhos/apendice_word.tex
+% (parede reta, erosão de quinas, aglomerado 3x3, ...).
+
+Este apêndice analisa, passo a passo, a evolução de configurações simples do modelo de
+Nowak e May (Seção~\ref{subsec:nowak-may}), com vizinhança de Moore, sem autointeração,
+atualização síncrona e $\epsP\to0$. Em todas as contas, o ganho de um cooperador é o número
+$k$ de vizinhos cooperadores, e o de um desertor é $\Tent m$, com $m$ vizinhos
+cooperadores. Coordenadas $(r_1,r_2)$ são medidas a partir do desertor inicial.
+
+%==========================================================
+\section{Desertor único}
+\label{ap:desertor-unico}
+\citadoem{ap:desertor-unico}
+
+\subsection{Primeiro passo: surgimento do quadrado \texorpdfstring{$3\times3$}{3x3}}
+
+A Figura~\ref{fig:ganhos-desertor} mostra os ganhos de cada sítio nos três primeiros
+passos. No instante inicial, o desertor na origem tem oito vizinhos cooperadores e ganho
+$8\Tent$. Cada um desses oito vizinhos tem sete vizinhos cooperadores e um desertor, com ganho
+$7$, e vê, além do desertor, cooperadores com ganho de até $8$, os que estão a distância $2$
+dele. Como $8\Tent>8$ para todo $\Tent>1$, os oito vizinhos adotam a estratégia do desertor.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{ganhos_desertor_unico}
+    \caption{
+    Ganhos de cada sítio na evolução de um desertor único, como na Figura~9.3 de
+    \citet{nowak2006evolutionary}: $k$ para um cooperador (azul) e $m\Tent$ para um desertor
+    (vermelho) com $k$ ou $m$ vizinhos cooperadores, com $\epsP\to0$. (a)~$t=0$. (b)~$t=1$, o
+    quadrado $3\times3$. (c)~$t=2$, a cruz de cinco desertores. As configurações vêm da dinâmica
+    com $\Tent=1{,}30$, e os ganhos são contados pelo programa.
+    \codigo{fig\_B\_01\_02\_ganhos.py}}
+    \label{fig:ganhos-desertor}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure} O próprio desertor vê ganhos $7$
+ao seu redor, menores que o seu, e permanece desertor. Os cooperadores a distância $2$ não
+veem o desertor e continuam cooperadores. Em $t=1$ há, portanto, um quadrado de nove
+desertores, ocupando $|r_1|,|r_2|\le1$.
+
+\subsection{Segundo passo: ganhos no quadrado}
+
+A Tabela~\ref{tab:ganhos-quadrado} lista, para cada tipo de sítio do quadrado e de sua
+vizinhança em $t=1$, o ganho, o maior ganho de desertor e o maior ganho de cooperador que ele
+vê na vizinhança fechada, e a condição para mudar de estratégia. Um desertor passa a cooperar
+se o maior ganho de cooperador visto supera o maior de desertor; um cooperador passa a desertar
+no caso contrário.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ganhos em $t=1$, com o quadrado $3\times3$ de desertores
+    (Figura~\ref{fig:ganhos-desertor}b) e $\epsP\to0$: para cada tipo de sítio, o maior ganho de
+    desertor e de cooperador que ele vê e a condição para mudar.}
+    \label{tab:ganhos-quadrado}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}llcccc@{}}
+        \toprule
+        sítio & estado & ganho & maior $\estD$ visto & maior $\estC$ visto & muda se \\
+        \midrule
+        centro $(0,0)$ & $\estD$ & $0$ & $5\Tent$ & --- & nunca \\
+        aresta $(1,0)$ & $\estD$ & $3\Tent$ & $5\Tent$ (cantos) & $6$, de $(2,\pm1)$ & $6>5\Tent$ \\
+        canto $(1,1)$ & $\estD$ & $5\Tent$ & $5\Tent$ (ele mesmo) & $7$, de $(2,2)$ & $7>5\Tent$ \\
+        $(2,0)$, diante da aresta & $\estC$ & $5$ & $5\Tent$ & $8$, de $(3,0)$ & $5\Tent>8$ \\
+        $(2,1)$ & $\estC$ & $6$ & $5\Tent$ & $8$ & $5\Tent>8$ \\
+        $(2,2)$, diagonal do canto & $\estC$ & $7$ & $5\Tent$ & $8$ & $5\Tent>8$ \\
+        mais distantes & $\estC$ & $8$ & --- & $8$ & nunca \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Daí resultam os quatro regimes:
+\begin{itemize}
+    \item $\Tent<6/5$: cantos e arestas voltam a cooperar, resta o desertor central, e o
+    ciclo recomeça. Período~2: $1\to9\to1$.
+    \item $6/5<\Tent<7/5$: os cantos voltam a cooperar, as arestas não. Em $t=2$ há uma
+    cruz de cinco desertores.
+    \item $7/5<\Tent<8/5$: nenhum sítio muda. O quadrado $3\times3$ é estável.
+    \item $\Tent>8/5$: os cooperadores externos passam a desertar, e o aglomerado cresce.
+\end{itemize}
+
+\subsection{Terceiro passo no regime \texorpdfstring{$6/5<\Tent<7/5$}{6/5 < b < 7/5}}
+
+Na cruz de $t=2$, formada pelo centro e pelas quatro arestas
+(Figura~\ref{fig:ganhos-desertor}c), os ganhos e as comparações estão na
+Tabela~\ref{tab:ganhos-cruz}. As arestas voltam a cooperar, porque $5\Tent<7$ para
+$\Tent<7/5$; o centro permanece desertor, porque $5\Tent>5$; e os cooperadores não mudam,
+porque todos veem um vizinho com ganho $8>5\Tent$. Em $t=3$ resta apenas o desertor central: o
+ciclo tem período~3, $1\to9\to5\to1$, como na Figura~\ref{fig:limiares}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ganhos em $t=2$, com a cruz de cinco desertores
+    (Figura~\ref{fig:ganhos-desertor}c), no regime $6/5<\Tent<7/5$, com a mesma convenção da
+    Tabela~\ref{tab:ganhos-quadrado}.}
+    \label{tab:ganhos-cruz}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}llccccl@{}}
+        \toprule
+        sítio & estado & ganho & maior $\estD$ visto & maior $\estC$ visto & muda se & neste regime \\
+        \midrule
+        centro $(0,0)$ & $\estD$ & $4\Tent$ & $5\Tent$ (arestas) & $5$, dos cantos & $5>5\Tent$ & não muda \\
+        aresta $(1,0)$ & $\estD$ & $5\Tent$ & $5\Tent$ (ela mesma) & $7$, de $(2,0)$ e $(2,\pm1)$ & $7>5\Tent$ & volta a cooperar \\
+        canto $(1,1)$ & $\estC$ & $5$ & $5\Tent$ & $8$, de $(2,2)$ & $5\Tent>8$ & não muda \\
+        $(2,0)$ e $(2,\pm1)$ & $\estC$ & $7$ & $5\Tent$ & $8$ & $5\Tent>8$ & não muda \\
+        $(2,2)$ & $\estC$ & $8$ & --- & $8$ & nunca & não muda \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{Papel de \texorpdfstring{$\epsP$}{epsilon} nos limiares}
+
+Com $\epsP>0$, os ganhos dos desertores de canto e de aresta passam a
+$5\Tent+3\epsP$ e $3\Tent+5\epsP$ em $t=1$. No limiar $\Tent=6/5$, a aresta compara
+$5\Tent+3\epsP=6+3\epsP$ com $6$ e permanece desertora: o comportamento é o do intervalo
+$6/5<\Tent<7/5$. Esse é o exemplo concreto da degenerescência discutida na
+Seção~\ref{subsec:nowak-may}.
+
+%==========================================================
+\section{Pequenos aglomerados de cooperadores}
+\label{ap:nucleos}
+\citadoem{ap:nucleos}
+
+O tamanho do menor aglomerado de cooperadores capaz de se manter num mar de desertores determina se a mutação pode, sozinha, criar novas colônias.
+
+\begin{itemize}
+    \item \emph{Cooperador isolado.} Ganho $0$. Cada vizinho desertor tem ao menos um
+    vizinho cooperador e ganho $\ge\Tent>0$. O cooperador imita um desertor e desaparece
+    no passo seguinte.
+    \item \emph{Par de cooperadores vizinhos.} Cada um tem ganho $1$. Um desertor vizinho
+    de ambos tem ganho $2\Tent>1$. O par desaparece.
+    \item \emph{Trio em L}, por exemplo $(0,0)$, $(1,0)$ e $(0,1)$. Na vizinhança de Moore,
+    os três são vizinhos entre si, e cada um tem ganho $2$. O desertor em $(1,1)$ é vizinho
+    dos três e tem ganho $3\Tent>2$. O trio desaparece.
+    \item \emph{Bloco $2\times2$.} Cada cooperador tem ganho $3$. Os desertores em frente a
+    um lado do bloco têm dois vizinhos cooperadores e ganho $2\Tent$; os desertores nas
+    diagonais têm um e ganho $\Tent$. Cada cooperador vê, no máximo, $2\Tent$ entre os
+    desertores e $3$ entre os cooperadores. O bloco sobrevive se $3>2\Tent$, isto é, se
+    $\Tent<3/2$. Nesse caso, os desertores vizinhos, que veem um cooperador com ganho
+    $3$ maior que o próprio, passam a cooperar, e o bloco cresce um sítio para cada lado a
+    cada passo.
+\end{itemize}
+
+Essas conclusões foram conferidas com o modelo deste trabalho: para $\Tent=1{,}2$ e
+$1{,}45$, o bloco $2\times2$ atinge $14\times14$ sítios após seis passos, enquanto para
+$\Tent=1{,}55$ desaparece; as três configurações menores desaparecem nos três casos.
+
+O aglomerado $3\times3$ sobrevive numa faixa maior de $\Tent$. Na Figura~\ref{fig:ganhos-3x3},
+o cooperador central tem ganho $8$, os de aresta, $5$, e os de canto, $3$; os desertores que o
+cercam têm $3\Tent$ em frente ao meio de uma aresta, $2\Tent$ ao lado dos cantos e $\Tent$ nas
+diagonais. O desertor em frente a uma aresta vê o cooperador de aresta, com $5$, e desertores
+com no máximo $3\Tent$: passa a cooperar se $5>3\Tent$, isto é, se $\Tent<5/3$. O desertor na
+diagonal de um canto vê o cooperador de canto, com $3$, e desertores com $2\Tent$: passa a
+cooperar se $3>2\Tent$, isto é, se $\Tent<3/2$. Para $\Tent<3/2$, o aglomerado cresce pelos
+lados e pelos cantos, em quadrados cada vez maiores; para $3/2<\Tent<5/3$, só pelos lados,
+como uma cruz. Na outra direção, cada cooperador da borda do aglomerado vê o central, com
+$8$, e desertores com no máximo $3\Tent$, e só deserta se $3\Tent>8$, isto é, se
+$\Tent>8/3$. Para $5/3<\Tent<8/3$, o aglomerado fica, portanto, estável, e acima de $8/3$
+desaparece. São os quatro regimes de \citet[p.~153--154]{nowak2006evolutionary}, conferidos pelo
+programa da Seção~\ref{sec:val-livro}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{ganhos_aglomerado_3x3}
+    \caption{Ganhos em volta de um aglomerado $3\times3$ de cooperadores num mar de desertores,
+    como na Figura~9.4 de \citet{nowak2006evolutionary}, com a mesma convenção da
+    Figura~\ref{fig:ganhos-desertor}; os desertores sem vizinhos cooperadores, de ganho $0$,
+    ficam sem rótulo.
+    \codigo{fig\_B\_01\_02\_ganhos.py}}
+    \label{fig:ganhos-3x3}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Na rede limpa, um cooperador criado por mutação desaparece em um passo, e o menor núcleo que
+sobrevive é o bloco $2\times2$, que exige quatro sítios vizinhos mutados no mesmo passo.
+Há cerca de $N_a$ posições possíveis para o bloco, e a taxa desse evento é da ordem de
+$N_a\taxamut^4$ por passo. Com $N_a=10^4$, isso dá $10^{-8}$ por passo em $\taxamut=10^{-3}$,
+$10^{-4}$ em $\taxamut=10^{-2}$ e cerca de $10^{-2}$ em $\taxamut=3\times10^{-2}$. Multiplicadas
+pelo horizonte de cada realização da Seção~\ref{sec:res-mutacao} ($20\,000$, $3000$ e $1000$
+passos nessas três taxas), essas taxas dão $2\times10^{-4}$, $0{,}3$
+e cerca de oito eventos por realização. A dependência em $\taxamut^4$ torna esse canal
+desprezível nas taxas baixas e relevante só na mais alta.
+
+Numa rede com buracos, porém, o bloco $2\times2$ deixa de ser o menor núcleo viável: um
+aglomerado cercado de buracos tem poucos desertores a imitar, e configurações que na rede
+limpa desapareceriam em um passo podem sobreviver. É esse canal que aparece nos dados da
+Seção~\ref{sec:res-mutacao}. Em $\taxamut=10^{-3}$, somando as nove frações de buracos da varredura fina em $\Tent=1{,}07$, há nucleação em $23$ das $900$ realizações de $L=201$ e em $13$ das $3600$ de $L=101$, o que é coerente com a Figura~\ref{fig:res-mutacao-diagrama}, quando a estimativa acima daria menos de $10^{-3}$
+por realização. A reconstrução de um desses eventos mostra nove cooperadores numa região em
+que $14$ dos $21$ sítios vizinhos são buracos (dois terços, contra $42\%$ na rede), com
+pouco mais de um vizinho desertor por cooperador. Em $\taxamut=3\times10^{-2}$, todas as
+realizações nucleiam. A estimativa em $\taxamut^4$ é, portanto, um limite inferior da taxa
+de nucleação na rede diluída, e não uma medida dela.

@@ -1,0 +1,105 @@
+\chapter{Detalhes dos algoritmos}
+\label{ap:algoritmos}
+
+Este apêndice descreve os algoritmos usados nos observáveis do
+Capítulo~\ref{cap:metodos} e justifica por que eles fornecem as grandezas pretendidas.
+
+%==========================================================
+\section{Rotulagem de aglomerados no toro}
+\label{ap:rotulagem}
+\citadoem{ap:rotulagem}
+
+Os aglomerados de cooperadores são identificados por uma busca em largura que percorre a
+rede em ordem de varredura e, ao encontrar um sítio ainda não rotulado, explora todo o
+aglomerado a que ele pertence. Além do rótulo, a busca guarda para cada sítio um par de
+inteiros $(o_1,o_2)$, o \emph{deslocamento de imagem}, que conta quantas vezes o caminho
+percorrido atravessou a borda da rede em cada direção: ao passar da coluna $L-1$ para a
+coluna $0$, soma-se $1$ a $o_1$, e ao passar de $0$ para $L-1$, subtrai-se $1$.
+
+Quando a busca alcança um sítio já rotulado por um caminho diferente, comparam-se os dois
+deslocamentos. Se coincidem, nada acontece; se diferem, o aglomerado contém um ciclo que dá
+a volta na rede, e ele é marcado como percolante na direção correspondente. Esse é o
+critério de \citet{newman2000efficient} para detectar aglomerados que envolvem o toro.
+
+A consequência útil é: enquanto um aglomerado não é marcado como percolante, os
+deslocamentos são independentes do caminho, e a posição desembrulhada
+$(r_1+L\,o_1,\;r_2+L\,o_2)$ está bem definida, em que $(r_1,r_2)$ são as coordenadas do sítio na rede. Se dois caminhos dessem posições diferentes para
+o mesmo sítio, a diferença entre eles seria um ciclo com deslocamento não nulo, isto é,
+exatamente a condição de percolação.
+
+%==========================================================
+\section{Busca em largura com múltiplas fontes}
+\label{ap:coordenadas}
+\citadoem{ap:coordenadas}
+
+O mapa estático do substrato é construído por uma busca em largura que começa com todos os
+sítios da colônia inicial na fila, cada um com distância $\ellq=0$ e coordenadas
+$(X,Y)$ iguais ao seu deslocamento de imagem mínima em relação à origem. Cada vez que a
+busca avança de um sítio $i$ para um vizinho $j$ ainda não visitado, atribui
+$\ellq(j)=\ellq(i)+1$ e $(X,Y)_j=(X,Y)_i+(\Delta r_1,\Delta r_2)$, em que
+$(\Delta r_1,\Delta r_2)$ é o deslocamento do passo, e não a diferença de coordenadas na rede. Como a busca em largura
+visita os sítios em ordem de distância, $\ellq$ é a distância química.
+
+As coordenadas assim obtidas são as posições numa cópia desembrulhada da rede. Elas
+coincidem com a imagem mínima enquanto a colônia não se aproxima de $L/2$, e é só nesse
+intervalo que as grandezas geométricas são usadas (Seção~\ref{subsec:grandezas}); nele,
+desembrulhar ou não dá o mesmo resultado. O alcance $\max(|X|,|Y|)$ marca o fim desse
+intervalo: ele detecta o instante em que a colônia deixou de caber na rede sem ambiguidade.
+
+Como o substrato é fixo, essa busca é feita uma única vez por realização, e seu custo,
+$\order{L^2}$, é desprezível frente ao da simulação.
+
+%==========================================================
+\section{A colônia por contato}
+\label{ap:colonia}
+
+Seja $\mathcal{C}(t-1)$ a colônia no passo anterior e $\mathcal{D}$ sua dilatação por uma
+vizinhança, isto é, o conjunto de seus sítios e de todos os vizinhos deles. Após atualizar
+a rede e rotular os aglomerados de cooperadores, a nova colônia é a união dos aglomerados
+que contêm ao menos um sítio de $\mathcal{D}$.
+
+Duas observações justificam a definição. Primeiro, sem mutação ela coincide com o conjunto
+de todos os cooperadores formados a partir da colônia inicial: pelo argumento do
+Apêndice~\ref{ap:cone-luz}, todo novo cooperador é vizinho de um cooperador anterior, logo
+pertence a um aglomerado que toca $\mathcal{D}$. Segundo, com mutação, um cooperador que
+surge a uma distância maior que uma vizinhança da colônia não é incorporado no instante em
+que nasce; se o aglomerado que ele gerar crescer até encostar na colônia, passa a ser
+incorporado, o que é o comportamento desejado, já que a partir daí os dois evoluem juntos.
+
+Implementada com a rotulagem da Seção~\ref{ap:rotulagem}, a atualização da colônia custa
+$\order{L^2}$ por passo.
+
+%==========================================================
+\section{Detecção de ciclos e conclusão da série}
+\label{ap:ciclos}
+\citadoem{ap:ciclos}
+
+Quando $\taxamut=0$, a regra é a de imitar o melhor e $\omega=1$, o estado seguinte é uma função determinística do estado
+atual. Se o par (rede, colônia) no instante $t$ for igual ao do instante $t-\tau_c$, a
+trajetória é periódica com período $\tau_c$ a partir de $t-\tau_c$, pois a mesma função é aplicada às
+mesmas configurações. O programa usa dois esquemas de detecção, conforme o que a
+simulação precisa guardar.
+
+Nos protocolos que gravam séries temporais, comparar o
+estado atual com todos os anteriores custaria memória proporcional ao tempo. Guarda-se,
+então, uma janela dos últimos pares, e detectam-se os períodos até o comprimento dessa
+janela: seis nas séries de rotina, sessenta e quatro nas execuções de validação do
+Capítulo~\ref{cap:validacao}, onde os períodos observados são altos.
+
+Nas varreduras do Capítulo~\ref{cap:resultados}, em que
+interessa apenas o desfecho e não a série, guarda-se uma assinatura \emph{hash} de cada
+estado já visitado, num conjunto. A detecção passa a cobrir qualquer período, ao
+custo de memória proporcional ao número de estados distintos visitados, que é pequeno,
+porque a maioria das realizações ancora em poucas dezenas de passos. Isso é necessário,
+porque perto do limiar aparecem ciclos longos, que uma janela curta não enxerga e que fariam cada realização correr até
+$T_{\max}$.
+
+Detectado o ciclo, as linhas de dados dos instantes $t+1,\ldots,T_{\max}$ são obtidas repetindo as
+$\tau_c$ últimas linhas, e o estado gravado no ponto de retomada é avançado para a fase correta
+de $T_{\max}$, de modo que uma eventual continuação da simulação não fique defasada. O resultado é
+idêntico ao de simular até $T_{\max}$, e a verificação correspondente está na
+Seção~\ref{sec:val-consistencia}.
+
+Quando o período excede o comprimento da janela, no primeiro esquema, o ciclo simplesmente
+não é detectado e a realização segue até o tempo final. Isso não introduz erro; apenas custa
+tempo de máquina.

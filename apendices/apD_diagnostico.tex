@@ -1,0 +1,367 @@
+\chapter{As versões anteriores deste trabalho e o diagnóstico das suas medidas}
+\label{ap:diagnostico}
+\citadoem{ap:diagnostico}
+
+Este trabalho passou por versões sucessivas do programa de simulação antes de chegar à atual.
+Duas delas, chamadas aqui de V3 e V4, chegaram a produzir resultados; a versão usada nesta
+dissertação é a seguinte a elas. A pergunta foi a mesma desde a V3: localizar, para uma
+dada vizinhança, a fração de buracos até a qual a cooperação consegue invadir, o que aqui se
+chama de limiar dinâmico. A ideia de estudar o efeito da mutação veio do experimento de
+evolução de longo prazo de Lenski, em que uma população de \emph{Escherichia coli}, mantida
+num meio controlado que contém citrato, desenvolveu depois de dezenas de milhares de gerações a
+capacidade de usá-lo, uma inovação que dependeu de mutações anteriores
+\citep{blount2008historical}. A analogia era que uma mutação rara, depois de muito tempo,
+pudesse abrir à cooperação um caminho que os buracos fechavam. Os primeiros resultados eram
+promissores, mas as tentativas de medi-los com mais cuidado revelaram uma sucessão de problemas
+de parâmetros, de definição dos observáveis e de análise. Resolvê-los tomou boa parte do trabalho, e as
+soluções se tornaram as definições do Capítulo~\ref{cap:metodos} e a base dos números do
+Capítulo~\ref{cap:resultados}. Este apêndice registra o que as versões anteriores faziam, o
+que estava errado e como cada problema foi resolvido.
+
+\section{O primeiro indício: o diagrama de fases da V3}
+\label{ap:diag-v3}
+
+A V3 já usava o protocolo de invasão desta dissertação: uma colônia de $9\times9$ cooperadores
+no centro de uma rede de desertores com buracos, a regra de imitar o melhor e a vizinhança de
+Moore. Para cada par $(\Tent,\pbur)$ de uma grade de $36$ valores de $\Tent$, de $1$ a $1{,}7$,
+por $44$ valores de $\pbur$, de $0$ a $0{,}43$, o programa rodava $50$ realizações de $1000$
+passos numa rede $100\times100$ e registrava a fração de cooperadores no instante final. Isso foi
+feito sem mutação e com taxas de $0{,}001$, $0{,}005$ e $0{,}02$, escolhidas apenas para ver, de
+forma grosseira, como a mutação agia. O programa e os seus resultados estão preservados sem
+alterações (Apêndice~\apref[ap:codigo]{ap:codigo}), e a Figura~\ref{fig:diagrama-v3} os
+redesenha.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{diagrama_v3}
+    \caption{
+    O diagrama de fases da V3: fração de cooperadores em $t=1000$, média de $50$ realizações
+    em $L=100$ a partir de uma colônia $9\times9$; pontilhado: os limiares $4/3$, $3/2$ e $5/3$.
+    (a)~Sem mutação, com o $\pcdin(\Tent)$ do Capítulo~\ref{cap:resultados} (barras: da cota
+    inferior à superior). (b)~Com mutação de taxa $0{,}001$. Dados gravados pela V3, sem
+    simulação nova.
+    \codigo{fig\_D\_01\_diagrama\_v3.py}}
+    \label{fig:diagrama-v3}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O diagrama sem mutação já mostra o resultado central desta dissertação
+(Figura~\ref{fig:diagrama-v3}a). A fronteira da invasão cai em degraus com $\Tent$, e os degraus
+estão nos limiares $4/3\approx1{,}33$, $3/2=1{,}5$ e $5/3\approx1{,}67$. Tomando como fronteira o valor de $\pbur$ em que a fração de cooperadores cai abaixo de $1/2$,
+ela fica, em cada intervalo, a um centésimo do limiar dinâmico medido no
+Capítulo~\ref{cap:resultados} (Tabela~\ref{tab:diag-v3}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{A fronteira da invasão no diagrama da V3 ($\pbur$ em que a fração de
+    cooperadores cai abaixo de $1/2$, média sobre as linhas de $\Tent$ de cada intervalo) e o
+    limiar dinâmico do Capítulo~\ref{cap:resultados} nos mesmos intervalos.
+    \codigo{fig\_D\_01\_diagrama\_v3.py}}
+    \label{tab:diag-v3}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        intervalo & fronteira na V3 & $\pcdin$ do Capítulo~\ref{cap:resultados} \\
+        \midrule
+        $1<\Tent<4/3$ & $0{,}366$ & $0{,}347$ a $0{,}356$ \\
+        $4/3<\Tent<3/2$ & $0{,}207$ & $0{,}203$ a $0{,}208$ \\
+        $3/2<\Tent<5/3$ & $0{,}139$ & $0{,}131$ a $0{,}140$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Com mutação, a fronteira sobe
+(Figura~\ref{fig:diagrama-v3}b), como na Seção~\ref{sec:res-mutacao}. O fenômeno estava lá;
+faltava medi-lo.
+
+O método, porém, não permitia medi-lo. A fração de cooperadores num instante fixo, $t=1000$,
+não é a probabilidade de invasão, e nada garantia que esse instante fosse longo o bastante. Com
+um único tamanho de rede, não havia como separar o limiar dos efeitos de tamanho finito. O passo
+de $0{,}02$ em $\Tent$ caía exatamente sobre limiares ($6/5=1{,}2$, $7/5=1{,}4$, $3/2=1{,}5$ e
+$8/5=1{,}6$), onde
+o resultado depende do desempate, e o desempate favorecia o cooperador, e não a inércia, que é a
+regra desta dissertação. A linha que o programa desenhava como limiar de percolação estava em
+$0{,}407$, que é o limiar da vizinhança de von Neumann (Seção~\ref{ap:diag-problemas}). E as
+taxas de mutação não tinham critério. O Capítulo~\ref{cap:resultados} responde à mesma pergunta
+com a probabilidade de alcance e o território como cotas, quatro tamanhos de rede e valores de
+$\Tent$ no interior de cada intervalo entre limiares.
+
+\section{As análises da V4}
+\label{ap:diag-anterior}
+
+Com a V4, o trabalho passou a acompanhar uma realização ao longo do tempo. O motor da V4 é o
+antecessor direto do atual: a mesma dinâmica de imitar o melhor, com atualização síncrona, num
+toro com buracos. A configuração era $L=201$, semente $44$, $\Tent=1{,}2$, vizinhança de Moore,
+fração de buracos $0{,}407254$, mutação simétrica $\taxamut_{\estC}=\taxamut_{\estD}=10^{-4}$,
+$\epsP=0{,}01$ e colônia inicial $9\times9$, ao longo de $20\,000$ passos.
+
+A fração de buracos não era um erro de digitação. As primeiras versões não levavam em conta que o limiar de percolação depende da vizinhança. Quando passou a suspeitar de que cada configuração
+tem o seu, manteve esse valor nos testes, porque nele a colônia mostrava a dinâmica que se
+queria observar, enquanto perto do limiar geométrico de Moore, $0{,}593$, ela ficava
+praticamente parada. A suspeita estava certa nos dois sentidos: o limiar geométrico muda com a
+vizinhança, e o limiar que importa para a invasão é outro, menor
+(Seção~\ref{subsec:geo-vs-din}).
+
+O motor e o programa de análise da V4 estão preservados sem alterações
+(Apêndice~\apref[ap:codigo]{ap:codigo}), e a Figura~\ref{fig:projeto-anterior} refaz as três
+análises que o programa produzia, a partir da série que o motor grava. Com os mesmos parâmetros
+e a mesma semente, o motor atual produz exatamente a mesma trajetória, o que foi conferido passo
+a passo; as comparações entre as medidas antigas e as atuais, na Figura~\ref{fig:diagnostico},
+são feitas, portanto, sobre a mesma realização.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{projeto_anterior}
+    \caption{
+    As três análises da V4, refeitas a partir da série gravada pelo motor daquela versão
+    ($L=201$, semente $44$, $\Tent=1{,}2$, $\pbur=0{,}407$, $\taxamut=10^{-4}$, $20\,000$ passos):
+    (a)~$\Rg^2$ do aglomerado rastreado, com os ajustes por trechos (pontilhado: fim do primeiro
+    trecho); (b)~deslocamento quadrático médio do seu centro de massa, comparado ao $\Rg^2$;
+    (c)~distribuição acumulada das avalanches, na definição da época, com o ajuste de máxima
+    verossimilhança.
+    \codigo{fig\_D\_02\_projeto\_anterior.py}}
+    \label{fig:projeto-anterior}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+As análises ainda estavam em construção. O raio de giração ao quadrado cresce em degraus: sobe,
+fica parado por muitos passos e volta a subir (Figura~\ref{fig:projeto-anterior}a). A
+interpretação da época era que cada platô fosse um estado momentaneamente absorvente e que cada
+subida começasse quando uma mutação atingia um indivíduo específico e disparava um efeito em
+cadeia; suspeitava-se também de que os tamanhos dessas subidas tivessem cauda larga, como os
+saltos de um voo de Lévy. O plano era ajustar uma curva a cada subida e a cada platô, e o
+programa tentava separar esses trechos sozinho, porque fazê-lo à mão em muitas realizações seria
+inviável. Nesta série, ele encontrou só dois trechos de crescimento: um transiente, com
+$\alpha_1=0{,}463\pm0{,}015$ até $t=400$, e uma ``expansão fractal'', com
+$\alpha_2=0{,}249\pm0{,}003$ daí até $t=16\,031$. A distribuição das avalanches, $345$ numa
+única realização, foi ajustada por uma lei de potência com $\tau=1{,}61\pm0{,}04$
+(Figura~\ref{fig:projeto-anterior}c). Havia ainda uma observação que não se encaixava: a média
+sobre várias realizações dava quase uma reta, muito diferente de uma realização isolada.
+
+As três intuições estavam no caminho certo e são medidas nesta dissertação, com outros
+instrumentos. O platô é o ancoramento da frente (Seções~\ref{sec:res-limiar}
+e~\ref{sec:res-frente}); a subida disparada por uma mutação é o desaprisionamento
+(Seção~\ref{sec:res-mutacao}); e a fração de mutações que destravam a frente e as avalanches sem
+escala típica são medidas pelo protocolo quase-estático da Seção~\ref{sec:res-evento-raro}. A
+média quase reta também tem explicação: cada realização sobe em degraus, em instantes
+diferentes, e a média os alisa. Por isso os resultados desta dissertação são médias de ensemble,
+e uma realização isolada só aparece como ilustração. O que impedia as versões anteriores de chegar
+a essas medidas é o assunto da seção seguinte.
+
+\section{Os problemas}
+\label{ap:diag-problemas}
+
+O primeiro problema estava nos parâmetros. Com a vizinhança de Moore, a fração de buracos
+$0{,}407254$ não é um limiar de percolação: o limiar de Moore, em fração de buracos, é
+$\pc=0{,}592746$ (Tabela~\ref{tab:limiares-perc}), e um substrato com $41\%$ de buracos está
+longe dele, com $59\%$ dos sítios ocupados contra um limiar de ocupação de $40{,}7\%$. Os gráficos
+da época, porém, chamavam esse valor de limiar de percolação. Além disso, $\Tent=1{,}2$ é
+exatamente o limiar $6/5$, um dos valores degenerados da Seção~\ref{subsec:nowak-may}: ali o
+desfecho depende do desempate por $\epsP$, que favorece o desertor, e a dinâmica é a de
+$\Tent=6/5^{+}$. Hoje o programa avisa, antes de cada execução, nos dois casos
+(Seção~\ref{sec:implementacao}), e todos os valores de $\Tent$ desta dissertação ficam no
+interior de um intervalo entre limiares.
+
+O segundo problema era o observável. O $\Rg^2$ era calculado sobre um único aglomerado de
+cooperadores, escolhido a cada passo entre os aglomerados com ao menos quatro sítios. O limite
+de quatro sítios servia para deixar de fora os mutantes: é desprezível a chance de quatro
+mutações formarem um mesmo aglomerado num único passo. Ele afastava os mutantes isolados, mas
+não os aglomerados que eles podem formar depois, quando um mutante abrigado pelos buracos
+sobrevive e cresce (Apêndice~\apref[ap:motivos]{ap:motivos}). Entre os candidatos, o
+escolhido era o de menor nota $(d^2+1)/M^2$, em que $d$ é a distância ao centro de massa do
+passo anterior e $M$ a massa do aglomerado: a nota é pequena para um aglomerado próximo do
+anterior e grande para um pequeno, e o $1$ somado a $d^2$ impede que um aglomerado com $d=0$
+tenha nota nula qualquer que seja a sua massa. Era uma tentativa de seguir sempre o mesmo
+objeto, e ela falhava: o
+próprio motor da V4 registrou $194$ trocas de identidade do aglomerado rastreado em $20\,000$
+passos. A Seção~\ref{ap:diag-fragmentacao} mostra o que isso faz com a massa medida.
+
+O terceiro estava no cálculo das posições. Num toro, o centro de massa do aglomerado vinha de
+uma média circular, e o $\Rg^2$, das distâncias de imagem mínima a esse centro; o deslocamento
+quadrático médio do centro de massa era acumulado passo a passo a partir dessa média. Quando o
+aglomerado rastreado trocava de identidade, o centro de massa saltava, e o salto entrava no
+deslocamento como se fosse movimento (Figura~\ref{fig:projeto-anterior}b). As
+Seções~\ref{ap:diag-circular} e~\ref{ap:diag-janela} tratam desse problema e da janela de
+validade que ele exige.
+
+O quarto estava na separação dos trechos. O programa que separava os trechos estava na
+primeira versão, sem nenhum ajuste, e os números que ele dava não eram resultados; eles
+ilustram apenas por que uma separação automática precisa ser projetada com cuidado. O fim do
+primeiro trecho era o mínimo da curva suavizada mais $2\%$ da duração da série: $t=400$ com $20\,000$ passos e $t=80$ com $4000$. A
+mesma análise, aplicada aos primeiros $4000$ passos da mesma realização, dá
+$\alpha_1=0{,}994$, $\alpha_2=0{,}443$ e $\tau=1{,}364$, em vez de $0{,}463$, $0{,}249$ e
+$1{,}610$: os números dependiam de quanto tempo se simulava, e não do que acontecia com a
+colônia. O segundo trecho atravessa o instante
+em que a colônia alcança $L/2$, a metade do lado da rede, distância a partir da qual ela
+encontraria a própria imagem pelo contorno periódico, em $t=678$, e o
+ajuste tem coeficiente de determinação de $0{,}33$: os degraus não são uma reta. As incertezas
+reportadas eram as da regressão, sem levar em conta a escolha dos trechos. Hoje o expoente
+efetivo é examinado antes de qualquer ajuste (Seção~\ref{sec:estatistica}), as grandezas
+geométricas são cortadas na janela de validade e nenhum expoente crítico é reivindicado.
+
+O quinto estava na estatística. Todas as análises vinham de uma única realização, e as
+avalanches eram definidas sobre essa série: descartados os $20\%$ iniciais, cada avalanche era um
+trecho em que o número de sítios que mudavam de estratégia ficava acima da mediana desse resto,
+com tamanho igual à soma do excesso. Com mutação contínua, essa definição mistura a resposta da
+frente com o ruído das próprias mutações. O ajuste de máxima verossimilhança, a partir do tamanho
+$7$, deu $\tau=1{,}61\pm0{,}04$, e a comparação com uma distribuição log-normal deu
+$p=0{,}832$, que o programa da época apresentava como ``lei de potência não rejeitada''. Esse
+teste, porém, compara duas hipóteses, e com $p=0{,}832$ não distingue uma da outra; a razão de
+verossimilhança chegava a favorecer, sem significância, a log-normal. Hoje as avalanches são
+medidas pelo protocolo quase-estático da Seção~\ref{sec:res-evento-raro}, uma mutação por vez
+sobre uma frente ancorada, com cerca de $3{,}2\times10^{6}$ mutações, e todos os resultados vêm de ensembles de dezenas a centenas de realizações, com incertezas por reamostragem.
+
+Por fim, o programa da época chamava o passo de tempo de ``passo de Monte Carlo'', nome que
+pertence à atualização assíncrona (Seção~\ref{subsec:atualizacao}); com a atualização síncrona,
+um passo é uma atualização de toda a rede (Tabela~\ref{tab:colunas}).
+
+\section{O aglomerado rastreado não é a colônia}
+\label{ap:diag-fragmentacao}
+
+A Figura~\ref{fig:diagnostico} reúne o diagnóstico na mesma realização, com mutação
+$\taxamut_{\estC}=\taxamut_{\estD}=10^{-4}$ nos painéis~(a) e~(b), comparada a um controle sem
+buracos, isto é, a um caso cujo resultado se conhece exatamente antes de simular
+(Seção~\ref{ap:diag-controle}). Os $20\,000$ passos dos painéis~(a) e~(b) vêm de um programa de diagnóstico que usa a
+inicialização do motor da V4 e reproduz o seu observável; os dois coincidem exatamente nos
+$20\,000$ passos. Uma semente basta para exibir um artefato e
+não basta para medir nada; nada aqui é usado como resultado.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{diagnostico_semente44_L201}
+    \caption{
+    Diagnóstico da medida anterior, na mesma realização da Figura~\ref{fig:projeto-anterior},
+    apenas ilustrativa. (a)~Os dois observáveis na mesma rodada ($\taxamut=10^{-4}$).
+    (b)~Aglomerado rastreado (cinza), colônia (azul) e maior componente da colônia (vermelho).
+    (c)~Controle sem buracos e a previsão exata. (d)~$\taxamut=0$. (e)~As séries contra
+    $\taxamut t$. (f)~A frente química.
+    \codigo{fig\_D\_03\_diagnostico.py}}
+    \label{fig:diagnostico}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O painel~(b) mostra o problema do observável. A massa do aglomerado rastreado (cinza) desaba
+repetidamente e volta ao patamar no passo seguinte: entre $t=900$ e $t=3200$, chega a cair a
+$34\%$ da massa da colônia e fica abaixo de $90\%$ dela em $524$ dos $2301$ passos. A massa da
+colônia definida por contato (azul, Seção~\ref{subsec:colonia-def}), ao contrário, fica num
+platô entre $3266$ e $3477$ sítios no mesmo intervalo.
+
+A colônia não perdia massa. Ela se partia, por um passo, em componentes de tamanho comparável,
+e a regra de rastreamento então trocava de objeto, passando a seguir um pedaço em vez do todo.
+No passo seguinte as componentes voltavam a se tocar e a massa reaparecia. Essas quedas são
+eventos de rotulagem, e não dinâmica de cooperação.
+
+A definição por contato corrige isso mantendo a identidade da colônia ao longo do tempo,
+independentemente de em quantos pedaços ela esteja num instante dado. O painel~(b) exibe
+também a maior componente da colônia (vermelho), que continua oscilando: a oscilação é real, e
+é fragmentação, que a Seção~\ref{subsec:res-frente-fragmentacao} quantifica com ensemble. O erro
+não estava em observá-la, e sim em confundi-la com massa.
+
+\section{Média circular num toro, e a alternativa}
+\label{ap:diag-circular}
+
+Resta o cálculo de $\Rg^2$ em si. Num toro não existe ``centro de massa'' bem
+definido: a média usual depende de onde se corta a rede. A média circular, que toma o
+argumento da soma dos vetores unitários $e^{2\pi\mathrm{i}\,r_1/L}$, com $r_1$ a primeira coordenada de cada sítio, resolve isso para
+distribuições concentradas, mas degenera quando a distribuição ocupa uma fração apreciável
+da rede, porque o vetor resultante encolhe e sua fase perde significado.
+
+O painel~(a) mostra as duas medidas na mesma rodada. Até $t \approx 678$ elas coincidem. A
+partir daí, o $\Rg^2$ antigo (cinza) oscila de um passo para outro por um fator de até $13$, enquanto a versão nova (azul) segue lisa. O instante $t = 678$ não é arbitrário:
+é quando a colônia alcança $L/2$.
+
+O problema foi resolvido por duas mudanças juntas. A primeira é medir a partir de uma origem
+fixa, a da colônia inicial, e não do centro de massa de um aglomerado que trocava de
+identidade. A segunda é usar as grandezas geométricas só enquanto a colônia não alcança $L/2$
+(Seção~\ref{ap:diag-janela}): dentro dessa janela, ela não encontra a própria imagem, e o
+centro de massa e o raio de giração são médias comuns, sem ambiguidade de corte, iguais às que
+se obteriam numa rede infinita. As coordenadas desembrulhadas, que a busca em largura do
+mapa estático (Seção~\ref{subsec:mapas}) já propaga junto com a distância química, coincidem
+nessa janela com o deslocamento medido diretamente na rede a partir da origem; são usadas
+porque vêm sem custo adicional e não dependem de a colônia partir do centro da rede.
+
+\section{A janela de validade geométrica}
+\label{ap:diag-janela}
+
+A ressalva acima leva à quarta lição. Enquanto a colônia não alcança $L/2$, o toro é
+indistinguível do plano e toda grandeza geométrica é confiável. Depois disso não é: a colônia
+encontra sua própria imagem, o raio para de crescer por confinamento e não por física, e
+qualquer ajuste que atravesse esse instante mistura os dois regimes. No painel~(a), o trecho
+à direita da linha tracejada é exatamente onde o gráfico antigo era mais ``limpo'' em escala
+logarítmica, e é justamente o trecho sem sentido.
+
+Daí a variável \verb|valido_geom| (Seção~\ref{subsec:grandezas}), que vale $1$ enquanto o
+alcance é menor que $L/2-1$ e nenhuma componente da colônia percola, e o corte de $90\%$
+usado em todo o Capítulo~\ref{cap:resultados}: um instante só entra numa média se a janela
+ainda estiver aberta em ao menos $90\%$ das realizações vivas. O painel~(f) aplica o mesmo
+corte à frente química, para as quatro taxas de mutação. A curva de $\taxamut=0$ mostra o
+que resta: um avanço de cerca de $0{,}7$ camada por passo que trava em
+$\ellq \approx 43$. É o aprisionamento, visto numa única semente, que o
+Capítulo~\ref{cap:resultados} mede com ensemble. As curvas de $\taxamut>0$ destravam mais
+tarde e vão além; a de $\taxamut=10^{-4}$ é a dos painéis~(a) e~(b), e é por isso que ali a
+colônia chega a $L/2$ em $t = 678$.
+
+\section{O controle sem buracos}
+\label{ap:diag-controle}
+
+Um controle é um caso em que o resultado se conhece exatamente antes de simular, de modo que
+qualquer diferença aponta um erro na medida. Aqui, é a colônia numa rede sem buracos, o mesmo
+caso da Seção~\ref{sec:val-balistico}. Sem buracos, sem mutação e com $\Tent<3/2$, a colônia
+quadrada de lado inicial $n_0 = 9$ cresce com frente plana, uma camada por passo em cada
+direção, e no instante $t$ é um quadrado com $N=n_0+2t$ sítios de lado.
+
+O raio de giração ao quadrado mede quão longe os sítios estão, em média, do centro da colônia:
+é a média de $|\mathbf{r}_i-\mathbf{r}_{\mathrm{cm}}|^2$ sobre os sítios, que é a soma das
+variâncias das duas coordenadas, $\Rg^2=\mathrm{Var}(X)+\mathrm{Var}(Y)$, o traço do tensor de
+giração da Eq.~\eqref{eq:tensor-giracao}. Enquanto a massa diz quantos sítios a colônia tem, o
+$\Rg^2$ diz quão espalhados eles estão: a mesma massa pode estar num bloco compacto, com $\Rg$
+pequeno, ou em filamentos, com $\Rg$ grande. No quadrado, cada coordenada percorre os $N$
+inteiros consecutivos de $-(N-1)/2$ a $(N-1)/2$, com média nula. Como
+\begin{equation}
+    \sum_{k=-(N-1)/2}^{(N-1)/2} k^2 = \frac{N(N^2-1)}{12} ,
+\end{equation}
+a variância de cada coordenada é $(N^2-1)/12$, e, somadas as duas,
+\begin{equation}
+    \Rg^2(t) = \frac{(n_0+2t)^2-1}{6} ,
+    \label{ap:eq-rg-balistico}
+\end{equation}
+sem nenhum parâmetro ajustável. O painel~(c) compara a simulação com essa expressão: os
+pontos caem sobre a curva em toda a faixa, e só se aproximam da assíntota $\Rg^2 \simeq
+(2t)^2/6 \propto t^2$ bem mais tarde. O detalhe importa: nos primeiros passos o expoente
+aparente é menor que $2$, não porque o crescimento seja subbalístico, mas porque $n_0$ ainda
+não é desprezível diante de $2t$. Ajustar uma lei de potência nesse trecho e reportar o
+expoente como resultado é exatamente o erro a evitar, e o primeiro trecho que o programa da V4
+separava caía justamente nessa região.
+
+\section{O que o diagnóstico antecipou}
+\label{ap:diag-antecipacao}
+
+Corrigidos os observáveis, a mesma realização passou a mostrar, sem ajuste nenhum, dois fatos
+que os capítulos seguintes confirmariam com ensemble.
+
+O painel~(d) mostra que, com $\taxamut = 0$, a colônia congela em $t \approx 75$ e não se
+move mais até o fim dos vinte mil passos. Não é lentidão: é aprisionamento, o objeto do
+Capítulo~\ref{cap:resultados}. Com $\taxamut > 0$, a mesma colônia retoma o crescimento, tanto
+mais cedo quanto maior a taxa: é o desaprisionamento da Seção~\ref{sec:res-mutacao}.
+
+O painel~(e) traça as mesmas curvas contra $\taxamut t$. Se a hipótese H3 valesse, elas
+colapsariam. Não colapsam: os platôs terminam em valores de $\taxamut t$ que diferem por mais
+de uma ordem de grandeza entre as três taxas. Uma única semente não refuta nada, e à época o
+sinal foi anotado como suspeita; a Seção~\ref{subsec:res-mut-escala} confirmou, com ensemble, que as curvas não coincidem no regime de ruído, e a Seção~\ref{sec:res-evento-raro} mostrou que elas passam a coincidir nas taxas baixas.
+
+\section{Resumo das lições}
+\label{ap:diag-resumo}
+
+Quatro lições ficam deste diagnóstico. A primeira é olhar a dinâmica sítio a sítio: foi nas
+imagens das configurações, passo a passo, que apareceram problemas que a leitura da teoria não
+antecipava, como a dependência do limiar de percolação com a vizinhança. A segunda é rastrear
+o objeto, e não o rótulo: um
+observável definido como ``o maior'' de alguma coisa troca de referente quando a coisa se
+reorganiza, e por isso a colônia é definida por contato com a sua própria história. A terceira é medir a partir de uma origem fixa, a da colônia inicial, e não do
+centro de massa de um aglomerado que pode trocar de identidade: num toro, isso dispensa médias
+circulares enquanto a colônia não encontra a própria imagem. A quarta é declarar a janela de validade, porque toda grandeza geométrica tem prazo: ela termina quando
+a colônia encontra a própria imagem, e o corte é automático e registrado por realização.
+
+As três figuras deste apêndice são reproduzidas pela cadeia descrita no
+Apêndice~\ref{ap:codigo}; são as únicas do texto que dependem das versões anteriores do
+programa, distribuídas junto com o repositório por esse motivo.

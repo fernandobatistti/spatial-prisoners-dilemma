@@ -1,0 +1,4 @@
+step;frac_c;frac_d;porosidade_p;rho_c;atividade;n_mutacoes;N_col;R2_origem;rg2;anisotropia;msd_cm;ell_max;ell_medio;alcance;valido_geom;percola;n_comp_colonia;massa_maior_comp;n_clusters_estrategia
+0;0.0743801652892562;0.9256198347107438;0.0;0.0743801652892562;0;0;9;1.3333333333333333;1.3333333333333333;0.0;0.0;0;0.0;1.0;1;0;1;9;1
+1;0.008264462809917356;0.9917355371900827;0.0;0.008264462809917356;8;0;1;0.0;0.0;nan;0.0;0;0.0;0.0;1;0;1;1;1
+2;0.0;1.0;0.0;0.0;1;0;0;nan;nan;nan;nan;nan;nan;nan;0;0;0;0;0

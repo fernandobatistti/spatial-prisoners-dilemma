@@ -1,10 +1,20 @@
+# LaTeX: arquivos gerados na compilação
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.toc
+*.out
+*.synctex.gz
+# Python
 __pycache__/
 *.pyc
-.venv/
-figuras/
-# saídas volumosas do engine_v2.py: só os logs CSV do diagnóstico entram no repositório
-v2_*/checkpoints/
-v2_*/frames/
-v2_*/data/*/substrato_*.npz
-diagnostico/snaps_*.npz
-diagnostico/b1.*/
+# editor
+.vscode/
+# pastas de teste dos executores (modo --teste)
+scripts_figuras/validacao_ampliada_teste/
+scripts_figuras/teste_*/

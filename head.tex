@@ -1,0 +1,35 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CONFIGURAÇÃO DE CABEÇALHO E RODAPÉ (fancyhdr)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{fancy}
+\fancyhf{} % Limpa todos os campos
+
+% Linhas delimitadoras (topo e rodapé)
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Cabeçalho: à esquerda, o capítulo corrente ("Capítulo 1. \textit{Introdução}", ou o nome da
+% lista nas páginas pré-textuais); à direita, o número da página (romano/arábico)
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\makeatletter
+% capítulos numerados (e apêndices): "Capítulo 1. Título", com o título em itálico
+\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter.\ \textit{#1}}{}}
+% capítulos sem número (listas, sumário, referências): o nome em itálico
+\renewcommand*{\@mkboth}[2]{\markboth{\textit{#1}}{}}
+\makeatother
+
+% Rodapé: Identificação institucional centralizada em preto
+\fancyfoot[C]{\small Programa de Pós-Graduação em Física Aplicada - UNILA}
+
+% Redefine estilo da página de abertura de capítulos
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[L]{}
+    \fancyhead[R]{\small\thepage}
+    \fancyfoot[C]{\small Programa de Pós-Graduação em Física Aplicada - UNILA}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+% Evita caixas transbordadas por nomes de arquivo em \texttt, que nao hifenizam.
+\emergencystretch=3em

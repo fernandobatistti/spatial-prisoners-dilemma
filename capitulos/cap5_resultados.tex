@@ -1,0 +1,1561 @@
+\chapter{Resultados e Discussão}
+\label{cap:resultados}
+
+\section{O limiar dinâmico de invasão}
+\label{sec:res-limiar}
+
+O Capítulo~\ref{cap:fundamentacao} deixou a pergunta central formulada e apenas parcialmente
+respondida: sabe-se que $\pcdin(\Tent)\le\pc$ (Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade}) e que
+$\pcdin$ é constante por partes em $\Tent$ (Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}), mas nada
+disso diz se a desigualdade é estrita, nem onde estão os degraus. Esta seção mede as duas
+coisas, em duas etapas: uma varredura grosseira, que localiza a transição em cada $\Tent$, e
+uma varredura fina em torno dela, em quatro tamanhos de rede, de onde saem as estimativas.
+
+\subsection{O experimento}
+\label{subsec:res-limiar-experimento}
+
+As duas etapas usam o protocolo de invasão determinística
+(Seção~\ref{subsec:protocolo-deterministico}), com $\taxamut=0$, regra de imitar o melhor,
+$\omega=1$, vizinhança de Moore, $\epsP=10^{-5}$ e um teto de $T_{\max}=3000$ passos por
+realização. A primeira é uma varredura grosseira, que só localiza a transição: um único
+tamanho, $L=101$, com $100$ realizações por ponto, $\pbur$ de $0$ a $0{,}60$ com passo $0{,}02$ e
+um valor de $\Tent$ no interior de cada um dos onze intervalos entre limiares $k/m$ de $1$ a
+$2$. Em cada $\Tent$, ela mostra a faixa estreita de $\pbur$ em que $P_{\mathrm{alc}}$ cai de
+$1$ para $0$ (Figura~\ref{fig:res-alcance}a).
+
+A segunda etapa concentra o esforço nessa faixa: grades de $\pbur$ com passo $0{,}02$ em torno
+da queda, ajustadas a cada $\Tent$, e quatro tamanhos, $L\in\{51,101,201,401\}$, com $400$
+realizações por ponto em cada tamanho. Os onze valores de $\Tent$ e as grades estão na
+Tabela~\ref{tab:res-limiar}: um valor no interior de cada um dos nove intervalos entre limiares
+$k/m$ até $5/3$, mais um segundo valor dentro de um desses intervalos, para testar a
+constância por partes, e um controle acima de $5/3$. São $98$ pontos $(\Tent,\pbur)$, cada um
+com $1600$ realizações nos quatro tamanhos, num total de $156\,800$; apenas $579$ delas,
+$0{,}37\%$, atingem o teto de passos sem se decidir (Seção~\ref{subsec:res-limiar-ressalvas}).
+
+Duas escolhas de protocolo pesam sobre tudo o que segue. A primeira é que a realização de
+índice $\alpha$ usa a mesma semente em todo $\pbur$ e em todo $\Tent$: os substratos ficam
+aninhados em $\pbur$, isto é, os buracos de uma porosidade menor estão contidos nos de uma
+maior, e são idênticos entre valores de $\Tent$. Isso torna as curvas suaves e permite comparar dois
+valores de $\Tent$ realização a realização, mas significa que pontos vizinhos em $\pbur$
+não são independentes: todas as barras de erro vêm de reamostragem do mesmo conjunto
+de sementes em todos os $\pbur$ (Seção~\ref{sec:estatistica}), e nunca de uma fórmula
+binomial ponto a ponto.
+
+A segunda é a detecção de estados recorrentes. Perto do limiar aparecem ciclos longos, que um histórico curto não enxerga; cada realização assim
+correria até $T_{\max}$ sem necessidade. A varredura identifica o ciclo comparando uma
+assinatura \emph{hash} do estado com as de todos os instantes anteriores
+(Seção~\ref{sec:implementacao}), o que detecta ciclos de qualquer período e torna o
+experimento viável em $L=401$.
+
+\subsection{Os dois observáveis}
+\label{subsec:res-limiar-observaveis}
+
+Para cada realização, registram-se o desfecho, o instante da decisão (alcance, ciclo ou
+$T_{\max}$) e o território $\mathcal{T}$ nesse instante. Sobre as realizações, calculam-se a
+probabilidade de alcance $P_{\mathrm{alc}}(\pbur,\Tent,L)$ e o território médio
+$\media{\mathcal{T}}(\pbur,\Tent,L)$.
+
+A Figura~\ref{fig:res-alcance} mostra as duas etapas: em (a), a varredura grosseira, com as
+janelas da varredura fina marcadas; em (b) a (e), $P_{\mathrm{alc}}$ contra $\pbur$ nessas
+janelas, para um valor de $\Tent$ em cada degrau do limiar. O comportamento é o de uma
+transição: para $\pbur$ pequeno a invasão atravessa sempre, para $\pbur$ grande nunca, e a
+passagem entre os dois regimes se estreita à medida que $L$ cresce. Em $\Tent=1{,}07$ e
+$L=401$, $P_{\mathrm{alc}}$ cai de $0{,}77$ em $\pbur=0{,}36$ para $0{,}05$ em $\pbur=0{,}38$: a
+transição já está contida em uma única casa da grade.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{analise_3_alcance.pdf}
+    \caption{
+    Probabilidade de alcance $P_{\mathrm{alc}}$. (a)~Varredura grosseira, em $L=101$ com $100$
+    realizações por ponto: cada valor de $\Tent$ ocupa a faixa do seu intervalo entre limiares
+    $k/m$ (linhas brancas); tracejado: as janelas da varredura fina; pontilhado: $\pc$.
+    (b) a (e)~Varredura fina, nos quatro tamanhos, para um valor de $\Tent$ em cada degrau;
+    pontilhado: a estimativa final de $\pcdin$; faixa cinza: a parte sistemática da sua
+    incerteza.
+    \codigo[varredura\_grosseira.py e varredura\_limiar\_dinamico.py]{fig\_5\_01\_03\_limiar\_dinamico.py}}
+    \label{fig:res-alcance}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Duas cotas para o limiar}
+\label{subsec:res-limiar-cotas}
+
+Nenhum dos dois observáveis dá $\pcdin$ diretamente em tamanho finito, mas cada um erra para
+um lado, e é disso que a estimativa se aproveita: cada um fornece uma \emph{cota}, isto é, um
+valor que limita $\pcdin$ por um dos lados.
+
+O ponto de meia altura $\pbur_{1/2}(L)$, o valor em que $P_{\mathrm{alc}}=1/2$, é uma
+superestimativa nos tamanhos acessíveis: numa rede pequena basta uma travessia curta, que a
+desordem ainda não consegue bloquear, e o valor decresce monotonicamente com $L$. Em
+$\Tent=1{,}07$, ele vale $0{,}420$, $0{,}388$, $0{,}374$ e $0{,}367$ para
+$L=51$, $101$, $201$ e $401$. Esses quatro valores são extrapolados com
+\begin{equation}
+    \pbur_{1/2}(L) = \pcdin + a\,L^{-\psi},
+    \label{eq:res-extrapolacao}
+\end{equation}
+o que fornece a cota superior. O ajuste é feito varrendo $\psi$ numa grade e resolvendo
+exatamente, para cada $\psi$ fixo, o problema de mínimos quadrados, que é linear em
+$(\pcdin,a)$; o Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar} traz a construção completa, o viés residual
+desse estimador e a razão pela qual o ajuste não linear direto dos três parâmetros não é
+confiável aqui.
+
+O cruzamento das curvas de território entre dois tamanhos consecutivos é uma subestimativa e
+cresce com $L$: ainda em $\Tent=1{,}07$, os pares $(51,101)$, $(101,201)$ e $(201,401)$
+cruzam em $0{,}321$, $0{,}345$ e $0{,}350$. As curvas se cruzam porque trocam de ordem:
+acima do limiar a invasão para a uma distância típica $\xicorr^*$ e o território cai como
+$(\xicorr^*/L)^{2}$, com os tamanhos maiores por baixo; abaixo dele, nos dados, o território
+cresce com $L$. Não está demonstrado que o cruzamento fique abaixo de $\pcdin$; é o que os
+dados mostram, com a subida monotônica em $L$ (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}).
+
+A Figura~\ref{fig:res-convergencia} mostra as duas famílias contra $1/L$. Elas se aproximam
+por lados opostos e ainda não se encontram em $L=401$; adota-se como estimativa o ponto médio
+e, como incerteza sistemática, a metade da distância entre elas, somada à incerteza
+estatística do \emph{bootstrap}. O valor de $\pcdin$ fica assim cercado por duas medidas
+independentes, sem que seja preciso supor de antemão nenhum expoente crítico. Na
+Figura~\ref{fig:res-alcance}, a faixa cinza é essa metade da distância entre as duas cotas; a
+incerteza total da Tabela~\ref{tab:res-limiar} soma a ela a parte estatística. Na mesma tabela,
+o expoente $\psi$ é dado como $\psi^{+a}_{-c}$: o intervalo entre os percentis $16$ e $84$ da
+reamostragem vai de $\psi-c$ a $\psi+a$, e os dois lados são dados separadamente porque esse
+intervalo não é simétrico.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{analise_1_convergencia_L.pdf}
+    \caption{
+    Convergência das duas estimativas contra $1/L$, para cada $\Tent$. Quadrados vermelhos:
+    $\pbur_{1/2}(L)$, com o ajuste da Eq.~\eqref{eq:res-extrapolacao} em tracejado; círculos azuis:
+    cruzamento das curvas de território entre tamanhos consecutivos, em $1/\bar{L}$, com $\bar{L}$
+    a média do par; em $\Tent=1{,}633$, as curvas de $L=51$ e $101$ não se cruzam dentro da
+    janela de $\pbur$, e esse ponto falta. Pontilhado e faixa cinza: a estimativa final e a parte
+    sistemática da sua incerteza.
+    \codigo[varredura\_limiar\_dinamico.py]{fig\_5\_01\_03\_limiar\_dinamico.py}}
+    \label{fig:res-convergencia}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{O diagrama \texorpdfstring{$\pcdin(\Tent)$}{pc*(b)}}
+\label{subsec:res-limiar-diagrama}
+
+A Tabela~\ref{tab:res-limiar} e a Figura~\ref{fig:res-diagrama} reúnem o resultado. Duas
+leituras se impõem.
+
+\begin{table}[htb]
+    \centering
+    \caption{Limiar dinâmico de invasão, com $400$ realizações por ponto em cada um dos quatro
+    tamanhos. Grade de $\pbur$: a janela da varredura fina, com passo $0{,}02$. A incerteza de
+    $\pcdin$ soma a parte sistemática (metade da distância entre as cotas) e a estatística
+    (\emph{bootstrap} sobre sementes). $\psi$: o expoente da Eq.~\eqref{eq:res-extrapolacao}, com
+    o intervalo entre os percentis $16$ e $84$ de $1000$ reamostragens; não deve ser lido como
+    $1/\nu^*$ (Seção~\ref{subsec:res-limiar-ressalvas}).
+    \codigo[varredura\_limiar\_dinamico.py]{fig\_5\_01\_03\_limiar\_dinamico.py}}
+    \label{tab:res-limiar}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{@{}ccccccc@{}}
+        \toprule
+        $\Tent$ & intervalo $k/m$ & grade de $\pbur$ & cota inferior & cota superior & $\pcdin$ & $\psi$ \\
+        \midrule
+        $1{,}07$ & $1$--$8/7$ & $0{,}28$ a $0{,}44$ & $0{,}350$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $1{,}17^{+0{,}11}_{-0{,}11}$ \\
+        $1{,}155$ & $8/7$--$7/6$ & $0{,}28$ a $0{,}44$ & $0{,}350$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $1{,}17^{+0{,}11}_{-0{,}11}$ \\
+        $1{,}183$ & $7/6$--$6/5$ & $0{,}28$ a $0{,}44$ & $0{,}350$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $1{,}17^{+0{,}10}_{-0{,}11}$ \\
+        $1{,}225$ & $6/5$--$5/4$ & $0{,}28$ a $0{,}44$ & $0{,}350$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $1{,}18^{+0{,}10}_{-0{,}11}$ \\
+        $1{,}24$ & $6/5$--$5/4$ & $0{,}28$ a $0{,}44$ & $0{,}350$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $1{,}18^{+0{,}10}_{-0{,}11}$ \\
+        $1{,}29$ & $5/4$--$4/3$ & $0{,}26$ a $0{,}44$ & $0{,}344$ & $0{,}350$ & $0{,}347 \pm 0{,}006$ & $0{,}93^{+0{,}12}_{-0{,}10}$ \\
+        $1{,}367$ & $4/3$--$7/5$ & $0{,}12$ a $0{,}32$ & $0{,}195$ & $0{,}211$ & $0{,}203 \pm 0{,}010$ & $1{,}37^{+0{,}16}_{-0{,}14}$ \\
+        $1{,}45$ & $7/5$--$3/2$ & $0{,}12$ a $0{,}32$ & $0{,}200$ & $0{,}215$ & $0{,}208 \pm 0{,}011$ & $1{,}52^{+0{,}15}_{-0{,}14}$ \\
+        $1{,}55$ & $3/2$--$8/5$ & $0{,}06$ a $0{,}22$ & $0{,}127$ & $0{,}135$ & $0{,}131 \pm 0{,}006$ & $1{,}08^{+0{,}15}_{-0{,}15}$ \\
+        $1{,}633$ & $8/5$--$5/3$ & $0{,}08$ a $0{,}24$ & $0{,}136$ & $0{,}145$ & $0{,}140 \pm 0{,}006$ & $1{,}13^{+0{,}14}_{-0{,}14}$ \\
+        $1{,}70$  & $5/3$--$7/4$ & $0$; $0{,}1$; $0{,}2$ & \multicolumn{4}{c}{sem invasão em nenhum $\pbur$, inclusive $\pbur=0$} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+No regime mais favorável, $\Tent<5/4$, a frente deixa de atravessar o sistema em
+$\pcdin=0{,}356\pm0{,}008$, enquanto o substrato só perde a conectividade em
+$\pc=0{,}592746$. A desigualdade do Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade} é, portanto,
+\emph{estrita}, e por larga margem: existe um intervalo de $0{,}237$ na fração de buracos em que há caminho aberto de lado a lado e a cooperação não o percorre. O gargalo nessa faixa não é a
+geometria, e sim a condição local da Seção~\ref{subsec:ancoramento}: um cooperador num
+corredor estreito tem poucos vizinhos cooperadores com quem somar ganho, e nenhum vizinho
+tem motivo para imitá-lo. É a confirmação quantitativa da hipótese H1
+(Seção~\ref{sec:hipoteses}).
+
+O limiar cai em degraus: $\pcdin$ mantém-se perto de $0{,}35$ por todo o intervalo
+$1<\Tent<4/3$, despenca para $\approx0{,}20$ em $4/3$, cai de novo para $\approx0{,}13$ em
+$3/2$ e anula-se em $5/3$: acima desse valor não há invasão nem na rede limpa. Os degraus caem
+exatamente sobre limiares $k/m$, como exige a constância por partes, mas o experimento
+acrescenta o que a demonstração sozinha não dá: quais limiares têm consequência
+mensurável. Dos onze do intervalo $1<\Tent\le2$, a varredura fina atravessa nove; os dois
+restantes, $7/4$ e $2$, ficam acima de $\Tent=1{,}70$, onde já não há invasão em nenhum dos
+valores medidos, $\pbur=0$, $0{,}10$ e $0{,}20$, nem, na varredura grosseira, em nenhum
+$\pbur$. Dos nove, são poucos os que importam, como propõe a hipótese H2.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{analise_2_diagrama_pc_b.pdf}
+    \caption{Limiar dinâmico $\pcdin(\Tent)$. Os traços curtos azul e vermelho são as duas
+    cotas; o círculo é a estimativa final e a barra larga indica o intervalo $k/m$ ao qual o
+    valor se aplica, já que a dinâmica é constante por partes em $\Tent$. A linha tracejada é
+    o limiar geométrico $\pc=0{,}592746$.
+    \codigo[varredura\_limiar\_dinamico.py]{fig\_5\_01\_03\_limiar\_dinamico.py}}
+    \label{fig:res-diagrama}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Quais limiares importam}
+\label{subsec:res-limiar-quais}
+
+Como os substratos são idênticos entre valores de $\Tent$, dois valores podem ser comparados
+realização a realização, e não apenas em média. Entre dois valores consecutivos da varredura
+há exatamente um limiar $k/m$; como a dinâmica é constante dentro de cada intervalo, toda
+diferença observada é atribuível àquele limiar. A Tabela~\ref{tab:res-limiares-efeito} traz a
+fração de realizações cujo desfecho coincide nos dois.
+
+\begin{table}[htb]
+    \centering
+    \caption{Efeito de cada limiar $k/m$ sobre a invasão em meio diluído: fração de
+    realizações com desfecho idêntico, sobre os pontos $(L,\pbur)$ comuns às duas grades. O par
+    $1{,}225$--$1{,}24$, dentro de um mesmo intervalo, serve de controle.
+    \codigo[varredura\_limiar\_dinamico.py]{tab\_5\_02\_efeito\_limiares.py}}
+    \label{tab:res-limiares-efeito}
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        par de $\Tent$ & limiar entre eles & desfechos idênticos \\
+        \midrule
+        $1{,}07 \to 1{,}155$  & $8/7$    & $100{,}0\%$ \\
+        $1{,}155 \to 1{,}183$ & $7/6$    & $100{,}0\%$ \\
+        $1{,}183 \to 1{,}225$ & $6/5$    & $99{,}5\%$  \\
+        $1{,}225 \to 1{,}24$  & nenhum   & $100{,}0\%$ \\
+        $1{,}24 \to 1{,}29$   & $5/4$    & $96{,}0\%$  \\
+        $1{,}29 \to 1{,}367$  & $4/3$    & $18{,}7\%$  \\
+        $1{,}367 \to 1{,}45$  & $7/5$    & $94{,}3\%$  \\
+        $1{,}45 \to 1{,}55$   & $3/2$    & $44{,}4\%$  \\
+        $1{,}55 \to 1{,}633$  & $8/5$    & $90{,}7\%$  \\
+        $1{,}633 \to 1{,}70$  & $5/3$    & $45{,}9\%$  \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O padrão é nítido. Os três limiares que movem $\pcdin$ ($4/3$, $3/2$ e $5/3$) são
+também os que mudam o desfecho de uma fração grande das realizações ($81\%$, $56\%$ e $54\%$).
+Os demais mudam pouco ou nada: cruzar $8/7$ não altera o desfecho de nenhuma das
+$14\,400$ realizações comparadas ($9$ valores de $\pbur$, com $400$ realizações em cada um dos
+quatro tamanhos), e cruzar $7/6$ altera cinco. Cada limiar $k/m$ é o valor de $\Tent$ em que
+uma configuração local troca de lado: um cooperador com ganho $k$ diante de um desertor com
+$m$ vizinhos cooperadores vence abaixo dele e perde acima. Os limiares sem efeito
+correspondem, portanto, a configurações que não aparecem ao longo de uma frente de invasão
+nesta geometria, ou que aparecem só onde não decidem nada. A Seção~\ref{sec:res-mecanismo}
+retoma esse ponto.
+
+Dois limiares ficam num meio-termo. Cruzar $7/5$ muda $5{,}7\%$ das realizações e desloca as
+duas cotas para cima ($0{,}195\to0{,}200$ e $0{,}211\to0{,}215$); cruzar $8/5$ muda $9{,}3\%$ e
+também desloca as duas para cima ($0{,}127\to0{,}136$ e $0{,}135\to0{,}145$). Nesses dois
+pontos, portanto, aumentar a tentação parece ajudar a invasão a tolerar mais diluição.
+O efeito é pequeno, mas aparece nas duas cotas ao mesmo tempo e só pode vir do limiar
+interposto. A Seção~\ref{sec:res-mecanismo} examina o mecanismo e mostra que o efeito se
+sustenta para $8/5$, ao passo que para $7/5$ o deslocamento, da ordem da própria incerteza, não
+resiste a um teste pareado direto. O limiar de $5/4$ também tem um efeito pequeno, mas mensurável: muda $4{,}0\%$ das
+realizações e desloca as duas cotas para baixo ($0{,}350\to0{,}344$ e $0{,}362\to0{,}350$), no
+sentido oposto ao de $7/5$ e $8/5$.
+
+Vale registrar, como verificação, que o par $1{,}225$--$1{,}24$, escolhido dentro de um mesmo
+intervalo $k/m$, produziu resultados idênticos semente a semente em $36$ de $36$ pontos e
+$14\,400$ de $14\,400$ realizações, como a constância por partes exige
+(Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}). É uma verificação direta da
+constância por partes e da implementação.
+
+\subsection{Ressalvas}
+\label{subsec:res-limiar-ressalvas}
+
+Quatro limitações acompanham os números da Tabela~\ref{tab:res-limiar}.
+
+Primeiro, as duas cotas ainda não coincidem em $L=401$. Com $400$ realizações por ponto, a parte estatística da incerteza é pequena, e a incerteza de $\pcdin$ é dominada por esse resíduo sistemático em todos os valores de $\Tent$, exceto em $1{,}29$, onde as duas partes
+se equivalem. Mais realizações não o reduzem; só redes maiores o fariam.
+
+Segundo, o expoente $\psi$ da Eq.~\eqref{eq:res-extrapolacao} fica entre $0{,}9$ e $1{,}5$, mas
+com quatro tamanhos e uma única década em $L$ o ajuste não o determina com precisão: a
+reamostragem de sementes dá intervalos de $\pm0{,}10$ a $\pm0{,}16$. Ele é um parâmetro de
+extrapolação, e não uma medida de $1/\nu^*$, em que $\nu^*$ seria o expoente do comprimento de
+correlação da transição de invasão, o análogo do $\nu$ da percolação
+(Seção~\ref{subsec:perc-expoentes} e Tabela~\ref{tab:expoentes}). 
+
+Terceiro, as realizações indecisas somam $579$ em $156\,800$, ou $0{,}37\%$, e concentram-se
+perto do limiar, em $\Tent=1{,}633$ e em $\Tent=1{,}45$. No primeiro, chegam a $189$ de $400$
+realizações em $L=401$ e $\pbur=0{,}16$. Isso é o esperado, já que o transiente diverge na
+criticalidade, mas significa que nesses pontos $T_{\max}$ trunca a medida. Contá-las todas
+como alcance, em vez de como ancoramento, desloca $\pcdin$ para $0{,}211$ em $\Tent=1{,}45$,
+dentro da barra reportada, e para $0{,}148$ em $\Tent=1{,}633$, um pouco além dela: a
+estimativa desse valor de $\Tent$ deve ser lida com essa ressalva.
+
+Quarto, a grade em $\pbur$ tem passo $0{,}02$ e, em $L=401$, a transição já é mais estreita
+do que isso. Refinar a grade melhoraria a localização de cada cota, mas não a distância entre
+elas, que é o que domina a incerteza.
+
+Três verificações adicionais, feitas em $\Tent=1{,}07$, testam a robustez da estimativa
+(Tabela~\ref{tab:res-limiar-robustez}). A primeira repete os dois maiores tamanhos com uma grade
+oito vezes mais fina, de passo $0{,}0025$ entre $0{,}33$ e $0{,}38$: a meia altura e o cruzamento do
+território mudam no máximo $0{,}001$, de modo que a grade de passo $0{,}02$ não limita as cotas. A
+segunda mede a sensibilidade da cota superior ao expoente da extrapolação: os valores de $\psi$
+entre $0{,}9$ e $1{,}4$ ajustam os quatro tamanhos quase igualmente bem e levam a cota superior a algo entre $0{,}355$ e $0{,}364$. Com a cota inferior, o limiar fica entre $0{,}351$ e $0{,}364$, intervalo coberto pelo valor da Tabela~\ref{tab:res-limiar}, de $0{,}348$ a $0{,}364$. A terceira varia o tamanho da colônia inicial: com
+colônias de $5\times5$ e $15\times15$ sítios, em vez de $9\times9$, a meia altura em $L=201$ muda no
+máximo $0{,}003$, menos da metade da incerteza de $\pcdin$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Verificações da estimativa de $\pcdin$ em $\Tent=1{,}07$, com $400$ realizações.
+    \codigo[testes\_banca.py]{fig\_5\_01\_robustez.py}}
+    \label{tab:res-limiar-robustez}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{7.6cm}c@{}}
+        \toprule
+        verificação & grandeza & valor \\
+        \midrule
+        grade de passo $0{,}0025$ & meia altura em $L=201$ (grade de $0{,}02$: $0{,}3736$) & $0{,}3730$ \\
+                                  & meia altura em $L=401$ (grade de $0{,}02$: $0{,}3674$) & $0{,}3664$ \\
+                                  & cruzamento do território, $201$ e $401$ ($0{,}3497$) & $0{,}3507$ \\
+        \addlinespace
+        expoente da extrapolação & cota superior com $\psi=1{,}11$, o melhor ajuste & $0{,}360$ \\
+                                 & faixa da cota superior com $0{,}9\le\psi\le1{,}4$ & $0{,}355$ a $0{,}364$ \\
+        \addlinespace
+        colônia inicial ($L=201$) & meia altura com $5\times5$, $9\times9$ e $15\times15$ & $0{,}371$; $0{,}374$; $0{,}375$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\section{Mecanismo microscópico do aprisionamento}
+\label{sec:res-mecanismo}
+
+A seção anterior deixou uma pergunta em aberto: por que apenas três dos nove limiares $k/m$
+atravessados produzem degraus grandes em $\pcdin$? A resposta está no critério~\apeqref[ap:razao-critica]{ap:eq-razao-critica}: cada sítio da rede
+carrega uma razão crítica própria,
+\begin{equation}
+    \hat{b}_i = \frac{\hat{k}_i}{\hat{m}_i} ,
+    \label{eq:res-razao-critica}
+\end{equation}
+em que $\hat{k}_i$ é o maior número de vizinhos cooperadores entre os cooperadores da vizinhança
+fechada do sítio $i$, e $\hat{m}_i$, o mesmo entre os desertores dessa vizinhança; os maiores
+ganhos que $i$ vê são, portanto, $\hat{k}_i$ e $\hat{m}_i\Tent$. O sítio é cooperador no passo
+seguinte se, e somente se, $\Tent<\hat{b}_i$. Por isso, cruzar um limiar $k/m$ só muda a
+dinâmica se, em algum sítio da fronteira, o melhor cooperador visto tiver $k$ vizinhos
+cooperadores e o melhor desertor visto tiver $m$: só aí a decisão desse sítio depende de $\Tent$
+ser maior ou menor que $k/m$. Esta seção mede com que frequência isso acontece.
+
+\subsection{O catálogo}
+\label{subsec:res-mec-catalogo}
+
+O procedimento é o mesmo protocolo de invasão determinística, com os mesmos substratos, mas
+com uma contabilidade adicional: a cada passo calculam-se $\hat{k}_i$ e $\hat{m}_i$ de todos os sítios da
+zona de fronteira, isto é, aqueles cuja vizinhança fechada contém ao menos um cooperador e
+ao menos um desertor, e registra-se a razão de cada sítio que efetivamente muda de estratégia.
+Essas são as razões \emph{decisivas}. Foram catalogados seis valores de $\Tent$, dois em cada degrau do limiar ($1{,}07$, $1{,}29$, $1{,}367$, $1{,}45$, $1{,}55$ e
+$1{,}633$), com $1000$ realizações em cada um de dois valores de $\pbur$ logo acima do respectivo
+$\pcdin$, em $L=101$, somando de $1{,}5\times10^{6}$ a $2{,}3\times10^{7}$ mudanças de estratégia
+por valor de $\Tent$.
+
+Antes de usar a Eq.~\eqref{eq:res-razao-critica} como instrumento de medida, ela foi conferida
+contra o próprio motor. Em três combinações de $(\Tent,\pbur)$, que são $(1{,}07;\,0{,}38)$,
+$(1{,}45;\,0{,}24)$ e $(1{,}633;\,0{,}18)$, com dez realizações cada e ao longo de quarenta
+passos a partir da colônia inicial, a estratégia prevista por $\hat{k}_i>\Tent \hat{m}_i$
+coincidiu com a produzida pelo motor em todos os $8\,977\,200$ sítios avaliados, sem
+uma única discordância; entre eles estão $251\,067$ sítios da zona de fronteira, os únicos em
+que o critério não é trivial, e $36\,079$ mudanças de estratégia.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mecanismo_1_razoes.pdf}
+    \caption{Razões críticas que decidem mudanças de estratégia, com $2000$ realizações por valor de
+    $\Tent$. Acima, a porcentagem das mudanças decididas por cada razão; abaixo, a porcentagem
+    das realizações em que ela decidiu ao menos uma mudança. Barras de erro: reamostragem das
+    sementes (acima) e intervalo de Wilson com $\zeta=1$ (abaixo).
+    \codigo[mecanismo\_fronteira.py]{fig\_5\_04\_razoes\_criticas.py}}
+    \label{fig:res-mecanismo}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A Figura~\ref{fig:res-mecanismo} e a Tabela~\ref{tab:res-razoes} mostram o resultado. O
+total das mudanças é dominado por poucas razões de denominador pequeno: $3/2$, $2/1$, $4/3$,
+$5/3$ e $5/4$ respondem, juntas, por $70\%$ a $89\%$ delas, conforme o valor de $\Tent$. No
+extremo oposto, $8/7$ decide no máximo $0{,}11\%$ das mudanças e $7/6$, no máximo $1{,}58\%$,
+com incertezas de no máximo $0{,}3$ ponto percentual. As mudanças restantes, de $10\%$ a $15\%$,
+vêm de razões menores ou iguais a $1$ ou maiores que $2$, que decidem do mesmo modo para todo
+$\Tent$ entre $1$ e $2$ (última linha da Tabela~\ref{tab:res-razoes}). É essa escassez, e não qualquer propriedade especial desses
+limiares, que explica por que cruzá-los não move $\pcdin$: praticamente não há sítio cuja
+sorte dependa deles.
+
+\begin{table}[htb]
+    \centering
+    \caption{Razões decisivas, em porcentagem das mudanças de estratégia, com $2000$ realizações por
+    valor de $\Tent$. A última linha soma as razões fora de $1<k/m\le2$, que decidem do mesmo modo
+    para todo $\Tent$ entre $1$ e $2$; cada coluna soma $100\%$. Os valores em negrito assinalam
+    as razões que passam a decidir depois que $\Tent$ as cruza (ver texto).
+    \codigo[mecanismo\_fronteira.py]{fig\_5\_04\_razoes\_criticas.py}}
+    \label{tab:res-razoes}
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        razão & $1{,}07$ & $1{,}29$ & $1{,}367$ & $1{,}45$ & $1{,}55$ & $1{,}633$ \\
+        \midrule
+        $8/7$ & $0{,}00$ & $0{,}01$ & $0{,}11$ & $0{,}05$ & $0{,}06$ & $0{,}07$ \\
+        $7/6$ & $0{,}00$ & $0{,}24$ & $1{,}01$ & $1{,}41$ & $0{,}94$ & $1{,}58$ \\
+        $6/5$ & $0{,}13$ & $2{,}33$ & $2{,}01$ & $2{,}61$ & $3{,}07$ & $3{,}02$ \\
+        $5/4$ & $1{,}80$ & $9{,}99$ & $8{,}98$ & $8{,}83$ & $2{,}36$ & $2{,}66$ \\
+        $4/3$ & $15{,}50$ & $14{,}35$ & $14{,}60$ & $13{,}67$ & $2{,}42$ & $5{,}10$ \\
+        $7/5$ & $0{,}01$ & $0{,}01$ & $0{,}36$ & $\mathbf{6{,}17}$ & $5{,}69$ & $6{,}54$ \\
+        $3/2$ & $32{,}09$ & $27{,}47$ & $33{,}91$ & $30{,}87$ & $19{,}66$ & $17{,}04$ \\
+        $8/5$ & $0{,}00$ & $0{,}00$ & $0{,}00$ & $0{,}00$ & $0{,}00$ & $\mathbf{7{,}11}$ \\
+        $5/3$ & $9{,}40$ & $6{,}44$ & $11{,}95$ & $9{,}62$ & $32{,}67$ & $27{,}06$ \\
+        $7/4$ & $0{,}03$ & $0{,}03$ & $0{,}60$ & $0{,}35$ & $1{,}29$ & $1{,}46$ \\
+        $2/1$ & $29{,}87$ & $23{,}67$ & $14{,}04$ & $13{,}54$ & $21{,}57$ & $17{,}82$ \\
+        \midrule
+        demais & $11{,}17$ & $15{,}45$ & $12{,}43$ & $12{,}90$ & $10{,}28$ & $10{,}53$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{Avanço e retirada}
+\label{subsec:res-mec-avanco}
+
+A restrição~\apeqref[ap:razao-critica]{ap:eq-K-max-7} prevê que nenhuma razão de numerador $8$ pode decidir um avanço:
+se o sítio $i$ é desertor, todo cooperador vizinho tem $i$ como vizinho não cooperador e, portanto, no
+máximo sete vizinhos cooperadores. A Figura~\ref{fig:decisao-avanco} mostra um avanço tirado
+de uma realização do catálogo: o sítio que decide é o desertor $i$; o melhor cooperador que ele
+vê, $j$, tem cinco vizinhos cooperadores, e o melhor desertor, $l$, tem três; como
+$5>3\Tent$ em $\Tent=1{,}45$, $i$ passa a cooperar. A vizinhança de $j$ contém $i$, que é
+desertor, e por isso $j$ não poderia ter oito vizinhos cooperadores. O catálogo confirma a
+previsão sem exceção: separando os
+sítios da zona de fronteira pela estratégia que tinham, a razão $8/5$ aparece em até $3{,}6\%$
+dos sítios que eram cooperadores e em $0{,}00\%$ dos que eram desertores, em todos os valores
+de $\Tent$ e $\pbur$ examinados. O mesmo vale para $8/7$.
+
+A Figura~\ref{fig:decisao-avanco} mostra ainda outro padrão: a vizinhança do melhor desertor
+visto por $i$ tem um buraco, e a do melhor cooperador, nenhum. A
+Tabela~\ref{tab:res-buracos-lado} mostra que isso não é acaso. Para cada sítio da zona de
+fronteira, contaram-se os buracos na vizinhança do melhor cooperador e na do melhor desertor
+que ele vê, e comparou-se o que acontece com sítios no mesmo estado inicial. Entre os
+desertores, ter mais buracos do lado do desertor que bloqueia é cerca de duas vezes mais
+frequente nos que passam a cooperar do que nos que permanecem desertores; entre os cooperadores, os que passam a
+desertar têm mais buracos do lado do cooperador que os sustenta do que os que permanecem
+cooperadores. A razão é a mesma de
+toda a dinâmica: o ganho é a contagem de vizinhos cooperadores, e cada buraco ao lado de um
+sítio é um vizinho cooperador a menos que ele pode ter. Os buracos prejudicam os cooperadores
+em média (Seção~\ref{subsec:ancoramento}), mas cada passo da frente depende de que lado da
+fronteira eles caem. É uma associação medida, e não uma relação de causa demonstrada.
+
+\begin{table}[htbp]
+    \centering
+    \caption{De que lado da fronteira caem os buracos: número médio de buracos na vizinhança do
+    melhor cooperador e do melhor desertor vistos por um sítio da zona de fronteira, e fração
+    dos casos com mais buracos do lado do desertor, conforme o que o sítio faz no passo;
+    $20$ realizações de cada caso do catálogo, $L=101$.
+    \codigo[mecanismo\_fronteira.py]{buracos\_fronteira.py}}
+    \label{tab:res-buracos-lado}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}ccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{buracos junto ao melhor} & mais buracos \\
+        \cmidrule(lr){3-4}
+        $(\Tent,\pbur)$ & o sítio & cooperador & desertor & do lado do desertor \\
+        \midrule
+        $(1{,}07;\,0{,}38)$ & desertor que passa a cooperar & $2{,}33$ & $2{,}81$ & $55\%$ \\
+                            & desertor que permanece desertor             & $3{,}54$ & $2{,}97$ & $20\%$ \\
+                            & cooperador que passa a desertar          & $3{,}11$ & $2{,}19$ & $7\%$ \\
+                            & cooperador que permanece cooperador           & $3{,}02$ & $3{,}14$ & $41\%$ \\
+        \midrule
+        $(1{,}45;\,0{,}24)$ & desertor que passa a cooperar & $1{,}79$ & $1{,}94$ & $44\%$ \\
+                            & desertor que permanece desertor             & $2{,}03$ & $1{,}60$ & $23\%$ \\
+                            & cooperador que passa a desertar          & $1{,}78$ & $1{,}47$ & $23\%$ \\
+                            & cooperador que permanece cooperador           & $1{,}58$ & $1{,}86$ & $46\%$ \\
+        \midrule
+        $(1{,}633;\,0{,}18)$ & desertor que passa a cooperar & $1{,}22$ & $1{,}39$ & $40\%$ \\
+                             & desertor que permanece desertor             & $1{,}74$ & $1{,}30$ & $19\%$ \\
+                             & cooperador que passa a desertar          & $1{,}25$ & $1{,}01$ & $23\%$ \\
+                             & cooperador que permanece cooperador           & $1{,}22$ & $1{,}41$ & $39\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{decisao_avanco}
+    \caption{Um avanço real, em $\Tent=1{,}45$ e $\pbur=0{,}24$, nos passos $11$ e $12$ de uma
+    realização do catálogo: janela $9\times9$ em torno do desertor $i$ (moldura amarela). Cada sítio
+    mostra o seu ganho, $k$ para um cooperador e $m\Tent$ para um desertor; buracos em preto.
+    Em (a), moldura branca: o melhor cooperador visto por $i$, $j$; moldura preta: o melhor
+    desertor, $l$.
+    \codigo[mecanismo\_fronteira.py]{fig\_5\_04b\_decisao\_local.py}}
+    \label{fig:decisao-avanco}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Isso esclarece o comportamento de $7/5$ e $8/5$, que a Seção~\ref{sec:res-limiar} deixou como
+anomalia. Ambas as razões são \emph{mudas} enquanto $\Tent$ está abaixo delas e passam a
+decidir assim que $\Tent$ as ultrapassa: $7/5$ salta de $0{,}36\%$ das mudanças em
+$\Tent=1{,}367$ para $6{,}17\%$ em $\Tent=1{,}45$, e $8/5$ salta de exatamente zero, em todos
+os valores menores, para $7{,}11\%$ em $\Tent=1{,}633$ (valores em negrito na
+Tabela~\ref{tab:res-razoes}). O que se liga ao cruzar esses dois limiares é, portanto, um
+\emph{canal de retirada}: cooperadores que antes permaneciam passam a converter-se em
+desertores.
+
+A inspeção das trajetórias confirma o diagnóstico de forma direta. Cada substrato foi evoluído
+em paralelo com os dois valores de $\Tent$ vizinhos ao limiar, em $L=101$, com $400$ realizações
+e os três valores de $\pbur$ da Tabela~\ref{tab:res-mcnemar}; no primeiro instante em que as
+duas trajetórias diferem, cada sítio divergente é classificado pelo estado que tinha no passo
+anterior, idêntico nos dois lados (Tabela~\ref{tab:res-divergencia}). Ao cruzar $8/5$, a primeira
+divergência é sempre feita só de cooperadores que recuam no valor maior de $\Tent$. Ao cruzar
+$7/5$, quase sempre; nas poucas exceções, ela combina retiradas com o avanço de desertores que
+só se convertem no valor menor de $\Tent$, o que a
+restrição~\apeqref[ap:razao-critica]{ap:eq-K-max-7} não impede para $7/5$, cujo numerador é
+$7$. Nos dois limiares a divergência começa cedo, nos primeiros passos da invasão.
+
+\begin{table}[htbp]
+    \centering
+    \caption{A primeira divergência entre as trajetórias de um mesmo substrato dos dois lados de
+    cada limiar, nas realizações que mudam de desfecho ($L=101$, $400$ realizações, os três valores
+    de $\pbur$ da Tabela~\ref{tab:res-mcnemar}).
+    Mudar de desfecho inclui passar de ancorada a indecisa; por isso o número é maior que o do teste da Tabela~\ref{tab:res-mcnemar}, que conta só as invasões.
+    \codigo{mecanismo\_pareado.py}}
+    \label{tab:res-divergencia}
+    \small
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{primeira divergência} & \multicolumn{2}{c}{passo da divergência} \\
+        \cmidrule(lr){3-4}\cmidrule(l){5-6}
+        limiar & mudam de desfecho & só retiradas & com algum avanço & mediana & até $t=20$ \\
+        \midrule
+        $7/5$ & $98$ & $92$ & $6$ & $5$ & $100\%$ \\
+        $8/5$ & $157$ & $157$ & $0$ & $5$ & $97\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table} Os $400$ substratos da Tabela~\ref{tab:res-mcnemar} são os das sementes $2000$ a $2399$; elas coincidem com as da Seção~\ref{sec:res-limiar}, com desfechos idênticos, e as realizações indecisas contam como não invasão.
+
+\subsection{Como uma retirada a mais pode ajudar a invasão}
+\label{subsec:res-mec-retirada}
+
+Resta a parte contraintuitiva: como uma deserção adicional pode aumentar $\pcdin$? Duas
+hipóteses foram testadas.
+
+A primeira, de que a retirada poda filamentos e deixa a frente mais compacta, não se sustenta.
+Nos mesmos pares de trajetórias, toma-se o estado ancorado das sementes que ancoram dos dois
+lados do limiar e mede-se o número médio de vizinhos cooperadores dos cooperadores da frente,
+isto é, dos cooperadores do aglomerado da colônia inicial com ao menos um vizinho desertor
+(Tabela~\ref{tab:res-compactacao}). Não há compactação: ao cruzar $7/5$ a frente não muda, e ao
+cruzar $8/5$ fica menos compacta.
+
+\begin{table}[htbp]
+    \centering
+    \caption{A frente no estado ancorado, nas sementes que ancoram dos dois lados de cada limiar
+    (mesmo substrato, os três valores de $\pbur$ somados): número médio de vizinhos cooperadores
+    dos cooperadores da frente e fração deles com ao menos quatro.
+    \codigo{mecanismo\_pareado.py}}
+    \label{tab:res-compactacao}
+    \small
+    \begin{tabular}{@{}ccccc@{}}
+        \toprule
+        limiar & $\Tent$ & substratos & vizinhos cooperadores & com ao menos quatro \\
+        \midrule
+        $7/5$ & $1{,}367$ & $63$ & $3{,}365$ & $50{,}4\%$ \\
+              & $1{,}45$  & $63$ & $3{,}371$ & $49{,}8\%$ \\
+        \midrule
+        $8/5$ & $1{,}55$  & $162$ & $3{,}807$ & $56{,}4\%$ \\
+              & $1{,}633$ & $162$ & $3{,}606$ & $51{,}0\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+A segunda hipótese vem da própria estrutura da razão. Um cooperador com $\hat{b}_i=8/5$ vê um
+desertor com cinco vizinhos cooperadores, que extrai $5\Tent$ da vizinhança e bloqueia a frente.
+Se o recuo desse cooperador enfraquecer o desertor, a barra que a frente precisa superar na
+região cai: a retirada não enfraqueceria a frente, e sim quem a bloqueia.
+
+A Figura~\ref{fig:par-8-5} mostra, num substrato real, o efeito que essa hipótese procura
+explicar. Abaixo de $8/5$, a colônia ancora; acima, as duas trajetórias são idênticas até que
+três cooperadores recuam, e a partir daí a colônia passa a invadir. O mecanismo local, porém, é
+mais radical do que um alimentador a menos e mais raro do que a hipótese sugere
+(Tabela~\ref{tab:res-retirada-local}). Os cinco alimentadores do desertor veem todos o mesmo
+ganho $5\Tent$, maior que o do melhor cooperador que cada um vê, e recuam no mesmo passo: o
+desertor passa de $5\Tent$ a zero. Só numa pequena fração desses eventos a frente avança, logo
+depois, sobre um vizinho desse desertor, e só metade desses avanços persiste. Não se mediu se
+esses avanços locais explicam o efeito líquido.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{par_8_5}
+    \caption{O mesmo substrato dos dois lados de $8/5$, em $\pbur=0{,}14$ e $L=101$. Em cima,
+    janela $11\times11$, com a convenção da Figura~\ref{fig:decisao-avanco}: (a)~o estado
+    comum no passo anterior à primeira divergência; (b) e (c)~o passo seguinte em
+    $\Tent=1{,}55$ e em $\Tent=1{,}633$, com os sítios divergentes em moldura amarela, três
+    cooperadores que só recuam acima de $8/5$. Embaixo, a rede inteira no fim de cada trajetória,
+    com a janela de cima em moldura amarela: (d)~a colônia ancorada; (e)~a colônia no instante
+    em que alcança a distância $L/2-1$.
+    \codigo[mecanismo\_fronteira.py]{fig\_5\_04b\_decisao\_local.py}}
+    \label{fig:par-8-5}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{O mecanismo local da retirada em $8/5$, em $\Tent=1{,}633$ e $\pbur=0{,}18$, nas
+    $25$ primeiras sementes do catálogo: desertores com cinco vizinhos cooperadores ao lado de
+    um cooperador que recua com razão $8/5$.
+    \codigo[mecanismo\_fronteira.py]{busca\_canal\_retirada.py}}
+    \label{tab:res-retirada-local}
+    \small
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        eventos & $9106$ \\
+        alimentadores que restam no passo seguinte & nenhum, em todos \\
+        avanço sobre um vizinho que era desertor, dois passos depois & $7{,}5\%$ dos eventos \\
+        avanços em que o sítio ainda é cooperador no fim da trajetória & $50\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O que se pode medir diretamente é o efeito líquido, num confronto pareado, sobre os mesmos
+substratos, entre os dois lados do limiar, contando quantas realizações ganham e quantas
+perdem a invasão (Tabela~\ref{tab:res-mcnemar}). Para $8/5$ o efeito é claro e assimétrico: em
+$\pbur=0{,}14$, trinta e nove realizações passam a invadir contra cinco que deixam de invadir,
+e em $\pbur=0{,}16$, setenta e uma contra vinte e quatro, ambas com valor-p inferior a $0{,}001$ no teste de
+McNemar. Para $7/5$, ao contrário, os ganhos e as perdas se equilibram em todos os três
+valores de $\pbur$, e o teste não detecta assimetria. O confronto mede o efeito, e não o
+mecanismo: a assimetria em $8/5$ é o que a segunda hipótese prevê, e ela começa sempre por uma
+retirada (Seção~\ref{subsec:res-mec-avanco}), mas nenhum dos testes acima separa o
+enfraquecimento dos desertores de outras consequências da mesma retirada.
+
+\begin{table}[htb]
+    \centering
+    \caption{
+    Confronto pareado ao cruzar um limiar, em $L=101$, com $400$ substratos comuns aos dois
+    lados. Ganhou: realizações que não invadiam e passam a invadir; perdeu: o contrário. Valor-p
+    do teste exato de McNemar, bilateral, sobre os pares discordantes.
+    \codigo{mecanismo\_pareado.py}}
+    \label{tab:res-mcnemar}
+    \begin{tabular}{@{}llrrrrr@{}}
+        \toprule
+        limiar & $\pbur$ & invasões antes & depois & ganhou & perdeu & valor-p \\
+        \midrule
+        $7/5$ & $0{,}18$ & $393$ & $396$ & $4$  & $1$  & $0{,}38$ \\
+        $7/5$ & $0{,}20$ & $378$ & $382$ & $12$ & $8$  & $0{,}50$ \\
+        $7/5$ & $0{,}22$ & $309$ & $318$ & $41$ & $32$ & $0{,}35$ \\
+        $8/5$ & $0{,}12$ & $397$ & $397$ & $2$  & $2$  & $1{,}00$ \\
+        $8/5$ & $0{,}14$ & $332$ & $366$ & $39$ & $5$  & $<0{,}001$ \\
+        $8/5$ & $0{,}16$ & $183$ & $230$ & $71$ & $24$ & $<0{,}001$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+A conclusão a que os dados autorizam é, portanto, assimétrica entre os dois limiares. Para
+$8/5$, o deslocamento de $\pcdin$ para cima está estabelecido e começa sempre por uma retirada;
+a leitura mais simples, compatível com os dados mas não isolada por eles, é que essa retirada
+enfraquece os desertores mais bem alimentados da fronteira. Para $7/5$, o
+deslocamento medido na Seção~\ref{sec:res-limiar} é pequeno ($0{,}005$, da ordem da própria
+incerteza), e o confronto pareado em $L=101$ não o confirma; ele deve ser tratado como não
+estabelecido até que tamanhos maiores o decidam.
+
+\subsection{O que o catálogo explica}
+\label{subsec:res-mec-sintese}
+
+Três fatos da Seção~\ref{sec:res-limiar} ficam explicados.
+
+Primeiro, a irrelevância de $8/7$, $7/6$ e $6/5$: essas razões quase nunca decidem. Para
+$8/7$ há ainda uma razão estrutural, além da estatística: ela não pode decidir avanço
+algum, pela restrição~\apeqref[ap:razao-critica]{ap:eq-K-max-7}.
+
+Segundo, o peso de $4/3$, $3/2$ e $5/3$: são as razões que dominam o total das mudanças de estratégia, e
+cruzá-las redefine o destino de uma fração grande dos sítios da fronteira, o que se traduz nos
+degraus grandes do diagrama.
+
+Terceiro, o comportamento de $7/5$ e $8/5$: são razões mudas abaixo de si mesmas, que ligam um
+canal de retirada ao serem cruzadas. No caso de $8/5$, o resultado líquido desse canal é
+favorável à invasão; a explicação proposta, de que ele enfraquece os desertores da fronteira
+mais do que a colônia, é compatível com os dados, mas não foi isolada.
+
+\section{Dinâmica e geometria da frente}
+\label{sec:res-frente}
+
+As duas seções anteriores mediram onde a invasão para e o que a prende. Esta
+mede como a frente avança enquanto ainda avança, comparando-a com uma referência que o
+próprio substrato fornece.
+
+\subsection{A queima como referência}
+\label{subsec:res-frente-queima}
+
+O mapa estático de distância química $\ellq(i)$ é calculado uma vez por realização
+(Seção~\ref{sec:observaveis}). Dele sai, sem simular nada, a \emph{queima} no mesmo substrato:
+o espalhamento puramente geométrico, que avança uma camada química por passo e ignora o jogo,
+\begin{equation}
+    N_{\mathrm{queima}}(t) = \#\{i : \ellq(i) \le t\} .
+    \label{eq:res-queima}
+\end{equation}
+Pelo cone de luz (Apêndice~\apref[ap:cone-luz]{ap:cone-luz}), nenhum cooperador pode estar a uma distância
+química maior que $t$ da colônia inicial: a queima é o teto que a invasão jamais ultrapassa, e
+a distância entre as duas curvas mede exatamente o que a regra de imitação custa à frente,
+separado do que a geometria já impõe. Comparar a invasão com a queima do mesmo substrato, e não
+com uma média sobre substratos, elimina a variação, de um substrato para outro, no tamanho e na
+forma do aglomerado que a colônia pode alcançar, e deixa apenas o efeito dinâmico.
+
+Os dados vêm de $\Tent = 1{,}07$, $\taxamut = 0$, com as mesmas sementes dos experimentos
+anteriores e $120$ e $60$ realizações em $L = 201$ e $401$, até $T_{\max} = 2000$ passos, medindo em
+sessenta instantes log-espaçados. Cada realização grava, em cada um desses instantes, a massa, o
+alcance, a geometria da colônia e a queima, o que a torna bem mais cara que as do
+experimento do limiar; com essas realizações, a incerteza estatística dos expoentes já é menor
+que a que vem da escolha da janela de ajuste (Seção~\ref{subsec:res-frente-velocidade}), e mais
+realizações não mudariam nenhuma conclusão. O teto de $3000$ passos do experimento do limiar
+serve para decidir o desfecho perto do limiar, onde há ciclos longos; aqui se medem séries no
+tempo, e em $L=401$ a frente atinge o corte de validade geométrica ou ancora bem antes de
+$2000$ passos. Como não há mutação, todo cooperador vem da colônia inicial e
+pertence ao aglomerado que a contém, de modo que a colônia rastreada por contato coincide,
+sítio a sítio, com os cooperadores desse aglomerado. Isso foi verificado numericamente e
+permite medir sem rotular a rede a cada passo. As grandezas geométricas são cortadas quando a
+fração de realizações dentro da janela de validade cai abaixo de $90\%$
+(Seção~\ref{sec:estatistica}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{espalhamento_1_series.pdf}
+    \caption{
+    A frente comparada à queima do mesmo substrato, para $\Tent = 1{,}07$ e $L = 401$ ($60$
+    realizações por $\pbur$): (a)~massa e (b)~alcance quadrático da colônia (cheio) e da queima
+    (pontilhado); (c)~razão $\media{\Ncol}/N_{\mathrm{queima}}$; (d)~número médio de pedaços da colônia. Trecho tracejado das curvas: em (c),
+    depois da saturação da queima; em (b) e (d), depois do corte de validade geométrica, a partir
+    do qual o alcance deixa de valer, mas a contagem de pedaços, por ser topológica, continua
+    valendo.
+    \codigo[espalhamento\_frente.py]{fig\_5\_05\_frente\_queima.py}}
+    \label{fig:res-espalhamento}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{A velocidade da frente}
+\label{subsec:res-frente-velocidade}
+
+A Figura~\ref{fig:res-espalhamento} reúne as séries temporais discutidas a seguir, e a
+Tabela~\ref{tab:res-frente}, os seus números. Na rede limpa, a invasão satura o cone de luz: a
+frente química avança exatamente uma camada por passo. A frente desacelera
+progressivamente à medida que a fração de buracos cresce, e o mesmo acontece com a massa: o expoente de crescimento $\kappa$ da massa
+da colônia, definido por $\media{\Ncol} \sim t^{\,\kappa}$ e ajustado em $20 \le t \le 200$,
+fica perto do valor da rede limpa até $\pbur = 0{,}30$ e então desaba. A incerteza
+estatística é pequena, de no máximo $0{,}05$ (reamostragem das $60$ realizações), mas a escolha
+da janela pesa mais: trocá-la por $10$--$100$, $20$--$100$ ou $40$--$200$ desloca $\kappa$ em
+até $0{,}27$. A queda de $\kappa$ entre $\pbur=0{,}30$ e $0{,}40$ sobrevive a qualquer dessas
+escolhas; os valores absolutos, não.
+
+\begin{table}[htb]
+    \centering
+    \caption{Dinâmica da frente em $\Tent = 1{,}07$ e $L = 401$. A velocidade é medida em
+    $t = 100$, em unidades do cone de luz; o expoente $\kappa$ vem de $\media{\Ncol} \sim t^{\,\kappa}$ em
+    $20 \le t \le 200$ (incerteza estatística $\le0{,}05$; a da janela, até $0{,}27$, domina); a razão é $\media{\Ncol}/N_{\mathrm{queima}}$, no instante indicado. O
+    limiar dinâmico deste valor de $\Tent$ é $\pcdin = 0{,}356$.
+    \codigo[espalhamento\_frente.py]{fig\_5\_05\_frente\_queima.py}}
+    \label{tab:res-frente}
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        $\pbur$ & $\ellq_{\max}/t$ & $\kappa$ & razão em $t = 100$ & razão final & pedaços (final) \\
+        \midrule
+        $0{,}00$ & $1{,}000$ & $1{,}86$ & $1{,}000$ & $1{,}000$ & $1{,}00$ \\
+        $0{,}20$ & $0{,}979$ & $1{,}89$ & $0{,}775$ & $0{,}976$ & $1{,}03$ \\
+        $0{,}30$ & $0{,}866$ & $1{,}89$ & $0{,}467$ & $0{,}921$ & $1{,}40$ \\
+        $0{,}34$ & $0{,}770$ & $1{,}63$ & $0{,}236$ & $0{,}843$ & $1{,}48$ \\
+        $0{,}36$ & $0{,}651$ & $1{,}32$ & $0{,}133$ & $0{,}440$ & $1{,}32$ \\
+        $0{,}40$ & $0{,}292$ & $0{,}37$ & $0{,}025$ & $0{,}007$ & $1{,}12$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{O expoente de espalhamento}
+\label{subsec:res-frente-expoente}
+
+Na física da difusão anômala, o espalhamento de um objeto caracteriza-se pelo crescimento da sua
+distância quadrática média, $\media{r^2}\propto t^{\alpha}$: com $\alpha=1$, o espalhamento é
+difusivo, como o de um caminhante aleatório; com $\alpha<1$, subdifusivo; com $1<\alpha<2$,
+superdifusivo; e com $\alpha=2$, balístico. A distância média cresce com a metade do expoente,
+$\media{r}\propto t^{\alpha/2}$. No aglomerado de percolação no limiar, um caminhante aleatório é
+subdifusivo, com $\alpha=2/d_w\approx0{,}70$, em que $d_w\approx2{,}87$ é a dimensão da caminhada
+\citep{benavraham2000diffusion}; a queima, que avança uma camada de distância química por passo,
+tem $\alpha=2/\dmin\approx1{,}77$ (Seção~\ref{subsec:queima}).
+
+A colônia, porém, não é uma partícula que difunde: é uma frente que se espalha. As grandezas
+análogas são a distância média $\media{r}$ e a distância quadrática média $\media{r^2}$ dos sítios
+da colônia à origem, esta última o $\Rdois$ da Seção~\ref{sec:observaveis}, e o expoente mede como
+a colônia se espalha, entre o balístico e o parado. A posição média, vetorial, é nula por
+simetria, porque a colônia cresce igualmente em todas as direções, e não informa nada. Como o
+expoente varia com o tempo, a medida usa o expoente efetivo $\alphaeff=d\ln\media{r^2}/d\ln t$,
+calculado entre instantes separados por um fator dois, com o mesmo corte de validade geométrica da
+Seção~\ref{subsec:res-frente-velocidade}. Para verificar que a conclusão não depende do degrau, o
+experimento da frente foi repetido em $\Tent=1{,}45$ e $1{,}55$, com os valores de $\pbur$ nas
+mesmas posições relativas ao limiar dinâmico que em $\Tent=1{,}07$, as mesmas sementes e o mesmo
+número de realizações.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{espalhamento_3_expoente.pdf}
+    \caption{O espalhamento da colônia nos três degraus, em $L=401$: (a) a (c)~a distância média
+    $\media{r}$ contra o tempo; (d) a (f)~o expoente efetivo de $\media{r^2}$, com as referências
+    do espalhamento balístico, da queima no limiar, do difusivo e do caminhante aleatório no
+    aglomerado de percolação.
+    \codigo[espalhamento\_rmedio.py]{fig\_5\_05b\_expoente\_espalhamento.py}}
+    \label{fig:res-frente-expoente}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Os expoentes efetivos em $t\approx100$, em $L=401$ e $60$ realizações: de
+    $\media{r^2}$ e de $\media{r}$ para a colônia e de $\media{r^2}$ para a queima do mesmo
+    substrato, e o que acontece depois. $\pbur/\pcdin$: a posição relativa ao limiar dinâmico.
+    \codigo[espalhamento\_rmedio.py]{fig\_5\_05b\_expoente\_espalhamento.py}}
+    \label{tab:res-frente-expoente}
+    \small
+    \begin{tabular}{@{}ccccccl@{}}
+        \toprule
+        & & & \multicolumn{2}{c}{colônia} & queima & \\
+        \cmidrule(lr){4-5}\cmidrule(lr){6-6}
+        $\Tent$ & $\pbur$ & $\pbur/\pcdin$ & $\media{r^2}$ & $\media{r}$ & $\media{r^2}$ & depois \\
+        \midrule
+        $1{,}07$ & $0{,}00$ & $0{,}00$ & $1{,}91(1)$ & $0{,}96$ & $1{,}91$ & cresce até o corte \\
+        $1{,}07$ & $0{,}20$ & $0{,}56$ & $1{,}94(1)$ & $0{,}97$ & $1{,}92$ & cresce até o corte \\
+        $1{,}07$ & $0{,}30$ & $0{,}84$ & $1{,}93(1)$ & $0{,}97$ & $1{,}92$ & cresce até o corte \\
+        $1{,}07$ & $0{,}34$ & $0{,}96$ & $1{,}76(2)$ & $0{,}88$ & $1{,}92$ & cresce até o corte \\
+        $1{,}07$ & $0{,}36$ & $1{,}01$ & $1{,}53(4)$ & $0{,}74$ & $1{,}93$ & para \\
+        $1{,}07$ & $0{,}40$ & $1{,}12$ & $0{,}42(11)$ & $0{,}14$ & $1{,}93$ & para \\
+        \midrule
+        $1{,}45$ & $0{,}00$ & $0{,}00$ & $1{,}91(1)$ & $0{,}96$ & $1{,}91$ & cresce até o corte \\
+        $1{,}45$ & $0{,}12$ & $0{,}58$ & $1{,}92(1)$ & $0{,}97$ & $1{,}91$ & cresce até o corte \\
+        $1{,}45$ & $0{,}18$ & $0{,}87$ & $1{,}76(2)$ & $0{,}89$ & $1{,}92$ & cresce até o corte \\
+        $1{,}45$ & $0{,}20$ & $0{,}96$ & $1{,}67(3)$ & $0{,}83$ & $1{,}92$ & cresce até o corte \\
+        $1{,}45$ & $0{,}21$ & $1{,}01$ & $1{,}52(4)$ & $0{,}73$ & $1{,}92$ & para \\
+        $1{,}45$ & $0{,}24$ & $1{,}16$ & $1{,}15(8)$ & $0{,}51$ & $1{,}92$ & para \\
+        \midrule
+        $1{,}55$ & $0{,}00$ & $0{,}00$ & $1{,}78(1)$ & $0{,}89$ & $1{,}91$ & cresce até o corte \\
+        $1{,}55$ & $0{,}08$ & $0{,}61$ & $1{,}83(1)$ & $0{,}92$ & $1{,}91$ & cresce até o corte \\
+        $1{,}55$ & $0{,}11$ & $0{,}84$ & $1{,}77(1)$ & $0{,}89$ & $1{,}91$ & cresce até o corte \\
+        $1{,}55$ & $0{,}12$ & $0{,}92$ & $1{,}73(2)$ & $0{,}86$ & $1{,}91$ & cresce até o corte \\
+        $1{,}55$ & $0{,}13$ & $0{,}99$ & $1{,}59(3)$ & $0{,}78$ & $1{,}91$ & para \\
+        $1{,}55$ & $0{,}15$ & $1{,}15$ & $1{,}17(6)$ & $0{,}52$ & $1{,}91$ & para \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+A Figura~\ref{fig:res-frente-expoente} e a Tabela~\ref{tab:res-frente-expoente} mostram o
+resultado, que é o mesmo nos três degraus. Longe do limiar dinâmico, a colônia se espalha de
+forma quase balística, com o expoente de $\media{r^2}$ perto de $1{,}9$ e subindo para $2$; o
+pequeno desvio vem do tamanho da colônia inicial, que pesa nos primeiros passos, e, em
+$\Tent=1{,}55$, a frente já é um pouco mais lenta mesmo sem buracos. À medida que $\pbur$ se
+aproxima de $\pcdin$, o expoente cai, e, logo acima do limiar, a colônia passa por um espalhamento
+superdifusivo cada vez mais lento e termina por parar; em $\Tent=1{,}07$ e $\pbur=0{,}40$, o
+espalhamento chega a ser subdifusivo antes de parar. O expoente de $\media{r}$ é, em toda a
+tabela, a metade do de $\media{r^2}$, como deve ser. A queima no mesmo substrato, por sua vez,
+mantém o expoente perto de $1{,}9$ em todos os casos, porque o substrato, ainda longe de $\pc$,
+continua permitindo um espalhamento quase balístico. Nos degraus mais altos isso é ainda mais
+nítido: em $\Tent=1{,}55$, a colônia para com apenas $13\%$ de buracos, num substrato quase
+limpo. A desaceleração da colônia é, portanto, dinâmica, e não geométrica, nos três degraus.
+
+\subsection{Atraso e bloqueio da frente}
+\label{subsec:res-frente-atraso}
+
+A comparação com a queima separa dois efeitos que a massa sozinha confunde. Abaixo do limiar,
+a razão $\media{\Ncol}/N_{\mathrm{queima}}$ cai durante o crescimento e depois se recupera quase
+por completo (Tabela~\ref{tab:res-frente}). A frente é mais
+lenta que a queima, mas ocupa quase todo o aglomerado que a queima ocuparia. Nesse regime, portanto, a desordem
+atrasa a frente, mas não a bloqueia. Em $\pbur = 0{,}36$, que está no limiar dentro da
+incerteza ($\pcdin = 0{,}356 \pm 0{,}008$), a recuperação é parcial e depende do tamanho: $0{,}585$ em $L = 201$ contra $0{,}440$ em
+$L = 401$, isto é, encolhe com a rede, o que é compatível com um ponto no limiar ou logo
+acima dele. Em $\pbur = 0{,}40$ não há recuperação alguma: a colônia ocupa menos de um por cento do que a
+geometria lhe permitiria. Depois que a queima satura, o denominador da razão da Figura~\ref{fig:res-espalhamento}c é constante, e a razão só cresce porque a frente continua ocupando sítios que a queima já alcançou.
+
+É essa a distinção que o limiar dinâmico separa. Abaixo dele, a invasão é uma versão lenta da
+queima; acima, é um objeto de tamanho finito num aglomerado infinito.
+
+\subsection{A fragmentação da colônia}
+\label{subsec:res-frente-fragmentacao}
+
+Os componentes conexos da colônia, isto é, os pedaços em que ela se divide, são contados a cada
+instante de medida. O seu número médio permanece próximo de um em todo o intervalo:
+ao final, fica entre $1{,}0$ e $1{,}5$ (o maior valor, $1{,}48$, em $\pbur = 0{,}34$), e os picos
+transitórios durante o crescimento chegam a $2{,}3$, em $\pbur = 0{,}30$. A colônia, portanto, não se estilhaça: ela se deforma,
+emite braços que ocasionalmente se destacam e voltam a se fundir, mas continua sendo
+essencialmente uma peça só. O registro é relevante por dois motivos. Primeiro, porque
+justifica a definição de colônia por contato adotada na Seção~\ref{subsec:colonia-def}.
+Segundo, porque mostra que uma análise baseada num único aglomerado, como o aglomerado
+rastreado discutido no Apêndice~\apref[ap:diagnostico]{ap:diagnostico}, subestimaria a massa
+por pouco na maior parte do tempo, mas
+não sempre: nos picos transitórios de fragmentação, durante o crescimento, o erro seria
+maior. A contagem da Figura~\ref{fig:res-espalhamento}d continua correta depois do corte de validade geométrica, por ser topológica.
+
+\subsection{Ressalvas}
+\label{subsec:res-frente-ressalvas}
+
+O expoente $\kappa$ não é aqui uma medida de dimensão fractal: o ajuste cobre menos de uma década
+em $t$, e nessa janela a colônia ainda carrega a memória do bloco inicial $9\times9$. Ele
+serve para comparar valores de $\pbur$ entre si, e não para ser confrontado com $\df$. Pelo
+mesmo motivo, a velocidade $\ellq_{\max}/t$ é uma medida instantânea, tomada em $t = 100$, e
+não um limite assintótico. As duas grandezas concordam entre $L = 201$ e $L = 401$ dentro de
+$2\%$ para $\pbur \le 0{,}34$; acima do limiar elas dependem do tamanho, como deve ser.
+
+\section{A mutação como ruído}
+\label{sec:res-mutacao}
+
+Nas seções anteriores, a invasão é determinística: sem mutação, a dinâmica atinge um estado
+absorvente ou um ciclo em $\pcdin$, e a frente não avança mais. Esta seção e a seguinte tratam do
+que acontece quando a imitação está sujeita a erros. Esta seção trata do regime em que os erros
+são frequentes, o \emph{regime de ruído}, e a Seção~\ref{sec:res-evento-raro}, do limite em que
+eles são raros, que é o que interessa para a hipótese H3.
+
+\subsection{O experimento}
+\label{subsec:res-mut-experimento}
+
+O experimento segue o protocolo da Seção~\ref{subsec:protocolo-mutacao}, com três valores de
+$\Tent$, um em cada degrau do limiar dinâmico ($1{,}07$, $1{,}45$ e $1{,}55$), e quatro taxas de
+mutação, de $10^{-3}$ a $3\times10^{-2}$ por sítio e por passo. Essas taxas são altas: com
+$\taxamut=10^{-2}$, um em cada cem sítios erra a cada passo. Elas foram escolhidas para mapear o
+regime em que o ruído domina; taxas realistas, muito menores, exigiriam simulações longas demais,
+e o limite correspondente é tratado na Seção~\ref{sec:res-evento-raro}.
+
+Como na Seção~\ref{sec:res-limiar}, a medida tem duas etapas. Uma varredura grosseira, em $L=101$,
+com $20$ realizações por ponto e passo $0{,}04$ em $\pbur$, localiza a região em que a colônia
+deixa de alcançar $L/2-1$; uma varredura fina, com passo $0{,}02$ nessa região, usa $400$
+realizações em $L=101$ e $100$ em $L=201$, com as mesmas sementes dos experimentos anteriores.
+Para cada $\Tent$ e $\taxamut$, chama-se \emph{fronteira} a fração de buracos em que
+$P_{\mathrm{alc}}=1/2$, obtida por interpolação entre os dois valores de $\pbur$ que a cercam, com a
+incerteza da reamostragem das sementes. Um controle repete a varredura fina de $\Tent=1{,}07$, em
+$L=101$, com $\taxamut_{\estC}=0$, isto é, só com os erros dos desertores, e $200$ realizações.
+
+\subsection{A fronteira}
+\label{subsec:res-mut-limiar}
+
+A Figura~\ref{fig:res-mutacao-alcance} e a Tabela~\ref{tab:res-mutacao} mostram o resultado.
+Qualquer das taxas leva a fronteira muito acima do limiar sem mutação, nos três degraus. Nas duas taxas menores, a fronteira quase não
+depende de $\taxamut$: forma um patamar. Isso é o que se espera se o alcance depende do número de
+mutações, e não do tempo, porque o horizonte de cada realização é de cerca de $30/\taxamut$
+passos, isto é, de um número fixo de mutações por sítio; a Seção~\ref{sec:res-evento-raro} testa
+essa leitura diretamente. Nas taxas maiores, o ruído cobra o seu preço: em $\Tent=1{,}45$ e
+$1{,}55$, a fronteira cai em $\taxamut=10^{-2}$, e em $3\times10^{-2}$ a colônia não alcança
+$L/2-1$ em nenhum valor de $\pbur$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mutacao_v2_alcance.pdf}
+    \caption{Probabilidade de alcance com mutação, em função da fração de buracos, para as quatro
+    taxas (cores), em $L=101$ (linha cheia) e $L=201$ (tracejada). Pontilhado: o limiar sem
+    mutação, $\pcdin$; linha cinza: $P_{\mathrm{alc}}=1/2$, que define a fronteira.
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{fig:res-mutacao-alcance}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{A fronteira, fração de buracos em que $P_{\mathrm{alc}}=1/2$, em $L=101$ e $L=201$,
+    com a incerteza da reamostragem das sementes; $\pcdin$: o limiar sem mutação, da
+    Tabela~\ref{tab:res-limiar}. Em $\taxamut=3\times10^{-2}$, nos dois maiores valores de $\Tent$,
+    não há alcance em nenhum $\pbur$.
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{tab:res-mutacao}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}cccccccccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{$\taxamut=10^{-3}$} & \multicolumn{2}{c}{$3\times10^{-3}$} & \multicolumn{2}{c}{$10^{-2}$} & \multicolumn{2}{c}{$3\times10^{-2}$} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+        $\Tent$ & $\pcdin$ & $101$ & $201$ & $101$ & $201$ & $101$ & $201$ & $101$ & $201$ \\
+        \midrule
+        $1{,}07$ & $0{,}356$ & $0{,}458(1)$ & $0{,}446(1)$ & $0{,}463(1)$ & $0{,}450(1)$ & $0{,}467(1)$ & $0{,}455(1)$ & $0{,}467(1)$ & $0{,}458(2)$ \\
+        $1{,}45$ & $0{,}208$ & $0{,}418(2)$ & $0{,}403(2)$ & $0{,}417(2)$ & $0{,}404(2)$ & $0{,}395(2)$ & $0{,}388(2)$ & --- & --- \\
+        $1{,}55$ & $0{,}131$ & $0{,}208(1)$ & $0{,}198(2)$ & $0{,}206(1)$ & $0{,}196(2)$ & $0{,}176(1)$ & $0{,}169(1)$ & --- & --- \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Dois cuidados acompanham esses números. O primeiro é que a fronteira não é um limiar do sistema,
+mas a de um tamanho e um horizonte dados. Em $L=201$ ela fica cerca de $0{,}01$ abaixo da de
+$L=101$, porque a colônia precisa percorrer o dobro da distância. E ela cresce com o horizonte:
+repetindo a medida em $\Tent=1{,}07$ e $\taxamut=3\times10^{-3}$ com horizontes de $10/\taxamut$ e
+$100/\taxamut$, além do de $30/\taxamut$, a fronteira sobe cerca de $0{,}01$ cada vez que o horizonte
+triplica, nos dois tamanhos, sem sinal de saturação (Tabela~\ref{tab:res-mutacao-horizonte}). Nada
+nos dados impede, portanto, que com tempo suficiente a colônia chegue mais longe, e não se sabe se,
+no limite de tempo infinito, a fronteira com mutação ficaria abaixo de $\pc$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{A fronteira com mutação em função do horizonte de cada realização, em $\Tent=1{,}07$ e
+    $\taxamut=3\times10^{-3}$, com $400$ realizações em $L=101$ e $100$ ou $50$ em $L=201$.
+    \codigo[testes\_banca.py e mutacao\_v2.py]{fig\_5\_01\_robustez.py}}
+    \label{tab:res-mutacao-horizonte}
+    \begin{tabular}{@{}cccc@{}}
+        \toprule
+        $L$ & horizonte $10/\taxamut$ & $30/\taxamut$ & $100/\taxamut$ \\
+        \midrule
+        $101$ & $0{,}454$ & $0{,}463$ & $0{,}472$ \\
+        $201$ & $0{,}441$ & $0{,}450$ & $0{,}466$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O segundo é que a mutação não trata os degraus do
+limiar da mesma forma (Tabela~\ref{tab:res-mutacao-degraus}). O degrau de $4/3$, entre
+$\Tent=1{,}07$ e $1{,}45$, encolhe: o ruído o atenua. O degrau de $3/2$, entre $\Tent=1{,}45$ e
+$1{,}55$, faz o contrário e cresce: a mutação desloca a fronteira muito mais em $\Tent=1{,}45$ do
+que em $\Tent=1{,}55$, e esse degrau sobrevive ao ruído, maior do que era.
+
+\begin{table}[htbp]
+    \centering
+    \caption{A altura dos dois degraus do limiar, isto é, a diferença entre as fronteiras de dois
+    valores de $\Tent$ vizinhos, sem mutação ($\pcdin$, Tabela~\ref{tab:res-limiar}) e com
+    mutação ($L=101$, Tabela~\ref{tab:res-mutacao}).
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{tab:res-mutacao-degraus}
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        degrau & sem mutação & $\taxamut=10^{-3}$ & $3\times10^{-3}$ & $10^{-2}$ & $3\times10^{-2}$ \\
+        \midrule
+        $4/3$ ($\Tent=1{,}07\to1{,}45$) & $0{,}148$ & $0{,}040$ & $0{,}046$ & $0{,}072$ & --- \\
+        $3/2$ ($\Tent=1{,}45\to1{,}55$) & $0{,}077$ & $0{,}210$ & $0{,}211$ & $0{,}219$ & --- \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{Quem destrava a frente}
+\label{subsec:res-mut-controle}
+
+Há dois tipos de erro: o de um desertor que passa a cooperar, $\estD\to\estC$, e o de um
+cooperador que passa a desertar, $\estC\to\estD$. Para separá-los, o controle desliga o segundo
+(Tabela~\ref{tab:res-mutacao-controle}). Na menor taxa, as duas fronteiras quase coincidem: quem
+destrava a frente são os erros $\estD\to\estC$, e os erros $\estC\to\estD$ quase não pesam. Nas
+taxas maiores, desligar os erros $\estC\to\estD$ leva a fronteira cada vez mais longe, até
+$0{,}528$ em $\taxamut=3\times10^{-2}$: é a mutação de cooperadores em desertores que limita a
+cooperação quando o ruído é intenso.
+
+\begin{table}[htbp]
+    \centering
+    \caption{A fronteira em $\Tent=1{,}07$ e $L=101$, com as duas mutações (simétrico) e só com a
+    dos desertores ($\taxamut_{\estC}=0$, $200$ realizações).
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{tab:res-mutacao-controle}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        & $\taxamut=10^{-3}$ & $3\times10^{-3}$ & $10^{-2}$ & $3\times10^{-2}$ \\
+        \midrule
+        simétrico & $0{,}458$ & $0{,}463$ & $0{,}467$ & $0{,}467$ \\
+        $\taxamut_{\estC}=0$ & $0{,}462$ & $0{,}470$ & $0{,}488$ & $0{,}528$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{A nucleação}
+\label{subsec:res-mut-janela}
+
+A Figura~\ref{fig:res-mutacao-diagrama} mostra a fração de realizações que alcançam $L/2-1$
+antes de qualquer nucleação. Nas duas taxas menores, ela coincide com $P_{\mathrm{alc}}$: o
+alcance é sempre obra da frente. Em $\taxamut=10^{-2}$, uma parte dos alcances já vem depois de
+uma nucleação, e em $3\times10^{-2}$, em $\Tent=1{,}07$, quase todos: a rede germina por toda parte,
+e o que se observa já não é uma frente que avança. Nos dois maiores valores de $\Tent$, nessa taxa,
+nem isso: a colônia não alcança $L/2-1$, e a fração de cooperadores na rede fica em torno de
+$0{,}03$. A mutação, quando intensa, dissolve a cooperação em vez de ajudá-la.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mutacao_v2_diagrama.pdf}
+    \caption{Fração das realizações que alcançam $L/2-1$ antes de qualquer nucleação, em $L=101$,
+    no plano formado pela fração de buracos e pela taxa de mutação.
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{fig:res-mutacao-diagrama}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O nascimento de um núcleo depende de quantos cooperadores surgem juntos. Num mar de
+desertores, um cooperador que surge isolado volta a desertar no passo seguinte, porque não tem
+vizinho cooperador e tem ganho zero; um par também volta a desertar, porque cada cooperador tem
+ganho $1$ e qualquer desertor vizinho ganha pelo menos $\Tent>1$. Um bloco $2\times2$
+sobrevive, com ganho $3$ contra no máximo $2\Tent$ dos desertores vizinhos, mas exige quatro
+mutações simultâneas e adjacentes. A Tabela~\ref{tab:res-mutacao-nucleos} mostra que, no
+substrato diluído, o núcleo típico é menor: um trio, que exige apenas três. Um trio sobrevive
+quando, à sua volta, os buracos deixam os desertores com poucos vizinhos cooperadores; basta que
+nenhum desertor encoste em dois cooperadores do trio para que o melhor desertor que cada cooperador vê ganhe só $\Tent$, menos que o ganho $2$ do
+cooperador do meio. A Figura~\ref{fig:res-mutacao-nucleo} mostra um desses nascimentos, numa
+realização real: o trio surge num bolsão cercado de buracos, os desertores vizinhos passam a
+cooperar no passo seguinte, e dois passos depois o aglomerado já tem dez sítios.
+
+\begin{table}[htbp]
+    \centering
+    \caption{O tamanho dos núcleos ao nascer: número de cooperadores do aglomerado no primeiro
+    passo em que ele aparece, para os núcleos que chegam a nove sítios, somando todas as células
+    da varredura fina. Só as combinações com pelo menos $20$ núcleos.
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{tab:res-mutacao-nucleos}
+    \footnotesize
+    \begin{tabular}{@{}cccccccc@{}}
+        \toprule
+        & & & \multicolumn{5}{c}{sítios ao nascer} \\
+        \cmidrule(l){4-8}
+        $\Tent$ & $\taxamut$ & núcleos & $1$ & $2$ & $3$ & $4$ & $5$ ou mais \\
+        \midrule
+        $1{,}07$ & $10^{-3}$ & $36$ & $0\%$ & $0\%$ & $100\%$ & $0\%$ & $0\%$ \\
+        $1{,}07$ & $3\times10^{-3}$ & $527$ & $2\%$ & $0\%$ & $93\%$ & $5\%$ & $0\%$ \\
+        $1{,}07$ & $10^{-2}$ & $2631$ & $3\%$ & $0\%$ & $81\%$ & $16\%$ & $1\%$ \\
+        $1{,}07$ & $3\times10^{-2}$ & $4446$ & $8\%$ & $1\%$ & $52\%$ & $33\%$ & $5\%$ \\
+        $1{,}45$ & $10^{-3}$ & $24$ & $0\%$ & $0\%$ & $100\%$ & $0\%$ & $0\%$ \\
+        $1{,}45$ & $3\times10^{-3}$ & $398$ & $3\%$ & $0\%$ & $93\%$ & $4\%$ & $0\%$ \\
+        $1{,}45$ & $10^{-2}$ & $2707$ & $2\%$ & $0\%$ & $75\%$ & $23\%$ & $0\%$ \\
+        $1{,}45$ & $3\times10^{-2}$ & $4500$ & $8\%$ & $1\%$ & $45\%$ & $40\%$ & $6\%$ \\
+        $1{,}55$ & $3\times10^{-3}$ & $27$ & $0\%$ & $0\%$ & $100\%$ & $0\%$ & $0\%$ \\
+        $1{,}55$ & $10^{-2}$ & $222$ & $6\%$ & $0\%$ & $87\%$ & $5\%$ & $1\%$ \\
+        $1{,}55$ & $3\times10^{-2}$ & $1638$ & $8\%$ & $1\%$ & $60\%$ & $12\%$ & $19\%$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mutacao_v2_nucleo.pdf}
+    \caption{O nascimento de um núcleo ($\Tent=1{,}07$, $\pbur=0{,}54$, $\taxamut=10^{-3}$, $L=101$). Em
+    cima, janela $9\times9$ com a convenção da Figura~\ref{fig:decisao-avanco}; moldura amarela: o
+    trio em que o núcleo nasce, em (b). Embaixo, a rede no nascimento e na nucleação: azul, a
+    colônia; amarelo, os cooperadores fora dela.
+    \codigo[mutacao\_v2.py]{fig\_5\_06b\_nucleo.py}}
+    \label{fig:res-mutacao-nucleo}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{A escala do tempo}
+\label{subsec:res-mut-escala}
+
+A hipótese H3 afirma que, com mutação rara, o crescimento da colônia aprisionada ocorre na escala
+$1/\taxamut$. Se fosse assim em todas as taxas, as curvas do raio da colônia contra $\taxamut t$
+coincidiriam. A Figura~\ref{fig:res-mutacao-colapso} mostra que, no regime de ruído, isso não
+acontece: contra $\taxamut t$, as curvas das taxas maiores ficam cada vez mais à direita, isto é,
+a colônia precisa de mais mutações por sítio para chegar ao mesmo raio. Só as duas menores taxas
+se aproximam uma da outra. É o comportamento esperado se a escala $1/\taxamut$ vale apenas quando
+as mutações são raras o bastante para que a frente reancore entre uma e outra; a
+Seção~\ref{sec:res-evento-raro} testa essa leitura com taxas até $10^{-4}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mutacao_v2_colapso.pdf}
+    \caption{Mediana do raio da colônia, em unidades de $L/2-1$, contra o tempo (em cima) e contra
+    $\taxamut t$ (embaixo), nas quatro taxas, em três células ($L=101$, $400$ realizações).
+    \codigo[mutacao\_v2.py]{fig\_5\_06\_mutacao\_v2.py}}
+    \label{fig:res-mutacao-colapso}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Ressalvas}
+\label{subsec:res-mut-ressalvas}
+
+Três limitações acompanham esta seção. A primeira já foi dita: a fronteira é a de um tamanho e um
+horizonte dados, e não um limiar do sistema infinito. A segunda é que a densidade de cooperadores
+nos passos finais não é usada como resultado: mesmo com $5000$ passos depois do alcance, ela ainda
+não é estacionária na maior parte das células, e só nas taxas mais altas, onde a cooperação se
+dissolve, ela se estabiliza. A terceira é que o papel separado das duas mutações foi medido apenas
+em $\Tent=1{,}07$.
+
+
+\section{A mutação como evento raro}
+\label{sec:res-evento-raro}
+
+A Seção~\ref{sec:res-mutacao} mostrou o que acontece quando os erros de cópia são frequentes. A
+hipótese H3, porém, fala do limite oposto: com mutação rara, a colônia aprisionada cresceria na
+escala de tempo $1/\taxamut$. Esse limite é também o mais próximo de taxas realistas, e
+alcançá-lo esperando as mutações exigiria simulações longas demais. Esta seção o trata de duas
+formas. Primeiro, pelo protocolo de mutação única da Seção~\ref{subsec:protocolo-raro}, que aplica
+as mutações uma de cada vez e espera, entre uma e outra, a dinâmica atingir um estado absorvente
+ou um ciclo; daí saem as grandezas que descrevem um evento raro e uma previsão, sem parâmetro
+livre, do tempo de alcance. Depois, mede esse tempo no protocolo da Seção~\ref{sec:res-mutacao},
+com taxas até $10^{-4}$, e compara as duas coisas.
+
+\subsection{O experimento e as grandezas}
+\label{subsec:res-raro-experimento}
+
+O protocolo de mutação única é aplicado até o alcance ou até um teto de $600$ mutações em $L=101$
+e $2000$ em $L=201$. Cada combinação de $\Tent$, $\pbur$ e $L$ forma uma célula. Os valores de
+$\pbur$ ficam acima do limiar sem mutação, porque abaixo dele a colônia invade sem precisar de
+mutação, e vão até perto da fronteira medida na Seção~\ref{sec:res-mutacao}: de $0{,}40$ a $0{,}46$
+em $\Tent=1{,}07$, de $0{,}36$ a $0{,}42$ em $\Tent=1{,}45$ e de $0{,}16$ a $0{,}20$ em $\Tent=1{,}55$,
+de $0{,}02$ em $0{,}02$. Os valores $0{,}40$ e $0{,}42$, comuns aos dois primeiros valores de
+$\Tent$, permitem separar o efeito de $\pbur$ do de $\Tent$. Cada célula tem $400$ realizações em
+$L=101$ e $100$ em $L=201$, com as mesmas sementes da Seção~\ref{sec:res-mutacao}, o que permite
+comparar os dois protocolos semente a semente; ao todo, foram aplicadas cerca de
+$3{,}2\times10^{6}$ mutações isoladas. A Tabela~\ref{tab:res-raro-quadro} reúne as grandezas
+usadas no resto da seção.
+
+\begin{table}[htbp]
+    \centering
+    \caption{As grandezas do evento raro.}
+    \label{tab:res-raro-quadro}
+    \small
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+        \toprule
+        símbolo & o que é & como se mede \\
+        \midrule
+        $\varphi$ & fração das mutações de fronteira que destravam a frente, isto é, que levam a um estado ancorado diferente & sobre todas as mutações da célula \\
+        $\tau_a$ & duração da avalanche: passos até a frente reancorar depois de uma mutação que destrava; faz o papel de um tempo de relaxação & média sobre as mutações que destravam \\
+        $\media{N_f}$ & número médio de candidatos de fronteira, os desertores do aglomerado da colônia inicial com algum vizinho na colônia & média sobre todas as mutações \\
+        $\Delta\Ncol$ & massa ganha pela colônia numa avalanche; pode ser negativa & entre o estado ancorado antes e depois \\
+        $n_{\mathrm{alc}}$ & número de mutações até o alcance & por realização que alcança \\
+        $\Gamma$ & taxa das mutações que destravam, $\taxamut\media{N_f}\varphi$ & a partir das três primeiras \\
+        $\taxamut^*$ & a maior taxa do regime de evento raro, $1/(\media{N_f}\varphi\tau_a)$ & a partir das três primeiras \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{Duas grandezas locais}
+\label{subsec:res-raro-intensivas}
+
+A Tabela~\ref{tab:res-evento-raro} e a Figura~\ref{fig:res-raro-intensivas} trazem o resultado
+por célula. De cada três a seis mutações de fronteira, uma destrava a frente ($\varphi$ entre
+$0{,}17$ e $0{,}39$), e a avalanche que se segue dura de dois a oito passos. As duas grandezas
+caem à medida que $\pbur$ cresce: com mais buracos, há menos caminhos para a frente avançar.
+Nos valores de $\pbur$ comuns, $\varphi$ quase não muda entre $\Tent=1{,}07$ e $1{,}45$
+($0{,}266$ e $0{,}273$ em $\pbur=0{,}40$; $0{,}247$ e $0{,}253$ em $0{,}42$): ele depende sobretudo
+do substrato, e pouco da tentação.
+
+\begin{table}[htbp]
+    \centering
+    \caption{O evento raro por célula: realizações, mutações aplicadas, $\varphi$, $\tau_a$ e
+    $\media{N_f}$ (incerteza por reamostragem das realizações, entre parênteses, nos últimos
+    algarismos), fração das realizações ancoradas que alcançam $L/2-1$ antes do teto e mediana de
+    $n_{\mathrm{alc}}$.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-evento-raro}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}cccccccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & $L$ & real. & mutações & $\varphi$ & $\tau_a$ & $\media{N_f}$ & alcançam & $n_{\mathrm{alc}}$ \\
+        \midrule
+        $1{,}07$ & $0{,}40$ & $101$ & $400$ & $20224$ & $0{,}266(10)$ & $6{,}64(22)$ & $136$ & $100\%$ & $42$ \\
+        $1{,}07$ & $0{,}40$ & $201$ & $100$ & $35198$ & $0{,}263(9)$ & $6{,}40(27)$ & $421$ & $99\%$ & $222$ \\
+        $1{,}07$ & $0{,}42$ & $101$ & $400$ & $56510$ & $0{,}247(6)$ & $4{,}63(11)$ & $121$ & $95\%$ & $95$ \\
+        $1{,}07$ & $0{,}42$ & $201$ & $100$ & $93127$ & $0{,}231(6)$ & $4{,}19(11)$ & $346$ & $88\%$ & $654$ \\
+        $1{,}07$ & $0{,}44$ & $101$ & $400$ & $128802$ & $0{,}221(4)$ & $3{,}16(7)$ & $103$ & $74\%$ & $200$ \\
+        $1{,}07$ & $0{,}44$ & $201$ & $100$ & $164544$ & $0{,}200(4)$ & $2{,}75(7)$ & $239$ & $39\%$ & $1012$ \\
+        $1{,}07$ & $0{,}46$ & $101$ & $400$ & $183915$ & $0{,}206(4)$ & $2{,}36(5)$ & $78$ & $42\%$ & $252$ \\
+        $1{,}07$ & $0{,}46$ & $201$ & $100$ & $194380$ & $0{,}172(6)$ & $1{,}91(6)$ & $137$ & $7\%$ & $1332$ \\
+        $1{,}45$ & $0{,}36$ & $101$ & $400$ & $160640$ & $0{,}312(3)$ & $3{,}79(6)$ & $185$ & $62\%$ & $268$ \\
+        $1{,}45$ & $0{,}36$ & $201$ & $100$ & $181850$ & $0{,}321(3)$ & $3{,}64(9)$ & $480$ & $24\%$ & $1329$ \\
+        $1{,}45$ & $0{,}38$ & $101$ & $400$ & $184729$ & $0{,}297(4)$ & $3{,}43(3)$ & $161$ & $47\%$ & $304$ \\
+        $1{,}45$ & $0{,}38$ & $201$ & $100$ & $195109$ & $0{,}279(7)$ & $3{,}14(5)$ & $336$ & $6\%$ & $1316$ \\
+        $1{,}45$ & $0{,}40$ & $101$ & $400$ & $213812$ & $0{,}273(3)$ & $3{,}03(3)$ & $130$ & $28\%$ & $374$ \\
+        $1{,}45$ & $0{,}40$ & $201$ & $100$ & $197290$ & $0{,}256(7)$ & $2{,}78(4)$ & $239$ & $3\%$ & $941$ \\
+        $1{,}45$ & $0{,}42$ & $101$ & $400$ & $220050$ & $0{,}253(3)$ & $2{,}75(3)$ & $102$ & $22\%$ & $388$ \\
+        $1{,}45$ & $0{,}42$ & $201$ & $100$ & $200000$ & $0{,}234(7)$ & $2{,}47(4)$ & $172$ & $0\%$ & --- \\
+        $1{,}55$ & $0{,}16$ & $101$ & $400$ & $35671$ & $0{,}335(8)$ & $6{,}14(39)$ & $334$ & $90\%$ & $80$ \\
+        $1{,}55$ & $0{,}16$ & $201$ & $100$ & $48237$ & $0{,}392(5)$ & $7{,}92(58)$ & $968$ & $74\%$ & $293$ \\
+        $1{,}55$ & $0{,}18$ & $101$ & $400$ & $121329$ & $0{,}315(4)$ & $4{,}65(14)$ & $277$ & $63\%$ & $147$ \\
+        $1{,}55$ & $0{,}18$ & $201$ & $100$ & $153438$ & $0{,}338(5)$ & $4{,}99(20)$ & $629$ & $24\%$ & $1024$ \\
+        $1{,}55$ & $0{,}20$ & $101$ & $400$ & $194413$ & $0{,}289(3)$ & $3{,}78(8)$ & $214$ & $31\%$ & $193$ \\
+        $1{,}55$ & $0{,}20$ & $201$ & $100$ & $192397$ & $0{,}296(6)$ & $3{,}79(12)$ & $381$ & $1\%$ & $486$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{raro_v2_locais.pdf}
+    \caption{$\varphi$ e $\tau_a$ contra a fração de buracos, para os três valores de $\Tent$;
+    pontilhado: $L=101$; tracejado: $L=201$.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{fig:res-raro-intensivas}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Na tabela, $\varphi$ e $\tau_a$ parecem depender um pouco de $L$. A dependência, porém, não é do
+tamanho da rede, e sim do estágio da frente: numa rede maior a colônia chega mais longe, e a
+frente fica maior e de outra forma. Comparando apenas mutações aplicadas com a frente no mesmo
+estágio, isto é, com $N_f$ na mesma faixa, os três tamanhos coincidem, inclusive $L=401$, medido
+em duas células com $30$ realizações (Tabela~\ref{tab:res-raro-tamanho}). As duas grandezas são
+locais: dependem da frente, e não do tamanho do sistema.
+
+\begin{table}[htbp]
+    \centering
+    \caption{$\varphi$ e $\tau_a$ com a frente no mesmo estágio: só as mutações com $N_f$ na faixa
+    indicada, entre as $300$ primeiras de cada realização, nos três tamanhos.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-raro-tamanho}
+    \begin{tabular}{@{}ccccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & $N_f$ & $L$ & mutações & $\varphi$ & $\tau_a$ \\
+        \midrule
+        $1{,}07$ & $0{,}44$ & $60$ a $120$ & $101$ & $40126$ & $0{,}240$ & $3{,}49$ \\
+        $1{,}07$ & $0{,}44$ & $60$ a $120$ & $201$ & $10260$ & $0{,}230$ & $3{,}60$ \\
+        $1{,}07$ & $0{,}44$ & $60$ a $120$ & $401$ & $4037$ & $0{,}241$ & $3{,}59$ \\
+        $1{,}45$ & $0{,}38$ & $120$ a $200$ & $101$ & $42118$ & $0{,}323$ & $3{,}58$ \\
+        $1{,}45$ & $0{,}38$ & $120$ a $200$ & $201$ & $11031$ & $0{,}328$ & $3{,}68$ \\
+        $1{,}45$ & $0{,}38$ & $120$ a $200$ & $401$ & $3035$ & $0{,}310$ & $3{,}45$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{As avalanches}
+\label{subsec:res-raro-avalanches}
+
+Uma mutação que destrava a frente leva a colônia a outro estado ancorado, ainda que a mudança
+seja de um único sítio: é o que conta como destravamento. A massa ganha nessas avalanches tem
+uma distribuição de \emph{cauda pesada} (Tabela~\ref{tab:res-raro-avalanches} e
+Figura~\ref{fig:res-raro-avalanches}a): em cada célula, a mediana é de zero a dois sítios, mas os
+percentis $90$ e $99$ chegam a dezenas e a centenas. Numa distribuição assim, o desvio-padrão é
+dominado pelos poucos eventos gigantes e não resume nada; a média tem sentido, mas precisa vir
+com a sua incerteza, que a tabela traz. Duas propriedades merecem destaque. A primeira é que
+$1\%$ das avalanches, as maiores, carregam de $17\%$ a $33\%$ de toda a massa ganha
+(Figura~\ref{fig:res-raro-avalanches}b): o avanço da colônia é feito por poucos eventos grandes,
+e não pelos típicos. A trajetória de uma realização tem, por isso, a forma de uma escada, com
+longos patamares e alguns degraus enormes (Figura~\ref{fig:res-raro-avalanches}c).
+
+\begin{table}[htbp]
+    \centering
+    \caption{A massa ganha nas avalanches que destravam, em $L=101$: mediana, percentis $90$ e
+    $99$, média com a sua incerteza, fração das avalanches que diminuem a colônia e fração da
+    massa total ganha carregada pelo $1\%$ maior.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-raro-avalanches}
+    \begin{tabular}{@{}cccccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & mediana & p90 & p99 & média & diminuem & $1\%$ maior \\
+        \midrule
+        $1{,}07$ & $0{,}40$ & $2$ & $90$ & $571$ & $35{,}4(16)$ & $15$\% & $19$\% \\
+        $1{,}07$ & $0{,}42$ & $1$ & $36$ & $320$ & $17{,}8(5)$ & $19$\% & $21$\% \\
+        $1{,}07$ & $0{,}44$ & $1$ & $16$ & $183$ & $9{,}0(2)$ & $25$\% & $24$\% \\
+        $1{,}07$ & $0{,}46$ & $1$ & $7$ & $107$ & $5{,}0(1)$ & $30$\% & $25$\% \\
+        $1{,}45$ & $0{,}36$ & $0$ & $10$ & $122$ & $5{,}9(1)$ & $21$\% & $18$\% \\
+        $1{,}45$ & $0{,}38$ & $0$ & $9$ & $98$ & $4{,}8(1)$ & $22$\% & $17$\% \\
+        $1{,}45$ & $0{,}40$ & $0$ & $7$ & $74$ & $3{,}7(1)$ & $23$\% & $18$\% \\
+        $1{,}45$ & $0{,}42$ & $0$ & $6$ & $63$ & $3{,}1(1)$ & $25$\% & $18$\% \\
+        $1{,}55$ & $0{,}16$ & $0$ & $5$ & $446$ & $13{,}3(8)$ & $30$\% & $27$\% \\
+        $1{,}55$ & $0{,}18$ & $0$ & $4$ & $186$ & $5{,}9(2)$ & $29$\% & $33$\% \\
+        $1{,}55$ & $0{,}20$ & $0$ & $3$ & $100$ & $3{,}3(1)$ & $28$\% & $32$\% \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{raro_v2_avalanches.pdf}
+    \caption{As avalanches em $L=101$, uma curva por célula (azul: $\Tent=1{,}07$; vermelho: $1{,}45$;
+    cinza: $1{,}55$). (a)~Fração das avalanches maiores que $\Delta\Ncol$, entre as que aumentam a colônia. (b)~Fração da massa
+    ganha carregada pelas maiores avalanches. (c)~O avanço do raio contra o número de mutações,
+    em seis realizações.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{fig:res-raro-avalanches}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A segunda propriedade é menos intuitiva: de $15\%$ a $30\%$ das mutações que destravam a frente
+deixam a colônia menor. A Figura~\ref{fig:res-raro-encolhe} mostra um desses casos. O cooperador
+novo alimenta os desertores à sua volta, que passam a ganhar mais do que os cooperadores da
+colônia ao lado e os convertem; quando a frente reancora, o próprio mutante e alguns
+cooperadores foram perdidos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{raro_v2_encolhe.pdf}
+    \caption{Uma mutação $\estD\to\estC$ que deixa a colônia menor ($\Tent=1{,}07$, $\pbur=0{,}42$,
+    $L=101$), com a convenção da Figura~\ref{fig:decisao-avanco}; moldura amarela: o mutante.
+    (a)~A frente ancorada. (b)~A mutação. (c) a (e)~Os passos até reancorar, com cinco sítios a
+    menos.
+    \codigo[final\_55.py]{fig\_5\_07b\_mutacao\_encolhe.py}}
+    \label{fig:res-raro-encolhe}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Quantas mutações até o alcance}
+\label{subsec:res-raro-teto}
+
+Se as avalanches fossem independentes, o número de mutações até o alcance seria a distância que a
+colônia ainda precisa percorrer, $r_{\mathrm{alvo}}$, dividida pelo avanço médio por mutação,
+\begin{equation}
+    n_{\mathrm{alc}} \approx \frac{r_{\mathrm{alvo}}}{\varphi\,\media{\Delta r}} ,
+    \label{eq:teto-raro}
+\end{equation}
+em que $\media{\Delta r}$ é o avanço médio do raio da colônia numa mutação que destrava. A
+Tabela~\ref{tab:res-raro-teto} compara essa conta com o valor medido e com um teste mais
+direto: sortear, de forma independente, mutações da própria célula até somar a distância de cada
+realização. Os dois só fazem sentido se calculados com as realizações que alcançam: as que nunca
+alcançam avançam menos por mutação, e misturá-las às outras faz o valor medido parecer muito
+maior do que a conta, o que levaria a atribuir à dinâmica uma diferença que vem da seleção das
+realizações. Com esse cuidado, o sorteio independente reproduz o valor medido com diferença de no
+máximo $30\%$ em sete das onze células; nas outras quatro, as de menor fração de buracos em
+$\Tent=1{,}07$ e $1{,}55$, o valor medido fica entre metade e $60\%$ do sorteado. Nas primeiras, as avalanches se comportam como
+independentes; nas últimas, há uma correlação positiva, com avanços grandes mais concentrados do
+que o acaso daria.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mediana do número de mutações até o alcance, em $L=101$: medida, pela
+    Eq.~\eqref{eq:teto-raro} e por sorteio independente das mutações da própria célula, as duas
+    calculadas com as realizações que alcançam, e as razões entre o medido e cada uma.
+    \codigo[final\_55.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-raro-teto}
+    \begin{tabular}{@{}ccccccc@{}}
+        \toprule
+        & & & \multicolumn{2}{c}{previsto} & \multicolumn{2}{c}{medido/previsto} \\
+        \cmidrule(lr){4-5}\cmidrule(l){6-7}
+        $\Tent$ & $\pbur$ & medido & Eq.~\eqref{eq:teto-raro} & sorteio & Eq.~\eqref{eq:teto-raro} & sorteio \\
+        \midrule
+        $1{,}07$ & $0{,}40$ & $42$ & $72$ & $78$ & $0{,}6$ & $0{,}5$ \\
+        $1{,}07$ & $0{,}42$ & $95$ & $138$ & $152$ & $0{,}7$ & $0{,}6$ \\
+        $1{,}07$ & $0{,}44$ & $200$ & $245$ & $228$ & $0{,}8$ & $0{,}9$ \\
+        $1{,}07$ & $0{,}46$ & $252$ & $292$ & $273$ & $0{,}9$ & $0{,}9$ \\
+        $1{,}45$ & $0{,}36$ & $268$ & $298$ & $310$ & $0{,}9$ & $0{,}9$ \\
+        $1{,}45$ & $0{,}38$ & $304$ & $313$ & $334$ & $1{,}0$ & $0{,}9$ \\
+        $1{,}45$ & $0{,}40$ & $374$ & $379$ & $376$ & $1{,}0$ & $1{,}0$ \\
+        $1{,}45$ & $0{,}42$ & $388$ & $381$ & $384$ & $1{,}0$ & $1{,}0$ \\
+        $1{,}55$ & $0{,}16$ & $80$ & $132$ & $144$ & $0{,}6$ & $0{,}6$ \\
+        $1{,}55$ & $0{,}18$ & $147$ & $193$ & $240$ & $0{,}8$ & $0{,}6$ \\
+        $1{,}55$ & $0{,}20$ & $193$ & $275$ & $261$ & $0{,}7$ & $0{,}7$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{A previsão do tempo de alcance}
+\label{subsec:res-raro-previsao}
+
+Com mutação contínua a uma taxa $\taxamut$ por sítio e por passo, as mutações de fronteira chegam
+à taxa $\taxamut\media{N_f}$. Se a frente tiver tempo de reancorar entre duas mutações que a
+destravam, o que exige
+\begin{equation}
+    \Gamma\tau_a = \taxamut\media{N_f}\varphi\,\tau_a \ll 1 ,
+    \label{eq:condicao-raro}
+\end{equation}
+isto é, $\taxamut\ll\taxamut^*$, então o protocolo de uma mutação por vez descreve a dinâmica, e o
+tempo de alcance de cada realização é previsto, sem parâmetro livre, por
+\begin{equation}
+    t_{\mathrm{alc}} \approx \frac{n_{\mathrm{alc}}}{\taxamut\media{N_f}} ,
+    \label{eq:previsao-raro}
+\end{equation}
+com $n_{\mathrm{alc}}$ medido no protocolo de uma mutação por vez. A Eq.~\eqref{eq:previsao-raro}
+tem a forma que H3 afirma: nesse regime, $\taxamut\,t_{\mathrm{alc}}\approx n_{\mathrm{alc}}/\media{N_f}$
+não depende de $\taxamut$.
+
+\subsection{O teste decisivo}
+\label{subsec:res-raro-h3}
+
+O teste mede $t_{\mathrm{alc}}$ no protocolo da Seção~\ref{sec:res-mutacao}, com as taxas daquela
+seção e mais $3\times10^{-4}$ e $10^{-4}$, em $L=101$, nas oito células em que a maioria das
+realizações alcança $L/2-1$ em $\taxamut=10^{-3}$, com $200$ realizações por célula nas duas taxas
+novas. Cada realização roda até $30/\taxamut$ passos, ou até $500$ passos depois do alcance. A
+Tabela~\ref{tab:res-h3} e a Figura~\ref{fig:res-raro-decisivo} trazem o produto
+$\taxamut\times$ mediana de $t_{\mathrm{alc}}$, que deve ficar constante se a escala é
+$1/\taxamut$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{O teste decisivo: $\taxamut\times$ mediana de $t_{\mathrm{alc}}$ em cada taxa, em
+    $L=101$, com a incerteza da reamostragem das realizações entre parênteses, e o valor previsto pela Eq.~\eqref{eq:previsao-raro}, mediana de $n_{\mathrm{alc}}/\media{N_f}$, que não depende de $\taxamut$.
+    \codigo[final\_55.py e mutacao\_v2.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-h3}
+    \footnotesize
+    \begin{tabular}{@{}ccccccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & $10^{-4}$ & $3\times10^{-4}$ & $10^{-3}$ & $3\times10^{-3}$ & $10^{-2}$ & $3\times10^{-2}$ & previsto \\
+        \midrule
+        $1{,}07$ & $0{,}40$ & $0{,}08(2)$ & $0{,}09(1)$ & $0{,}16(1)$ & $0{,}33(1)$ & $0{,}95(1)$ & $3{,}21(4)$ & $0{,}31$ \\
+        $1{,}07$ & $0{,}42$ & $0{,}41(5)$ & $0{,}50(7)$ & $0{,}58(3)$ & $0{,}78(8)$ & $1{,}54(4)$ & $4{,}41(10)$ & $0{,}78$ \\
+        $1{,}07$ & $0{,}44$ & $1{,}70(13)$ & $1{,}59(23)$ & $1{,}81(10)$ & $2{,}40(14)$ & $3{,}38(19)$ & $7{,}11(25)$ & $1{,}94$ \\
+        $1{,}45$ & $0{,}36$ & $0{,}82(5)$ & $0{,}86(6)$ & $0{,}96(6)$ & $1{,}28(6)$ & $3{,}23(11)$ & --- & $1{,}44$ \\
+        $1{,}45$ & $0{,}38$ & $1{,}71(17)$ & $1{,}72(18)$ & $1{,}71(8)$ & $2{,}13(15)$ & $4{,}80(28)$ & --- & $1{,}89$ \\
+        $1{,}45$ & $0{,}40$ & $2{,}88(31)$ & $3{,}04(27)$ & $3{,}15(19)$ & $3{,}80(21)$ & $6{,}45(53)$ & --- & $2{,}88$ \\
+        $1{,}55$ & $0{,}16$ & $0{,}01(1)$ & $0{,}04(1)$ & $0{,}12(1)$ & $0{,}38(1)$ & $2{,}22(7)$ & --- & $0{,}24$ \\
+        $1{,}55$ & $0{,}18$ & $0{,}19(3)$ & $0{,}23(5)$ & $0{,}34(2)$ & $0{,}73(3)$ & $3{,}48(19)$ & --- & $0{,}53$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{raro_v2_decisivo.pdf}
+    \caption{$\taxamut\times$ mediana de $t_{\mathrm{alc}}$ contra a taxa de mutação, nas oito
+    células (azul: $\Tent=1{,}07$; vermelho: $1{,}45$; cinza: $1{,}55$). Pontilhado: a previsão
+    da Eq.~\eqref{eq:previsao-raro}.
+    \codigo[final\_55.py e mutacao\_v2.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{fig:res-raro-decisivo}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Três resultados saem da tabela. O primeiro é que a escala $1/\taxamut$ aparece diretamente: em
+$\Tent=1{,}45$ e $\pbur=0{,}38$, o produto vale $1{,}71$, $1{,}72$ e $1{,}71$ nas três menores
+taxas, que cobrem um fator dez; em $\Tent=1{,}45$, $\pbur=0{,}40$ e em $\Tent=1{,}07$,
+$\pbur=0{,}44$, ele também fica constante dentro da dispersão, e em outras duas células se aproxima
+do patamar. Nas taxas maiores, o produto cresce: é o regime de ruído da
+Seção~\ref{sec:res-mutacao}.
+
+O segundo é a comparação com a previsão, semente a semente (Tabela~\ref{tab:res-h3-taxas}). Nas
+células do patamar e nas taxas em que $\Gamma\tau_a<0{,}1$, a mediana da razão entre o tempo
+previsto e o medido fica entre $1{,}1$ e $1{,}6$, e chega a $2{,}2$ numa célula: a previsão acerta a
+escala e a ordem de grandeza, mas superestima o tempo. O erro é sistemático e indica que, com
+mutação contínua, há algum caminho de destravamento que o protocolo de uma mutação por vez não
+contém, como mutações em sítios que não são candidatos de fronteira ou mutações que chegam
+antes de a dinâmica atingir um estado absorvente ou um ciclo. A Eq.~\eqref{eq:previsao-raro} usa a média $\media{N_f}$; o estimador mais fiel ao protocolo
+soma, mutação a mutação, os tempos de espera $1/(\taxamut N_{f,i})$ de cada realização. Como a
+média de $1/N_f$ é maior que $1/\media{N_f}$, esse estimador dá previsões maiores, e a razão
+cresce $10\%$ a $30\%$ (até $50\%$ numa célula): nas células do patamar e nas taxas baixas, ela
+passa a ficar entre $1{,}3$ e $1{,}8$. A discrepância, portanto, não vem da aproximação pela média;
+ela fica ainda maior quando a aproximação é retirada.
+
+\begin{table}[htbp]
+    \centering
+    \caption{$\Gamma\tau_a$ e mediana, sobre as sementes que alcançam nos dois protocolos, da razão
+    entre o tempo previsto pela Eq.~\eqref{eq:previsao-raro} e o medido, nas quatro menores taxas. É a mediana das razões semente a semente, que difere da razão entre as medianas da Tabela~\ref{tab:res-h3}.
+    \codigo[final\_55.py e mutacao\_v2.py]{fig\_5\_07\_evento\_raro\_v2.py}}
+    \label{tab:res-h3-taxas}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}cccccccccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{$\taxamut=10^{-4}$} & \multicolumn{2}{c}{$3\times10^{-4}$} & \multicolumn{2}{c}{$10^{-3}$} & \multicolumn{2}{c}{$3\times10^{-3}$} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+        $\Tent$ & $\pbur$ & $\Gamma\tau_a$ & razão & $\Gamma\tau_a$ & razão & $\Gamma\tau_a$ & razão & $\Gamma\tau_a$ & razão \\
+        \midrule
+        $1{,}07$ & $0{,}40$ & $0{,}024$ & $1{,}53$ & $0{,}072$ & $1{,}50$ & $0{,}240$ & $1{,}07$ & $0{,}719$ & $0{,}62$ \\
+        $1{,}07$ & $0{,}42$ & $0{,}014$ & $1{,}41$ & $0{,}042$ & $1{,}51$ & $0{,}139$ & $1{,}13$ & $0{,}417$ & $0{,}75$ \\
+        $1{,}07$ & $0{,}44$ & $0{,}007$ & $1{,}37$ & $0{,}022$ & $1{,}30$ & $0{,}072$ & $1{,}07$ & $0{,}216$ & $0{,}86$ \\
+        $1{,}45$ & $0{,}36$ & $0{,}022$ & $1{,}99$ & $0{,}066$ & $2{,}23$ & $0{,}219$ & $1{,}71$ & $0{,}658$ & $1{,}19$ \\
+        $1{,}45$ & $0{,}38$ & $0{,}016$ & $1{,}56$ & $0{,}049$ & $1{,}16$ & $0{,}165$ & $1{,}21$ & $0{,}494$ & $0{,}95$ \\
+        $1{,}45$ & $0{,}40$ & $0{,}011$ & $1{,}46$ & $0{,}032$ & $1{,}31$ & $0{,}107$ & $1{,}07$ & $0{,}322$ & $0{,}83$ \\
+        $1{,}55$ & $0{,}16$ & $0{,}069$ & $3{,}99$ & $0{,}206$ & $2{,}21$ & $0{,}686$ & $1{,}20$ & $2{,}059$ & $0{,}47$ \\
+        $1{,}55$ & $0{,}18$ & $0{,}041$ & $2{,}99$ & $0{,}122$ & $2{,}45$ & $0{,}406$ & $1{,}29$ & $1{,}217$ & $0{,}57$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O terceiro é o limite do domínio. Nas três células mais próximas do limiar sem mutação
+($\Tent=1{,}07$, $\pbur=0{,}40$ e $\Tent=1{,}55$, $\pbur=0{,}16$ e $0{,}18$), o produto cai na
+mesma proporção que $\taxamut$: o tempo de alcance quase não depende da taxa, e fica em torno de
+cem passos. Nessas células, em $L=101$, a frente demora a ancorar, e as mutações chegam enquanto
+ela ainda está em movimento; o cenário de evento raro, que supõe uma frente já ancorada, não se
+aplica. Isso não contradiz H3: marca onde ela vale. Em $\taxamut=10^{-3}$ isoladamente, a razão fica perto de $1$ em várias células, mas isso não indica acerto da previsão: a razão passa de maior que $1$ para menor que $1$ justamente entre $10^{-3}$ e $3\times10^{-3}$, e, nas taxas mais baixas, ela cresce à medida que $\taxamut$ diminui, em vez de tender a $1$.
+
+O veredito sobre H3 é, portanto, mais modesto do que a hipótese. A escala $1/\taxamut$ é
+observada nas taxas baixas, nas células em que a frente ancora antes de as mutações agirem, mas a
+previsão quantitativa, sem parâmetro livre, superestima o tempo por um fator de $1{,}1$ a $2{,}2$
+nessas células e de até $4$ perto do limiar sem mutação. H3 é compatível com os dados; a sua
+previsão quantitativa não se confirma.
+
+\subsection{Ressalvas}
+\label{subsec:res-raro-ressalvas}
+
+Quatro limitações acompanham esta seção. O protocolo de uma mutação por vez só aplica mutações
+$\estD\to\estC$ em candidatos de fronteira; a diferença entre a previsão e o tempo medido indica
+que outros caminhos contam, e eles não foram identificados. O teto de mutações censura as
+realizações mais lentas, e por isso as medianas de $n_{\mathrm{alc}}$ valem para as que alcançam.
+O teste decisivo foi feito só em $L=101$. E a fronteira do domínio de H3, perto do limiar sem
+mutação, depende do tamanho, porque a demora da frente em ancorar também depende.

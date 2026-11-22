@@ -1,0 +1,188 @@
+\chapter{Conclusões e Perspectivas}
+\label{cap:conclusoes}
+
+\section{Conclusões}
+\label{sec:conclusoes}
+
+Esta dissertação perguntou se a cooperação, num meio diluído, para quando falta caminho ou
+antes disso. A resposta é: antes disso, e por uma margem grande. A Tabela~\ref{tab:hipoteses} resume o que foi
+medido para cada uma das hipóteses da Seção~\ref{sec:hipoteses}; os parágrafos seguintes
+retomam cada resultado.
+
+\begin{table}[htbp]
+    \centering
+    \caption{As hipóteses da Seção~\ref{sec:hipoteses} e o que a dissertação mediu.}
+    \label{tab:hipoteses}
+    \small
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{2.4cm}l@{}}
+        \toprule
+        & hipótese & o que foi medido & estado & onde \\
+        \midrule
+        H1 & a invasão para num $\pcdin(\Tent)$ estritamente abaixo de $\pc$ &
+            $\pcdin=0{,}356\pm0{,}008$ para $\Tent<5/4$, contra $\pc=0{,}592746$; abaixo de
+            $\pc$ em todo $\Tent$ & confirmada & Seção~\ref{sec:res-limiar} \\
+        \addlinespace
+        H2 & só uma minoria dos limiares $k/m$ desloca $\pcdin$ &
+            dos nove limiares atravessados, três produzem degraus grandes ($4/3$, $3/2$ e
+            $5/3$); cruzar $8/7$ não muda o desfecho de nenhuma realização & confirmada &
+            Seções~\ref{sec:res-limiar} e~\ref{sec:res-mecanismo} \\
+        \addlinespace
+        H3 & com mutação rara, o crescimento da colônia aprisionada ocorre na escala $1/\taxamut$ &
+            com taxas de $3\times10^{-2}$ a $10^{-4}$, $\taxamut\,t_{\mathrm{alc}}$ fica constante nas
+            taxas baixas onde a frente ancora antes das mutações; a previsão sem parâmetro livre
+            acerta a ordem de grandeza e superestima o tempo por um fator de $1{,}1$ a $2{,}2$, e de até $4$ perto do limiar sem mutação; perto
+            do limiar sem mutação, o cenário não se aplica &
+            compatível com os dados; previsão quantitativa não confirmada &
+            Seções~\ref{sec:res-mutacao} e~\ref{sec:res-evento-raro} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O limiar dinâmico está muito abaixo do geométrico. No regime mais favorável à invasão, $\Tent<5/4$, a frente deixa de atravessar o sistema em
+$\pcdin=0{,}356\pm0{,}008$, enquanto o substrato só perde a conectividade em
+$\pc=0{,}592746$. Entre esses dois valores existe um intervalo de $0{,}237$ na fração de buracos em que há caminho aberto de lado a lado e a cooperação não o percorre. A desigualdade
+$\pcdin\le\pc$, demonstrada no Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade}, é portanto estrita, o
+que confirma a hipótese H1: o gargalo, nessa faixa, não é a conectividade do substrato, e sim
+a condição local que a regra de imitação impõe à frente. A frente fica aprisionada pela
+desordem antes de faltar caminho.
+
+A estimativa não depende de supor expoentes. O valor acima foi obtido cercando $\pcdin$ entre duas medidas de tamanho finito que convergem
+por lados opostos: o cruzamento das curvas de território entre tamanhos consecutivos, que
+cresce com $L$, e o ponto de meia altura de $P_{\mathrm{alc}}$, que decresce. A distância entre
+elas serve de incerteza sistemática. Um terceiro critério, que não usa
+ajuste algum, é compatível com a estimativa em oito dos dez valores de $\Tent$ com limiar não nulo, com o critério principal; com tolerâncias mais estritas a concordância cai, porque pontos
+vizinhos ao limiar passam a ser mal classificados, e o tamanho das amostras limita a força
+desse controle (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}).
+
+O limiar cai em degraus, e poucos limiares $k/m$ importam. $\pcdin(\Tent)$ mantém-se perto de $0{,}35$ por todo o intervalo $1<\Tent<4/3$, cai para
+$\approx0{,}20$ ao cruzar $4/3$, para $\approx0{,}13$ ao cruzar $3/2$, e anula-se em $5/3$.
+Dos nove limiares racionais que a varredura atravessa no intervalo $1<\Tent\le2$, portanto,
+apenas três produzem degraus grandes, o que confirma a hipótese H2. A comparação realização a realização mostra que esses mesmos três são os que mudam o desfecho
+de uma fração grande das realizações, de metade a quatro quintos delas
+(Tabela~\ref{tab:res-limiares-efeito}), enquanto cruzar
+$8/7$ não altera o desfecho de nenhuma das $14\,400$ realizações comparadas e cruzar $7/6$ altera cinco. Os limiares $7/5$ e $8/5$ ficam num meio-termo, e a
+Seção~\ref{sec:res-mecanismo} mostra por quê: são razões mudas abaixo de si mesmas, que ligam
+um canal de retirada ao serem cruzadas. Para $8/5$ esse canal desloca o limiar para cima de
+forma estatisticamente significativa: ali, aumentar a tentação ajuda a invasão a tolerar
+mais diluição; a leitura proposta, compatível com os dados mas não isolada por eles, é que a
+retirada enfraquece os desertores mais bem alimentados da fronteira.
+Para $7/5$ o deslocamento é da ordem da incerteza e não resiste a um teste pareado.
+
+A constância por partes foi demonstrada e também verificada. Dois valores de $\Tent$ escolhidos dentro de um mesmo intervalo entre limiares produziram
+resultados idênticos semente a semente em $14\,400$ de $14\,400$ realizações, como exige o
+Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}. É uma verificação direta da constância por partes
+demonstrada e, ao mesmo tempo, da implementação.
+
+A desordem atrasa a frente abaixo do limiar e a detém acima dele. Comparando a invasão com a queima do mesmo substrato, que é o espalhamento puramente
+geométrico e o teto imposto pelo cone de luz, vê-se que na rede limpa a frente satura esse teto,
+avançando uma camada química por passo. A diluição a desacelera progressivamente, mas, abaixo
+do limiar, apenas atrasa: em $\pbur = 0{,}30$ a colônia ocupa $47\%$ da queima em $t = 100$ e
+$92\%$ ao final. Acima do limiar não há recuperação: em $\pbur = 0{,}40$ a razão final é
+$0{,}007$. O limiar dinâmico separa, portanto, uma frente lenta de uma frente parada, e não
+uma frente rápida de uma lenta.
+
+A mutação desaprisiona a frente, mas não devolve o limiar geométrico. Com a mutação como erro de
+cópia, a fronteira de invasão sobe muito acima do limiar dinâmico: de $0{,}356$ para perto de
+$0{,}46$ em $\Tent=1{,}07$, de $0{,}208$ para perto de $0{,}42$ em $\Tent=1{,}45$ e de $0{,}131$
+para perto de $0{,}21$ em $\Tent=1{,}55$, num horizonte de cerca de trinta mutações por sítio. Nas taxas baixas, essa fronteira varia pouco com a taxa, porque o horizonte corresponde a um número fixo de mutações por sítio. Essa fronteira, porém, é a de um horizonte finito: ela continua subindo quando o horizonte cresce, cerca de $0{,}01$ cada vez que ele triplica, sem sinal de saturação. Com mutação, portanto, não se sabe se a frente acabaria chegando a $\pc$; a conclusão central, de que a conectividade é necessária e não suficiente, vale para a frente determinística. Os degraus em $k/m$ não respondem todos da mesma forma: o
+de $4/3$ encolhe com o ruído, e o de $3/2$ cresce. Quem destrava a frente são os erros de
+desertores em cooperadores; os erros no sentido oposto só pesam quando a mutação é intensa.
+
+Mutação demais dissolve a cooperação, pelos erros de cooperadores em desertores. Nas taxas altas, cooperadores surgem longe da colônia e
+formam núcleos que crescem sozinhos; no substrato diluído, o núcleo típico nasce de apenas três
+mutações simultâneas, protegido pelos buracos à sua volta. Em $\taxamut=3\times10^{-2}$, a
+colônia de $\Tent=1{,}07$ só alcança $L/2-1$ depois de alguma nucleação, e nas de $\Tent=1{,}45$ e
+$1{,}55$ a cooperação não se sustenta em nenhuma fração de buracos.
+
+A hipótese H3 é compatível com os dados, mas a sua previsão quantitativa não se confirma. As
+duas grandezas de que a dedução depende, a fração $\varphi$ de mutações de fronteira que destravam
+a frente e a duração $\tau_a$ de uma avalanche, foram medidas pelo protocolo de uma mutação por
+vez: valem $\varphi=0{,}17$ a $0{,}39$ e $\tau_a=1{,}9$ a $7{,}9$ passos, e, com a frente no mesmo
+estágio, não dependem do tamanho da rede, de $L=101$ a $401$. Com taxas de $3\times10^{-2}$ até
+$10^{-4}$, o produto $\taxamut\,t_{\mathrm{alc}}$ fica constante nas taxas baixas, dentro da
+dispersão, nas células em que a frente ancora antes das mutações: é a escala $1/\taxamut$, medida
+diretamente. A previsão sem parâmetro livre,
+$t_{\mathrm{alc}}^{\mathrm{previsto}}=n_{\mathrm{alc}}/(\taxamut\media{N_f})$, acerta a ordem de
+grandeza, mas superestima o tempo por um fator de $1{,}1$ a $2{,}2$, e de até $4$ perto do limiar sem mutação: algum caminho de destravamento
+que o protocolo de uma mutação por vez não contém acelera o alcance. Perto do limiar sem mutação,
+a frente ainda está em movimento quando as mutações chegam, e o cenário de evento raro não se
+aplica.
+
+Uma única mutação dispara avalanches de cauda pesada. Trocando um único sítio de uma frente
+aprisionada, a reacomodação que se segue tem, em cada célula, mediana de zero a dois sítios, mas
+uma cauda pesada: o $1\%$ maior das avalanches carrega de $17\%$ a $33\%$ de toda a massa ganha, e
+de $15\%$ a $30\%$ das mutações que destravam a frente deixam a colônia menor. O avanço da frente
+não é feito de passos médios, e sim dos poucos eventos grandes, e, na maior parte das células, a
+soma de avalanches independentes basta para explicar quantas mutações são necessárias até o
+alcance. O padrão lembra o desaprisionamento de interfaces em meio desordenado, mas a analogia não foi testada: a cauda não foi ajustada, e a dependência com o tamanho não foi medida.
+
+As limitações a seguir delimitam o alcance destes resultados, e nenhuma é escondida pelos
+números reportados. As duas cotas ainda não coincidem em $L=401$, de modo que a incerteza de
+$\pcdin$ é dominada por resíduo sistemático, não por estatística. A grade em $\pbur$ tem
+passo $0{,}02$ e, no maior tamanho, já é mais larga que a própria transição. O expoente da
+extrapolação não é determinado com precisão por quatro tamanhos e não é aqui interpretado
+como $1/\nu^*$: nenhum expoente crítico é reivindicado. O experimento de mutação única trunca
+em seiscentas mutações por realização no menor tamanho e duas mil no maior, e por isso as
+medianas de $n_{\mathrm{alc}}$ valem para as realizações que alcançam antes do teto, o que não
+afeta $\varphi$, $\tau_a$ nem a distribuição de avalanches, que são médias sobre eventos. O teste
+decisivo de H3 foi feito só em $L=101$, e a fronteira do seu domínio, perto do limiar sem
+mutação, depende do tamanho. A diferença sistemática entre a previsão de evento raro e o tempo
+medido indica caminhos de destravamento que não foram identificados. Com mutação, a densidade de
+cooperadores não fica estacionária na maior parte das células, e por isso não é usada como
+resultado. O diagnóstico do raio de giração
+do Apêndice~\ref{ap:diagnostico} apoia-se numa única semente. E todos
+os resultados valem para rede quadrada com vizinhança de Moore, atualização síncrona,
+imitação do melhor vizinho sem ruído e diluição aleatória estática. Cada uma dessas
+escolhas é uma hipótese do modelo, e não uma consequência dele.
+
+\section{Perspectivas}
+\label{sec:perspectivas}
+O que este trabalho deixa em aberto divide-se em cinco frentes.
+
+Refinar a grade em $\pbur$ na vizinhança de $\pcdin$ e acrescentar $L=801$ permitiria, além
+de estreitar a incerteza, tentar a determinação dos expoentes $\nu^*$ e $\beta^*$ dessa transição e responder à
+pergunta natural: a transição de aprisionamento pertence à classe de universalidade da
+percolação bidimensional, ou a dinâmica determinística a coloca em outra, como a do
+desancoramento de interfaces, cuja assinatura de avalanches o modelo exibe? Os dados já gravados são
+suficientes para orientar onde refinar.
+
+Quanto ao mecanismo, o catálogo das razões críticas da Seção~\ref{sec:res-mecanismo} explicou por que poucos
+limiares $k/m$ importam e identificou o canal de retirada que $7/5$ e $8/5$ ligam. Restam duas
+pontas. A primeira é o próprio $7/5$: o deslocamento medido é da ordem da incerteza, e decidir
+se ele existe exige tamanhos maiores. A segunda é passar do diagnóstico ao modelo: as razões
+que dominam o total das mudanças de estratégia são as de denominador pequeno, o que sugere que a
+distribuição de $\hat{k}_i$ e $\hat{m}_i$ ao longo da frente possa ser derivada da estatística de vizinhanças
+num substrato diluído, e não apenas medida.
+
+Quanto à mutação, duas direções se abrem. A primeira é identificar o caminho de destravamento que
+falta ao protocolo de uma mutação por vez e que faz a previsão superestimar o tempo de alcance:
+o protocolo pode ser generalizado para permitir mutações fora dos candidatos de fronteira e
+durante as avalanches, e verificar qual dessas vias fecha a diferença. A segunda é estender o
+teste decisivo a tamanhos maiores, para medir como a fronteira do domínio de H3, perto do limiar
+sem mutação, depende de $L$.
+
+A distribuição de cauda pesada da Seção~\ref{subsec:res-raro-avalanches} foi medida, mas não
+explorada. Duas perguntas ficam abertas. A primeira é se a cauda segue uma lei de potência e com que
+expoente: a distribuição medida tem cauda pesada, mas não foi ajustada, e responder a essa
+pergunta específica exige ensembles maiores. A segunda é se a transição de
+aprisionamento medida no Capítulo~\ref{cap:resultados} é, de fato, uma transição de
+desaprisionamento no sentido da física de interfaces. Nesse caso, o expoente das
+avalanches, o de $\pcdin$ e os expoentes geométricos deveriam obedecer relações de escala, e
+não ser independentes.
+
+Fora do escopo desta dissertação, mas imediatamente sugeridas por ela, ficam as variações de
+regra (imitação estocástica com ruído finito, atualização assíncrona), de substrato (desordem
+correlacionada em vez de diluição independente, redes complexas) e de jogo (outros dilemas da
+mesma família). Em todos esses casos, a pergunta desta dissertação continua bem posta: onde
+está o limiar dinâmico, e quanto ele difere do geométrico?
+
+\section{Considerações finais}
+\label{sec:consideracoes-finais}
+
+O resultado central desta dissertação cabe numa frase: o meio pode estar conectado e a
+cooperação, ainda assim, não passar. A percolação indica onde há caminho, mas não se a
+cooperação consegue percorrê-lo. Entre o limiar dinâmico e o geométrico existe um regime em que a
+cooperação está presa não por falta de espaço, mas por falta de vizinhança; e é nesse regime
+que um mecanismo microscópico modesto, o erro de cópia, volta a colocar a frente em
+movimento.

@@ -1,0 +1,69 @@
+\documentclass[12pt, a4paper]{report}
+
+% ---------------------------------------------------------------
+% Preâmbulo
+% ---------------------------------------------------------------
+\input{pacotes}
+\input{dados}
+\input{definicoes}
+\input{head}
+\hypersetup{pdftitle={\tituloPT}, pdfauthor={\autorTrabalho}}
+
+% Para compilar só alguns capítulos durante a escrita:
+% \includeonly{capitulos/cap2_fundamentacao}
+
+% Para a versão final (sem marcadores [REVISAR]/[REF]), descomente:
+\marcadoresfalse
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ELEMENTOS PRÉ-TEXTUAIS (ordem da ABNT NBR 14724)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagenumbering{roman}
+\input{pretextuais/Capa}          % capa, folha de rosto, [ficha], aprovação
+\pagestyle{fancy}
+\makeatletter\renewcommand*{\@mkboth}[2]{\markboth{\textit{#1}}{}}\makeatother % o \pagestyle refaz \@mkboth; os nomes das listas e das referências ficam em itálico no cabeçalho
+\cleardoublepage\input{pretextuais/Dedicatoria}
+\clearpage\input{pretextuais/Agradecimentos}
+\clearpage\input{pretextuais/Epigrafe}
+\clearpage\input{pretextuais/Resumo}
+\clearpage\input{pretextuais/Abstract}
+
+\clearpage\pdfbookmark[0]{Lista de Figuras}{lof}{\nalistatrue\listoffigures}
+\clearpage\pdfbookmark[0]{Lista de Tabelas}{lot}{\nalistatrue\listoftables}
+\clearpage\input{pretextuais/Simbolos}
+\clearpage\pdfbookmark[0]{Sumário}{toc}\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ELEMENTOS TEXTUAIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagenumbering{arabic}
+\include{capitulos/cap1_introducao}
+\include{capitulos/cap2_fundamentacao}
+\include{capitulos/cap3_modelo_metodos}
+\include{capitulos/cap4_validacao}
+\include{capitulos/cap5_resultados}
+\include{capitulos/cap6_conclusoes}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ELEMENTOS PÓS-TEXTUAIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Referências}
+\renewcommand{\bibname}{Referências}
+% \nocite{*}  % provisório, removido: a bibliografia agora lista só o que é citado
+\bibliographystyle{abntex2-num}
+\bibliography{referencias}
+
+\appendix
+\addtocontents{toc}{\protect\vspace{0.5em}}
+\include{apendices/apA_calculos}
+\include{apendices/apB_motivos}
+\include{apendices/apC_algoritmos}
+\include{apendices/apD_diagnostico}
+\include{apendices/apE_codigo}
+
+\end{document}

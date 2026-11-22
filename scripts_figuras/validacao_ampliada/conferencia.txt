@@ -1,0 +1,16 @@
+b = 1.07  semente 1190109:  antigo 0.934350  agora 0.934350  igual
+b = 1.07  semente 1647418:  antigo 0.926650  agora 0.926650  igual
+b = 1.07  semente 2312327:  antigo 0.938450  agora 0.938450  igual
+b = 1.07  semente 239839:  antigo 0.939300  agora 0.939300  igual
+b = 1.07  semente 3274868:  antigo 0.941900  agora 0.941900  igual
+b = 1.65  semente 1798647:  antigo 0.301449  agora 0.301449  igual
+b = 1.65  semente 1811914:  antigo 0.304820  agora 0.304820  igual
+b = 1.65  semente 2354742:  antigo 0.299881  agora 0.299881  igual
+b = 1.65  semente 2669784:  antigo 0.304613  agora 0.304613  igual
+b = 1.65  semente 2874456:  antigo 0.304820  agora 0.304820  igual
+b = 1.708  semente 1110629:  antigo 0.000000  agora 0.000000  igual
+b = 1.708  semente 1213379:  antigo 0.000000  agora 0.000000  igual
+b = 1.708  semente 131904:  antigo 0.000000  agora 0.000000  igual
+b = 1.708  semente 2805853:  antigo 0.000000  agora 0.000000  igual
+b = 1.708  semente 2864110:  antigo 0.000000  agora 0.000000  igual
+tudo igual

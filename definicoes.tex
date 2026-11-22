@@ -1,0 +1,132 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MACROS DO TRABALHO
+% O arquivo antigo redefinia comandos do próprio LaTeX (\b, \d, \r, \k, \ni,
+% \div, \exp...), o que quebra acentos e símbolos. Ele foi guardado em
+% rascunhos/definicoes_antigo.tex apenas para consulta.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Marcadores de trabalho (desligue com \marcadoresfalse antes da versão final)
+\newif\ifmarcadores \marcadorestrue
+\newcommand{\revisar}[1]{\ifmarcadores\textcolor{red!70!black}{[REVISAR: #1]}\fi}
+\newcommand{\refpendente}[1][]{\ifmarcadores\textcolor{orange!80!black}{[REF#1]}\fi}
+\newcommand{\figpendente}[1]{\ifmarcadores
+  \begin{center}\fbox{\parbox{0.85\textwidth}{\centering\small\textcolor{blue!60!black}{FIGURA PENDENTE: #1}}}\end{center}\fi}
+
+% --- Conjuntos numéricos
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Int}{\mathbb{Z}}
+\newcommand{\Real}{\mathbb{R}}
+
+% --- Notação geral
+\newcommand{\dd}{\mathrm{d}}                          % d reto em derivadas/integrais
+\newcommand{\media}[1]{\left\langle #1 \right\rangle} % média de ensemble
+\newcommand{\order}[1]{\mathcal{O}\!\left(#1\right)}
+\DeclareMathOperator{\sgn}{sgn}
+
+% --- Jogo
+\newcommand{\Tent}{b}                                  % tentação (T = b)
+\newcommand{\epsP}{\varepsilon}                        % punição P = epsilon
+\newcommand{\estC}{\mathsf{C}}                         % estratégia cooperar
+\newcommand{\estD}{\mathsf{D}}                         % estratégia desertar
+\newcommand{\payoff}{\Pi}
+\newcommand{\taxamut}{\mu}
+
+% --- Rede e percolação
+\newcommand{\pbur}{p}                                  % fração de buracos
+\newcommand{\pc}{p_{c}}                                % limiar geométrico (em buracos)
+\newcommand{\pcdin}{p_{c}^{*}}                         % limiar dinâmico
+\newcommand{\dmin}{d_{\min}}
+\newcommand{\df}{d_{f}}
+\newcommand{\ellq}{\ell}                               % distância química
+\newcommand{\xicorr}{\xi}
+
+% --- Observáveis de espalhamento
+\newcommand{\Ncol}{N_{\mathrm{col}}}
+\newcommand{\Rdois}{R^{2}}
+\newcommand{\Rg}{R_{g}}
+\newcommand{\Ps}{P_{s}}
+\newcommand{\rhoC}{\rho_{\estC}}
+\newcommand{\alphaeff}{\alpha_{\mathrm{eff}}}
+
+% ------------------------------------------------------------------------------
+% LINKS DE VOLTA DOS APÊNDICES
+% \apref[chave]{rótulo} e \apeqref[chave]{rótulo} funcionam como \ref e \eqref e
+% registram o ponto de citação; \citadoem{chave}, logo abaixo do título de uma seção do
+% apêndice, escreve "Citado na página 31" (ou "nas páginas 31 e 47"), com cada número
+% ligado ao ponto exato da citação. A chave é o rótulo da seção do apêndice que contém o
+% rótulo citado. Para a versão impressa, troque \voltartrue por \voltarfalse: \apref
+% volta a ser \ref e \citadoem não escreve nada.
+% ------------------------------------------------------------------------------
+\newif\ifvoltar
+\voltartrue
+\ExplSyntaxOn
+\int_new:N \g__volta_int
+\seq_new:N \g__volta_seq
+\seq_new:N \l__volta_paginas_seq
+\seq_new:N \l__volta_links_seq
+\NewDocumentCommand \apcitacao { m m m }
+  { \seq_gput_right:Nn \g__volta_seq { {#1}{#2}{#3} } }
+\cs_new_protected:Npn \__volta_escreve:nn #1#2
+  { % escrito no .aux na hora da saída da página, quando \thepage já é a página certa
+    \exp_args:Nc \iow_shipout_x:Nn { @auxout }
+      { \token_to_str:N \apcitacao {#1} {#2} { \thepage } }
+  }
+\cs_new_protected:Npn \__volta_marca:n #1
+  {
+    \legacy_if:nT { voltar }
+      {
+        \int_gincr:N \g__volta_int
+        \raisebox{1.1\baselineskip}[0pt][0pt]
+          { \hypertarget{volta.\int_use:N \g__volta_int}{} }
+        \exp_args:Nnx \__volta_escreve:nn {#1} { \int_use:N \g__volta_int }
+      }
+  }
+\NewDocumentCommand \apref { o m }
+  { \IfValueT {#1} { \__volta_marca:n {#1} } \ref {#2} }
+\NewDocumentCommand \apeqref { o m }
+  { \IfValueT {#1} { \__volta_marca:n {#1} } \eqref {#2} }
+\cs_new_protected:Npn \__volta_item:nnnn #1#2#3#4
+  { % #1 chave procurada; #2 chave; #3 número; #4 página
+    \str_if_eq:nnT {#1} {#2}
+      {
+        \seq_if_in:NnF \l__volta_paginas_seq {#4}
+          {
+            \seq_put_right:Nn \l__volta_paginas_seq {#4}
+            \seq_put_right:Nn \l__volta_links_seq { \hyperlink{volta.#3}{#4} }
+          }
+      }
+  }
+\NewDocumentCommand \citadoem { m }
+  {
+    \legacy_if:nT { voltar }
+      {
+        \seq_clear:N \l__volta_paginas_seq
+        \seq_clear:N \l__volta_links_seq
+        \seq_map_inline:Nn \g__volta_seq { \__volta_item:nnnn {#1} ##1 }
+        \int_compare:nNnT { \seq_count:N \l__volta_links_seq } > { 0 }
+          {
+            \par\nopagebreak\noindent
+            { \footnotesize\itshape
+              \int_compare:nNnTF { \seq_count:N \l__volta_links_seq } = { 1 }
+                { Citado~na~página~ } { Citado~nas~páginas~ }
+              \seq_use:Nnnn \l__volta_links_seq { ~e~ } { ,~ } { ~e~ } .
+            }
+            \par\nopagebreak\smallskip
+          }
+      }
+  }
+\ExplSyntaxOff
+
+% ------------------------------------------------------------------------------
+% CÓDIGO DE CADA FIGURA E TABELA
+% \codigo[dados]{script} termina a legenda com "Gerada por script" (e, se houver,
+% "a partir dos dados de dados"), com link para o Apêndice E. Nas listas de figuras e de
+% tabelas a frase é omitida (\nalistatrue em Dissertacao.tex).
+% ------------------------------------------------------------------------------
+\newif\ifnalista
+\DeclareRobustCommand\codigo[2][]{%
+  \ifnalista\unskip\else
+    Gerada por \hyperref[ap:codigo]{\texttt{#2}}%
+    \if\relax\detokenize{#1}\relax\else\ a partir dos dados de \texttt{#1}\fi.%
+  \fi}
+

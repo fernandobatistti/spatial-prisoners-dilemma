@@ -1,0 +1,1834 @@
+\chapter{Fundamentação Teórica}
+\label{cap:fundamentacao}
+% Fio condutor: jogo -> espaço -> desordem -> ferramentas para medir a transição.
+% Material de partida (texto antigo convertido do Word): rascunhos/fundamentacao_word.tex
+
+Este capítulo reúne os fundamentos necessários para formular e interpretar o problema
+central da dissertação: a capacidade de uma colônia de cooperadores invadir uma população
+de desertores quando o espaço em que ambos vivem é desordenado. O percurso é o seguinte.
+A Seção~\ref{sec:dinamica-evolutiva} apresenta a dinâmica evolutiva em populações bem
+misturadas e mostra por que, nesse cenário, a cooperação não sobrevive ao Dilema do
+Prisioneiro. A Seção~\ref{sec:jogos-espaciais} introduz a estrutura espacial por meio de
+autômatos celulares e discute o modelo de Nowak e May, no qual a cooperação persiste.
+A Seção~\ref{sec:mutacao} define a mutação como erro de cópia. As
+Seções~\ref{sec:percolacao} e~\ref{sec:geometria} tratam da geometria de redes diluídas:
+percolação, distância química e o algoritmo de queima. Por fim, as
+Seções~\ref{sec:propagacao} e~\ref{sec:espalhamento} reúnem as ideias de propagação de
+frentes em meios desordenados e as ferramentas de espalhamento usadas para caracterizar a
+transição entre invasão e aprisionamento.
+
+%==========================================================
+\section{Dinâmica evolutiva e o dilema da cooperação}
+\label{sec:dinamica-evolutiva}
+
+A seleção natural não depende da química particular dos seres vivos. Como observou
+\citet{lewontin1970units}, qualquer conjunto de entidades que satisfaça três condições está
+sujeito a ela: (i) as entidades variam entre si; (ii) as variantes diferem em sua taxa de
+reprodução, isto é, em sua \emph{aptidão}; e (iii) a variação é herdada, ou seja, as cópias
+se parecem com os originais. O conceito de \emph{replicador} de \citet{dawkins1976selfish}
+generaliza essa ideia: a unidade que a seleção favorece ou elimina é qualquer entidade capaz
+de produzir cópias de si mesma, seja um gene, um comportamento ou uma estratégia.
+
+Essa abstração permite tratar a evolução como um problema de dinâmica de populações, sem
+referência a detalhes biológicos \citep{nowak2006evolutionary}. Nesta seção, os
+replicadores são estratégias de comportamento, e a pergunta é como suas frequências mudam
+no tempo. Trata-se primeiro o caso mais simples, em que a aptidão de cada estratégia é
+dada, e em seguida permite-se que ela dependa da composição da população, o que conduz à
+teoria dos jogos evolutivos e ao Dilema do Prisioneiro.
+
+%----------------------------------------------------------
+\subsection{Seleção natural e a equação do replicador}
+\label{subsec:replicador}
+
+Considere uma população com $n$ tipos de replicadores e seja $N_i(t)$ o número de
+indivíduos do tipo $i$. A formulação clássica adota duas hipóteses. A primeira é o
+\emph{limite de população infinita}, $N=\sum_i N_i \to \infty$, no qual as flutuações
+demográficas (a deriva genética) desaparecem e as abundâncias podem ser tratadas como
+variáveis contínuas e determinísticas. A segunda é a \emph{mistura perfeita}: qualquer
+indivíduo interage com qualquer outro com a mesma probabilidade, de modo que ninguém tem
+vizinhos preferenciais (Figura~\ref{fig:campo-medio}). Em linguagem de mecânica
+estatística, essa é uma aproximação de campo médio: cada indivíduo sente apenas o estado
+médio da população inteira.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{campo_medio}
+    \caption{Aproximação de campo médio. À esquerda, o indivíduo em foco (preto) interage com
+    vizinhos determinados (azul, cooperador; vermelho, desertor); à direita, ele interage
+    apenas com o estado médio da população inteira, cuja cor mistura as duas estratégias na
+    proporção em que elas ocorrem.
+    \codigo{fig\_2\_01\_campo\_medio.py}}
+    \label{fig:campo-medio}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Se cada tipo se reproduz com taxa per capita $f_i$, sua abundância obedece a
+\begin{equation}
+    \dot N_i = f_i\, N_i ,
+    \label{eq:crescimento}
+\end{equation}
+que, isoladamente, descreve crescimento exponencial. A informação relevante para a
+seleção, porém, não é o tamanho absoluto de cada tipo, e sim sua participação relativa.
+Definindo as frequências $x_i \equiv N_i/N$, derivando e usando~\eqref{eq:crescimento},
+obtém-se
+\begin{equation}
+    \dot x_i = \frac{\dot N_i}{N} - x_i\,\frac{\dot N}{N}
+             = x_i\left[f_i - \phi\right],
+    \qquad
+    \phi = \sum_{j=1}^{n} x_j f_j ,
+    \label{eq:replicador}
+\end{equation}
+em que $\phi$ é a aptidão média da população. A Eq.~\eqref{eq:replicador} é a
+\emph{equação do replicador}, introduzida por \citet{taylor1978evolutionary}; a
+dedução completa está no Apêndice~\apref[ap:deducao-replicador]{ap:deducao-replicador}.
+
+O estado do sistema é o vetor $\bm{x}=(x_1,\ldots,x_n)$, restrito ao \emph{simplex}
+\begin{equation}
+    \mathcal{S}_n = \Big\{\bm{x}\in\Real^{n} \;:\; x_i\ge 0,\ \sum_{i=1}^{n} x_i = 1\Big\},
+    \label{eq:simplex}
+\end{equation}
+ilustrado na Figura~\ref{fig:simplex} para $n=3$. O termo $-x_i\phi$ é o que mantém a
+dinâmica sobre o simplex: somando a Eq.~\eqref{eq:replicador} sobre $i$, tem-se
+$\frac{\dd}{\dd t}\sum_i x_i = \phi\,(1-\sum_i x_i)$, que se anula quando
+$\sum_i x_i = 1$ (Apêndice~\apref[ap:invariancia-simplex]{ap:invariancia-simplex}). Sem esse termo, cada frequência cresceria exponencialmente e de forma
+independente, como na Eq.~\eqref{eq:crescimento}. Na Figura~\ref{fig:simplex}, os vértices são instáveis, os pontos médios das arestas são selas e todo estado interior converge para o centro.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figura_simplex}
+    \caption{
+    Simplex $\mathcal{S}_3$ de uma população com três estratégias: cada ponto é uma composição
+    da população, e as curvas são trajetórias da Eq.~\eqref{eq:replicador}, com aptidões
+    $f_i = 1 - x_i$ (cada estratégia ganha $1$ contra as outras e $0$ contra si mesma). As retas
+    tracejadas ligam as selas, nos pontos médios das arestas, ao centro.
+    \codigo{fig\_2\_02\_simplex.py}}
+    \label{fig:simplex}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A interpretação da Eq.~\eqref{eq:replicador} é direta: a frequência de um tipo cresce se,
+e somente se, sua aptidão supera a média, $f_i>\phi$. O que importa é a vantagem
+relativa; somar a mesma constante a todas as aptidões não altera a dinâmica, pois
+$f_i-\phi$ permanece o mesmo (Apêndice~\apref[ap:translacao]{ap:translacao}). É essa liberdade que permite
+fixar dois dos quatro ganhos do jogo sem perda de generalidade, como se faz na
+Eq.~\eqref{eq:parametrizacao}. É dessa equação que sai a extinção da cooperação no campo médio, retomada na Seção~\ref{subsec:campo-medio} e usada como referência na validação do Capítulo~\ref{cap:validacao}.
+
+%----------------------------------------------------------
+\subsection{Jogos evolutivos e a matriz de ganhos}
+\label{subsec:matriz-dp}
+
+Na seção anterior, as aptidões $f_i$ foram tratadas como constantes. Em muitos sistemas,
+porém, o sucesso de um comportamento depende do comportamento dos demais: ser agressivo
+compensa quando os outros são pacíficos, e deixa de compensar quando todos são agressivos.
+Essa \emph{seleção dependente de frequência} é o objeto da teoria dos jogos evolutivos.
+A teoria dos jogos foi formulada por \citet{vonneumann1944theory} para agentes racionais;
+\citet{maynardsmith1973logic} a transportaram para a biologia, substituindo a escolha
+racional pela seleção natural \citep{maynardsmith1982evolution}. Nesse contexto, as
+estratégias não são escolhidas, mas herdadas, e o ganho obtido em uma interação
+(\emph{payoff}) é interpretado como contribuição à aptidão.
+
+As interações entre pares são descritas por uma \emph{matriz de ganhos}
+$A\in\Real^{n\times n}$, cujo elemento $A_{ij}$ é o ganho de um indivíduo com a estratégia
+$i$ ao interagir com um indivíduo com a estratégia $j$. Numa população bem misturada, a
+probabilidade de encontrar um oponente do tipo $j$ é $x_j$, de modo que a aptidão esperada
+de $i$ e a aptidão média são
+\begin{equation}
+    f_i(\bm{x}) = \sum_{j=1}^{n} A_{ij}\, x_j = (A\bm{x})_i ,
+    \qquad
+    \phi(\bm{x}) = \bm{x}^{\mathsf{T}} A\, \bm{x} .
+    \label{eq:aptidao-jogo}
+\end{equation}
+Com a Eq.~\eqref{eq:aptidao-jogo}, a equação do replicador torna-se não linear: a
+velocidade com que cada estratégia cresce depende da composição atual da população.
+
+A estrutura de $A$ determina o tipo de comportamento dinâmico possível. Quando a matriz é
+simétrica, $A=A^{\mathsf{T}}$, a aptidão média $\phi$ nunca decresce ao longo das
+trajetórias e funciona como uma função de Lyapunov, de modo que o sistema converge para
+pontos fixos; é a versão, para jogos, do teorema fundamental da seleção natural de Fisher
+\citep{hofbauer1998evolutionary}. Mais precisamente, $\dot\phi$ é igual a duas vezes a
+variância das aptidões na população (Apêndice~\apref[ap:lyapunov]{ap:lyapunov}). Para matrizes gerais essa garantia desaparece, e
+surgem órbitas periódicas, como no jogo pedra--papel--tesoura. Em particular, a seleção
+não maximiza necessariamente o bem-estar da população, e o Dilema do Prisioneiro é o
+exemplo mais conhecido dessa discrepância.
+
+Dois conceitos de estabilidade serão usados adiante. Uma estratégia $i$ é um
+\emph{equilíbrio de Nash estrito} se $A_{ii}>A_{ji}$ para todo $j\neq i$: numa população
+inteiramente composta por $i$, qualquer outra estratégia se sai pior. Nesse caso, $i$ é
+também uma \emph{estratégia evolutivamente estável} (ESS, do inglês \emph{evolutionarily
+stable strategy}) \citep{maynardsmith1982evolution}: uma população de $i$ não pode ser
+invadida por uma pequena fração de mutantes, e o vértice correspondente do simplex é um
+ponto fixo assintoticamente estável da Eq.~\eqref{eq:replicador}
+\citep{hofbauer1998evolutionary}; a linearização correspondente está no
+Apêndice~\apref[ap:nash]{ap:nash}.
+
+%----------------------------------------------------------
+\subsection{O Dilema do Prisioneiro}
+\label{subsec:dilema}
+
+O Dilema do Prisioneiro foi proposto em 1950 por Merrill Flood e Melvin Dresher, na RAND
+Corporation, e recebeu de Albert Tucker a narrativa que lhe dá nome
+\citep{nowak2006evolutionary, axelrod1984evolution}. Dois jogadores escolhem,
+simultaneamente, entre cooperar ($\estC$) e desertar ($\estD$). A matriz de ganhos do
+jogador da linha é
+\begin{equation}
+    A =
+    \begin{array}{c@{\quad}c}
+        & \begin{array}{cc} \estC & \estD \end{array} \\ [2pt]
+        \begin{array}{c} \estC \\ \estD \end{array} &
+        \begin{pmatrix} R & S \\ T & P \end{pmatrix}
+    \end{array},
+    \label{eq:matriz-dp}
+\end{equation}
+em que $R$ é a recompensa pela cooperação mútua, $S$ é o ganho de quem coopera sozinho
+(do inglês \emph{sucker's payoff}), $T$ é a tentação de desertar contra um cooperador e $P$
+é a punição pela deserção mútua. O jogo é um Dilema do Prisioneiro quando
+\begin{equation}
+    T > R > P > S .
+    \label{eq:ordem-dp}
+\end{equation}
+Nos jogos repetidos, acrescenta-se usualmente $2R>T+S$, para que alternar exploração
+mútua não renda mais que cooperar sempre.
+
+A condição~\eqref{eq:ordem-dp} contém o dilema. Qualquer que seja a escolha do oponente,
+desertar rende mais: $T>R$ se ele coopera e $P>S$ se ele deserta. A deserção é, portanto,
+uma estratégia estritamente dominante, e $(\estD,\estD)$ é o único equilíbrio de Nash.
+No entanto, $R>P$: dois cooperadores obtêm mais do que dois desertores. O comportamento
+individualmente racional leva a um resultado coletivamente pior.
+
+Adota-se a parametrização de \citet{nowak1992evolutionary}, com um único
+parâmetro livre, a \emph{tentação} $\Tent$:
+\begin{equation}
+    R = 1, \qquad S = 0, \qquad T = \Tent > 1, \qquad P = \epsP ,
+    \qquad 0 < \epsP \ll 1 .
+    \label{eq:parametrizacao}
+\end{equation}
+O caso $\epsP=0$, conhecido como Dilema do Prisioneiro fraco, satisfaz
+$P=S$ e fica, portanto, na fronteira da condição~\eqref{eq:ordem-dp}. A escolha
+$\epsP>0$ torna o dilema estrito. Como será discutido na
+Seção~\ref{subsec:nowak-may}, no modelo espacial o valor de $\epsP$ precisa ser pequeno o
+bastante para não alterar a ordem entre os ganhos acumulados dos indivíduos.
+
+A busca por mecanismos que sustentem a cooperação apesar do dilema tem longa história.
+Nos torneios computacionais de \citet{axelrod1984evolution}, com o Dilema do Prisioneiro
+repetido, venceu a estratégia \emph{Tit-for-Tat}, que coopera na primeira rodada e depois
+repete a última ação do oponente. A reciprocidade direta mostrou-se, porém, sensível a
+erros: entre dois \emph{Tit-for-Tat}, uma única deserção acidental desencadeia uma
+sequência de retaliações, e estratégias que ocasionalmente perdoam passam a ser
+favorecidas \citep{nowak1992tit}. \citet{nowak2006five} sistematizou cinco mecanismos
+capazes de favorecer a cooperação: a \emph{seleção de parentesco}, em que ajudar parentes
+favorece os genes que eles compartilham; a \emph{reciprocidade direta}, baseada em encontros
+repetidos entre os mesmos indivíduos; a \emph{reciprocidade indireta}, em que a ajuda é
+retribuída por terceiros, por meio da reputação; a \emph{reciprocidade de rede}, em que a
+estrutura das interações permite que cooperadores formem aglomerados; e a \emph{seleção de
+grupo}, em que grupos mais cooperativos crescem e se dividem mais que os demais. Este
+trabalho trata do quarto: a estrutura espacial das interações.
+
+%----------------------------------------------------------
+\subsection{A extinção da cooperação no campo médio}
+\label{subsec:campo-medio}
+
+Com duas estratégias, o estado da população é descrito por uma única variável, a fração
+de cooperadores $x=x_{\estC}$, e $x_{\estD}=1-x$. Pela Eq.~\eqref{eq:aptidao-jogo}, as
+aptidões são
+\begin{equation}
+    f_{\estC} = R\,x + S\,(1-x), \qquad f_{\estD} = T\,x + P\,(1-x),
+    \label{eq:aptidoes-cd}
+\end{equation}
+e a equação do replicador se reduz a
+\begin{equation}
+    \dot x = x\,(1-x)\,\left[f_{\estC} - f_{\estD}\right]
+           = x\,(1-x)\,\left[(R-T)\,x + (S-P)\,(1-x)\right].
+    \label{eq:replicador-cd}
+\end{equation}
+Pela condição~\eqref{eq:ordem-dp}, ambos os termos entre colchetes são negativos. Logo,
+$\dot x < 0$ para todo $0<x<1$: a fração de cooperadores decresce monotonicamente a partir de
+qualquer condição inicial. O ponto $x=1$ é instável e $x=0$ é o único atrator; a população
+termina inteiramente composta por desertores, em concordância com o fato de $\estD$ ser uma
+ESS.
+
+Com a parametrização~\eqref{eq:parametrizacao}, a Eq.~\eqref{eq:replicador-cd} fica
+\begin{equation}
+    \dot x = -\,x\,(1-x)\left[(\Tent-1)\,x + \epsP\,(1-x)\right].
+    \label{eq:replicador-nowak}
+\end{equation}
+A forma da aproximação ao estado final depende de $\epsP$. Para $x\ll 1$ e $\epsP>0$,
+$\dot x \simeq -\epsP\,x$, e os cooperadores desaparecem exponencialmente, com tempo
+característico $1/\epsP$. No Dilema fraco ($\epsP=0$), a vantagem dos desertores se anula
+quando eles são maioria, pois $f_{\estC}-f_{\estD}=-(\Tent-1)\,x\to 0$; nesse caso
+$\dot x\simeq-(\Tent-1)\,x^2$, e a extinção é apenas algébrica,
+\begin{equation}
+    x(t) \simeq \frac{1}{(\Tent-1)\,t}, \qquad t\to\infty .
+    \label{eq:extincao-algebrica}
+\end{equation}
+Os dois comportamentos aparecem na Figura~\ref{fig:replicador-dp}; as soluções exatas
+e a primeira correção à Eq.~\eqref{eq:extincao-algebrica} são deduzidas no
+Apêndice~\apref[ap:dp-campo-medio]{ap:dp-campo-medio}. Em ambos os casos, o
+resultado qualitativo é o mesmo: numa população bem misturada, a cooperação é extinta para
+qualquer $\Tent>1$. No painel (a) da Figura~\ref{fig:replicador-dp}, $\dot x<0$ em todo o intervalo: $x=0$ é o único atrator, e $x=1$, instável.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{replicador_dp}
+    \caption{
+    Dilema do Prisioneiro no campo médio, Eq.~\eqref{eq:replicador-nowak}, com $\Tent=1{,}65$.
+    (a)~Velocidade $\dot x$ em função da fração de cooperadores; círculo cheio, o atrator $x=0$;
+    vazio, o ponto instável $x=1$. (b)~Integração a partir de $x(0)=0{,}99$, com $\epsP=0$ (a
+    Eq.~\eqref{eq:extincao-algebrica}, pontilhada) e com $\epsP=0{,}1$, valor escolhido só para
+    tornar a diferença visível.
+    \codigo{fig\_2\_03\_replicador.py}}
+    \label{fig:replicador-dp}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A conclusão depende de forma essencial das duas hipóteses da
+Seção~\ref{subsec:replicador}. Em populações finitas, as flutuações demográficas podem
+fixar ou eliminar estratégias por acaso. Mais importante, em populações
+reais os indivíduos interagem com um número limitado de vizinhos, e a mistura perfeita
+deixa de valer. \citet{nowak1992evolutionary} mostraram que basta dispor os jogadores numa
+rede e restringir as interações aos vizinhos próximos para que cooperadores e desertores
+coexistam indefinidamente: agrupados, os cooperadores interagem sobretudo entre si e
+colhem a recompensa $R$, enquanto os desertores da fronteira têm poucos cooperadores para
+explorar. A próxima seção formaliza essa ideia.
+
+%==========================================================
+\section{Jogos evolutivos espaciais}
+\label{sec:jogos-espaciais}
+
+A Seção~\ref{subsec:campo-medio} mostrou que a extinção da cooperação no campo médio
+decorre da hipótese de mistura perfeita. Quando os indivíduos ocupam posições fixas e
+interagem apenas com seus vizinhos, a população deixa de ser descrita por uma única
+frequência e passa a ter estrutura espacial. Esta seção formaliza essa ideia: define a
+rede e as vizinhanças, as regras pelas quais um indivíduo revisa sua estratégia e o
+esquema temporal de atualização, e então discute o modelo de \citet{nowak1992evolutionary},
+que é a base do modelo estudado.
+
+%----------------------------------------------------------
+\subsection{Autômatos celulares, vizinhanças e condições de contorno}
+\label{subsec:automatos}
+
+Um \emph{autômato celular} é um sistema dinâmico discreto no espaço, no tempo e nos
+estados: uma rede regular de sítios, cada um num estado de um conjunto finito, que evolui
+em passos discretos segundo uma regra local, isto é, uma regra em que o novo estado de um
+sítio depende apenas dos estados de uma vizinhança finita. Introduzidos por Ulam e von
+Neumann no estudo de sistemas autorreprodutores \citep{vonneumann1966theory} e estudados
+sistematicamente por Wolfram~\citep{wolfram1983statistical,wolfram2002new}, os autômatos celulares
+mostram que regras locais simples podem gerar comportamento coletivo complexo.
+
+A rede é quadrada, com $L\times L$ sítios indexados por
+$i$, de posição $\bm{r}_i$ na rede, e cada sítio está em um de três estados: cooperador ($\estC$), desertor
+($\estD$) ou vazio (buraco). Os buracos são introduzidos na Seção~\ref{sec:percolacao};
+por ora, todos os sítios estão ocupados. A \emph{vizinhança} $\Omega_i$ de um sítio define
+com quem ele interage. As duas escolhas usuais são a vizinhança de von Neumann, definida
+pela distância de Manhattan,
+\begin{equation}
+    \Omega_i^{\mathrm{vN}} = \left\{ j \neq i \;:\; \|\bm{r}_i-\bm{r}_j\|_1 \le h \right\},
+    \label{eq:viz-vn}
+\end{equation}
+e a vizinhança de Moore, definida pela distância de Chebyshev,
+\begin{equation}
+    \Omega_i^{\mathrm{M}} = \left\{ j \neq i \;:\; \|\bm{r}_i-\bm{r}_j\|_\infty \le h \right\},
+    \label{eq:viz-moore}
+\end{equation}
+em que $h$ é a profundidade da vizinhança (Figura~\ref{fig:vizinhancas}) e, para um deslocamento
+$\Delta\bm{r}=(\Delta r_1,\Delta r_2)$, $\|\Delta\bm{r}\|_1=|\Delta r_1|+|\Delta r_2|$ e
+$\|\Delta\bm{r}\|_\infty=\max(|\Delta r_1|,|\Delta r_2|)$. O número de vizinhos,
+ou \emph{número de coordenação}, é
+\begin{equation}
+    z_{\mathrm{vN}} = 2h(h+1), \qquad z_{\mathrm{M}} = (2h+1)^2 - 1,
+    \label{eq:coordenacao}
+\end{equation}
+isto é, $z=4$ e $z=8$ para $h=1$, e $z=12$ e $z=24$ para $h=2$
+(Apêndice~\apref[ap:coordenacao]{ap:coordenacao}). Salvo menção em contrário, usa-se a
+vizinhança de Moore com $h=1$, a mesma de \citet{nowak1992evolutionary}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{vizinhancas}
+    \end{subfigure}
+    \caption{Vizinhanças de um sítio focal (escuro) na rede quadrada. Os rótulos indicam
+    a profundidade $h$ em que cada sítio passa a pertencer à vizinhança.
+    \codigo{fig\_2\_04\_vizinhancas.py}}
+    \label{fig:vizinhancas}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Uma rede finita exige uma regra para os sítios da borda, cujas vizinhanças ficariam
+incompletas. Com \emph{condições de contorno periódicas}, a borda direita é identificada
+com a esquerda e a superior com a inferior, usando aritmética módulo $L$ nas coordenadas;
+a rede passa a ter a topologia de um toro (Figura~\ref{fig:toroide}), e todos os sítios
+são equivalentes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figura_Toroide}
+    \caption{Condições de contorno periódicas. (a)~As bordas opostas da rede são
+    identificadas. (b)~A superfície resultante é um toro.
+    \codigo{fig\_2\_05\_06\_contornos.py}}
+    \label{fig:toroide}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Distâncias devem então ser medidas pela \emph{convenção da imagem
+mínima}: a componente $\Delta r_1$ do deslocamento entre dois sítios é substituída por
+$\Delta r_1 - L\,\mathrm{round}(\Delta r_1/L)$, e analogamente $\Delta r_2$, a menor dentre as cópias periódicas. Com
+\emph{condições de contorno de parede}, os sítios além da borda simplesmente não existem,
+e os sítios da borda têm menos vizinhos (Figura~\ref{fig:parede}). Aqui
+usam-se condições periódicas, o que elimina efeitos de borda e deixa apenas os efeitos de
+tamanho finito, tratados na Seção~\ref{subsec:fss}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figura_Parede}
+    \caption{Condições de contorno de parede. Os sítios da borda externa são inativos, e
+    a vizinhança de Moore de um sítio adjacente a eles fica truncada.
+    \codigo{fig\_2\_05\_06\_contornos.py}}
+    \label{fig:parede}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+%----------------------------------------------------------
+\subsection{Regras de imitação}
+\label{subsec:regras}
+
+Cada passo de tempo tem duas etapas. Na primeira, cada indivíduo joga com todos os seus
+vizinhos e acumula o ganho
+\begin{equation}
+    \payoff_i = \sum_{j\in\Omega_i} A_{s_i s_j},
+    \label{eq:ganho-acumulado}
+\end{equation}
+em que $s_i\in\{\estC,\estD\}$ é a estratégia do sítio $i$ e $A$ é a matriz de ganhos;
+vizinhos vazios não contribuem. Os ganhos não se acumulam de um passo para o outro.
+Na segunda etapa, cada indivíduo compara ganhos e decide se mantém ou troca de estratégia.
+A regra que especifica essa decisão é a \emph{regra de imitação} (na literatura em inglês,
+\emph{update rule}): em todas as regras consideradas, o indivíduo adota a estratégia de um
+membro de sua vizinhança.
+
+A Eq.~\eqref{eq:ganho-acumulado} usa o ganho \emph{acumulado}. A alternativa, o ganho
+médio $\payoff_i/|\Omega_i|$, é equivalente quando todos os sítios têm o mesmo número de
+vizinhos, mas não quando esse número varia, como em redes com buracos: com ganho
+acumulado, um sítio com mais vizinhos tende a acumular mais. A escolha altera os
+resultados em redes heterogêneas \citep{szabo2007evolutionary, santos2005scalefree}, e
+deve ser mantida fixa e declarada. Aqui adota-se o ganho acumulado, como em
+\citet{nowak1992evolutionary}.
+
+Na regra de \emph{imitar o melhor}, usada por \citet{nowak1992evolutionary}, cada
+indivíduo adota a estratégia de quem obteve o maior ganho em sua vizinhança, incluindo ele
+mesmo \citep{nowak2006evolutionary}:
+\begin{equation}
+    s_i(t+1) = s_{j^*}(t), \qquad
+    j^* \in \operatorname*{arg\,max}_{j\,\in\,\Omega_i\cup\{i\}} \payoff_j(t)
+    \label{eq:imitar-melhor}
+\end{equation}
+(Figura~\ref{fig:imitar-melhor}). Quando o máximo é atingido por sítios com estratégias
+diferentes, é preciso um critério de desempate. Neste trabalho, o indivíduo mantém sua
+estratégia se ela estiver entre as que atingem o máximo (desempate por inércia). A regra é
+determinística: dado o estado da rede, o estado seguinte fica completamente determinado.
+Ela também respeita as simetrias da rede, de modo que uma condição inicial simétrica
+permanece simétrica.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.42\textwidth]{Figura_Imitate_Best}
+    \caption{Regra de imitar o melhor. O sítio focal ($\payoff_i=2{,}0$) adota a
+    estratégia do vizinho de maior ganho ($\payoff_j=3{,}2$).
+    \codigo{fig\_2\_07\_08\_regras\_imitacao.py}}
+    \label{fig:imitar-melhor}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Na \emph{regra de Fermi}, uma versão estocástica muito usada na literatura
+\citep{szabo2007evolutionary, szabo1998evolutionary}, o indivíduo $i$ sorteia um único
+vizinho $j$ e copia sua estratégia com probabilidade
+\begin{equation}
+    W(s_i\leftarrow s_j) = \frac{1}{1+\exp\left[-(\payoff_j-\payoff_i)/K\right]} ,
+    \label{eq:fermi}
+\end{equation}
+em que $K\ge 0$ mede o ruído na decisão (Figura~\ref{fig:fermi}). Para $K\to0$, o
+indivíduo copia o vizinho sorteado se, e somente se, este tiver ganho maior, e com
+probabilidade $1/2$ em caso de empate; note que isso
+não é o mesmo que imitar o melhor, pois apenas um vizinho é consultado. Para $K\to\infty$,
+$W\to1/2$ e a escolha independe dos ganhos. O ruído de decisão representado por $K$ é
+distinto do ruído demográfico mencionado na Seção~\ref{subsec:campo-medio}: aqui o número
+de indivíduos é fixo, e a aleatoriedade está apenas na regra de imitação.
+A regra de Fermi está implementada no programa, mas não é usada nos resultados, que
+empregam todos a regra de imitar o melhor, Eq.~\eqref{eq:imitar-melhor}; o ruído finito
+fica entre as variações sugeridas no Capítulo~\ref{cap:conclusoes}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figura_Regra_Fermi}
+    \caption{Probabilidade de imitação da regra de Fermi, Eq.~\eqref{eq:fermi}, em
+    função da diferença de ganho $\payoff_j-\payoff_i$, para diferentes valores do ruído $K$.
+    \codigo{fig\_2\_07\_08\_regras\_imitacao.py}}
+    \label{fig:fermi}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\citet{nowak1994spatial} propuseram uma terceira regra, a \emph{vitória probabilística}, que interpola entre imitar o melhor e a deriva aleatória: cada sítio $j$ da vizinhança
+fechada $\Omega_i\cup\{i\}$ transmite sua estratégia ao sítio $i$ com probabilidade
+\begin{equation}
+    W(s_i\leftarrow s_j) = \frac{\payoff_j^{\,g}}{\sum_{l\in\Omega_i\cup\{i\}}\payoff_l^{\,g}} ,
+    \label{eq:vitoria-probabilistica}
+\end{equation}
+em que $g\ge0$ (no artigo original, $m$) controla o grau de determinismo. Para
+$g\to\infty$, o sítio de maior ganho vence com certeza, e recupera-se a regra de imitar o
+melhor; para $g=1$, a probabilidade é proporcional ao ganho; para $g\to0$, ela deixa de
+depender dos ganhos, e a regra reduz-se à deriva aleatória, em que o sítio adota a
+estratégia de um membro da vizinhança fechada escolhido com probabilidade uniforme. A regra não é usada nas simulações; serve para situar os resultados da
+literatura discutidos a seguir. Esta dissertação usa a regra de imitar o melhor, determinística, a mesma de \citet{nowak1992evolutionary}. Nas outras regras, o ruído entra pela própria imitação, por meio de $K$ ou de $g$; aqui, ele entra como erro de cópia (Seção~\ref{sec:mutacao}), o que permite manter a regra determinística e controlar o ruído por um único parâmetro, $\taxamut$.
+
+%----------------------------------------------------------
+\subsection{Atualização síncrona e assíncrona}
+\label{subsec:atualizacao}
+
+Resta definir quando cada indivíduo aplica a regra de imitação
+(Figura~\ref{fig:sincronia}). Na \emph{atualização síncrona}, todos os ganhos são
+calculados a partir do mesmo estado da rede, e todos os indivíduos revisam suas
+estratégias simultaneamente. É o esquema de \citet{nowak1992evolutionary} e corresponde a
+gerações que não se sobrepõem: toda a população é substituída a cada passo. Na
+\emph{atualização assíncrona} (ou sequencial aleatória), sorteia-se um sítio por vez, que
+joga, compara e revisa sua estratégia imediatamente; um \emph{passo de Monte Carlo} (MCS)
+consiste em $N_a$ desses sorteios, em que $N_a$ é o número de sítios não vazios, de modo que cada sítio é atualizado, em média, uma vez por
+passo. Um esquema intermediário, também implementado no programa, atualiza
+simultaneamente uma fração $\omega$ dos sítios, sorteada a cada passo; $\omega=1$ recupera a
+atualização síncrona. Os sítios sorteados num mesmo passo decidem a partir do mesmo estado
+da rede; a atualização assíncrona corresponde apenas ao limite $\omega\to0$, com o tempo
+medido em unidades de $1/\omega$ passos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{sincrono_assincrono_real}
+    \caption{Esquemas de atualização. Os pontos marcam os instantes em que cada sítio
+    revisa sua estratégia. (a)~Síncrono: todos os sítios ao mesmo tempo.
+    (b)~Assíncrono em tempo contínuo: instantes independentes para cada sítio.
+    (c)~Fração aleatória: a cada passo, apenas parte dos sítios é atualizada.
+    \codigo{fig\_2\_09\_atualizacao.py}}
+    \label{fig:sincronia}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A escolha não é neutra. \citet{huberman1993evolutionary} argumentaram que a cooperação
+observada por \citet{nowak1992evolutionary} seria um artefato da sincronia, pois
+desapareceria com atualização assíncrona. Eles examinaram, porém, um único valor da
+tentação \citep{nowak1994spatial}, com a regra de imitar o melhor e com
+\emph{autointeração} (cada indivíduo também joga consigo mesmo), no regime em que esse modelo
+produz fractais dinâmicos, $1{,}8<\Tent<2$, que depende de fronteiras retas entre aglomerados e é
+destruído por qualquer aleatoriedade. \citet{nowak1994spatial} repetiram a comparação para
+vários valores de $\Tent$ e de $g$, Eq.~\eqref{eq:vitoria-probabilistica}, e mostraram
+que a coexistência de cooperadores e desertores persiste numa faixa larga de tentações
+também com atualização assíncrona; desaparece apenas aquele regime. Os mesmos autores
+observam que, sem autointeração, como no modelo estudado, a coexistência exige valores
+grandes de $g$, isto é, uma escolha quase determinística do vizinho imitado, e tentações
+menores; com $g=1$, os cooperadores não persistem. Defendem também o tempo discreto como
+descrição adequada das situações biológicas em que uma fase de interação é seguida por uma
+fase de reprodução. Mais tarde, \citet{roca2009effect}, numa varredura sistemática de jogos
+e de regras de escolha da estratégia, concluíram que a diferença apontada por
+\citet{huberman1993evolutionary} existe, mas se restringe a poucos jogos e à imitação
+incondicional, isto é, à regra de imitar o melhor, a mesma usada aqui. A atualização
+síncrona tem ainda uma vantagem importante: com a regra de imitar
+o melhor e sem mutação, a dinâmica é inteiramente determinística, e o comportamento de uma
+configuração pode ser analisado exatamente, como na Seção~\ref{subsec:estruturas}.
+Por isso, ela é o esquema usado em todos os resultados.
+
+%----------------------------------------------------------
+\subsection{O modelo de Nowak e May e os limiares \texorpdfstring{$k/m$}{k/m}}
+\label{subsec:nowak-may}
+
+O modelo de \citet{nowak1992evolutionary} combina a matriz~\eqref{eq:parametrizacao}, a
+vizinhança de Moore, a regra de imitar o melhor e a atualização síncrona. Com essa
+matriz, os ganhos acumulados assumem uma forma particularmente simples. Um cooperador com
+$k$ vizinhos cooperadores e um desertor com $m$ vizinhos cooperadores e $d$ vizinhos
+desertores recebem
+\begin{equation}
+    \payoff_{\estC} = k, \qquad \payoff_{\estD} = \Tent\,m + \epsP\,d ,
+    \label{eq:ganhos-nowak}
+\end{equation}
+com $k,m,d\in\{0,1,\ldots,z\}$ e $m+d\le z$. O ganho de um cooperador não depende do
+número de desertores vizinhos, pois $S=0$.
+
+Como a regra de imitar o melhor apenas compara ganhos, a evolução depende somente
+da ordem entre eles. Pela Eq.~\eqref{eq:ganhos-nowak}, há três tipos de comparação
+(Figura~\ref{fig:comparacoes}): entre dois cooperadores, $k$ contra $k'$; entre dois
+desertores, $\Tent m+\epsP d$ contra $\Tent m'+\epsP d'$; e entre um cooperador e um
+desertor, $k$ contra $\Tent m+\epsP d$. Cada sítio acumula ganho apenas na própria
+vizinhança, e por isso dois vizinhos do mesmo sítio podem ter ganhos muito diferentes. A
+primeira comparação não depende de $\Tent$. A segunda também não, desde que $\epsP z<1$:
+decide $m$ contra $m'$ e, se $m=m'$, $d$ contra $d'$. Só a terceira depende de $\Tent$, e
+no limite $\epsP\to0$ ela se reduz a $k$ contra $\Tent m$, cuja ordem só muda quando
+$\Tent$ atravessa uma razão $k/m$. Assim, a dinâmica é idêntica para todos os valores de $\Tent$ entre dois limiares consecutivos
+(Apêndice~\apref[ap:ordem]{ap:ordem}). Para a vizinhança de Moore ($z=8$), os limiares no intervalo
+$1<\Tent\le2$ são
+\begin{equation}
+    \Tent \in \left\{ \tfrac{8}{7},\ \tfrac{7}{6},\ \tfrac{6}{5},\ \tfrac{5}{4},\
+    \tfrac{4}{3},\ \tfrac{7}{5},\ \tfrac{3}{2},\ \tfrac{8}{5},\ \tfrac{5}{3},\
+    \tfrac{7}{4},\ 2 \right\} ,
+    \label{eq:limiares}
+\end{equation}
+A lista de \citet[p.~148]{nowak2006evolutionary}, para $1<\Tent<2$, traz os mesmos
+valores, exceto o $2$, que fica fora desse intervalo, e acrescenta $9/5$, valor
+que só surge com autointeração, pois então o ganho de um
+cooperador pode chegar a $9$. É o caso do artigo original de \citet{nowak1992evolutionary},
+que inclui a autointeração e no qual o regime caótico aparece para $9/5<\Tent<2$. Sem
+autointeração, como aqui, o maior ganho de um cooperador é $8$ e $9/5$ não é um limiar;
+os limiares do desertor único descritos no livro \citep[p.~152]{nowak2006evolutionary}
+são os do caso sem autointeração, como confirma o Capítulo~\ref{cap:validacao}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{comparacoes_ganhos}
+    \caption{
+    Os três tipos de comparação de ganhos na regra de imitar o melhor. O sítio focal $i$
+    compara os sítios da sua vizinhança (contorno preto), cada um com o ganho acumulado na
+    própria vizinhança (tracejado, da cor do respectivo ganho). (a)~Dois cooperadores. (b)~Dois
+    desertores. (c)~Cooperador e desertor. (d)~O exemplo da condição~\eqref{eq:cond-eps}, com
+    $\Tent=1{,}65$.
+    \codigo{fig\_2\_10\_comparacoes.py}}
+    \label{fig:comparacoes}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Três consequências são importantes no que segue.
+
+\begin{enumerate}
+    \item \emph{O valor de $\epsP$ precisa ser pequeno o bastante.} Com $\epsP>0$, o ganho
+    de um desertor aumenta até $\epsP(z-m)$, o que pode inverter uma comparação com um
+    cooperador se $\Tent m$ estiver muito próximo de $k$. A ordem dos ganhos, e portanto a
+    dinâmica, coincide com a do limite $\epsP\to0$ desde que
+    \begin{equation}
+        \epsP < \epsP_{\max}(\Tent) = \min_{\substack{0\le m<z,\ 0\le k\le z\\ k>\Tent m}}\ \frac{k-\Tent m}{z-m} ,
+        \label{eq:cond-eps}
+    \end{equation}
+    pois apenas as comparações em que o cooperador está à frente podem ser invertidas
+    pelo acréscimo $\epsP d$ (Apêndice~\apref[ap:cond-eps]{ap:cond-eps}). Por exemplo, para $\Tent=1{,}65$ o par mais próximo é
+    $k=5$, $m=3$, com $|5-3\Tent|=0{,}05$, e a condição~\eqref{eq:cond-eps} exige
+    $\epsP<0{,}01$. Com $\epsP=0{,}01$, o desertor com $m=3$ e $d=5$ empata com o
+    cooperador com $k=5$ (Figura~\ref{fig:comparacoes}d).
+
+    \item \emph{Os valores de $\Tent$ sobre um limiar são degenerados.} Se $\Tent=k/m$
+    exatamente, por exemplo $\Tent=6/5=1{,}2$, um cooperador com $k$ vizinhos cooperadores
+    empata com um desertor com $m$. Com $\epsP>0$, o desempate favorece o desertor sempre que
+    ele tiver ao menos um vizinho desertor, e a dinâmica passa a ser a do intervalo
+    imediatamente acima, que se denota por $\Tent=(k/m)^+$. Para evitar essa ambiguidade,
+    as simulações usam valores de $\Tent$ no interior dos intervalos, ou declaram
+    explicitamente o valor $(k/m)^+$.
+
+    \item \emph{Os buracos não criam novos limiares.} Numa rede com buracos, um sítio tem
+    no máximo $z$ vizinhos ativos, de modo que $k$ e $m$ continuam em $\{0,\ldots,z\}$ e o
+    conjunto~\eqref{eq:limiares} não se altera. O que muda são as configurações locais
+    que efetivamente ocorrem. Segue-se que, para uma dada rede diluída e sem mutação,
+    qualquer grandeza determinada pela dinâmica é constante por partes em $\Tent$.
+\end{enumerate}
+
+A Figura~\ref{fig:limiares} resume, para cada intervalo, o destino de um único desertor
+numa rede de cooperadores, que é o exemplo clássico de como os limiares organizam a
+dinâmica.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{limiares_km}
+    \caption{Limiares $k/m$ da vizinhança de Moore sem autointeração e destino de um
+    único desertor numa rede de cooperadores em cada intervalo, obtido por simulação sem
+    autointeração ($\epsP=10^{-4}$). Até $8/5$ os resultados coincidem com os de
+    \citet[p.~152]{nowak2006evolutionary}; as dinâmicas até $8/5$ são deduzidas no
+    Apêndice~\ref{ap:desertor-unico}.
+    \codigo{fig\_2\_11\_limiares\_km.py}}
+    \label{fig:limiares}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+%----------------------------------------------------------
+\subsection{Estruturas coerentes}
+\label{subsec:estruturas}
+
+Por ser determinístico e simétrico, o modelo de Nowak e May produz estruturas bem
+definidas, que servem tanto para entender o mecanismo da cooperação espacial quanto para
+validar implementações computacionais \citep{nowak2006evolutionary}.
+
+O caso mais simples é o de um único desertor numa rede de cooperadores, que converte seus
+oito vizinhos no primeiro passo para qualquer $\Tent>1$, formando um quadrado $3\times3$.
+O que acontece depois depende dos ganhos nos cantos e nas arestas desse quadrado
+(Figura~\ref{fig:limiares} e Apêndice~\apref[ap:desertor-unico]{ap:desertor-unico}): para $\Tent<6/5$ o
+quadrado volta a um único desertor (ciclo de período~2); para $6/5<\Tent<7/5$ passa por
+uma cruz de cinco desertores antes de voltar (período~3); para $7/5<\Tent<8/5$ o quadrado
+é estável; e para $\Tent>8/5$ ele cresce. A Figura~\ref{fig:desertor-unico} mostra os três
+ciclos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{estrutura_desertor_unico}
+    \caption{Desertor único numa rede de cooperadores, com um valor de $\Tent$ em cada um dos
+    três primeiros intervalos (recorte $7\times7$ de uma rede $21\times21$,
+    $\epsP=10^{-4}$). São mostrados os passos até o fechamento de cada ciclo: período~2,
+    período~3 e quadrado estável.
+    \codigo{fig\_2\_12\_16\_estruturas.py}}
+    \label{fig:desertor-unico}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Para $8/5<\Tent<5/3$, os desertores
+avançam nos cantos de um aglomerado, mas recuam ao longo das fronteiras retas. Um único
+desertor gera então uma sequência de padrões simétricos em crescimento, que
+\citet{nowak2006evolutionary} chama de fractal dinâmico, e, numa rede finita, uma longa
+sequência de padrões simétricos em constante mudança, o ``caleidoscópio evolutivo''
+(Figura~\ref{fig:caleidoscopio}). A partir de condições iniciais aleatórias
+(Figura~\ref{fig:validacao-aleatoria}, no Capítulo~\ref{cap:validacao}), essa região converge para uma coexistência
+dinâmica com cerca de $30\%$ de cooperadores \citep[p.~151]{nowak2006evolutionary}, valor que o Capítulo~\ref{cap:validacao}
+reproduz ($\rhoC = 0{,}300 \pm 0{,}001$), com uma ressalva que importa: ele vale
+\emph{entre as realizações em que a cooperação sobrevive}. Numa rede $100\times100$, mais
+de um quarto delas termina sem nenhum cooperador, e a média sobre todas cai para $0{,}21$.
+No modelo sem autointeração, acima de $5/3$ o
+desertor único invade a rede, e acima de $7/4$ produz uma cruz diagonal fina que cresce
+até se fechar sobre si mesma no toro, onde congela (Figuras~\ref{fig:limiares}
+e~\ref{fig:invasao-cruz}). Na Figura~\ref{fig:invasao-cruz}, com $\Tent=1{,}70$, a frente de desertores não deixa cooperadores para trás, e, quando as frentes se encontram, restam cooperadores apenas junto às linhas de encontro, $1{,}4\%$ da rede; com $\Tent=1{,}90$, a cruz congelada ocupa $2{,}9\%$ da rede.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{estrutura_caleidoscopio}
+    \caption{Fractal dinâmico gerado por um único desertor no centro de uma rede
+    $301\times301$ de cooperadores, com $\Tent=1{,}65$ ($8/5<\Tent<5/3$) e
+    $\epsP=10^{-4}$. A frente avança um sítio por passo e não dá a volta no toro até
+    $t=128$, de modo que as imagens são as mesmas para qualquer $L\ge257$. Padrões
+    análogos aparecem em \citet{nowak2006evolutionary}.
+    \codigo{fig\_2\_12\_16\_estruturas.py}}
+    \label{fig:caleidoscopio}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{estrutura_invasao_cruz}
+    \caption{
+    Desertor único numa rede $301\times301$ de cooperadores, acima de $5/3$ ($\epsP=10^{-4}$),
+    no instante em que a dinâmica congela. (a)~$\Tent=1{,}70$, em $t=162$. (b)~$\Tent=1{,}90$,
+    em $t=151$.
+    \codigo{fig\_2\_12\_16\_estruturas.py}}
+    \label{fig:invasao-cruz}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A invasão no sentido inverso também é possível.
+Um ``caminhante'' (\emph{walker}) é um aglomerado de dez cooperadores que, para
+$3/2<\Tent<5/3$, se desloca pela rede de desertores, avançando um sítio por passo, com
+uma ``perna'' que alterna de lado a cada geração (Figura~\ref{fig:caminhante}). Esse intervalo, dado por
+\citet[p.~159]{nowak2006evolutionary}, foi confirmado numericamente sem autointeração; abaixo de
+$3/2$, o mesmo aglomerado passa a crescer.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{estrutura_caminhante}
+    \caption{Caminhante de dez cooperadores num mundo de desertores, com $\Tent=1{,}65$,
+    nos quatro primeiros passos (recorte de uma rede $21\times21$, $\epsP=10^{-4}$). O
+    aglomerado desloca-se um sítio por passo, e a perna alterna de lado a cada passo.
+    \codigo{fig\_2\_12\_16\_estruturas.py}}
+    \label{fig:caminhante}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Quando dois caminhantes que andam em sentidos opostos se cruzam, o resultado depende do
+alinhamento lateral entre eles. No modelo estudado, com $\Tent=1{,}65$, se eles passam lado a
+lado separados por exatamente uma coluna de desertores, desencadeiam um \emph{big bang} de
+cooperação, a expansão de cooperadores sobre o mundo de desertores
+(Figura~\ref{fig:big-bang}). Com separação menor, os caminhantes aniquilam-se; com
+separação maior, cruzam-se intactos. Esse comportamento foi verificado para deslocamentos
+laterais de até quatro colunas. Quadrados de nove e retângulos de seis cooperadores também
+podem iniciar essa expansão \citep[p.~159]{nowak2006evolutionary}, o que se confirma no modelo
+estudado; são esses núcleos que sustentam a cooperação a partir de condições iniciais
+aleatórias (Seção~\ref{sec:val-fracao}).
+
+\begin{figure}[!tp]
+    \centering
+    \includegraphics[width=\textwidth]{estrutura_big_bang}
+    \caption{\emph{Big bang} de cooperação numa rede $51\times51$, com $\Tent=1{,}65$ e
+    $\epsP=10^{-4}$: dois caminhantes andam em sentidos opostos, lado a lado e separados
+    por uma coluna de desertores. O encontro ocorre entre $t=5$ e $t=7$; a partir de $t=8$,
+    os cooperadores se expandem.
+    \codigo{fig\_2\_12\_16\_estruturas.py}}
+    \label{fig:big-bang}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Esse tipo de invasão de cooperadores sobre desertores é o
+ponto de partida do problema estudado nesta dissertação.
+
+Essas estruturas dependem da simetria e do determinismo das regras. Com regras
+estocásticas, as fronteiras retas são perturbadas, e fractais dinâmicos e caleidoscópios
+deixam de existir \citep[p.~164]{nowak2006evolutionary}. Da mesma forma, numa rede com buracos as
+fronteiras deixam de ser retas, e o avanço de uma frente passa a depender da
+configuração local dos sítios vazios. Esse é o tema das
+Seções~\ref{sec:percolacao} a~\ref{sec:propagacao}.
+
+\FloatBarrier
+%==========================================================
+\section{Mutação como erro de cópia}
+\label{sec:mutacao}
+
+A equação do replicador supõe cópias perfeitas: uma estratégia ausente da população
+nunca surge (Apêndice~\apref[ap:invariancia-simplex]{ap:invariancia-simplex}). Em sistemas reais, a replicação está sujeita a erros. Nos jogos, a possibilidade de erro aparece já no torneio de \citet{axelrod1984evolution}, em que um jogador pode tomar uma cooperação por deserção, ou o contrário, e o erro se propaga em eco pelas jogadas seguintes; ali, o erro está na execução ou na percepção da jogada, e não na cópia da estratégia, que é o caso tratado aqui. \citet{eigen1971selforganization} estudou esse problema para moléculas
+autorreplicantes e mostrou que, numa paisagem com uma sequência muito mais apta que as
+demais, a população não se concentra nessa sequência, mas numa nuvem de mutantes ao redor
+dela, a \emph{quase-espécie}. Se a taxa de erro por símbolo superar um valor crítico,
+aproximadamente inversamente proporcional ao comprimento da sequência, a nuvem se
+dispersa e a informação é perdida: é o \emph{limiar de erro}
+\citep{nowak2006evolutionary, eigen1971selforganization}. Aqui, a lição
+relevante é mais modesta: erros de cópia reintroduzem, continuamente, estratégias que a
+seleção eliminaria.
+
+\subsection{A equação do replicador com mutação}
+\label{subsec:replicador-mutador}
+
+Como na Seção~\ref{sec:dinamica-evolutiva}, os replicadores são estratégias, e a
+reprodução de uma estratégia corresponde à sua adoção por outro indivíduo. No modelo
+espacial, a cópia é a imitação, e o erro de cópia consiste em adotar estratégia diferente
+da prescrita pela regra de imitação. Embora a equação do replicador seja deduzida a partir
+do crescimento das abundâncias (Apêndice~\apref[ap:deducao-replicador]{ap:deducao-replicador}), ela também descreve
+populações de tamanho fixo em que as estratégias se propagam apenas por imitação:
+\citet{schlag1998imitate} mostrou que a imitação proporcional, em que um indivíduo adota a
+estratégia de outro, observado ao acaso, com probabilidade proporcional ao excesso de ganho
+deste, conduz no nível da população à dinâmica do replicador.
+
+Seja $Q_{ji}$ a probabilidade de que uma cópia da estratégia $j$ resulte na estratégia $i$,
+com $\sum_i Q_{ji}=1$; essas probabilidades formam a matriz $Q$, de dimensão $n\times n$.
+A equação do replicador generaliza-se para
+\begin{equation}
+    \dot x_i = \sum_{j} x_j\, f_j\, Q_{ji} - \phi\, x_i ,
+    \label{eq:replicador-mutador}
+\end{equation}
+que se reduz à Eq.~\eqref{eq:replicador} quando $Q$ é a matriz identidade, isto é, quando
+as cópias são perfeitas \citep{nowak2006evolutionary}. Com duas estratégias e probabilidade $\taxamut$ de erro,
+$Q=\begin{psmallmatrix}1-\taxamut & \taxamut\\ \taxamut & 1-\taxamut\end{psmallmatrix}$, e a
+fração de cooperadores obedece a
+\begin{equation}
+    \dot x = x\,(1-x)\left(f_{\estC}-f_{\estD}\right)
+    + \taxamut\left[(1-x)\,f_{\estD} - x\,f_{\estC}\right] .
+    \label{eq:replicador-mutador-cd}
+\end{equation}
+O segundo termo é positivo perto de $x=0$: cópias erradas da deserção produzem
+cooperadores.
+Para o Dilema do Prisioneiro, isso desloca o atrator de $x=0$ para um valor pequeno
+$x^*$, em que a produção por mutação equilibra a eliminação pela seleção
+(Apêndice~\apref[ap:mutacao]{ap:mutacao}):
+\begin{equation}
+    x^* \simeq \taxamut \quad (\taxamut\ll\epsP),
+    \qquad\qquad
+    x^* \simeq \frac{\Tent}{\Tent-1}\,\taxamut \quad (\epsP=0).
+    \label{eq:equilibrio-mutacao}
+\end{equation}
+Em ambos os casos, $x^*=\order{\taxamut}$: no campo médio, a mutação mantém apenas uma
+fração residual de cooperadores e não resolve o dilema. A mutação do modelo espacial, descrita a seguir, é a versão local
+dessa mesma ideia: a probabilidade de erro de cópia $\taxamut$ faz o papel da matriz $Q_{ji}$.
+
+\subsection{A mutação no modelo espacial}
+\label{subsec:mutacao-espacial}
+
+No modelo deste trabalho, a mutação é implementada como um erro na etapa de imitação:
+depois que a regra da Seção~\ref{subsec:regras} determina a nova estratégia de um sítio,
+essa escolha é invertida com probabilidade $\taxamut_{\estC}$, se o sítio era cooperador,
+ou $\taxamut_{\estD}$, se era desertor. Cada sítio sofre, em média, $\taxamut$ erros por
+passo, e a rede inteira, cerca de $\taxamut N_a$ erros por passo, em posições sorteadas de
+forma independente. O erro incide sobre toda revisão, inclusive quando a regra de imitação
+prescreve a manutenção da estratégia atual. Com $\taxamut>0$, a dinâmica deixa de ser determinística, e nenhuma
+configuração é permanente.
+
+O efeito da mutação no espaço é bem diferente do campo médio. Um cooperador que surge
+isolado numa região de desertores tem ganho nulo e é eliminado no passo seguinte, pois
+seus vizinhos desertores ganham ao menos $\Tent$. Numa rede sem buracos e com $\Tent<3/2$, um bloco $2\times2$ de
+cooperadores já sobrevive e cresce, mas surgir por mutação exige quatro erros vizinhos
+simultâneos, um evento de probabilidade da ordem de $\taxamut^4$ por sítio
+(Apêndice~\apref[ap:nucleos]{ap:nucleos}). Em contrapartida, um único erro na fronteira de uma colônia
+já existente pode alterar os ganhos locais e permitir que ela avance. Como será discutido
+na Seção~\ref{subsec:desancoramento}, esse é o papel principal da mutação nesta
+dissertação: desbloquear frentes de invasão que, sem ela, ficariam paradas.
+
+%==========================================================
+\section{Percolação de sítios}
+\label{sec:percolacao}
+
+A desordem considerada é a mais simples possível: alguns sítios da rede
+são removidos ao acaso e ficam permanentemente vazios. A teoria que descreve a geometria
+resultante é a percolação \citep{stauffer1994introduction, broadbent1957percolation, benavraham2000diffusion}.
+
+\subsection{Definições e limiares}
+\label{subsec:perc-definicoes}
+
+Na \emph{percolação de sítios}, cada sítio de uma rede é ocupado, de forma independente,
+com probabilidade $q$, e fica vazio com probabilidade $p=1-q$. Aqui, $p$ é a
+\emph{fração de buracos}. Dois sítios ocupados pertencem ao mesmo \emph{aglomerado} se
+estiverem ligados por uma sequência de sítios ocupados vizinhos entre si, segundo a mesma
+vizinhança usada no jogo (Seção~\ref{subsec:automatos}). Assim, a conectividade relevante
+é a de von Neumann ou a de Moore, conforme a vizinhança escolhida. A escolha altera o que
+se considera um único aglomerado: na vizinhança de Moore, dois sítios ocupados que se
+tocam apenas pela diagonal estão ligados, e aglomerados que seriam distintos com a
+vizinhança de von Neumann fundem-se (Figura~\ref{fig:conectividade}). Na configuração da Figura~\ref{fig:conectividade}, as ligações diagonais da vizinhança de Moore fundem os 14 aglomerados de von Neumann em 6, e o maior passa a ter 40 sítios.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{conectividade}
+    \caption{
+    A mesma configuração de sítios ocupados (cinza) e vazios (preto), numa rede $12\times12$ com
+    $q=0{,}45$, com as duas conectividades. Pontos: sítios ocupados; segmentos: ligações entre
+    vizinhos; números: massa de cada aglomerado, o maior em vermelho. (a)~Vizinhança de von
+    Neumann. (b)~Vizinhança de Moore; em vermelho, as ligações diagonais que não podem ser
+    substituídas por dois passos ortogonais.
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{fig:conectividade}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Numa rede infinita existe um valor crítico $q_c$ tal que, para $q<q_c$, todos os
+aglomerados são finitos, e, para $q>q_c$, existe um aglomerado infinito, que coexiste com
+aglomerados finitos. Em termos de
+buracos, o limiar é $\pc=1-q_c$: acima de $\pc$ o substrato se fragmenta. A
+Figura~\ref{fig:aglomerados} mostra o maior aglomerado em três situações. Abaixo do limiar, o maior aglomerado ocupa quase toda a rede; no limiar, é uma estrutura ramificada, com buracos em todas as escalas; acima, todos os aglomerados são pequenos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{aglomerados_moore}
+    \caption{
+    Percolação de sítios com conectividade de Moore numa rede $150\times150$, abaixo do limiar
+    ($p=0{,}50$), no limiar ($p=\pc\approx0{,}5927$) e acima dele ($p=0{,}66$). Buracos em preto;
+    aglomerados finitos em cinza; o maior aglomerado em vermelho.
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{fig:aglomerados}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Para a rede quadrada com vizinhança de von Neumann, $q_c\approx0{,}592746$, valor
+conhecido apenas numericamente \citep{newman2000efficient}. Para a vizinhança de Moore
+existe uma relação exata com esse valor. As duas redes são \emph{complementares}
+(\emph{matching lattices}): um conjunto de sítios ocupados atravessa um quadrado com
+conectividade de von Neumann se, e somente se, os sítios vazios não o atravessam
+na direção perpendicular com conectividade de Moore. Disso resulta
+\citep{sykes1964exact}
+\begin{equation}
+    q_c^{\mathrm{vN}} + q_c^{\mathrm{M}} = 1 ;
+    \label{eq:limiares-complementares}
+\end{equation}
+o argumento está no Apêndice~\apref[ap:complementares]{ap:complementares}. A Tabela~\ref{tab:limiares-perc}
+resume os valores.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Limiares de percolação de sítios na rede quadrada, em termos da ocupação
+    $q_c$ e da fração de buracos $\pc=1-q_c$. O valor de von Neumann é numérico, de
+    \citet{newman2000efficient}; a relação exata entre redes casadas,
+    $q_c^{\mathrm{vN}}+q_c^{\mathrm{M}}=1$, é de \citet{sykes1964exact}; o valor de Moore
+    resulta dos dois e é confirmado numericamente por \citet{malarz2005square}.}
+    \label{tab:limiares-perc}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        vizinhança & $z$ & $q_c$ & $\pc$ \\
+        \midrule
+        von Neumann & 4 & $0{,}592746$ & $0{,}407254$ \\
+        Moore       & 8 & $0{,}407254$ & $0{,}592746$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: \citet{newman2000efficient}, \citet{sykes1964exact} e \citet{malarz2005square}.
+\end{table}
+
+Os dois números aparecem trocados entre as linhas porque, pela
+Eq.~\eqref{eq:limiares-complementares}, o limiar de Moore em buracos é igual ao limiar de
+von Neumann em ocupação:
+\begin{equation}
+    \pc^{\mathrm{M}} = 1 - q_c^{\mathrm{M}} = q_c^{\mathrm{vN}} \approx 0{,}592746 .
+\end{equation}
+Assim, um substrato de Moore com $p=0{,}407254$ não está no limiar: sua ocupação, $0{,}593$,
+está muito acima de $q_c^{\mathrm{M}}=0{,}407$, e o substrato é bem conectado.
+
+\subsection{Transição de percolação, expoentes críticos e fractais aleatórios}
+\label{subsec:perc-expoentes}
+
+A passagem por $q_c$ é uma transição de fase geométrica, análoga às transições de fase
+térmicas \citep{stauffer1994introduction}. Num ferromagneto, a magnetização espontânea é
+nula acima da temperatura crítica e positiva abaixo dela; por distinguir as duas fases,
+ela é chamada \emph{parâmetro de ordem}. Na percolação, o papel da temperatura é
+desempenhado pela ocupação $q$, e o parâmetro de ordem é a probabilidade $P_\infty$ de um
+sítio pertencer ao aglomerado infinito (Figura~\ref{fig:parametro-ordem}a):
+\begin{equation}
+    P_\infty
+    \begin{cases}
+        = 0, & q < q_c \quad \text{(não há aglomerado infinito)},\\[2pt]
+        > 0, & q > q_c ,
+    \end{cases}
+\end{equation}
+e $P_\infty$ cresce com $q$ acima do limiar até $P_\infty=1$ em $q=1$. Numa rede finita, $P_\infty$ só se aproxima de zero abaixo do limiar à medida que $L$ cresce, e $\chi$ desenvolve ali um pico cada vez mais alto, limitado pelo tamanho da rede (Figura~\ref{fig:parametro-ordem}b,c, e Seção~\ref{subsec:fss}).
+
+Duas outras grandezas descrevem os aglomerados finitos. Sejam $M_1, M_2, \ldots$ as massas
+(números de sítios) dos aglomerados finitos. Um sítio ocupado sorteado fora do aglomerado
+infinito pertence ao aglomerado $j$ com probabilidade
+\begin{equation}
+    \frac{M_j}{\sum_l M_l} ,
+\end{equation}
+porque aglomerados maiores contêm mais sítios. O \emph{tamanho médio} $\chi$ do aglomerado ao
+qual pertence esse sítio é o valor esperado de $M_j$ com essas probabilidades:
+\begin{equation}
+    \chi = \sum_j M_j\,\frac{M_j}{\sum_l M_l} = \frac{\sum_j M_j^2}{\sum_j M_j} .
+    \label{eq:tamanho-medio}
+\end{equation}
+Na configuração da Figura~\ref{fig:conectividade}b, excluído o maior aglomerado, as massas
+são $13$, $8$, $4$, $4$ e $1$. Então
+\begin{equation}
+    \chi = \frac{13^2+8^2+4^2+4^2+1^2}{13+8+4+4+1} \approx 8{,}87 .
+\end{equation}
+O tamanho médio é maior que a média simples das massas, $(13+8+4+4+1)/5=6$, porque o
+sorteio favorece os aglomerados grandes.
+
+O \emph{comprimento de correlação} $\xicorr$ é a distância típica entre dois sítios do
+mesmo aglomerado finito. Sejam $\bm{r}_i$ a posição do sítio $i$ e
+$\bar{\bm{r}}_j=\sum_{i\in j}\bm{r}_i/M_j$ o centro do aglomerado $j$. O tamanho
+espacial do aglomerado é medido pelo \emph{raio de giração}, a distância quadrática média
+dos seus sítios ao centro:
+\begin{equation}
+    \Rg^2(j) = \frac{1}{M_j}\sum_{i\in j}\left|\bm{r}_i-\bar{\bm{r}}_j\right|^2 .
+\end{equation}
+O comprimento de correlação é a média de $2\Rg^2(j)$ sobre os aglomerados, cada um com
+peso igual ao seu número de pares de sítios, $M_j^2$:
+\begin{equation}
+    \xicorr^2 = \frac{\sum_j 2\Rg^2(j)\, M_j^2}{\sum_j M_j^2} ,
+    \label{eq:comprimento-correlacao}
+\end{equation}
+em que $2\Rg^2(j)$ é a distância quadrática média entre os sítios de um par do aglomerado
+$j$ \citep{stauffer1994introduction}. O nome vem de que sítios separados por distâncias
+muito maiores que $\xicorr$ raramente pertencem ao mesmo aglomerado finito: $\xicorr$ é a
+escala de distância além da qual os sítios deixam de estar correlacionados.
+
+Acima do limiar, $\xicorr$ separa também duas escalas no aglomerado infinito: em distâncias
+menores que $\xicorr$, o aglomerado tem a estrutura ramificada do limiar; em distâncias
+maiores, é homogêneo, como uma rede regular de blocos de lado $\xicorr$
+(Figura~\ref{fig:comprimento-correlacao}). Na Figura~\ref{fig:comprimento-correlacao}b, a densidade do maior aglomerado decresce como $r^{\df-2}$ em todas as escalas no limiar; acima dele, decresce só até $r\sim\xicorr$ e então se estabiliza, num raio que diminui à medida que $q$ se afasta de $q_c$.
+
+No limite $q\to q_c$, $P_\infty$ se anula, enquanto $\chi$ e $\xicorr$ divergem, segundo leis
+de potência (Figura~\ref{fig:parametro-ordem}):
+\begin{equation}
+    P_\infty \propto (q-q_c)^{\beta}\ \ (q\to q_c^{+}), \qquad
+    \chi \propto |q-q_c|^{-\gamma}, \qquad
+    \xicorr \propto |q-q_c|^{-\nu} .
+    \label{eq:expoentes}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{parametro_ordem}
+    \caption{
+    Parâmetro de ordem $P_\infty$ e tamanho médio $\chi$ dos aglomerados finitos em função da
+    fração de sítios ocupados $q$, com conectividade de Moore e bordas abertas; o maior
+    aglomerado faz o papel do aglomerado infinito. (a)~$P_\infty$ em todo o intervalo, em
+    $L=1024$ (4 realizações por ponto). (b)~$P_\infty$ e (c)~$\chi$ perto de $q_c$, para três
+    tamanhos (400, 100 e 20 realizações por ponto).
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{fig:parametro-ordem}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Os números $\beta$, $\gamma$ e $\nu$ são \emph{expoentes críticos}. Em geral, se uma
+grandeza $\Phi$ se comporta perto do limiar como $\Phi\simeq c\,|q-q_c|^{-\gamma_\Phi}$,
+com $c$ constante, $\gamma_\Phi$ é o expoente associado à grandeza $\Phi$. Tomando o
+logaritmo e dividindo por $\ln|q-q_c|$,
+\begin{equation}
+    \frac{\ln\Phi}{\ln|q-q_c|} \simeq \frac{\ln c}{\ln|q-q_c|} - \gamma_\Phi .
+\end{equation}
+Quando $q\to q_c$, $\ln|q-q_c|\to-\infty$, e o primeiro termo do lado direito se anula,
+o que dá a definição
+\begin{equation}
+    \gamma_\Phi = -\lim_{q\to q_c} \frac{\ln \Phi}{\ln|q-q_c|} .
+    \label{eq:def-expoente}
+\end{equation}
+Apenas o comportamento assintótico importa: fatores constantes e correções que se anulam no
+limiar não alteram $\gamma_\Phi$. Para as três grandezas da Eq.~\eqref{eq:expoentes},
+\begin{equation}
+    \Phi=\chi:\ \gamma_\Phi=\gamma, \qquad
+    \Phi=\xicorr:\ \gamma_\Phi=\nu, \qquad
+    \Phi=P_\infty:\ \gamma_\Phi=-\beta ,
+\end{equation}
+com o sinal negativo no último caso porque $P_\infty$ se anula no limiar em vez de divergir.
+
+As leis de potência decorrem da divergência de $\xicorr$. Fora do limiar, $\xicorr$ é
+finito e fixa uma escala de comprimento: estruturas muito maiores que $\xicorr$ são raras.
+Em $q=q_c$, não há escala característica, e a configuração é estatisticamente semelhante a
+si mesma em todas as escalas. A lei de potência é a única forma funcional compatível com
+essa invariância de escala \citep{christensen2005complexity}. Uma mudança da unidade em que
+se mede $q-q_c$, por um fator $\Lambda$, altera apenas o prefator, e não a forma da função:
+\begin{equation}
+    c\,\left|\Lambda\,(q-q_c)\right|^{-\gamma_\Phi}
+    = \left(c\,\Lambda^{-\gamma_\Phi}\right)\left|q-q_c\right|^{-\gamma_\Phi} .
+\end{equation}
+O argumento que mostra que nenhuma outra função tem essa propriedade está no
+Apêndice~\apref[ap:dimensao-fractal]{ap:dimensao-fractal}, aplicado à massa de um aglomerado.
+
+Em duas dimensões, os expoentes são conhecidos exatamente: $\beta=5/36$, $\gamma=43/18$ e
+$\nu=4/3$ \citep{stauffer1994introduction}. Na aproximação de campo médio, a mesma que, na
+Seção~\ref{subsec:campo-medio}, ignora a estrutura espacial da população, os expoentes da
+percolação seriam $\beta=1$, $\gamma=1$ e $\nu=1/2$, valores corretos apenas em dimensão
+$6$ ou maior (Tabela~\ref{tab:expoentes}). A discrepância em duas dimensões é grande
+porque, perto do limiar, as flutuações geométricas dominam; a teoria do grupo de
+renormalização explicou por que isso ocorre e por que os expoentes são universais
+\citep{wilson1983renormalization}. É a mesma limitação vista no Dilema do Prisioneiro
+(Seção~\ref{subsec:campo-medio}): ao ignorar a estrutura espacial, a aproximação de campo
+médio deixa de valer exatamente quando essa estrutura é decisiva.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Expoentes críticos da percolação em duas dimensões e na aproximação de campo
+    médio.}
+    \label{tab:expoentes}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & $\beta$ & $\gamma$ & $\nu$ \\
+        \midrule
+        duas dimensões (exato) & $5/36$ & $43/18$ & $4/3$ \\
+        campo médio ($d\ge6$) & $1$ & $1$ & $1/2$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: \citet{stauffer1994introduction}.
+\end{table}
+
+Os expoentes são \emph{universais}: não dependem da
+rede nem da vizinhança, apenas da dimensão. As vizinhanças de von Neumann e de Moore têm,
+portanto, os mesmos expoentes, embora tenham limiares diferentes
+(Tabela~\ref{tab:limiares-perc}); os limiares não são universais.
+A lei $\xicorr\propto|q-q_c|^{-\nu}$ é a mais importante para o que segue: ela diz que
+os buracos criam estruturas de todos os tamanhos apenas perto do limiar; longe dele, o
+substrato é desordenado em escalas menores que $\xicorr$ e homogêneo em escalas maiores.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{comprimento_correlacao}
+    \caption{
+    Comprimento de correlação. (a)~Esquema do aglomerado infinito acima do limiar: triângulos
+    de Sierpinski de lado $\xicorr$ numa rede regular. (b)~Densidade $M(r)/(\pi r^2)$ do maior
+    aglomerado de Moore em discos de raio $r$ centrados nele, em redes $2048\times2048$ (3 redes
+    e 40 centros por $q$); tracejado, $r^{\df-2}$.
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{fig:comprimento-correlacao}
+    \par\smallskip\footnotesize Fonte: (a) elaborada pelo autor com base em
+    \citet[Fig.~2.6]{benavraham2000diffusion}; (b) o autor.
+\end{figure}
+
+No limiar, o aglomerado infinito é um \emph{fractal aleatório}
+\citep{mandelbrot1982fractal}. A massa contida num raio $r$ cresce como
+\begin{equation}
+    M(r) \propto r^{\df}, \qquad \df = 2 - \frac{\beta}{\nu} = \frac{91}{48}\approx1{,}896 ,
+    \label{eq:dimensao-fractal}
+\end{equation}
+em que $2$ é a dimensão da rede. O Apêndice~\apref[ap:dimensao-fractal]{ap:dimensao-fractal} define a dimensão
+fractal a partir de objetos comuns e de fractais determinísticos, como o triângulo de
+Sierpinski, e deduz a relação entre $\df$ e os expoentes $\beta$ e $\nu$. Como $\df<2$, a
+fração ocupada de um disco de raio $r$ diminui à medida que $r$ cresce,
+\begin{equation}
+    \frac{M(r)}{\pi r^{2}} \propto r^{\df-2} ,
+\end{equation}
+e o aglomerado tem buracos em todas as escalas. Fora do limiar, a
+Eq.~\eqref{eq:dimensao-fractal} vale apenas para distâncias menores que $\xicorr$
+\citep{benavraham2000diffusion}:
+\begin{equation}
+    M(r) \propto
+    \begin{cases}
+        r^{\df}, & r \ll \xicorr ,\\
+        r^{2},   & r \gg \xicorr .
+    \end{cases}
+\end{equation}
+
+\subsection{Escalonamento de tamanho finito}
+\label{subsec:fss}
+
+No limiar, o comprimento de correlação diverge, mas uma simulação usa uma rede de lado $L$
+finito. Enquanto $\xicorr\ll L$, os aglomerados típicos cabem na rede, e o sistema finito
+comporta-se como o infinito. Quando $\xicorr$ se aproxima de $L$, os aglomerados passam a
+ser limitados pelo tamanho da rede, e as leis de potência da Eq.~\eqref{eq:expoentes}
+deixam de valer: numa rede finita não há transição nítida, as grandezas variam suavemente
+com $q$, e o limiar aparente depende de $L$ (Figura~\ref{fig:parametro-ordem}b,c).
+
+A \emph{teoria de escalonamento de tamanho finito} transforma essa limitação em ferramenta
+\citep{stauffer1994introduction, christensen2005complexity}. Sua hipótese central é que o
+sistema finito percebe o próprio tamanho apenas pela razão $L/\xicorr$. Para uma grandeza
+$\Phi$ que, no sistema infinito, se comporta como $|q-q_c|^{-\gamma_\Phi}$, isso se
+escreve
+\begin{equation}
+    \Phi(q,L) = |q-q_c|^{-\gamma_\Phi}\,\mathcal{H}\!\left(L/\xicorr\right),
+    \label{eq:hipotese-escala}
+\end{equation}
+em que $\mathcal{H}$ é uma função de correção de tamanho finito, que tende a uma constante
+quando $L\gg\xicorr$ e recupera, assim, o sistema infinito.
+
+O objetivo é separar a dependência em $L$ da dependência em $q-q_c$. Como
+$\xicorr\propto|q-q_c|^{-\nu}$, a razão entre as duas escalas é
+\begin{equation}
+    \frac{L}{\xicorr} \propto L\,|q-q_c|^{\nu} = \left(|q-q_c|\,L^{1/\nu}\right)^{\nu} ,
+\end{equation}
+e depende de $q$ e de $L$ apenas pela combinação
+\begin{equation}
+    u \equiv (q-q_c)\,L^{1/\nu} ,
+    \label{eq:variavel-escala}
+\end{equation}
+a \emph{variável de escala}. Escrevendo também o fator $|q-q_c|^{-\gamma_\Phi}$ em termos de
+$u$, a Eq.~\eqref{eq:hipotese-escala} pode ser reescrita como
+\begin{equation}
+    \Phi(q,L) = L^{\gamma_\Phi/\nu}\, \mathcal{F}\!\left((q-q_c)\,L^{1/\nu}\right),
+    \label{eq:fss}
+\end{equation}
+em que $\mathcal{F}$ é uma função de escala, a mesma para todos os tamanhos; a passagem
+algébrica está no Apêndice~\apref[ap:fss]{ap:fss}. A Eq.~\eqref{eq:fss} diz como cada grandeza muda
+com $L$ perto do limiar, e é essa informação que permite extrair, de redes finitas, as
+propriedades do sistema infinito:
+
+\begin{enumerate}
+    \item \emph{O limiar.} Grandezas adimensionais ($\gamma_\Phi=0$) valem, em $q=q_c$,
+    $\mathcal{F}(0)$, que não depende de $L$: as curvas de diferentes tamanhos cruzam-se no
+    limiar. A \emph{probabilidade de cruzamento} $R_L(q)$, probabilidade de existir um
+    aglomerado ligando dois lados opostos da rede, é o exemplo usado aqui
+    (Figura~\ref{fig:cruzamento}a,b). Para um quadrado com bordas abertas, o valor comum é
+    $R_L(q_c)=1/2$ \citep{cardy1992critical}. Na Figura~\ref{fig:cruzamento}a,b, as curvas decrescem porque o eixo é a fração de buracos, e tornam-se mais íngremes à medida que $L$ cresce.
+
+    \item \emph{Os expoentes.} No limiar, $\Phi\propto L^{\gamma_\Phi/\nu}$. Para a fração
+    de sítios no maior aglomerado e para a sua massa,
+    \begin{equation*}
+        P_\infty(q_c,L) \propto L^{-\beta/\nu} ,
+        \qquad
+        M(q_c,L) = P_\infty L^{2} \propto L^{\df} .
+    \end{equation*}
+    A variação de uma grandeza com $L$, no limiar, fornece portanto a razão entre o seu
+    expoente e $\nu$.
+
+    \item \emph{O teste.} Pela Eq.~\eqref{eq:fss},
+    \begin{equation*}
+        \Phi\,L^{-\gamma_\Phi/\nu} = \mathcal{F}(u) :
+    \end{equation*}
+    representadas contra $u$, as curvas de $\Phi\,L^{-\gamma_\Phi/\nu}$ de todos os tamanhos
+    devem coincidir numa só, a função $\mathcal{F}$, o que testa ao mesmo tempo os valores
+    de $q_c$ e de $\nu$ (Figura~\ref{fig:cruzamento}c).
+\end{enumerate}
+
+O mesmo raciocínio é usado no Capítulo~\ref{cap:resultados}: o limiar dinâmico de invasão
+é medido em redes de vários tamanhos e extrapolado para $L\to\infty$ com uma forma
+análoga, Eq.~\eqref{eq:res-extrapolacao}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cruzamento_percolacao}
+    \caption{
+    Probabilidade de cruzamento entre as bordas superior e inferior de uma rede $L\times L$ com
+    bordas abertas, com 2000 realizações por ponto. (a) e (b)~Em função da fração de buracos
+    $p=1-q$, nas duas vizinhanças; tracejado, o limiar. (c)~As curvas de Moore contra
+    $(p-p_c)\,L^{1/\nu}$, com $\nu=4/3$.
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{fig:cruzamento}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+É preciso cuidado ao transportar esse procedimento para outras grandezas. O cruzamento
+das curvas é uma propriedade de grandezas adimensionais; curvas de uma grandeza como
+$P_\infty$, que decai com $L$ no limiar, não se cruzam. O mesmo vale para o espalhamento a
+partir de uma colônia inicial, discutido na Seção~\ref{sec:espalhamento}, em que a probabilidade
+de alcançar uma distância $r$ decai com $r$ no ponto crítico.
+
+%==========================================================
+\section{Geometria dos aglomerados}
+\label{sec:geometria}
+
+A dimensão fractal descreve quanto de massa um aglomerado contém numa região, mas não
+diz quão difícil é atravessá-lo. Para uma frente que avança de sítio em sítio, como a
+invasão de cooperadores, a distância relevante não é a medida em
+linha reta, e sim o comprimento do caminho que contorna os buracos. Esta seção introduz
+essa distância e o processo de propagação mais simples definido a partir dela.
+
+%----------------------------------------------------------
+\subsection{Distância química e tortuosidade}
+\label{subsec:distancia-quimica}
+
+A \emph{distância química} $\ellq$ entre dois sítios de um mesmo aglomerado é o número de
+passos do menor caminho que os liga usando apenas sítios ocupados e movimentos permitidos
+pela vizinhança \citep{benavraham2000diffusion, havlin1984topological}. Numa rede sem
+buracos, ela se reduz a uma distância da própria rede, aqui denotada por $\ellq_0$: a
+distância de Chebyshev, $\|\Delta\bm{r}\|_\infty$, na vizinhança de Moore, e a de
+Manhattan, $\|\Delta\bm{r}\|_1$, na de von Neumann. Com buracos, os caminhos precisam
+contorná-los, e $\ellq\ge\ellq_0$. A razão $\ellq/\ellq_0$ mede a \emph{tortuosidade} do
+substrato.
+
+No limiar de percolação, a distância química cresce mais rápido que a euclidiana:
+\begin{equation}
+    \ellq \sim r^{\dmin}, \qquad \dmin = 1{,}1307(4) \quad \text{(duas dimensões)},
+    \label{eq:dmin}
+\end{equation}
+em que $\dmin$ pode ser interpretado como a dimensão fractal do menor caminho
+\citep{benavraham2000diffusion, grassberger1999pair}. Assim como $\df$ e os expoentes da
+Seção~\ref{subsec:perc-expoentes}, $\dmin$ é universal.
+
+A distribuição de $\ellq$ entre dois sítios a uma distância $r$ fixa tem cauda larga, e
+sua média é dominada por raros caminhos muito longos
+\citep[Seç.~6.6]{benavraham2000diffusion}. Por isso, $\dmin$ é medido pelo estimador
+inverso: a distância euclidiana média $\langle r\rangle_\ellq$ dos sítios que estão a uma
+distância química $\ellq$ fixa, com $\langle r\rangle_\ellq\sim\ellq^{1/\dmin}$. O índice
+indica que a média é tomada sobre os sítios da camada $\ellq$. A Figura~\ref{fig:distancia-quimica}c mostra
+essa medida, feita com o procedimento descrito no Apêndice~\apref[ap:medida-dmin]{ap:medida-dmin}. No
+limiar, as vizinhanças de Moore e de von Neumann dão a mesma inclinação,
+$\dmin\approx1{,}15$, pouco acima do valor assintótico por causa das correções de escala
+nas distâncias acessíveis ($\ellq\le400$); a concordância entre as duas redes é a
+manifestação da universalidade. Longe do limiar, a inclinação é próxima de $1$. Sítios vizinhos no espaço podem estar muito distantes pelo aglomerado (Figura~\ref{fig:distancia-quimica}b).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{distancia_quimica}
+    \caption{
+    Distância química em redes diluídas. (a)~Rede $1201\times1201$ de Moore no limiar, com o
+    aglomerado do sítio central (estrela) colorido pela distância química até ele, do claro
+    ($\ellq=0$) ao escuro; buracos em preto, outros aglomerados em cinza claro; tracejado, a
+    janela de (b). (b)~A janela $301\times301$ ampliada. (c)~$\ellq$ contra a distância
+    euclidiana média da camada, em 40 aglomerados que alcançam $\ellq=400$.
+    \codigo{fig\_2\_22\_distancia\_quimica.py}}
+    \label{fig:distancia-quimica}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Fora do limiar, a Eq.~\eqref{eq:dmin} vale apenas em escalas menores que o comprimento de
+correlação. Em escalas maiores, o substrato é homogêneo, e a distância química volta a
+crescer linearmente, com uma tortuosidade que depende de $\xicorr$:
+\begin{equation}
+    \ellq \sim
+    \begin{cases}
+        r^{\dmin}, & r \ll \xicorr ,\\[2pt]
+        \xicorr^{\,\dmin-1}\, r, & r \gg \xicorr .
+    \end{cases}
+    \label{eq:crossover-quimico}
+\end{equation}
+A segunda linha resulta de somar as distâncias químicas de $r/\xicorr$ blocos homogêneos
+de lado $\xicorr$, cada um atravessado com distância química $\xicorr^{\,\dmin}$; a dedução
+está no Apêndice~\apref[ap:velocidade-queima]{ap:velocidade-queima}. Como $\xicorr$ diverge no limiar, a
+tortuosidade de longo alcance também diverge, mas lentamente, com o expoente
+$\nu(\dmin-1)\approx0{,}17$.
+
+%----------------------------------------------------------
+\subsection{O algoritmo de queima}
+\label{subsec:queima}
+
+O \emph{algoritmo de queima} \citep{herrmann1984backbone}, equivalente ao crescimento de
+aglomerados de \citet{leath1976cluster} e \citet{alexandrowicz1980critical}, é o processo de
+propagação mais simples numa rede diluída. No instante $t=0$, um sítio, a origem, é
+incendiado. A cada passo, todo sítio ocupado ainda intacto que seja vizinho de um sítio em
+chamas pega fogo, e um sítio queimado não volta a queimar.
+\citet{benavraham2000diffusion} usam a imagem de um incêndio florestal: as árvores ocupam os
+sítios de um modelo de percolação, e cada árvore em chamas incendeia as vizinhas.
+
+O tempo $t$ da queima conta rodadas: em cada rodada, todos os vizinhos intactos da frente
+pegam fogo ao mesmo tempo, sem sorteio. Não se trata, portanto, do passo de Monte Carlo
+de uma dinâmica estocástica. Na atualização síncrona do jogo
+(Seção~\ref{subsec:atualizacao}), porém, um passo também revê todos os sítios ao mesmo
+tempo, e é essa correspondência que permite comparar, adiante, um passo do jogo com uma
+rodada da queima.
+
+Como o fogo avança exatamente um passo pelo aglomerado a cada rodada, os sítios que pegam
+fogo no instante $t$ são exatamente os sítios à distância química $\ellq=t$ da origem, e a
+queima é, algoritmicamente, uma busca em largura no aglomerado. Três grandezas descrevem o
+processo (Figura~\ref{fig:queima-passos}):
+\begin{itemize}
+    \item a \emph{frente} no instante $t$, o conjunto dos sítios com $\ellq=t$, que formam a
+    \emph{camada química} $\ellq=t$; o seu número de sítios é $N_{\mathrm{cam}}(t)$;
+    \item o número de sítios queimados até o instante $t$, frente incluída, isto é, os
+    sítios a uma distância química de até $t$:
+    \begin{equation*}
+        N_{\mathrm{queima}}(t) = \sum_{\ellq=0}^{t} N_{\mathrm{cam}}(\ellq) ;
+    \end{equation*}
+    \item a distância quadrática média $\Rdois(t)$ dos sítios da frente à origem.
+\end{itemize}
+
+Numa rede sem buracos, a frente é o contorno de um quadrado com a vizinhança de Moore e de
+um losango com a de von Neumann (Figura~\ref{fig:queima-passos}a,b), e as contagens são
+exatas (Apêndice~\apref[ap:relacoes-quimicas]{ap:relacoes-quimicas}):
+\begin{equation}
+    \text{Moore: } N_{\mathrm{queima}}(t) = (2t+1)^2 , \qquad
+    \text{von Neumann: } N_{\mathrm{queima}}(t) = 2t^2+2t+1 .
+\end{equation}
+Nos dois casos, $N_{\mathrm{queima}}$ cresce como $t^2$:
+\begin{equation*}
+    \lim_{t\to\infty}\frac{N_{\mathrm{queima}}(t)}{t^2} = 4 \ \ \text{(Moore)}, \qquad
+    \lim_{t\to\infty}\frac{N_{\mathrm{queima}}(t)}{t^2} = 2 \ \ \text{(von Neumann)} ,
+\end{equation*}
+e o expoente é a dimensão da rede. Com buracos, a frente precisa contorná-los, e muitos sítios próximos da origem em linha
+reta só são alcançados depois de longos desvios (Figura~\ref{fig:queima-passos}c). No
+limiar, a massa queimada cresce mais devagar e define a \emph{dimensão química} $d_\ellq$:
+\begin{equation}
+    N_{\mathrm{queima}}(t) \sim t^{\,d_\ellq}, \qquad d_\ellq = \frac{\df}{\dmin} \approx 1{,}677 ,
+    \label{eq:dimensao-quimica}
+\end{equation}
+em que a relação entre as dimensões vem de contar a mesma massa de duas formas,
+$N_{\mathrm{queima}}(t)=M(r(t))$ (Apêndice~\apref[ap:relacoes-quimicas]{ap:relacoes-quimicas}). Na
+Figura~\ref{fig:queima-passos}c, até $t=12$ queimaram $141$ sítios, contra $625$ numa rede
+de Moore sem buracos. Assim como $\dmin$, a dimensão química é universal.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{queima_passos}
+    \caption{
+    O algoritmo de queima a partir do sítio central: (a)~von Neumann e (b)~Moore numa rede sem
+    buracos, de $t=0$ a $3$; (c)~Moore numa rede $27\times27$ no limiar, em $t=0$, $3$, $6$ e
+    $12$. Vermelho: a frente, com $N_{\mathrm{cam}}(t)$ sítios em $\ellq=t$; cinza: os já
+    queimados; contorno azul: os $N_{\mathrm{queima}}(t)$ queimados até $t$; buracos em preto.
+    \codigo{fig\_2\_23\_queima.py}}
+    \label{fig:queima-passos}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Essa equivalência transforma as leis geométricas da seção anterior em leis dinâmicas.
+Além da Eq.~\eqref{eq:dimensao-quimica}, no limiar,
+\begin{equation}
+    \Rdois(t) \sim t^{\,2/\dmin} \approx t^{\,1{,}77}, \qquad
+    \Ps(t) \sim t^{-\delta}, \quad \delta = \frac{\beta}{\nu\,\dmin} \approx 0{,}092 ,
+    \label{eq:leis-queima}
+\end{equation}
+em que $\Ps$ é a probabilidade de o fogo ainda estar ativo no instante $t$, que diminui
+porque parte dos aglomerados é finita (Apêndice~\apref[ap:sobrevivencia-queima]{ap:sobrevivencia-queima}).
+Fora do limiar, a Eq.~\eqref{eq:crossover-quimico} implica que, para $r\gg\xicorr$, a frente
+avança com velocidade euclidiana constante,
+\begin{equation}
+    v = \frac{\dd r}{\dd t} \sim \xicorr^{\,1-\dmin} \sim (q-q_c)^{\nu(\dmin-1)} ,
+    \label{eq:velocidade-queima}
+\end{equation}
+como obtido por \citet[p.~24, Eq.~2.11]{benavraham2000diffusion}. O expoente é pequeno,
+$\nu(\dmin-1)\approx0{,}17$: um fogo que não se propaga abaixo do limiar pode avançar
+rapidamente logo acima dele.
+
+A queima interessa aqui porque limita a invasão. Na dinâmica de
+imitação sem mutação, um sítio só pode adotar a estratégia $\estC$ se tiver, no passo
+anterior, um vizinho cooperador para imitar. Consequentemente, a cada passo a colônia de
+cooperadores avança no máximo uma camada química:
+\begin{equation}
+    \ellq_{\max}(t) \le \ellq_{\max}(0) + t ,
+    \label{eq:cone-luz}
+\end{equation}
+como demonstrado no Apêndice~\apref[ap:cone-luz]{ap:cone-luz}. A queima é, portanto, o limite superior
+de qualquer invasão no modelo: um ``cone de luz'' que a colônia não pode ultrapassar. A
+invasão por imitação é uma queima em que cada sítio da frente só pega fogo se as condições
+locais de ganho o permitirem. Quando essas condições são sempre satisfeitas, a colônia
+avança como a queima, uma camada por passo; quando falham em alguns pontos, a frente fica
+mais lenta; e quando falham em toda a frente, a invasão para. Comparar
+$\ellq_{\max}(t)$ com $t$ mede, então, a eficiência da invasão, e o
+Capítulo~\ref{cap:resultados} usa essa comparação. O mecanismo de parada é o tema da
+próxima seção.
+
+%==========================================================
+\section{Propagação em meios desordenados}
+\label{sec:propagacao}
+
+A Seção~\ref{sec:geometria} tratou de uma propagação incondicional: a queima avança
+sempre que existe um sítio vizinho para ocupar. Na invasão por imitação, o avanço também
+depende dos ganhos locais, e os buracos alteram esses ganhos. Esta seção reúne as ideias
+necessárias para interpretar essa situação: frentes que podem ficar presas pela
+desordem,  a distinção entre conectividade geométrica e
+conectividade dinâmica e, por fim, o papel da mutação quando a frente está presa.
+
+%----------------------------------------------------------
+\subsection{Frentes e ancoramento}
+\label{subsec:ancoramento}
+
+Considere uma fronteira reta entre uma região de cooperadores e uma de desertores, numa
+rede sem buracos com vizinhança de Moore (Figura~\ref{fig:ganhos-frente}a). Sem
+autointeração, o ganho de um cooperador é o número $k$ de vizinhos cooperadores, e o de um
+desertor é $\Tent$ vezes o número $m$ de vizinhos cooperadores. Cada cooperador da
+fronteira tem cinco vizinhos cooperadores e ganho $5$; cada cooperador do interior, ganho
+$8$; cada desertor da fronteira tem três vizinhos cooperadores e ganho $3\Tent$. O desertor
+da fronteira passa a cooperar se $5>3\Tent$, e o cooperador da fronteira passa a desertar se
+o maior ganho de desertor que vê supera o maior ganho de cooperador que vê, $3\Tent>8$. No
+intervalo estudado, $1<\Tent<2$, imposto pela condição $2R>T+S$, há portanto dois regimes
+(Apêndice~\apref[ap:frente-reta]{ap:frente-reta}): para $\Tent<5/3$ a frente avança um sítio
+por passo, como a queima, e para $5/3<\Tent<2$ ela fica parada. O recuo de uma frente reta
+exigiria $\Tent>8/3$, fora desse intervalo. A diferença $5-3\Tent$ funciona como uma
+\emph{força} que empurra a frente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{ganhos_frente}
+    \caption{
+    Ganhos na fronteira entre cooperadores (azul) e desertores (vermelho), com vizinhança de
+    Moore e sem autointeração; buracos em preto. Cada célula mostra o seu ganho, $k$ para um
+    cooperador e $m\Tent$ para um desertor com $k$ ou $m$ vizinhos cooperadores; contorno
+    amarelo: as células que mudam no passo seguinte, para o $\Tent$ indicado. (a)~Frente reta.
+    (b)~Buraco na segunda linha de cooperadores. (c)~Buraco na linha da frente. (d)~Uma
+    reentrância (abaixo) e uma saliência (acima).
+    \codigo{fig\_2\_24\_ganhos\_frente.py}}
+    \label{fig:ganhos-frente}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Com buracos, essa força passa a variar de ponto a ponto. Um buraco tira um vizinho
+cooperador de todos os sítios ao seu redor: reduz o ganho $k$ dos cooperadores próximos e
+o ganho $m\Tent$ dos desertores próximos, e o efeito líquido depende de onde ele está. Um
+buraco atrás da frente enfraquece os cooperadores que o desertor vê: com ganho $4$ em vez
+de $5$, eles só o convertem se $4>3\Tent$, isto é, $\Tent<4/3$
+(Figura~\ref{fig:ganhos-frente}b). Um buraco na própria linha da frente reduz a exploração
+dos desertores diante dele, que passam a ter ganho $2\Tent$, e um deles é convertido se
+$4>2\Tent$, o que vale em todo o intervalo $\Tent<2$ (Figura~\ref{fig:ganhos-frente}c).
+Os buracos permitem também o recuo: um cooperador da fronteira cujo melhor vizinho
+cooperador tem ganho $4$ deserta se $3\Tent>4$, isto é, $\Tent>4/3$, enquanto sem buracos o
+recuo exigiria $\Tent>8/3$ (Apêndice~\apref[ap:frente-reta]{ap:frente-reta}).
+
+A Figura~\ref{fig:forca-local} mostra o resultado líquido para uma frente reta num
+substrato aleatório: à medida que a fração de buracos cresce, diminui a fração de
+desertores da fronteira que passam a cooperar em um passo e aumenta a fração de
+cooperadores que passam a desertar. Os buracos põem os cooperadores em desvantagem. O
+motivo é que o que sustenta a frente é o ganho alto dos cooperadores, que chega a $8$ no
+interior e a $5$ na fronteira e depende de terem muitos vizinhos cooperadores; os buracos
+cortam justamente esse número. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{forca_local_frente}
+    \caption{
+    Resposta de uma frente reta de cooperadores (à esquerda) e desertores (à direita) após um
+    único passo, num substrato de Moore com fração de buracos $p$, em $L=200$ com cem
+    realizações por ponto: fração dos (a)~desertores da fronteira que passam a cooperar e
+    (b)~cooperadores da fronteira que passam a desertar. Tracejado: $\pc$.
+    \codigo{fig\_2\_25\_forca\_frente.py}}
+    \label{fig:forca-local}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Essa situação tem um análogo bem estudado: o movimento de interfaces em meios com
+desordem congelada, como paredes de domínio em ímãs ou frentes de molhamento em meios
+porosos \citep{barabasi1995fractal, kardar1998nonequilibrium}. Uma interface empurrada
+por uma força externa $F$ contra uma desordem aleatória fica \emph{ancorada}
+(\emph{pinned}) se $F$ for menor que um valor crítico $F_c$: em algum ponto, a desordem
+local sempre supera a força, e a interface para. Acima de $F_c$ ela se move com velocidade
+média que se anula continuamente ao se aproximar do limiar. Essa \emph{transição de
+desancoramento} (\emph{depinning}) é uma transição de fase fora do equilíbrio. Um exemplo
+cotidiano é uma gota d'água num para-brisa inclinado: as imperfeições do vidro a seguram
+enquanto a componente do seu peso ao longo do vidro, que faz o papel de $F$, está abaixo de
+um valor crítico; quando a gota cresce e esse valor é ultrapassado, ela escorre. Com
+desordem, o movimento perto do limiar é intermitente: a gota fica parada, avança de uma vez
+por um trecho e para de novo, presa em outra imperfeição. Esses saltos são as
+\emph{avalanches} do desancoramento.
+
+No modelo estudado, a força é controlada por $\Tent$ e a desordem por $\pbur$. Uma
+frente avançando pode chegar a uma configuração em que nenhum desertor da fronteira
+satisfaz a condição de conversão: a partir daí, sem mutação, a colônia não cresce mais.
+A analogia não é apenas ilustrativa: perturbando uma frente já ancorada, um sítio de cada
+vez, as reacomodações que se seguem não têm escala típica
+(Seção~\ref{subsec:res-raro-avalanches}), que é a assinatura de avalanches em
+desancoramento.
+Três características distinguem o caso estudado aqui das interfaces usuais. Primeiro, a
+dinâmica é determinística e a força só assume valores discretos, pois os ganhos são
+inteiros ou múltiplos de $\Tent$. Segundo, a frente pode recuar localmente. Terceiro, a
+própria forma da frente altera a força. Numa \emph{reentrância}, um recuo da colônia em
+que um desertor fica cercado por cooperadores, os cooperadores ao redor têm mais vizinhos
+cooperadores, com ganho $7$, mas o desertor também explora mais cooperadores, com ganho
+$5\Tent$; o recuo só é preenchido se $7>5\Tent$, isto é, $\Tent<7/5$, condição mais
+restritiva que a da frente reta. Numa \emph{saliência}, uma ponta da colônia que avança
+sobre os desertores, o cooperador da ponta tem poucos vizinhos cooperadores, e ela recua se
+$4\Tent>6$, isto é, $\Tent>3/2$ (Figura~\ref{fig:ganhos-frente}d). Irregularidades da
+frente favorecem, portanto, os desertores, como já observado por
+\citet[p.~155 e~164]{nowak2006evolutionary}. Como a força depende da forma da frente, e a
+forma muda à medida que a frente avança, é dessa interação que depende a continuidade do
+avanço inicial.
+
+%----------------------------------------------------------
+\subsection{Percolação geométrica e percolação dinâmica}
+\label{subsec:geo-vs-din}
+
+A pergunta central desta dissertação pode agora ser formulada com precisão. Fixados
+$\Tent$ e $\pbur$, coloca-se uma colônia finita de cooperadores num substrato aleatório,
+sem mutação. Seja $P_\infty^{\mathrm{din}}(\pbur,\Tent)$ a probabilidade de que a colônia
+alcance distâncias arbitrariamente grandes. Define-se o \emph{limiar dinâmico de invasão}
+como
+\begin{equation}
+    \pcdin(\Tent) = \inf\left\{\pbur \,:\, P_\infty^{\mathrm{din}}(\pbur,\Tent) = 0\right\},
+    \label{eq:limiar-dinamico}
+\end{equation}
+o menor valor da fração de buracos a partir do qual a invasão sempre para. Duas
+propriedades seguem dos resultados anteriores.
+
+\begin{enumerate}
+    \item \emph{O limiar dinâmico não excede o geométrico}, $\pcdin(\Tent)\le\pc$. Pelo
+    cone de luz da Seção~\ref{subsec:queima}, a colônia só cresce ocupando sítios vizinhos
+    de cooperadores; ela nunca deixa o aglomerado do substrato que contém a colônia inicial. Para
+    $\pbur>\pc$, esse aglomerado é finito, e a invasão não pode ir longe
+    (Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade}). O argumento não depende
+    da vizinhança nem da regra de imitação: vale para qualquer vizinhança simétrica, de qualquer
+    profundidade, desde que $\pc$ seja o limiar de percolação dessa mesma vizinhança.
+
+    \item \emph{O limiar dinâmico é constante por partes em $\Tent$.} Pela
+    Seção~\ref{subsec:nowak-may}, sem mutação a dinâmica é a mesma para todos os valores
+    de $\Tent$ entre dois limiares $k/m$ consecutivos, e o mesmo vale para
+    $P_\infty^{\mathrm{din}}$ e para $\pcdin$ (Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}).
+\end{enumerate}
+
+A primeira propriedade é apenas uma cota. A hipótese H1 (Seção~\ref{sec:hipoteses}) é que
+a desigualdade é \emph{estrita}: por causa das condições locais discutidas na Seção~\ref{subsec:ancoramento}, a invasão deve parar num
+substrato que ainda percola, $\pcdin(\Tent)<\pc$. Entre os dois limiares, portanto, o substrato
+ainda tem caminhos que atravessam a rede, mas a dinâmica do jogo não consegue usá-los
+(Figuras~\ref{fig:limiares-eixo} e~\ref{fig:limiares-exemplos}). Em analogia com a percolação, espera-se que
+perto de $\pcdin$ grandezas como a probabilidade de alcançar uma distância $r$ sigam leis
+de escala. Se os expoentes serão os da percolação comum ou outros é uma questão que esta
+dissertação deixa em aberto: o Capítulo~\ref{cap:resultados} mede o limiar sem supor
+expoente algum, e o Capítulo~\ref{cap:conclusoes} recoloca a pergunta entre as
+perspectivas. Na Figura~\ref{fig:limiares-exemplos}, a colônia alcança a borda da janela em $t=49$ com $\pbur=0{,}30$, ancora em $t=33$ num substrato que ainda percola com $\pbur=0{,}45$, e fica presa num aglomerado finito com $\pbur=0{,}66$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{limiares_eixo}
+    \caption{
+    Os dois limiares e os três regimes, no eixo da fração de buracos. O $\pcdin$ marcado é o
+    medido para $\Tent<4/3$ (Tabela~\ref{tab:res-limiar}); as setas (a), (b) e (c) marcam as
+    realizações da Figura~\ref{fig:limiares-exemplos}.
+    \codigo{fig\_2\_27\_28\_limiares.py}}
+    \label{fig:limiares-eixo}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{limiares_exemplos}
+    \caption{
+    O estado final de uma realização em cada regime da Figura~\ref{fig:limiares-eixo}, com
+    $\Tent=1{,}07$, colônia inicial $9\times9$ e $L=101$: (a)~$\pbur=0{,}30$, abaixo de
+    $\pcdin$; (b)~$\pbur=0{,}45$, entre os dois limiares; (c)~$\pbur=0{,}66$, acima de $\pc$. As
+    três usam o mesmo sorteio, com substratos aninhados.
+    \codigo{fig\_2\_27\_28\_limiares.py}}
+    \label{fig:limiares-exemplos}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A segunda propriedade também é demonstrada
+(Apêndice~\apref[ap:limiar-por-partes]{ap:limiar-por-partes}), mas diz apenas onde $\pcdin$
+pode mudar, e não onde ele muda de fato. Um limiar $k/m$ só desloca $\pcdin$ se a razão
+correspondente decidir o destino de sítios que importam para a invasão, e nada na
+demonstração garante que isso aconteça. A hipótese H2 é que acontece em apenas uma minoria
+dos limiares.
+
+A relação entre diluição e cooperação já foi estudada por outros caminhos.
+\citet{vainstein2001disordered} mostraram que, no Dilema do Prisioneiro espacial em redes
+diluídas, a desordem estática pode aumentar a fração de cooperadores, e identificaram um
+regime em que as fronteiras dos agrupamentos de cooperadores ficam ancoradas pelos sítios
+vazios, o que impede a invasão pelos desertores. \citet{wang2012percolation} mostraram, no
+jogo de bens públicos, que a densidade populacional ótima para a cooperação fica próxima do
+limiar de percolação. Ambos medem o nível estacionário de cooperação a partir de condições
+iniciais aleatórias; aqui a pergunta é outra, e o ancoramento aparece no sentido inverso:
+se uma colônia localizada de cooperadores consegue invadir, e onde essa capacidade se
+perde.
+
+%----------------------------------------------------------
+\subsection{A mutação como mecanismo de desancoramento}
+\label{subsec:desancoramento}
+
+Sem mutação, uma frente ancorada permanece num estado absorvente ou num ciclo. Com $\taxamut>0$, erros de cópia ocorrem ao acaso em toda a rede. A maioria não
+tem efeito duradouro, mas um erro num sítio da fronteira, ou perto dela, altera os ganhos
+locais e pode destravar a frente: a colônia avança numa \emph{avalanche}, até ficar
+ancorada de novo numa nova configuração.
+
+Se a fronteira tem $N_f$ sítios e uma fração $\varphi$ deles destravaria a frente ao sofrer
+um erro, as avalanches começam com taxa
+\begin{equation}
+    \Gamma \simeq \taxamut\, N_f\, \varphi .
+    \label{eq:taxa-avalanches}
+\end{equation}
+Seja $\tau_a$ a duração típica de uma avalanche. Quando as avalanches são curtas comparadas
+ao intervalo médio entre elas, $1/\Gamma$, isto é, quando $\Gamma\tau_a\ll1$, o crescimento
+da colônia é uma sequência de eventos independentes, cada um disparado por uma mutação. Nesse regime, todo o
+crescimento posterior ao ancoramento acontece na escala de tempo $1/\taxamut$, e as curvas
+medidas com diferentes taxas de mutação devem coincidir quando representadas em função de
+$\taxamut t$ (Apêndice~\apref[ap:escala-mutacao]{ap:escala-mutacao}). É a hipótese H3 da
+Seção~\ref{sec:hipoteses}. No estudo de interfaces, o movimento lento abaixo do limiar de
+desancoramento, ativado por flutuações, é chamado de \emph{fluência} (\emph{creep})
+\citep{kardar1998nonequilibrium}; aqui, o papel das flutuações é desempenhado pela mutação,
+com taxa proporcional a $\taxamut$.
+
+O resultado do Capítulo~\ref{cap:resultados} é antecipado aqui porque orienta a leitura do
+restante do texto. As duas grandezas de que a previsão depende, $\varphi$ e $\tau_a$, são
+propriedades do estado ancorado e exigem um protocolo próprio, em que as mutações são aplicadas
+uma de cada vez (Seção~\ref{subsec:protocolo-raro}). O Capítulo~\ref{cap:resultados} testa essa previsão com taxas de $3\times10^{-2}$ até $10^{-4}$ (Seção~\ref{subsec:res-raro-h3}).
+
+Independentemente do colapso, a dependência em $\taxamut$ tem uma consequência metodológica
+importante: em regime ancorado, expoentes
+obtidos ajustando leis de potência ao crescimento da colônia em função de $t$ não são
+propriedades da geometria do substrato, pois dependem de $\taxamut$. A mutação também
+tem efeitos secundários. Um deles é medido: a mutação semeia cooperadores longe da
+colônia, que podem nuclear colônias independentes e assim imitar um alcance que não veio do
+avanço da frente; por isso a Seção~\ref{sec:res-mutacao} separa explicitamente os
+dois processos. Outro, a fragmentação da colônia por desertores surgidos no seu interior,
+não é medido aqui: a fragmentação reportada na
+Seção~\ref{subsec:res-frente-fragmentacao} é a da dinâmica sem mutação.
+
+%==========================================================
+\section{Espalhamento e transições fora do equilíbrio}
+\label{sec:espalhamento}
+
+As seções anteriores descreveram o que se espera do sistema; falta dizer como medir. Esta
+seção apresenta a linguagem das transições para estados absorventes e o protocolo
+experimental adotado, que acompanha a evolução de uma colônia inicial localizada.
+
+%----------------------------------------------------------
+\subsection{Estados absorventes}
+\label{subsec:absorventes}
+
+Um \emph{estado absorvente} é uma configuração da qual o sistema não consegue sair
+\citep{marro1999nonequilibrium, hinrichsen2000nonequilibrium}. O exemplo padrão é o
+\emph{processo de contato}: sítios ativos ativam vizinhos inativos com taxa $\lambda$ e se
+desativam espontaneamente com taxa unitária (a imagem original é a de um contágio, com
+infecção e cura); abaixo de um $\lambda_c$ a atividade se extingue, acima dele sobrevive
+indefinidamente, e o estado sem nenhum sítio ativo é absorvente, pois nada pode
+reativá-lo. A transição entre esses dois regimes é contínua e fora do equilíbrio. A
+Figura~\ref{fig:percolacao-direcionada} mostra os dois regimes num modelo da mesma classe,
+a percolação direcionada por ligações. Nela, cada sítio de um instante tem duas ligações com
+sítios do instante anterior, abertas com probabilidade $q$, o análogo, para ligações, da
+fração de ocupação $q$ da Seção~\ref{subsec:perc-definicoes}; um sítio fica ativo se ao menos
+uma ligação aberta o une a um sítio ativo do instante anterior. O limiar em uma dimensão é
+$q_c^{\mathrm{PD}}\approx0{,}6447$ \citep{jensen1999lowdensity}.
+No modelo desta dissertação, o análogo do estado sem atividade é a rede só com desertores:
+não resta cooperador a imitar. Na Figura~\ref{fig:percolacao-direcionada}, abaixo do limiar, a atividade se extingue em poucos passos e o sistema cai no estado absorvente; no limiar, sobrevive de forma intermitente e sem escala típica; acima dele, a região ativa cresce linearmente com o tempo.
+
+A conjectura de \citet{janssen1981nonequilibrium} e \citet{grassberger1982phase} afirma que
+transições desse tipo com um único estado absorvente, interações de curto alcance, um
+parâmetro de ordem escalar e sem simetrias ou desordem adicionais pertencem à classe de
+universalidade da \emph{percolação direcionada}. Essa classe é muito abrangente,
+e seus expoentes são conhecidos numericamente com alta precisão
+\citep{hinrichsen2000nonequilibrium}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{percolacao_direcionada}
+    \caption{
+    Percolação direcionada por ligações em uma dimensão; o tempo cresce para baixo. (a)~A regra:
+    ligações abertas (traço cheio) com probabilidade $q$ e fechadas (pontilhado); sítios ativos
+    e ligações que transmitem a atividade em preto. (b) a (d)~A partir de um único sítio ativo,
+    abaixo do limiar, no limiar ($q_c^{\mathrm{PD}}\approx0{,}6447$) e acima dele, com os mesmos
+    números aleatórios.
+    \codigo{fig\_2\_29\_percolacao\_direcionada.py}}
+    \label{fig:percolacao-direcionada}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O modelo desta dissertação usa essa linguagem, mas não satisfaz as hipóteses da
+conjectura, por três motivos:
+\begin{enumerate}
+    \item \emph{A desordem é congelada.} Os buracos não mudam ao longo do tempo. Desordem
+    espacial congelada altera as transições para estados absorventes
+    \citep{vojta2006rare}. Ela cria \emph{regiões raras}, que por acaso favorecem
+    localmente a fase ativa e mantêm a atividade por muito tempo mesmo quando o sistema
+    como um todo está na fase inativa. Por isso, numa faixa inteira de parâmetros perto da
+    transição, a chamada \emph{fase de Griffiths}, a atividade decai devagar, como lei de
+    potência com expoente que varia com o parâmetro, e não exponencialmente.
+    \item \emph{Com $\taxamut=0$, a dinâmica é determinística.} A única fonte de
+    aleatoriedade é o sorteio do substrato e da configuração inicial. Não há, portanto, o
+    ruído temporal que caracteriza o processo de contato.
+    \item \emph{Há muitas configurações absorventes.} O estado em que só restam desertores
+    é absorvente, mas também o são todas as configurações congeladas ou periódicas em que
+    a colônia fica presa (Seção~\ref{subsec:ancoramento}): sem mutação, a dinâmica nunca
+    mais explora nada novo. Esta diferença, sozinha, não tiraria o modelo da classe da
+    percolação direcionada: o processo de contato em pares, que tem infinitas
+    configurações absorventes, pertence a ela \citep{jensen1993critical}. Os motivos que
+    pesam são os dois primeiros.
+\end{enumerate}
+Com $\taxamut>0$ não há estado absorvente algum, pois qualquer configuração pode ser
+deixada por um erro de cópia.
+
+Por esses motivos, não se espera que a transição de invasão pertença à classe da
+percolação direcionada. Como o avanço da colônia é limitado pela geometria do substrato
+(Seções~\ref{subsec:queima} e~\ref{subsec:geo-vs-din}), um candidato natural é a percolação
+comum; o outro é o desancoramento de interfaces da Seção~\ref{subsec:ancoramento}, cujas avalanches de cauda pesada o modelo de fato exibe. Decidir entre eles é uma questão
+empírica que esta dissertação não fecha, e o protocolo a seguir é a ferramenta para
+tanto.
+
+%----------------------------------------------------------
+\subsection{O protocolo de espalhamento de Grassberger e de la Torre}
+\label{subsec:grassberger}
+
+\citet{grassberger1979reggeon} propuseram caracterizar transições para estados absorventes
+acompanhando a evolução a partir de um único sítio ativo, em vez de esperar o estado
+estacionário de um sistema grande. Repete-se a simulação muitas vezes, com substratos e
+ruídos independentes, e medem-se três grandezas em função do tempo:
+\begin{equation}
+    N_{\mathrm{at}}(t) \sim t^{\eta}, \qquad
+    \Ps(t) \sim t^{-\delta}, \qquad
+    \Rdois(t) \sim t^{2/z_{\mathrm{din}}} ,
+    \label{eq:expoentes-espalhamento}
+\end{equation}
+em que $N_{\mathrm{at}}$ é o número de sítios em atividade, $\Ps$ é a probabilidade de a atividade ainda
+existir, $\Rdois$ é o alcance quadrático médio medido a partir do sítio inicial. Os números
+$\eta$, $\delta$ e $z_{\mathrm{din}}$ são os três expoentes críticos do espalhamento;
+$z_{\mathrm{din}}$, o expoente dinâmico, não deve ser confundido com o número de coordenação
+$z$ da Seção~\ref{subsec:automatos}. No ponto crítico valem as leis de potência acima. Na fase
+inativa ($\lambda<\lambda_c$, no processo de contato; $q<q_c^{\mathrm{PD}}$, na percolação
+direcionada; $\pbur>\pc$, na queima da Seção~\ref{subsec:queima}), $N_{\mathrm{at}}$ e $\Ps$ decaem
+exponencialmente.
+Na fase ativa, $\Ps$ tende a uma constante positiva, e a região ativa cresce linearmente com o
+tempo, de modo que $N_{\mathrm{at}}$ cresce como $t^d$, em que $d$ é a dimensão da rede
+(Figura~\ref{fig:percolacao-direcionada}d).
+
+Três cuidados de implementação são importantes:
+\begin{itemize}
+    \item \emph{Sobre quais amostras se faz a média.} Uma realização está \emph{extinta}
+    quando cai no estado sem atividade (no processo de contato, quando não resta sítio
+    ativo; na queima, quando o fogo se apaga) e \emph{sobrevivente} enquanto isso não
+    acontece. $N_{\mathrm{at}}$ e $\Ps$ são médias sobre todas as realizações,
+    inclusive as extintas, e $\Rdois$ é média apenas sobre as sobreviventes, pois em uma
+    realização extinta ele não está definido. Na invasão, sobrevivente quer dizer colônia
+    não vazia, mesmo que presa: uma colônia ancorada está numa configuração absorvente, mas
+    continua contando para $\Ps$, e o ancoramento é detectado à parte, pela repetição de
+    estados (Seção~\ref{sec:protocolos}). Misturar
+    as convenções altera os expoentes.
+    \item \emph{A referência é fixa.} $\Rdois$ é medido em relação à colônia inicial, e não
+    ao centro de massa. Isso evita que uma colônia que se expande simetricamente pareça
+    imóvel e dispensa acompanhar aglomerados ao longo do tempo.
+    \item \emph{Há uma janela de validade.} Numa rede finita com condições periódicas, as
+    medidas geométricas deixam de fazer sentido quando a colônia alcança metade do lado da
+    rede. Os dados devem ser cortados nesse instante, como descrito no
+    Capítulo~\ref{cap:metodos}.
+\end{itemize}
+
+No modelo estudado, o protocolo é aplicado à colônia de cooperadores, definida por
+contato a partir da colônia inicial: medem-se a sua massa, a probabilidade de ela sobreviver e
+$\Rdois$, que usa as coordenadas euclidianas \emph{desembrulhadas}, isto é, contadas sem o
+retorno do contorno periódico: um sítio alcançado depois de atravessar a borda da rede recebe
+coordenada além de $L$, em vez de reaparecer do outro lado
+(Seção~\ref{sec:observaveis}). Em vez de ajustar leis de
+potência em intervalos escolhidos à mão, examina-se o \emph{expoente efetivo}
+\begin{equation}
+    \alphaeff(t) = \frac{\dd \ln \Rdois}{\dd \ln t} ,
+    \label{eq:expoente-efetivo}
+\end{equation}
+a inclinação local da curva num gráfico log-log. Se $\Rdois=A\,t^{\alpha}$, então
+$\ln\Rdois=\ln A+\alpha\ln t$, e $\alphaeff=\alpha$ em todo $t$; se a curva não é uma lei de
+potência, $\alphaeff$ varia com $t$, e é essa variação que o expoente efetivo detecta. Um
+crescimento balístico corresponde a $\alphaeff=2$; uma frente ancorada, a $\alphaeff\to0$.
+
+A queima da Seção~\ref{subsec:queima} fornece o caso de referência: é o mesmo protocolo
+aplicado a um processo puramente geométrico. No limiar de percolação, as
+Eqs.~\eqref{eq:leis-queima} dão $\delta=\beta/(\nu\dmin)$, $z_{\mathrm{din}}=\dmin$ e,
+combinando a massa das camadas com a sobrevivência,
+\begin{equation}
+    \eta = d_\ellq - 1 - \delta \approx 0{,}585
+    \label{eq:eta-queima}
+\end{equation}
+(Apêndice~\apref[ap:expoentes-queima]{ap:expoentes-queima}). A Figura~\ref{fig:espalhamento-queima} mostra a
+medida desses três expoentes para a queima na vizinhança de Moore, e também o expoente
+efetivo de $\Rdois$. Os valores obtidos são sistematicamente um pouco menores que os
+previstos, como é típico das correções de escala nos tempos acessíveis, mas reproduzem as
+três leis. Os ajustes em $20\le t\le200$ dão $\eta=0{,}565$, $\delta=0{,}084$ e $\Rdois\propto t^{1{,}747}$, e o expoente efetivo de $\Rdois$ fica entre $1{,}73$ e $1{,}75$ desde os primeiros passos, um pouco abaixo de $2/\dmin\approx1{,}77$ e longe do valor $2$ da rede sem buracos (Figura~\ref{fig:espalhamento-queima}). A queima cumpre dois
+papéis: valida a implementação do protocolo num caso de resposta conhecida, e serve de teto
+de comparação para a invasão, na Seção~\ref{sec:res-frente}. Medir os expoentes da própria
+transição de invasão em $\pcdin(\Tent)$, e compará-los com estes, exigiria tamanhos e grades
+que este trabalho não alcança; fica entre as perspectivas do
+Capítulo~\ref{cap:conclusoes}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{espalhamento_queima}
+    \caption{
+    Protocolo de espalhamento aplicado à queima, com vizinhança de Moore, no limiar, em 6000
+    redes $801\times801$: (a)~sítios queimados na camada $t$; (b)~probabilidade de o fogo estar
+    ativo; (c)~alcance quadrático médio, sobre as sobreviventes; (d)~seu expoente efetivo,
+    Eq.~\eqref{eq:expoente-efetivo}. Tracejado: as Eqs.~\eqref{eq:leis-queima}
+    e~\eqref{eq:eta-queima}.
+    \codigo{fig\_2\_30\_espalhamento\_queima.py}}
+    \label{fig:espalhamento-queima}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Este capítulo reuniu as ferramentas teóricas necessárias para a formulação do problema
+central desta dissertação. A transição da dinâmica de campo médio para os jogos espaciais
+(Seções~\ref{sec:dinamica-evolutiva} e~\ref{sec:jogos-espaciais}) permitiu a introdução
+natural da mutação (Seção~\ref{sec:mutacao}) e da geometria desordenada do substrato
+(Seções~\ref{sec:percolacao} e~\ref{sec:geometria}). A partir dessa construção conjunta,
+formulou-se o mecanismo de ancoramento e definiu-se a hipótese do limiar dinâmico
+(Seção~\ref{sec:propagacao}), e fixou-se o protocolo de medida que guiará as análises
+(Seção~\ref{sec:espalhamento}). Reunidos esses elementos, o Capítulo~\ref{cap:metodos} passa
+a descrever a implementação do modelo computacional e os procedimentos metodológicos
+utilizados para explorar o sistema.

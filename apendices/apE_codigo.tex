@@ -1,0 +1,192 @@
+\chapter{Disponibilidade do código e dos dados}
+\label{ap:codigo}
+\citadoem{ap:codigo}
+
+Todos os resultados desta dissertação foram produzidos pelos programas descritos neste
+apêndice, e todos os números e figuras do texto podem ser refeitos a partir deles. Os programas
+foram escritos com o auxílio de uma ferramenta de inteligência artificial generativa (Claude,
+da Anthropic). A mesma ferramenta foi usada na revisão crítica das versões anteriores deste
+trabalho (Apêndice~\ref{ap:diagnostico}), no planejamento das análises e na
+redação do texto. O modelo, os protocolos e os testes foram discutidos com essa ferramenta e
+decididos pelo autor, que responde pelos resultados e pelo texto; os programas foram verificados contra resultados conhecidos da literatura e contra
+uma segunda implementação, escrita de forma independente (Capítulo~\ref{cap:validacao}). Este
+apêndice descreve o que existe, como está organizado e como reproduzir cada peça.
+
+\section{Organização}
+\label{sec:ap-cod-organizacao}
+
+O material divide-se em três partes.
+
+O arquivo \texttt{engine\_v2.py} implementa o modelo: a matriz de ganhos,
+as vizinhanças, as regras de imitação, a mutação, a rotulagem de aglomerados no toro, o mapa
+estático de distância química e os observáveis da colônia
+(Seções~\ref{sec:modelo} a~\ref{sec:observaveis}). Os laços numéricos são compilados por
+Numba. Todos os sorteios são feitos em NumPy e passados aos núcleos compilados, pela razão
+explicada na Seção~\ref{sec:implementacao}.
+
+Cada experimento é um programa que configura o motor, varre os
+parâmetros e grava os resultados por semente:
+
+\begin{itemize}
+    \item \texttt{varredura\_limiar\_dinamico.py}: protocolo de invasão determinística
+          (Seção~\ref{subsec:protocolo-deterministico}), origem dos dados da
+          Seção~\ref{sec:res-limiar};
+    \item \texttt{mecanismo\_fronteira.py}: catálogo das razões críticas da fronteira,
+          origem dos dados da Seção~\ref{sec:res-mecanismo};
+    \item \texttt{espalhamento\_frente.py}: invasão comparada à queima do mesmo substrato,
+          origem dos dados da Seção~\ref{sec:res-frente};
+    \item \texttt{espalhamento\_rmedio.py} e \texttt{fig\_5\_05b\_expoente\_espalhamento.py}: o
+          experimento da frente nos três degraus, com a distância média, e o expoente de
+          espalhamento da Seção~\ref{subsec:res-frente-expoente};
+    \item \texttt{final\_55.py}: o evento raro refeito, o teste decisivo de H3 e o teste de
+          tamanho (Seção~\ref{sec:res-evento-raro}), em paralelo;
+    \item \texttt{fig\_5\_07\_evento\_raro\_v2.py} e \texttt{fig\_5\_07b\_mutacao\_encolhe.py}: as
+          figuras e tabelas da Seção~\ref{sec:res-evento-raro}, sem simular, e a mutação que
+          encolhe a colônia, refeita a partir de uma realização;
+    \item \texttt{mutacao\_v2.py}: protocolo de espalhamento com mutação
+          (Seção~\ref{subsec:protocolo-mutacao}), com o rastreamento dos núcleos, origem dos
+          dados da Seção~\ref{sec:res-mutacao}; usa o motor e a configuração de
+          \texttt{varredura\_mutacao.py}, a versão anterior do experimento;
+    \item \texttt{fig\_5\_06\_mutacao\_v2.py} e \texttt{fig\_5\_06b\_nucleo.py}: as figuras e
+          tabelas da Seção~\ref{sec:res-mutacao}, sem simular, e o nascimento de um núcleo,
+          refeito a partir de uma realização;
+    \item \texttt{evento\_raro.py}: protocolo quase-estático de mutação única, usado por
+          \texttt{final\_55.py} para gerar os dados da Seção~\ref{sec:res-evento-raro}.
+\end{itemize}
+
+Todos gravam incrementalmente, um arquivo por valor de $\Tent$, com o desfecho de cada
+semente. Podem ser interrompidos e retomados: ao recomeçar, cada um lê o que já existe e
+continua das sementes que faltam. Cada arquivo carrega um registro dos parâmetros com que foi
+gerado, e o programa recusa-se a misturar resultados de configurações diferentes.
+
+Os programas de análise não simulam nada: leem os
+arquivos gravados e produzem as figuras e as tabelas. Cada figura tem seu próprio \emph{script},
+nomeado pelo número da figura no texto: \texttt{fig\_5\_01\_03\_limiar\_dinamico.py}, por
+exemplo, gera as Figuras~\ref{fig:res-alcance} a~\ref{fig:res-diagrama} e a
+Tabela~\ref{tab:res-limiar}. Além da figura, cada \emph{script} imprime os números que o texto cita
+a partir dela. A legenda de cada figura, e de cada tabela com resultados numéricos, termina
+com o nome do \emph{script} que a gera e, quando esse \emph{script} apenas lê dados gravados, com o do
+programa que os produziu. Todos importam um mesmo módulo de estilo (\texttt{estilo.py}), que fixa a
+paleta, a tipografia e o tamanho final de cada figura na página, e gravam em
+\texttt{figuras/}, que é a pasta lida pelo \LaTeX{}. As verificações numéricas citadas nos
+apêndices estão reunidas em \texttt{verificacoes\_apendices.py}. As estruturas coerentes
+da Seção~\ref{subsec:estruturas} e as três realizações da Figura~\ref{fig:validacao-aleatoria}
+vêm de \texttt{engine\_exemplos.py}, que também grava os quadros de cada estrutura, passo a
+passo, numa pasta por estrutura. Todos usam sementes fixas:
+rodar de novo produz o mesmo arquivo.
+
+Os números citados no texto que não acompanham uma figura vêm de
+programas próprios, que gravam o que imprimem em \texttt{resultados\_verificacao/}:
+
+\begin{itemize}
+    \item \texttt{tab\_5\_02\_efeito\_limiares.py}: a Tabela~\ref{tab:res-limiares-efeito},
+          a partir dos dados da Seção~\ref{sec:res-limiar}, sem simular;
+    \item \texttt{varredura\_grosseira.py}: a varredura grosseira da
+          Seção~\ref{sec:res-limiar}, em paralelo, com o mesmo protocolo do experimento principal;
+    \item \texttt{limiar\_400\_paralelo.py}: completa o experimento principal até $400$
+          realizações em cada tamanho, em paralelo, gravando nos mesmos arquivos e na ordem das
+          sementes;
+    \item \texttt{mecanismo\_1000\_paralelo.py}: completa o catálogo das razões da
+          Seção~\ref{sec:res-mecanismo} até $1000$ realizações por ponto, em paralelo;
+    \item \texttt{busca\_canal\_retirada.py} e \texttt{fig\_5\_04b\_decisao\_local.py}: procuram,
+          nas realizações do catálogo, o avanço e a retirada das Figuras~\ref{fig:decisao-avanco}
+          e~\ref{fig:par-8-5}, contam os eventos da Tabela~\ref{tab:res-retirada-local}, citados na
+          Seção~\ref{subsec:res-mec-retirada} e desenham as duas figuras;
+    \item \texttt{buracos\_fronteira.py}: de que lado da fronteira caem os buracos
+          (Tabela~\ref{tab:res-buracos-lado});
+    \item \texttt{fig\_A\_territorio\_cruzamento.py}: o território contra a fração de buracos
+          e os seus cruzamentos (Figura~\ref{fig:territorio-cruzamento}), sem simular;
+    \item \texttt{verif\_ajuste\_nao\_linear.py}: o exemplo do ajuste não linear do
+          Apêndice~\ref{ap:cotas-limiar}, sem simular;
+    \item \texttt{teste\_sem\_ajuste.py}: o teste sem ajuste do
+          Apêndice~\ref{ap:cotas-limiar}, com os quatro critérios de saturação e as duas
+          convenções para os indecisos, sem simular;
+    \item \texttt{verif\_4\_2\_nucleos.py}: os primeiros passos das realizações da validação
+          com $\Tent=1{,}65$ (Seção~\ref{sec:val-fracao});
+    \item \texttt{verif\_razao\_critica.py}: a conferência da
+          Eq.~\eqref{eq:res-razao-critica} contra o motor, sítio a sítio
+          (Seção~\ref{subsec:res-mec-catalogo});
+    \item \texttt{mecanismo\_pareado.py}: o confronto pareado dos dois lados de $7/5$ e
+          $8/5$: a Tabela~\ref{tab:res-mcnemar}, a primeira divergência e a vizinhança dos
+          cooperadores da frente (Seção~\ref{sec:res-mecanismo}); é o único que simula em
+          volume, com $2400$ pares de trajetórias;
+    \item \texttt{periodos\_atratores.py}: os períodos dos atratores com detector sem
+          limite de período (Seção~\ref{sec:val-consistencia});
+    \item \texttt{validacao\_ampliada.py}: as rodadas de validação do Capítulo~\ref{cap:validacao}
+          (as $300$ realizações por $\Tent$, o tamanho finito, as $1000$ de $\Tent=1{,}70$, a
+          Tabela~\ref{tab:val-livro-ci}, o caminhante, o controle balístico e a equivalência entre
+          os núcleos), todas pelo próprio motor;
+    \item \texttt{fig\_4\_03\_06\_nowak\_livro.py}: configura o motor para reproduzir as figuras
+          do capítulo de jogos espaciais de \citet{nowak2006evolutionary} e confere o que o
+          livro afirma sobre cada uma (Seção~\ref{sec:val-livro});
+    \item \texttt{benchmark\_engine.py}: os tempos da Seção~\ref{sec:val-consistencia}, gravados em
+          \texttt{benchmark\_saida.txt}, na pasta \texttt{dados}.
+\end{itemize}
+
+\noindent O programa \texttt{rodar\_verificacoes.py} executa todos em sequência.
+
+\section{Reprodução}
+\label{sec:ap-cod-reproducao}
+
+As dependências são \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{numba} (só
+para o motor), \texttt{sympy} (só para as verificações simbólicas) e \texttt{pandas} (só para
+a validação do Capítulo~\ref{cap:validacao} e o diagnóstico do
+Apêndice~\ref{ap:diagnostico}). Os \emph{scripts} de figura não dependem de Numba:
+usam \texttt{nucleo\_numpy.py}, equivalente passo a passo ao motor com a regra de imitar o
+melhor. No motor, a regra de imitação é escolhida pelo parâmetro \texttt{K\_FERMI}: o valor
+$0$ seleciona imitar o melhor, e um valor positivo, a regra de Fermi com ruído $K$,
+Eq.~\eqref{eq:fermi}. Trata-se de uma convenção do programa, e não do limite $K\to0$ da
+Eq.~\eqref{eq:fermi}, que continua consultando um único vizinho.
+
+Para refazer os resultados da Seção~\ref{sec:res-limiar}, basta executar o programa
+\texttt{varredura\_limiar\_dinamico.py}, colocado na mesma pasta do motor; a varredura
+completa custa algumas horas num computador pessoal, dominada pelo maior tamanho de rede. Em
+seguida, \texttt{fig\_5\_01\_03\_limiar\_dinamico.py} refaz as figuras e a tabela a partir
+dos arquivos gravados, em cerca de dois minutos (o tempo do \emph{bootstrap}). O mesmo vale para os outros quatro experimentos, com os tempos indicados
+no cabeçalho de cada programa.
+
+Cada \emph{script} traz, no próprio cabeçalho, a descrição do protocolo que implementa, o significado
+de cada parâmetro e o formato dos arquivos que grava, de modo que a correspondência entre o
+texto e o código pode ser verificada sem sair do arquivo.
+
+\section{Onde obter}
+\label{sec:ap-cod-onde}
+
+O código e os dados estão reunidos num repositório público, numa única pasta: o motor e os
+cinco experimentos, um \emph{script} por figura, nomeado pelo número da figura no texto, o módulo
+de estilo, as verificações numéricas dos apêndices e, em subpastas, as saídas brutas
+de cada experimento, com as tabelas-resumo de onde saíram os números citados no
+Capítulo~\ref{cap:resultados}. Um único comando,
+\texttt{python gerar\_figuras.py}, refaz todas as figuras e todas as tabelas a partir dos
+dados gravados, sem simular os experimentos do Capítulo~\ref{cap:resultados}; as poucas
+figuras do Capítulo~\ref{cap:fundamentacao} que simulam guardam o resultado em
+arquivos de cache e só recalculam se os parâmetros mudarem.
+
+O repositório está em
+\begin{center}
+    \url{https://github.com/fernandobatistti/spatial-prisoners-dilemma},
+\end{center}
+e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.1}.
+
+Os dados brutos de todos os experimentos, com o resultado de cada realização, somam
+cerca de $320$~MB; os maiores são os do catálogo das razões ($116$~MB), do evento raro
+($85$~MB) e da mutação ($57$~MB), e os do experimento principal, com o desfecho de cada uma das
+$156\,800$ realizações, ocupam cerca de $6$~MB. Eles acompanham o código, de modo que as análises podem ser refeitas sem repetir a simulação. Eles
+guardam o resultado semente a semente, e não médias, o que é o que torna possíveis os
+testes pareados usados nas Seções~\ref{sec:res-limiar} e~\ref{sec:res-mecanismo}: a mesma
+realização do substrato comparada entre dois valores de $\Tent$ ou entre dois tamanhos. Como
+a semente da realização $\alpha$ é a mesma em todos os experimentos, uma rede sorteada no
+experimento do limiar é literalmente a mesma rede no experimento da mutação.
+
+As saídas intermediárias das rodadas de validação do Capítulo~\ref{cap:validacao} não são
+distribuídas, por serem volumosas e integralmente reprodutíveis a partir das sementes e do
+código; o que acompanha o repositório é o arquivo condensado que as figuras daquele capítulo
+efetivamente leem, com uma linha por realização. A única exceção são as séries temporais
+usadas nas Figuras~\ref{fig:diagrama-v3}, \ref{fig:projeto-anterior} e~\ref{fig:diagnostico},
+que provêm das versões anteriores do programa e por isso são distribuídas junto com elas, na
+pasta \texttt{diagnostico/}: o programa do diagrama de fases da V3 e as matrizes que ele gravou
+(\texttt{diagnostico/v3/}); o motor da V4 (\texttt{engine.py}) e o seu programa de análise
+(\texttt{plotter\_fases\_analise.py}), todos sem alterações; \texttt{run\_projeto\_anterior.py},
+que roda o motor e o programa de análise da V4 com a configuração da época; e
+\texttt{run\_diag.py}, o programa de diagnóstico dos $20\,000$ passos da
+Figura~\ref{fig:diagnostico}.

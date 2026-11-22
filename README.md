@@ -1,69 +1,47 @@
-# Dilema do Prisioneiro espacial em redes bidimensionais no limiar da percolação sob mutação
+# Limiar dinâmico de invasão da cooperação no Dilema do Prisioneiro espacial em redes diluídas
 
-Código e dados da dissertação de mestrado de **Fernando José Zardinello Batistti**
-(Programa de Pós-Graduação em Física Aplicada — PPGFISA, UNILA, 2026).
-Orientador: Prof. Dr. Luciano Calheiros Lapas.
+Código, dados e texto da dissertação de mestrado de **Fernando José Zardinello Batistti**,
+Programa de Pós-Graduação em Física Aplicada (PPGFISA) da Universidade Federal da Integração
+Latino-Americana (UNILA), sob orientação do **Prof. Dr. Luciano Calheiros Lapas**.
 
-Este repositório tem tudo o que é preciso para reproduzir os resultados da dissertação:
-- o modelo;
-- os cinco experimentos numéricos;
-- um script para cada figura do texto;
-- os dados brutos que esses scripts leem.
+O trabalho mede até que fração de buracos uma colônia de cooperadores consegue invadir um mar de
+desertores, no Dilema do Prisioneiro espacial com vizinhança de Moore, atualização síncrona e
+imitação do melhor vizinho, e compara esse limiar dinâmico com o limiar geométrico de percolação.
+O PDF da dissertação está em `Dissertacao.pdf`.
 
-## Instalação
+A versão correspondente à dissertação é a etiqueta **v1.1**.
 
-```bash
-git clone https://github.com/fernandobatistti/spatial-prisoners-dilemma.git
-cd spatial-prisoners-dilemma
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+## Estrutura
 
-As figuras usam LaTeX para o texto (`text.usetex` do matplotlib), então é preciso ter uma
-distribuição LaTeX instalada (TeX Live, MiKTeX ou MacTeX).
-
-## Refazer as figuras e as tabelas
-
-```bash
-python gerar_figuras.py
-```
-
-As figuras são gravadas em `figuras/`. Os scripts dos experimentos do Capítulo 5 não simulam
-nada: eles leem os dados gravados nas pastas `*_v1_*` e `*_v3_*`. Além da figura, cada script
-imprime os números que o texto cita a partir dela. A tabela figura → script → arquivo está em
-[`FIGURAS.md`](FIGURAS.md).
-
-## Refazer os dados
-
-Cada experimento é um programa que usa o motor `engine_v2.py` (acelerado com Numba) e grava
-um arquivo JSON por valor da tentação `b`, com o desfecho de cada semente. Os programas podem
-ser interrompidos e retomados.
-
-| experimento | programa | seção | pasta de dados |
-|---|---|---|---|
-| A — limiar dinâmico de invasão | `varredura_limiar_dinamico.py` | 5.1 | `limiar_dinamico_v3_moore1_eps1e-05_n09/` |
-| C — razões críticas da fronteira | `mecanismo_fronteira.py` | 5.2 | `mecanismo_v1_moore1_eps1e-05_n09/` |
-| D — frente comparada à queima | `espalhamento_frente.py` | 5.3 | `espalhamento_v1_b1.0700_moore1_n09/` |
-| B — mutação como taxa | `varredura_mutacao.py` | 5.4 | `mutacao_v1_moore1_eps1e-05_n09/` |
-| E — mutação única (evento raro) | `evento_raro.py` | 5.5 | `evento_raro_v1_moore1_eps1e-05_n09/` |
-
-Cada programa tem, no cabeçalho, a descrição do protocolo, dos parâmetros e do formato dos
-arquivos que grava. As figuras que esses programas desenham dentro das pastas de dados são de
-trabalho; as figuras da dissertação vêm sempre dos scripts `fig_*.py`.
-
-## Outros arquivos
-
-| arquivo | o que é |
+| pasta ou arquivo | conteúdo |
 |---|---|
-| `nucleo_numpy.py` | implementação independente do modelo, só com NumPy; é equivalente passo a passo ao motor com `K_FERMI = 0` e é usada pelos scripts de figura do Capítulo 2 |
-| `estilo.py` | paleta, tipografia e tamanho das figuras |
-| `verificacoes_apendices.py` | verificações numéricas e simbólicas dos Apêndices A e B |
-| `sobrevivencia_queima.py` | expoente de sobrevivência da queima (Apêndice A) |
-| `resumo_validacao.py`, `dados/` | validação contra Nowak e May (Capítulo 4) |
-| `diagnostico/` | diagnóstico da medida anterior (Apêndice D) |
-| `dados_*.json`, `dados_*.npz` | caches das figuras do Capítulo 2; os scripts recalculam se os parâmetros mudarem |
+| `Dissertacao.tex`, `head.tex`, `pacotes.tex`, `definicoes.tex`, `dados.tex` | o documento LaTeX (abnTeX2) |
+| `capitulos/`, `apendices/`, `pretextuais/` | o texto |
+| `figuras/` | as figuras, todas geradas pelos scripts |
+| `referencias.bib` | as referências |
+| `scripts_figuras/` | o motor (`engine_v2.py`), os executores dos experimentos, os scripts das figuras e tabelas e as pastas de dados |
+| `scripts_figuras/LEIA-ME.md` | **o guia de reprodução:** qual script gera cada figura, tabela e número do texto, de quais dados, e quanto tempo leva |
 
-## Como citar
+## Reproduzir
 
-Veja [`CITATION.cff`](CITATION.cff). O código está sob a licença MIT ([`LICENSE`](LICENSE)).
+```bash
+pip install -r requirements.txt
+cd scripts_figuras
+python gerar_figuras.py        # refaz todas as figuras a partir dos dados gravados, sem simular
+```
+
+Cada experimento tem um executor próprio, paralelo e retomável, com uma conferência rápida contra os
+dados gravados (`--conferir`). Os executores, os tempos e as pastas de dados estão no
+`scripts_figuras/LEIA-ME.md` e no Apêndice E da dissertação.
+
+Para compilar o texto: `latexmk -pdf Dissertacao.tex`.
+
+## Dados
+
+As pastas de dados ficam dentro de `scripts_figuras/` (cerca de 320 MB no total) e guardam o
+resultado de cada realização, e não médias. Por isso os testes pareados podem ser refeitos sem
+simular de novo. A semente de cada realização é a mesma em todos os experimentos.
+
+## Licença
+
+A definir pelo autor (sugestão: MIT para o código e CC BY 4.0 para o texto e os dados).

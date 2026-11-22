@@ -1,0 +1,6 @@
+
+fig9_12 — Figura 9.12 (p. 163)
+    [OK] von Neumann, t = 20000: padrão simétrico (p. 162)
+    [OK] von Neumann, t = 20000: o caleidoscópio ainda muda (p. 162-163)
+
+tudo conferido.

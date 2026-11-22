@@ -1,0 +1,1789 @@
+\chapter{Desenvolvimentos matemáticos}
+\label{ap:calculos}
+% Contas completas que, no corpo do texto, aparecem apenas com os passos principais.
+% Organização: uma seção por seção do texto principal.
+
+Este apêndice reúne, passo a passo, as deduções apresentadas de forma resumida no corpo
+da dissertação. A notação é a mesma do texto principal.
+
+%==========================================================
+\section{Equação do replicador}
+\label{ap:sec-replicador}
+
+\subsection{Dedução a partir do crescimento das abundâncias}
+\label{ap:deducao-replicador}
+\citadoem{ap:deducao-replicador}
+
+Sejam $N_i(t)$ as abundâncias dos $n$ tipos, $N=\sum_i N_i$ a população total e
+$x_i=N_i/N$ as frequências. Supondo que cada tipo cresce com taxa per capita $f_i$,
+\begin{equation}
+    \dot N_i = f_i N_i
+    \quad\Longrightarrow\quad
+    \dot N = \sum_{j} \dot N_j = \sum_j f_j N_j = N \sum_j f_j x_j = N\,\phi .
+    \label{ap:eq-Ndot}
+\end{equation}
+Pela regra do quociente,
+\begin{equation}
+    \dot x_i = \frac{\dd}{\dd t}\left(\frac{N_i}{N}\right)
+             = \frac{\dot N_i\,N - N_i\,\dot N}{N^2}
+             = \frac{\dot N_i}{N} - \frac{N_i}{N}\,\frac{\dot N}{N} .
+    \label{ap:eq-quociente}
+\end{equation}
+Substituindo $\dot N_i = f_i N_i$ e $\dot N/N=\phi$, da Eq.~\eqref{ap:eq-Ndot}:
+\begin{equation}
+    \dot x_i = f_i\,x_i - x_i\,\phi = x_i\left(f_i - \phi\right),
+\end{equation}
+que é a Eq.~\eqref{eq:replicador}. A dedução continua válida quando as taxas dependem do
+estado, $f_i=f_i(\bm{x})$, pois em nenhum passo se usou que $f_i$ é constante.
+
+\subsection{Invariância do simplex}
+\label{ap:invariancia-simplex}
+\citadoem{ap:invariancia-simplex}
+
+Seja $s=\sum_i x_i$. Somando as equações do replicador,
+\begin{equation}
+    \dot s = \sum_i x_i f_i - \phi \sum_i x_i = \phi - \phi\, s = \phi\,(1-s).
+\end{equation}
+Se $s(0)=1$, então $\dot s(0)=0$, e a solução $s(t)=1$ satisfaz a equação para todo $t$;
+pela unicidade das soluções, é a única. Além disso, cada face $x_i=0$ é invariante, pois
+$\dot x_i$ é proporcional a $x_i$: uma estratégia ausente nunca surge (é por isso que a
+mutação precisa ser introduzida separadamente, Seção~\ref{sec:mutacao}). Juntas, essas
+duas propriedades garantem que trajetórias iniciadas em $\mathcal{S}_n$ permanecem em $\mathcal{S}_n$.
+
+\subsection{Invariância por translação das aptidões}
+\label{ap:translacao}
+\citadoem{ap:translacao}
+
+Somando uma constante $c$ a todas as aptidões, $f_i\to f_i+c$, a aptidão média torna-se
+$\phi\to\sum_i x_i(f_i+c)=\phi+c\sum_i x_i=\phi+c$ sobre o simplex. Logo
+$f_i-\phi$ não se altera, e a dinâmica é a mesma. Para jogos, isso significa que somar a
+mesma constante a uma coluna inteira da matriz $A$ não muda as trajetórias: se
+$A_{ij}\to A_{ij}+c_j$, então $f_i\to f_i+\sum_j c_j x_j$, com o mesmo acréscimo para todo
+$i$.
+
+%==========================================================
+\section{Aptidão média como função de Lyapunov}
+\label{ap:lyapunov}
+\citadoem{ap:lyapunov}
+
+Seja $A$ simétrica e $\phi=\bm{x}^{\mathsf T}A\bm{x}$. Derivando,
+\begin{equation}
+    \dot\phi = \dot{\bm{x}}^{\mathsf T}A\bm{x} + \bm{x}^{\mathsf T}A\dot{\bm{x}}
+             = 2\,\dot{\bm{x}}^{\mathsf T}A\bm{x}
+             = 2\sum_i \dot x_i\,f_i ,
+\end{equation}
+em que a segunda igualdade usa $A=A^{\mathsf T}$ (os dois termos são escalares iguais) e a
+terceira usa $f_i=(A\bm{x})_i$. Com a equação do replicador,
+\begin{equation}
+    \dot\phi = 2\sum_i x_i\,(f_i-\phi)\,f_i .
+\end{equation}
+Como $\sum_i x_i\,(f_i-\phi)=\phi-\phi=0$, pode-se subtrair $2\phi\sum_i x_i(f_i-\phi)=0$
+sem alterar o resultado:
+\begin{equation}
+    \dot\phi = 2\sum_i x_i\,(f_i-\phi)^2 = 2\,\mathrm{Var}_{\bm{x}}(f) \;\ge\; 0 .
+    \label{ap:eq-fisher}
+\end{equation}
+A aptidão média cresce na taxa igual a duas vezes a variância das aptidões na população e
+só é estacionária quando todas as estratégias presentes têm a mesma aptidão, isto é, nos
+pontos fixos. Esse é o análogo, para jogos simétricos, do teorema fundamental de Fisher.
+Se $A$ não é simétrica, o passo $\dot{\bm{x}}^{\mathsf T}A\bm{x}=\bm{x}^{\mathsf T}A\dot{\bm{x}}$
+falha e $\dot\phi$ pode ter qualquer sinal.
+
+%==========================================================
+\section{Estabilidade de um equilíbrio de Nash estrito}
+\label{ap:nash}
+\citadoem{ap:nash}
+
+Considere o vértice do simplex em que $x_i=1$ (população inteiramente de $i$). Perto
+dele, use como coordenadas as frequências pequenas $x_j$, $j\neq i$, com
+$x_i=1-\sum_{j\neq i}x_j$. Para $j\neq i$,
+\begin{equation}
+    f_j = \sum_l A_{jl}x_l = A_{ji} + \order{x}, \qquad
+    \phi = \sum_{l,l'} x_l A_{ll'} x_{l'} = A_{ii} + \order{x},
+\end{equation}
+em que $\order{x}$ denota termos lineares nas frequências pequenas. Portanto,
+\begin{equation}
+    \dot x_j = x_j\left(A_{ji} - A_{ii}\right) + \order{x^2}, \qquad j\neq i .
+\end{equation}
+A matriz jacobiana nessas coordenadas é diagonal, com autovalores $A_{ji}-A_{ii}$.
+Se $i$ é um equilíbrio de Nash estrito, $A_{ii}>A_{ji}$ para todo $j\neq i$, todos os
+autovalores são negativos e esse vértice é assintoticamente estável: pequenas frações de
+mutantes são eliminadas exponencialmente.
+
+%==========================================================
+\section{Dilema do Prisioneiro no campo médio}
+\label{ap:dp-campo-medio}
+\citadoem{ap:dp-campo-medio}
+
+\subsection{Redução a uma variável}
+
+Com $x_{\estC}=x$ e $x_{\estD}=1-x$, a aptidão média é
+$\phi = x f_{\estC} + (1-x) f_{\estD}$. Então
+\begin{equation}
+    f_{\estC}-\phi = f_{\estC} - x f_{\estC} - (1-x) f_{\estD} = (1-x)\left(f_{\estC}-f_{\estD}\right),
+\end{equation}
+e a equação do replicador para $x$ fica
+$\dot x = x(1-x)\left(f_{\estC}-f_{\estD}\right)$, a Eq.~\eqref{eq:replicador-cd}.
+Com as aptidões da Eq.~\eqref{eq:aptidoes-cd},
+\begin{equation}
+    f_{\estC}-f_{\estD} = (R-T)\,x + (S-P)\,(1-x) .
+\end{equation}
+Para $0\le x\le 1$, ambos os coeficientes são negativos pela condição~\eqref{eq:ordem-dp}, e
+$f_{\estC}-f_{\estD}$ é uma média ponderada de dois números negativos, logo negativa.
+Com a parametrização~\eqref{eq:parametrizacao}, $R-T=1-\Tent$ e $S-P=-\epsP$, o que dá a
+Eq.~\eqref{eq:replicador-nowak}.
+
+\subsection{Caso \texorpdfstring{$\epsP>0$}{epsilon > 0}}
+
+Quanto ao comportamento assintótico, para $x\ll1$, mantendo apenas o termo de menor
+ordem, $\dot x\simeq-\epsP x$, cuja solução é $x(t)\propto e^{-\epsP t}$, com a constante de
+proporcionalidade fixada pela condição inicial.
+
+A equação também tem solução exata. Escrevendo $(\Tent-1)x+\epsP(1-x)=w x+\epsP$, com
+$w=\Tent-1-\epsP$, a equação é separável:
+\begin{equation}
+    \int \frac{\dd x}{x\,(1-x)\,(w x+\epsP)} = -\int \dd t .
+\end{equation}
+A decomposição em frações parciais é
+\begin{equation}
+    \frac{1}{x(1-x)(w x+\epsP)}
+    = \frac{1}{\epsP\,x} + \frac{1}{(\Tent-1)(1-x)}
+      - \frac{w^2}{\epsP(\Tent-1)\,(w x+\epsP)} ,
+\end{equation}
+em que os coeficientes se obtêm avaliando o produto nos zeros de cada fator
+($x=0$, $x=1$ e $x=-\epsP/w$). Integrando termo a termo,
+\begin{equation}
+    \frac{\ln x}{\epsP} - \frac{\ln(1-x)}{\Tent-1}
+    - \frac{w}{\epsP(\Tent-1)}\ln(w x+\epsP) = -t + C ,
+\end{equation}
+com $C$ fixado por $x(0)$. Para $x\to0$, o primeiro termo domina o lado esquerdo e
+recupera-se $x\propto e^{-\epsP t}$.
+
+\subsection{Caso \texorpdfstring{$\epsP=0$}{epsilon = 0}}
+
+A equação é $\dot x=-(\Tent-1)\,x^2(1-x)$. Com as frações parciais
+\begin{equation}
+    \frac{1}{x^2(1-x)} = \frac{1}{x^2} + \frac{1}{x} + \frac{1}{1-x}
+\end{equation}
+(verificação: $(1-x)+x(1-x)+x^2 = 1$), a integração dá a solução exata na forma implícita
+\begin{equation}
+    -\frac{1}{x} + \ln\frac{x}{1-x} = -(\Tent-1)\,t + C,
+    \qquad
+    C = \ln\frac{x_0}{1-x_0} - \frac{1}{x_0},
+    \label{ap:eq-implicita}
+\end{equation}
+com $x_0=x(0)$. Isolando $1/x$,
+\begin{equation}
+    \frac{1}{x} = (\Tent-1)\,t - C + \ln\frac{x}{1-x} .
+\end{equation}
+Para $t\to\infty$, $x\to0$ e o termo dominante é $(\Tent-1)t$, o que leva à
+Eq.~\eqref{eq:extincao-algebrica}. A primeira correção é obtida substituindo, no
+logaritmo, a aproximação de ordem zero $x\simeq1/[(\Tent-1)t]$:
+\begin{equation}
+    x(t) \simeq \frac{1}{(\Tent-1)\,t - \ln\!\left[(\Tent-1)\,t\right] - C} .
+    \label{ap:eq-correcao}
+\end{equation}
+Para $\Tent=1{,}65$ e $x_0=0{,}99$, a integração numérica dá $x(100)=0{,}01743$; a
+aproximação dominante fornece $0{,}01538$, e a Eq.~\eqref{ap:eq-correcao}, $0{,}01747$.
+A correção logarítmica explica por que, na Figura~\ref{fig:replicador-dp}(b), a curva só
+se aproxima da reta $1/[(\Tent-1)t]$ lentamente.
+
+%==========================================================
+\section{Jogos espaciais: vizinhanças, ganhos e limiares}
+\label{ap:sec-espaciais}
+
+\subsection{Número de coordenação}
+\label{ap:coordenacao}
+\citadoem{ap:coordenacao}
+
+Na vizinhança de Moore, os sítios com $\max(|\Delta r_1|,|\Delta r_2|)\le h$ formam um quadrado de
+lado $2h+1$ centrado no sítio focal. Excluindo o próprio sítio,
+$z_{\mathrm{M}}=(2h+1)^2-1 = 4h(h+1)$.
+
+Na de von Neumann, fixado $\Delta r_1$, com $|\Delta r_1|\le h$, a condição
+$|\Delta r_1|+|\Delta r_2|\le h$ equivale a $|\Delta r_2|\le h-|\Delta r_1|$ e admite,
+portanto, $2(h-|\Delta r_1|)+1$ valores de $\Delta r_2$. Pela simetria
+$\Delta r_1\to-\Delta r_1$, a soma reduz-se à coluna central ($\Delta r_1=0$, com $2h+1$
+sítios) mais duas vezes as colunas com $|\Delta r_1|=l$, $l=1,\dots,h$. Usando
+$\sum_{l=1}^{h}l=h(h+1)/2$,
+\begin{align}
+    \sum_{\Delta r_1=-h}^{h}\left[2(h-|\Delta r_1|)+1\right]
+    &= (2h+1) + 2\sum_{l=1}^{h}\left(2h+1-2l\right) \nonumber\\
+    &= (2h+1) + 2\left[h(2h+1) - 2\,\frac{h(h+1)}{2}\right]
+     = 2h^2+2h+1 .
+\end{align}
+Excluindo o sítio focal, $z_{\mathrm{vN}}=2h^2+2h=2h(h+1)$.
+
+\subsection{A dinâmica depende apenas da ordem dos ganhos}
+\label{ap:ordem}
+\citadoem{ap:ordem}
+
+Na regra de imitar o melhor, Eq.~\eqref{eq:imitar-melhor}, o novo estado de um sítio é
+determinado por quais sítios de $\Omega_i\cup\{i\}$ atingem o maior ganho. Essa informação
+depende apenas dos resultados das comparações $\payoff_j \gtrless \payoff_l$ entre os
+ganhos possíveis. Pela Eq.~\eqref{eq:ganhos-nowak}, há três tipos de comparação,
+ilustrados na Figura~\ref{fig:comparacoes}.
+
+\begin{enumerate}
+    \item \emph{Cooperador com cooperador}: $k$ contra $k'$. Não depende de $\Tent$ nem de
+    $\epsP$.
+    \item \emph{Desertor com desertor}: $\Tent m+\epsP d$ contra $\Tent m'+\epsP d'$. Se
+    $m\neq m'$, a diferença é $\Tent(m-m')+\epsP(d-d')$, com $|\Tent(m-m')|\ge\Tent>1$ e
+    $|\epsP(d-d')|\le\epsP z$; para $\epsP z<1$, o sinal é o de $m-m'$. Se $m=m'$, o sinal é
+    o de $d-d'$. Em nenhum caso depende do valor de $\Tent$.
+    \item \emph{Cooperador com desertor}: $k$ contra $\Tent m+\epsP d$. No limite
+    $\epsP\to0$, o sinal é o de $k-\Tent m$, que só muda quando $\Tent$ atravessa o valor
+    $k/m$.
+\end{enumerate}
+
+Sejam $\Tent_1<\Tent_2$ dois valores sem nenhuma razão $k/m$ entre eles (nem igual a
+algum deles), isto é, dois valores no mesmo intervalo entre limiares consecutivos. Todas as comparações dão o mesmo resultado para $\Tent_1$ e $\Tent_2$, logo a
+evolução de um passo é a mesma função do estado da rede, e as trajetórias a partir de
+qualquer condição inicial, e sobre qualquer substrato, são idênticas. Qualquer grandeza
+calculada a partir dessas trajetórias é, portanto, constante em cada intervalo aberto entre
+limiares consecutivos. Como $k,m\le z$ também numa rede diluída, os limiares possíveis
+são os mesmos com e sem buracos.
+
+Os limiares no intervalo $1<\Tent\le2$ são as frações $k/m$ com $1\le m<k\le z$ nesse
+intervalo. Para $z=8$: com $m=2$, $3/2$; com $m=3$, $4/3$ e $5/3$; com $m=4$, $5/4$ e
+$7/4$; com $m=5$, $6/5$, $7/5$ e $8/5$; com $m=6$, $7/6$; com $m=7$, $8/7$; e $2=k/m$ para
+$(k,m)\in\{(2,1),(4,2),(6,3),(8,4)\}$. Isso reproduz o conjunto~\eqref{eq:limiares}.
+
+\subsection{Condição sobre \texorpdfstring{$\epsP$}{epsilon}}
+\label{ap:cond-eps}
+\citadoem{ap:cond-eps}
+
+Considere a comparação entre um cooperador com ganho $k$ e um desertor com ganho
+$\Tent m+\epsP d$, em que $0\le d\le z-m$: os $z-m$ vizinhos que não são cooperadores
+podem ser desertores ou buracos, e só os desertores contribuem para o ganho (sem buracos,
+$d=z-m$). Queremos que o resultado seja o mesmo do limite
+$\epsP\to0$, isto é, que o sinal de $k-\Tent m-\epsP d$ seja o de $k-\Tent m$.
+
+\begin{itemize}
+    \item Se $k<\Tent m$, então $k-\Tent m-\epsP d<k-\Tent m<0$ para todo $d\ge0$: o sinal
+    nunca muda.
+    \item Se $k>\Tent m$, o sinal se mantém para todo $d$ admissível se, e somente se,
+    $\epsP d<k-\Tent m$ para o maior $d$ possível, $d=z-m$. Para $m=z$, $d=0$ e não há
+    restrição.
+    \item Se $k=\Tent m$ (valor de $\Tent$ sobre um limiar), o limite $\epsP\to0$ é um
+    empate. Com $\epsP>0$, o desertor vence sempre que $d\ge1$, e o resultado coincide com
+    o de $\Tent$ ligeiramente maior que $k/m$.
+\end{itemize}
+
+Juntando os casos, a dinâmica com $\epsP>0$ coincide com a do limite $\epsP\to0$ se, e
+somente se, $\epsP<\epsP_{\max}(\Tent)$, com $\epsP_{\max}$ definido na
+condição~\eqref{eq:cond-eps}. Como $\epsP_{\max}$ varia com $\Tent$ dentro de um mesmo
+intervalo, a Tabela~\ref{tab:epsmax} dá o seu valor para cada tentação usada nas
+simulações, uma por intervalo. Os valores de $\epsP$ adotados, $10^{-4}$ e $10^{-5}$, estão
+abaixo de todos eles.
+
+A condição é estrita, e os valores de $\Tent$ são tomados no interior dos intervalos, também
+por um motivo numérico: sobre a fronteira, o resultado passa a depender do arredondamento.
+Para $\Tent=1{,}65$, o par crítico é $(k,m)=(5,3)$, com $k-\Tent m=0{,}05$ e $z-m=5$,
+donde $\epsP_{\max}=0{,}01$; com $\epsP=\epsP_{\max}$, o desertor com $m=3$ e $d=5$
+empata com o cooperador com $k=5$ (Figura~\ref{fig:comparacoes}d). Em aritmética de ponto
+flutuante de dupla precisão, porém, $1{,}65$ e $0{,}01$ não têm representação exata, e
+$3\times1{,}65+5\times0{,}01$ resulta no número representável imediatamente inferior a
+$5$: o empate é decidido pelo erro de arredondamento. Com $\epsP=10^{-4}$, valor usado nas
+simulações com essa tentação, a margem da comparação mais apertada é $0{,}0495$, muitas
+ordens de grandeza acima desse erro.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Maior valor admissível de $\epsP$, condição~\eqref{eq:cond-eps}, para a
+    vizinhança de Moore ($z=8$), e o par $(k,m)$ que o determina, em todas as tentações usadas nas simulações dos Capítulos~\ref{cap:validacao} e~\ref{cap:resultados}; $\Tent=1{,}65$ é usada também na Seção~\ref{subsec:estruturas}.
+    \codigo{verificacoes\_apendices.py}}
+    \label{tab:epsmax}
+    \begin{tabular}{@{}cccc@{}}
+        \toprule
+        $\Tent$ & intervalo & par crítico $(k,m)$ & $\epsP_{\max}$ \\
+        \midrule
+        $1{,}07$  & $1<\Tent<8/7$   & $(1,\,0)$ & $0{,}125$ \\
+        $1{,}155$ & $8/7<\Tent<7/6$ & $(7,\,6)$ & $0{,}035$ \\
+        $1{,}183$ & $7/6<\Tent<6/5$ & $(6,\,5)$ & $0{,}028$ \\
+        $1{,}225$ & $6/5<\Tent<5/4$ & $(5,\,4)$ & $0{,}025$ \\
+        $1{,}24$  & $6/5<\Tent<5/4$ & $(5,\,4)$ & $0{,}010$ \\
+        $1{,}29$  & $5/4<\Tent<4/3$ & $(4,\,3)$ & $0{,}026$ \\
+        $1{,}367$ & $4/3<\Tent<7/5$ & $(3,\,2)$ & $0{,}044$ \\
+        $1{,}45$  & $7/5<\Tent<3/2$ & $(3,\,2)$ & $0{,}017$ \\
+        $1{,}55$  & $3/2<\Tent<8/5$ & $(2,\,1)$ & $0{,}064$ \\
+        $1{,}633$ & $8/5<\Tent<5/3$ & $(5,\,3)$ & $0{,}020$ \\
+        $1{,}65$  & $8/5<\Tent<5/3$ & $(5,\,3)$ & $0{,}010$ \\
+        $1{,}70$  & $5/3<\Tent<7/4$ & $(2,\,1)$ & $0{,}043$ \\
+        $1{,}708$ & $5/3<\Tent<7/4$ & $(2,\,1)$ & $0{,}042$ \\
+        $1{,}875$ & $7/4<\Tent<2$   & $(2,\,1)$ & $0{,}018$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\FloatBarrier
+%==========================================================
+\section{Replicador com mutação}
+\label{ap:mutacao}
+\citadoem{ap:mutacao}
+
+\subsection{Dedução}
+
+Como na Seção~\ref{subsec:replicador-mutador}, $Q_{ji}$ é a probabilidade de que uma cópia
+da estratégia $j$ resulte na estratégia $i$, com $\sum_i Q_{ji}=1$. A estratégia $j$ produz
+cópias à taxa $f_j N_j$, das quais a fração $Q_{ji}$ é da estratégia $i$. Assim,
+\begin{equation}
+    \dot N_i = \sum_j f_j N_j Q_{ji} .
+\end{equation}
+Somando sobre $i$ e trocando a ordem das somas,
+\begin{equation}
+    \dot N = \sum_i \sum_j f_j N_j Q_{ji} = \sum_j f_j N_j \sum_i Q_{ji}
+           = \sum_j f_j N_j = N\phi ,
+\end{equation}
+em que a normalização de $Q$ foi usada no terceiro passo: os erros de cópia redistribuem as
+cópias entre as estratégias sem alterar seu número total, e $\dot N$ é o mesmo do
+Apêndice~\ref{ap:deducao-replicador}. Aplicando a mesma regra do quociente,
+Eq.~\eqref{ap:eq-quociente}, obtém-se
+\begin{equation}
+    \dot x_i = \frac{\dot N_i}{N} - x_i\,\frac{\dot N}{N}
+             = \frac{1}{N}\sum_j f_j N_j Q_{ji} - x_i\,\frac{N\phi}{N} .
+\end{equation}
+Reconhecendo que $N_j/N=x_j$, obtém-se
+\begin{equation}
+    \dot x_i = \sum_j x_j f_j Q_{ji} - \phi\,x_i ,
+\end{equation}
+que é a Eq.~\eqref{eq:replicador-mutador}.
+
+\subsection{Duas estratégias}
+
+Com $Q_{\estC\estC}=Q_{\estD\estD}=1-\taxamut$ e $Q_{\estC\estD}=Q_{\estD\estC}=\taxamut$, a
+soma em $j$ da Eq.~\eqref{eq:replicador-mutador} para $i=\estC$ tem dois termos,
+correspondentes às cópias corretas de cooperadores e às cópias incorretas de desertores. Com $x_{\estC}=x$ e
+$x_{\estD}=1-x$,
+\begin{equation}
+    \dot x = x f_{\estC}(1-\taxamut) + (1-x) f_{\estD}\,\taxamut - \phi\,x .
+\end{equation}
+Separando os termos com e sem $\taxamut$,
+\begin{equation}
+    \dot x = x\left(f_{\estC}-\phi\right) + \taxamut\left[(1-x)f_{\estD} - x f_{\estC}\right].
+\end{equation}
+Como $\phi = x f_{\estC} + (1-x) f_{\estD}$, o primeiro termo é
+\begin{equation}
+    x\left(f_{\estC}-\phi\right) = x\left[(1-x) f_{\estC} - (1-x) f_{\estD}\right]
+    = x(1-x)\left(f_{\estC}-f_{\estD}\right),
+\end{equation}
+o que leva à Eq.~\eqref{eq:replicador-mutador-cd}.
+
+\subsection{Equilíbrio entre mutação e seleção}
+
+No campo médio, a aptidão é o ganho esperado contra um oponente sorteado da população,
+Eq.~\eqref{eq:aptidoes-cd}; com a parametrização~\eqref{eq:parametrizacao},
+\begin{equation}
+    f_{\estC} = x,
+    \qquad
+    f_{\estD} = \Tent x + \epsP(1-x).
+\end{equation}
+A diferença das aptidões é
+$f_{\estC}-f_{\estD} = -\epsP-(\Tent-1-\epsP)\,x$, e o termo de seleção fica
+\begin{align}
+    x(1-x)\left(f_{\estC}-f_{\estD}\right)
+    &= -\left(x-x^2\right)\left[\epsP+(\Tent-1-\epsP)\,x\right] \nonumber\\
+    &= -\epsP x - (\Tent-1-\epsP)\,x^2 + \epsP x^2 + (\Tent-1-\epsP)\,x^3 \nonumber\\
+    &= -\epsP x - (\Tent-1-2\epsP)\,x^2 + (\Tent-1-\epsP)\,x^3 .
+\end{align}
+O termo de mutação fica
+\begin{align}
+    (1-x)f_{\estD} - x f_{\estC}
+    &= (1-x)\left[\Tent x+\epsP(1-x)\right] - x^2 \nonumber\\
+    &= \Tent x - \Tent x^2 + \epsP\left(1-2x+x^2\right) - x^2 \nonumber\\
+    &= \epsP + (\Tent-2\epsP)\,x - (\Tent+1-\epsP)\,x^2 .
+\end{align}
+Somando o primeiro ao segundo multiplicado por $\taxamut$ e agrupando por potências de $x$,
+\begin{equation}
+    \dot x = \taxamut\epsP
+    + \left[\taxamut(\Tent-2\epsP)-\epsP\right]x
+    - \left[(\Tent-1-2\epsP)+\taxamut(\Tent+1-\epsP)\right]x^2
+    + (\Tent-1-\epsP)\,x^3 .
+    \label{ap:eq-poli-mutacao}
+\end{equation}
+Procuramos a raiz pequena $x^*$, em que $\dot x=0$.
+
+No caso $\taxamut\ll\epsP$, procura-se uma raiz $x=\order{\taxamut}$. Nessa escala,
+os termos $\taxamut\epsP$ e $-\epsP x$ da Eq.~\eqref{ap:eq-poli-mutacao} são de ordem
+$\taxamut\epsP$, enquanto $\taxamut(\Tent-2\epsP)\,x$ e o termo em $x^2$ são de ordem
+$\taxamut^2$, e o termo em $x^3$, de ordem $\taxamut^3$. Desprezar estes diante daqueles
+exige $\taxamut^2\ll\taxamut\epsP$, isto é, $\taxamut\ll\epsP$, que é a hipótese do caso.
+Resta
+\begin{equation}
+    0 \simeq \taxamut\epsP - \epsP x
+    \quad\Longrightarrow\quad
+    x^* \simeq \taxamut ,
+\end{equation}
+com correção relativa de ordem $\taxamut/\epsP$. A estabilidade decorre da linearização
+em torno de $x^*$: os termos em $x^2$ e $x^3$ contribuem para a derivada com ordem
+$\taxamut$, e
+\begin{equation}
+    \left.\frac{\partial\dot x}{\partial x}\right|_{x^*}
+    = \taxamut(\Tent-2\epsP)-\epsP+\order{\taxamut} \simeq -\epsP < 0 ,
+\end{equation}
+de modo que perturbações decaem com tempo característico $1/\epsP$.
+
+No caso $\epsP=0$, a Eq.~\eqref{ap:eq-poli-mutacao} fica
+\begin{equation}
+    \dot x = x\left\{\taxamut\Tent - \left[(\Tent-1)+\taxamut(\Tent+1)\right]x + (\Tent-1)x^2\right\}.
+\end{equation}
+Agora $x=0$ é ponto fixo instável, pois $\partial\dot x/\partial x|_{0}=\taxamut\Tent>0$.
+O atrator é a menor raiz positiva do fator entre chaves:
+\begin{equation}
+    0 = \taxamut\Tent - \left[(\Tent-1)+\taxamut(\Tent+1)\right]x + (\Tent-1)\,x^2 .
+\end{equation}
+Para a raiz pequena, $x=\order{\taxamut}$, os termos $\taxamut(\Tent+1)\,x$ e
+$(\Tent-1)\,x^2$ são de ordem $\taxamut^2$ e podem ser desprezados diante de
+$\taxamut\Tent$ e $(\Tent-1)\,x$, que são de ordem $\taxamut$. Resta
+\begin{equation}
+    0 \simeq \taxamut\Tent - (\Tent-1)\,x
+    \quad\Longrightarrow\quad
+    x^* \simeq \frac{\taxamut\Tent}{\Tent-1} .
+\end{equation}
+A outra raiz, $x\simeq1+\taxamut/(\Tent-1)$, está fora do simplex. Em $x^*$,
+$\partial\dot x/\partial x\simeq\taxamut\Tent-2(\Tent-1)\,x^*\simeq-\taxamut\Tent<0$: o equilíbrio é estável,
+com tempo de relaxação $1/(\taxamut\Tent)$, muito maior que o $1/\epsP$ do caso anterior.
+
+Como verificação numérica, para $\Tent=1{,}65$ e $\taxamut=10^{-4}$, a raiz exata da
+Eq.~\eqref{ap:eq-poli-mutacao} é $x^*=1{,}010\times10^{-4}$ com $\epsP=0{,}01$ (previsão
+$10^{-4}$) e $x^*=2{,}538\times10^{-4}$ com $\epsP=0$ (previsão $2{,}538\times10^{-4}$). As
+derivadas de $\dot x$ nesses pontos são $-0{,}00996$ (previsão $-\epsP=-0{,}01$) e
+$-1{,}650\times10^{-4}$ (previsão $-\taxamut\Tent=-1{,}65\times10^{-4}$).
+
+%==========================================================
+\section{Percolação}
+\label{ap:sec-percolacao}
+
+\subsection{Redes complementares e a relação entre os limiares}
+\label{ap:complementares}
+\citadoem{ap:complementares}
+
+Considere um quadrado $L\times L$ em que cada sítio está ocupado ou vazio. Vale a seguinte
+propriedade topológica \citep{sykes1964exact}: ou existe um caminho de sítios
+\emph{ocupados}, conectados pela vizinhança de von Neumann, que liga a borda superior à
+inferior, ou existe um caminho de sítios \emph{vazios}, conectados pela vizinhança de
+Moore, que liga a borda esquerda à direita. Uma das duas alternativas sempre ocorre, e
+nunca ambas (Figura~\ref{fig:complementares}). No bloco da Figura~\ref{fig:complementares}c, o passo diagonal liga os vazios pela vizinhança de Moore e, ao mesmo tempo, separa os ocupados, que não são vizinhos de von Neumann; os caminhos da figura foram obtidos por busca em largura.
+
+Os dois tipos de caminho bloqueiam-se mutuamente. Um caminho vazio de Moore da esquerda
+para a direita separa a borda superior da inferior, e nenhum caminho ocupado de von
+Neumann pode atravessá-lo. Onde o caminho vazio dá um passo diagonal, os dois sítios
+ocupados restantes do bloco $2\times2$ são vizinhos apenas pela diagonal, o que não basta
+para a conectividade de von Neumann (Figura~\ref{fig:complementares}c). Inversamente, se o
+conjunto dos sítios ocupados ligados à borda superior não alcança a borda inferior, os
+sítios vazios que o contornam por baixo formam um caminho de Moore da esquerda para a
+direita.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{redes_complementares}
+    \caption{
+    Redes complementares num quadrado $11\times11$ (ocupados em cinza, vazios em preto).
+    (a)~Um caminho de ocupados, conectados pela vizinhança de von Neumann, de cima a baixo.
+    (b)~Sem esse caminho, um caminho de vazios, conectados pela vizinhança de Moore, cruza da
+    esquerda à direita. (c)~Um bloco $2\times2$ com os vazios numa diagonal.
+    \codigo{fig\_A\_01\_05\_percolacao.py}}
+    \label{fig:complementares}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Sejam $R_{\mathrm{vN}}^{\updownarrow}(q)$ a probabilidade de cruzamento vertical por sítios ocupados com
+a vizinhança de von Neumann, quando cada sítio está ocupado com probabilidade $q$, e
+$R_{\mathrm{M}}^{\leftrightarrow}(1-q)$ a probabilidade de cruzamento horizontal com a
+vizinhança de Moore por sítios presentes com probabilidade $1-q$, que são os vazios do
+problema original. Pela propriedade acima,
+\begin{equation}
+    R_{\mathrm{vN}}^{\updownarrow}(q) + R_{\mathrm{M}}^{\leftrightarrow}(1-q) = 1 .
+\end{equation}
+Por simetria de rotação, cruzamentos horizontais e verticais têm a mesma probabilidade,
+$R^{\updownarrow}=R^{\leftrightarrow}$; por isso, a seta é omitida a seguir.
+
+Quando $L\to\infty$, $R_{\mathrm{vN}}(q)$ salta de $0$ para $1$ em $q=q_c^{\mathrm{vN}}$.
+Pela relação acima, $R_{\mathrm{M}}(1-q)$ salta de $1$ para $0$ no mesmo ponto, isto é,
+a percolação de Moore tem limiar em ocupação $1-q_c^{\mathrm{vN}}$:
+\begin{equation}
+    q_c^{\mathrm{M}} = 1 - q_c^{\mathrm{vN}} .
+\end{equation}
+Em termos de buracos, $\pc^{\mathrm{M}}=q_c^{\mathrm{vN}}$ e $\pc^{\mathrm{vN}}=q_c^{\mathrm{M}}$,
+o que explica a troca de valores na Tabela~\ref{tab:limiares-perc}. A relação também
+implica $R_{\mathrm{vN}}(q_c^{\mathrm{vN}})+R_{\mathrm{M}}(q_c^{\mathrm{M}})=1$, compatível
+com o valor $1/2$ para ambas; na Figura~\ref{fig:cruzamento}, as curvas das duas redes de
+fato se cruzam perto de $1/2$.
+
+\subsection{Dimensão fractal}
+\label{ap:dimensao-fractal}
+\citadoem{ap:dimensao-fractal}
+
+Esta seção justifica a Eq.~\eqref{eq:dimensao-fractal}. Parte-se da definição de dimensão
+pela forma como a massa de um objeto muda quando ele é ampliado, aplica-se a definição a
+objetos comuns e a fractais construídos por uma regra exata, e estende-se a mesma ideia,
+em média, ao aglomerado de percolação.
+
+A \emph{massa} $\mathcal{M}$ de um objeto é a quantidade
+de matéria que ele contém: o comprimento de um segmento, a área de um quadrado, o volume de
+um cubo e, numa rede, o número de sítios. Ampliado por um fator $\Lambda$, o objeto passa a
+conter cópias do original. Com $\Lambda=2$ (Figura~\ref{fig:dimensao-escala}), o segmento
+passa a conter $2$ cópias de si mesmo, o quadrado $4$ e o cubo $8$:
+\begin{equation}
+\begin{aligned}
+    &\text{segmento:} && \mathcal{M}' = 2\,\mathcal{M} = 2^{1}\mathcal{M} ,\\
+    &\text{quadrado:} && \mathcal{M}' = 4\,\mathcal{M} = 2^{2}\mathcal{M} ,\\
+    &\text{cubo:}     && \mathcal{M}' = 8\,\mathcal{M} = 2^{3}\mathcal{M} .
+\end{aligned}
+\end{equation}
+Em cada caso, o expoente de $2$ é a dimensão do objeto. Isso sugere a definição: um objeto
+tem dimensão $D$ quando, ampliado por $\Lambda$, a sua massa passa de $\mathcal{M}$ a
+\begin{equation}
+    \mathcal{M}' = \Lambda^{D}\,\mathcal{M} .
+    \label{ap:eq-dimensao-escala}
+\end{equation}
+Tomando o logaritmo dos dois lados e isolando $D$,
+\begin{equation}
+    D = \frac{\ln\left(\mathcal{M}'/\mathcal{M}\right)}{\ln\Lambda} .
+    \label{ap:eq-dimensao-log}
+\end{equation}
+O resultado não depende do fator escolhido: ampliado por $\Lambda=3$, o quadrado contém
+$9$ cópias, e $\ln9/\ln3=2$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{dimensao_escala}
+    \caption{Dimensão por escala. À esquerda, o objeto original; à direita, o mesmo objeto
+    ampliado por $\Lambda=2$, desenhado na mesma escala. As cores distinguem as cópias do
+    original contidas no objeto ampliado. (a)~O segmento contém $2$ cópias: $D=1$. (b)~O
+    quadrado contém $4$: $D=2$. (c)~O cubo contém $8$: $D=3$.
+    \codigo{fig\_A\_01\_05\_percolacao.py}}
+    \label{fig:dimensao-escala}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A curva de Koch e o triângulo de Sierpinski são
+construídos pela repetição de uma regra
+(Figura~\ref{fig:fractais-deterministicos}a,c). Na curva de Koch, parte-se de um segmento e,
+a cada geração, substitui-se cada segmento por $4$ segmentos com $1/3$ do comprimento. No
+triângulo de Sierpinski, parte-se de um triângulo cheio e, a cada geração, substitui-se cada
+triângulo por $3$ triângulos com $1/2$ do lado, removendo o triângulo central. Repetida
+indefinidamente, a regra produz um objeto \emph{autossimilar}: formado por $\mathcal{N}$
+cópias de si mesmo, cada uma reduzida por um fator $\Lambda$. Para a curva de Koch,
+$\mathcal{N}=4$ e $\Lambda=3$; para o triângulo de Sierpinski, $\mathcal{N}=3$ e
+$\Lambda=2$.
+
+Ampliado por $\Lambda$, um objeto autossimilar passa a conter $\mathcal{N}$ cópias do
+original (Figura~\ref{fig:fractais-deterministicos}b,d), e a sua massa multiplica-se por
+$\mathcal{N}$:
+\begin{equation}
+    \mathcal{M}' = \mathcal{N}\,\mathcal{M} .
+\end{equation}
+Comparando com a Eq.~\eqref{ap:eq-dimensao-escala}, $\Lambda^{D_s}=\mathcal{N}$, e
+\begin{equation}
+    D_s = \frac{\ln\mathcal{N}}{\ln\Lambda} ,
+    \label{ap:eq-dimensao-similaridade}
+\end{equation}
+que é a \emph{dimensão de similaridade} \citep{mandelbrot1982fractal}. Para os dois
+fractais,
+\begin{equation}
+    \text{Koch: } D_s = \frac{\ln4}{\ln3} \approx 1{,}262, \qquad\qquad
+    \text{Sierpinski: } D_s = \frac{\ln3}{\ln2} \approx 1{,}585 .
+\end{equation}
+
+A construção leva ao mesmo resultado. Na geração $n$, o objeto é formado por
+$\mathcal{N}^{n}$ peças de tamanho $\Lambda^{-n}$. Medida em unidades do tamanho de uma
+peça, a massa é o número de peças,
+\begin{equation}
+    \mathcal{N}^{n} = \left(\Lambda^{D_s}\right)^{n} = \left(\Lambda^{n}\right)^{D_s} ,
+\end{equation}
+isto é, quando a régua é reduzida pelo fator $\Lambda^{n}$, o número de peças
+multiplica-se por $\left(\Lambda^{n}\right)^{D_s}$. Para um quadrado dividido em
+quadradinhos de lado $2^{-n}$, a régua foi reduzida pelo fator $2^{n}$, e
+\begin{equation}
+    4^{n} = \left(2^{n}\right)^{2} :
+\end{equation}
+o expoente é a dimensão $2$. Na curva de Koch, na geração $n$, a régua foi reduzida pelo
+fator $3^{n}$ e há $4^{n}$ peças (Figura~\ref{fig:fractais-deterministicos}a):
+\begin{equation}
+    4^{n} = \left(3^{n}\right)^{D_s}
+    \quad\Longrightarrow\quad
+    D_s = \frac{\ln4}{\ln3} .
+\end{equation}
+A Tabela~\ref{tab:dimensoes} reúne os cinco objetos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.83\textwidth]{fractais_deterministicos}
+    \caption{
+    Fractais determinísticos: construção, nas gerações $n=0$ a $3$, e autossimilaridade da
+    curva de Koch, (a) e (b), e do triângulo de Sierpinski, (c) e (d). Em (b) e (d), a figura e a
+    mesma ampliada por $\Lambda=3$ e $\Lambda=2$, na mesma escala, com as cópias da original em
+    cores alternadas.
+    \codigo{fig\_A\_01\_05\_percolacao.py}}
+    \label{fig:fractais-deterministicos}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Dimensão por escala, Eq.~\eqref{ap:eq-dimensao-log}, de objetos comuns e de
+    fractais determinísticos: fator de ampliação $\Lambda$, número $\mathcal{N}$ de cópias do
+    original contidas no objeto ampliado e dimensão $D=\ln\mathcal{N}/\ln\Lambda$.}
+    \label{tab:dimensoes}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        objeto & $\Lambda$ & $\mathcal{N}=\mathcal{M}'/\mathcal{M}$ & $D$ \\
+        \midrule
+        segmento & $2$ & $2$ & $1$ \\
+        quadrado & $2$ & $4$ & $2$ \\
+        cubo & $2$ & $8$ & $3$ \\
+        curva de Koch & $3$ & $4$ & $\ln4/\ln3\approx1{,}262$ \\
+        triângulo de Sierpinski & $2$ & $3$ & $\ln3/\ln2\approx1{,}585$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+A mesma regra dá dimensão inteira aos objetos comuns e fracionária aos fractais. A curva de
+Koch, com $1<D_s<2$, ocupa mais que uma curva e menos que uma superfície: ampliada por $3$,
+a sua massa cresce por $4$, mais que os $3$ de um segmento e menos que os $9$ de um quadrado.
+
+Um aglomerado aleatório não é formado por cópias exatas de
+si mesmo, e a definição precisa ser adaptada. Seja $M(r)$ o número de sítios do aglomerado
+contidos num disco de raio $r$ centrado num de seus sítios
+(Figura~\ref{fig:massa-raio}a), e $\media{M(r)}$ a sua média sobre os centros e sobre as
+configurações. No limiar, o aglomerado é estatisticamente semelhante a si mesmo em todas
+as escalas (Seção~\ref{subsec:perc-expoentes}): ampliar o raio por $\Lambda$ multiplica a
+massa média por um fator que não depende de $r$. Escrevendo esse fator como $\Lambda^{\df}$,
+a hipótese de invariância de escala é
+\begin{equation}
+    \media{M(\Lambda r)} = \Lambda^{\df}\,\media{M(r)} ,
+    \label{ap:eq-invariancia-massa}
+\end{equation}
+válida para todo $\Lambda>0$, enquanto $r$ e $\Lambda r$ forem maiores que o espaçamento da
+rede e, fora do limiar, menores que $\xicorr$. Essa relação determina a forma de
+$\media{M(r)}$, e há dois modos de ver isso.
+
+\emph{Primeiro modo.} Toma-se um raio de referência $r_0$ e escolhe-se, para cada $r$, o
+fator $\Lambda=r/r_0$. A Eq.~\eqref{ap:eq-invariancia-massa}, aplicada a $r_0$, dá
+\begin{equation}
+    \media{M(r)} = \media{M(r_0)}\left(\frac{r}{r_0}\right)^{\df}
+                 = c\,r^{\df} ,
+    \qquad c \equiv \frac{\media{M(r_0)}}{r_0^{\df}} .
+    \label{ap:eq-massa-raio}
+\end{equation}
+A massa em qualquer raio fica determinada pela massa num único raio: a função é uma lei de
+potência.
+
+\emph{Segundo modo.} Derivam-se os dois lados da Eq.~\eqref{ap:eq-invariancia-massa} em
+relação a $\Lambda$, com $r$ fixo. No lado esquerdo, $\Lambda$ aparece apenas no argumento
+$r'\equiv\Lambda r$, e a regra da cadeia, com $\mathrm{d}r'/\mathrm{d}\Lambda=r$, dá
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}\Lambda}\media{M(\Lambda r)}
+    = \left.\frac{\mathrm{d}\media{M}}{\mathrm{d}r'}\right|_{r'=\Lambda r}
+      \frac{\mathrm{d}r'}{\mathrm{d}\Lambda}
+    = r\left.\frac{\mathrm{d}\media{M}}{\mathrm{d}r'}\right|_{r'=\Lambda r} .
+\end{equation}
+No lado direito, $\media{M(r)}$ não depende de $\Lambda$, e a derivada é
+$\df\,\Lambda^{\df-1}\,\media{M(r)}$. Igualando,
+\begin{equation}
+    r\left.\frac{\mathrm{d}\media{M}}{\mathrm{d}r'}\right|_{r'=\Lambda r}
+    = \df\,\Lambda^{\df-1}\,\media{M(r)} .
+\end{equation}
+Em $\Lambda=1$, tem-se $r'=r$, e resulta uma equação diferencial para $\media{M(r)}$,
+\begin{equation}
+    r\,\frac{\mathrm{d}\media{M}}{\mathrm{d}r} = \df\,\media{M}
+    \quad\Longrightarrow\quad
+    \frac{\mathrm{d}\media{M}}{\media{M}} = \df\,\frac{\mathrm{d}r}{r}
+    \quad\Longrightarrow\quad
+    \ln\media{M} = \df\ln r + \text{const} ,
+\end{equation}
+cuja solução é novamente $\media{M(r)}=c\,r^{\df}$, com $c$ constante. Inversamente, toda lei de potência
+satisfaz a Eq.~\eqref{ap:eq-invariancia-massa}, pois $c\,(\Lambda r)^{\df}=\Lambda^{\df}c\,r^{\df}$.
+A lei de potência é, portanto, a única função derivável compatível com a invariância de
+escala, e o expoente $\df$ é a \emph{dimensão de massa}, ou dimensão fractal, do aglomerado.
+
+Para um objeto compacto no plano, $\df=2$. Para o aglomerado de percolação no limiar,
+$\df<2$, e a fração ocupada do disco diminui à medida que $r$ cresce:
+\begin{equation}
+    \frac{\media{M(r)}}{\pi r^{2}} \propto r^{\df-2} \longrightarrow 0
+    \qquad (r\to\infty) .
+\end{equation}
+
+Para verificar a invariância de escala, note que, com $\Lambda=2$, a Eq.~\eqref{ap:eq-invariancia-massa} prevê que a razão
+\begin{equation}
+    \frac{\media{M(2r)}}{\media{M(r)}} = 2^{\df}
+\end{equation}
+não depende de $r$. Com $\df=91/48$, valor da Eq.~\eqref{eq:dimensao-fractal}, deduzido
+dos expoentes $\beta$ e $\nu$ adiante, na Eq.~\eqref{ap:eq-df-expoentes}, a razão prevista é
+$2^{\df}\approx3{,}72$; para um objeto compacto, seria $2^2=4$.
+
+A Tabela~\ref{tab:razoes-massa} mostra a razão medida nos dados da
+Figura~\ref{fig:comprimento-correlacao}b. Esses dados vêm da simulação de
+\texttt{fig\_2\_17\_21\_percolacao.py}: com a conectividade de Moore, no limiar, foram
+geradas $3$ redes $2048\times2048$; em cada uma, $40$ sítios do maior aglomerado, sorteados
+a mais de $400$ sítios da borda, servem de centros, e conta-se a massa do maior aglomerado
+em discos de raio até $400$ em torno de cada centro. As razões e o painel~(b) da
+Figura~\ref{fig:massa-raio} são calculados a partir desses dados por
+\texttt{fig\_A\_01\_05\_percolacao.py}. A razão é a mesma, dentro de $0{,}5\,\%$, nas três
+escalas, e a dimensão estimada por $\ln\!\left(\media{M(2r)}/\media{M(r)}\right)/\ln2$
+difere de $91/48$ em menos de $1\,\%$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Massa média $\media{M(r)}$ do maior aglomerado de Moore no limiar, contida
+    num disco de raio $r$, e razão entre raios sucessivos. Os valores em $r=64$ e $128$
+    foram interpolados, em escala log-log, entre os raios medidos vizinhos.
+    \codigo[fig\_2\_17\_21\_percolacao.py]{fig\_A\_01\_05\_percolacao.py}}
+    \label{tab:razoes-massa}
+    \begin{tabular}{@{}rrcc@{}}
+        \toprule
+        $r$ & $\media{M(r)}$ & $\dfrac{\media{M(2r)}}{\media{M(r)}}$ &
+        $\dfrac{\ln\!\left(\media{M(2r)}/\media{M(r)}\right)}{\ln2}$ \\[6pt]
+        \midrule
+        $16$  & $264$ & $3{,}68$ & $1{,}880$ \\
+        $32$  & $971$ & $3{,}70$ & $1{,}888$ \\
+        $64$  & $3592$ & $3{,}69$ & $1{,}883$ \\
+        $128$ & $13\,250$ & --- & --- \\
+        \midrule
+        teoria & & $2^{91/48}\approx3{,}72$ & $91/48\approx1{,}896$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{massa_raio}
+    \caption{
+    Dimensão de massa do aglomerado de percolação. (a)~Maior aglomerado de Moore (vermelho) numa
+    rede $257\times257$ no limiar, com discos de raio $16$, $32$ e $64$ centrados num de seus
+    sítios e a massa $M(r)$ de cada um; aglomerados finitos em cinza. (b)~$\media{M(r)}$ contra
+    $r$, com os dados da Figura~\ref{fig:comprimento-correlacao}b; cada degrau dobra o raio, e o
+    tracejado tem inclinação $91/48$.
+    \codigo[fig\_2\_17\_21\_percolacao.py]{fig\_A\_01\_05\_percolacao.py}}
+    \label{fig:massa-raio}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A dimensão fractal não é um expoente
+independente: decorre de $\beta$ e $\nu$. Numa rede de lado $L$ no limiar, nenhum aglomerado
+pode ser maior que a própria rede, e o comprimento de correlação efetivo é da ordem de $L$.
+O argumento tem quatro passos.
+\begin{enumerate}
+    \item O tamanho da rede faz o papel de $\xicorr$. Pela Eq.~\eqref{eq:expoentes},
+    \begin{equation*}
+        \xicorr \sim |q-q_c|^{-\nu} \sim L
+        \quad\Longrightarrow\quad
+        |q-q_c| \sim L^{-1/\nu} .
+    \end{equation*}
+    \item A fração de sítios no maior aglomerado é $P_\infty$, avaliada nessa distância ao
+    limiar:
+    \begin{equation*}
+        P_\infty \sim |q-q_c|^{\beta} \sim L^{-\beta/\nu} .
+    \end{equation*}
+    \item A massa do maior aglomerado é essa fração vezes o número $L^2$ de sítios:
+    \begin{equation*}
+        M \sim P_\infty\,L^{2} \sim L^{\,2-\beta/\nu} .
+    \end{equation*}
+    \item O maior aglomerado se estende por toda a rede, e a sua massa é a contida num raio
+    da ordem de $L$. Pela Eq.~\eqref{ap:eq-massa-raio}, $M\propto L^{\df}$, e a comparação
+    com o passo anterior dá
+    \begin{equation}
+        \df = 2-\frac{\beta}{\nu} = 2-\frac{5/36}{4/3} = 2-\frac{5}{48} = \frac{91}{48}
+        \approx 1{,}896 .
+        \label{ap:eq-df-expoentes}
+    \end{equation}
+\end{enumerate}
+Em dimensão $d$, o mesmo argumento, com $L^d$ sítios, dá $\df=d-\beta/\nu$.
+
+A relação $M\propto L^{\df}$ foi verificada por simulação
+(\texttt{verificacoes\_apendices.py}, seção A7). Com a conectividade de Moore,
+$\pbur=0{,}592746$ e bordas abertas, a massa média do maior aglomerado foi medida em redes
+de cinco tamanhos (Tabela~\ref{tab:massa-tamanho}). O ajuste linear de $\ln M$ contra
+$\ln L$ (Figura~\ref{fig:massa-tamanho}) dá $\df=1{,}899$, em acordo com
+$91/48\approx1{,}896$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Massa média $M$ do maior aglomerado de Moore no limiar, em redes $L\times L$ com
+    bordas abertas.
+    \codigo{fig\_A\_01\_05\_percolacao.py}}
+    \label{tab:massa-tamanho}
+    \begin{tabular}{@{}rrr@{}}
+        \toprule
+        $L$ & realizações & $M$ \\
+        \midrule
+        $32$  & $200$ & $224$ \\
+        $64$  & $200$ & $855$ \\
+        $128$ & $200$ & $3057$ \\
+        $256$ & $60$  & $11\,400$ \\
+        $512$ & $60$  & $44\,250$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\textwidth]{massa_tamanho}
+    \caption{Massa média do maior aglomerado de Moore no limiar em função do lado $L$ da
+    rede, em escala log-log, e o ajuste da lei de potência $M\propto L^{\df}$.
+    \codigo{fig\_A\_01\_05\_percolacao.py}}
+    \label{fig:massa-tamanho}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Escalonamento de tamanho finito}
+\label{ap:fss}
+\citadoem{ap:fss}
+
+Esta seção deduz a Eq.~\eqref{eq:fss}, que descreve como as grandezas de percolação dependem
+do lado $L$ da rede perto do limiar, e as consequências usadas para estimar $q_c$ e os
+expoentes a partir de redes finitas.
+
+Numa rede infinita, perto do limiar, o comprimento de correlação
+$\xicorr\propto|q-q_c|^{-\nu}$ é a única escala de comprimento relevante. Numa rede de lado
+$L$ há uma segunda escala, o próprio $L$, e o comportamento depende de qual das duas é
+menor. Se $\xicorr\ll L$, os aglomerados típicos cabem na rede, e ela se comporta como
+infinita. Se $\xicorr\gtrsim L$, os aglomerados são cortados pelo tamanho da rede, e é $L$,
+e não $\xicorr$, que limita seu tamanho. A hipótese de escala é que o efeito do tamanho
+finito depende das duas escalas apenas pela razão $L/\xicorr$, o que se exprime pela
+Eq.~\eqref{eq:hipotese-escala}:
+\begin{equation*}
+    \Phi(q,L) = |q-q_c|^{-\gamma_\Phi}\, \mathcal{H}\!\left(L/\xicorr\right).
+\end{equation*}
+O fator $|q-q_c|^{-\gamma_\Phi}$ é o comportamento do sistema infinito, e a função de
+correção de tamanho finito $\mathcal{H}$ tende a uma constante quando $L/\xicorr\to\infty$.
+A Tabela~\ref{tab:gamma-phi} dá $\gamma_\Phi$ para as grandezas usadas no texto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Expoente $\gamma_\Phi$ e valor no limiar, numa rede de lado $L$, das grandezas
+    de percolação usadas no texto.}
+    \label{tab:gamma-phi}
+    \begin{tabular}{@{}llcc@{}}
+        \toprule
+        grandeza $\Phi$ & sistema infinito & $\gamma_\Phi$ & $\Phi(q_c,L)$ \\
+        \midrule
+        parâmetro de ordem $P_\infty$ & $(q-q_c)^{\beta}$ & $-\beta$ & $\propto L^{-\beta/\nu}$ \\
+        tamanho médio $\chi$ & $|q-q_c|^{-\gamma}$ & $\gamma$ & $\propto L^{\gamma/\nu}$ \\
+        probabilidade de cruzamento $R_L$ & adimensional & $0$ & independe de $L$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: elaborado pelo autor a partir de \citet{stauffer1994introduction}.
+\end{table}
+
+Substituindo $\xicorr\propto|q-q_c|^{-\nu}$ no argumento
+de $\mathcal{H}$, a razão entre as duas escalas escreve-se em termos dos parâmetros da
+simulação, $q$ e $L$:
+\begin{equation}
+    \frac{L}{\xicorr} \propto L\,|q-q_c|^{\nu} = \left(|q-q_c|\,L^{1/\nu}\right)^{\nu} .
+\end{equation}
+O argumento de $\mathcal{H}$ depende, portanto, de $q$ e de $L$ apenas pela combinação
+\begin{equation}
+    u \equiv (q-q_c)\,L^{1/\nu},
+\end{equation}
+a variável de escala da Eq.~\eqref{eq:variavel-escala}. Ela mede a distância ao limiar em unidades de $L^{-1/\nu}$,
+que é a largura da janela de ocupações em que uma rede de lado $L$ ainda não distingue $q$
+de $q_c$.
+
+Para isolar a dependência em $L$, escreve-se também o fator
+$|q-q_c|^{-\gamma_\Phi}$ em termos de $u$. Da definição de $u$,
+\begin{equation}
+    |q-q_c| = |u|\,L^{-1/\nu} .
+\end{equation}
+Substituindo nos dois fatores da Eq.~\eqref{eq:hipotese-escala},
+\begin{equation}
+    |q-q_c|^{-\gamma_\Phi} = L^{\gamma_\Phi/\nu}\,|u|^{-\gamma_\Phi},
+    \qquad
+    \mathcal{H}\!\left(L/\xicorr\right) = \mathcal{H}\!\left(|u|^{\nu}\right),
+\end{equation}
+e a hipótese de escala torna-se
+\begin{equation}
+    \Phi(q,L) = L^{\gamma_\Phi/\nu}\,
+    \underbrace{|u|^{-\gamma_\Phi}\,\mathcal{H}\!\left(|u|^{\nu}\right)}_{\textstyle\mathcal{F}(u)} .
+\end{equation}
+Os dois fatores que dependem apenas de $u$ formam uma única função, $\mathcal{F}(u)$, e
+resta
+\begin{equation}
+    \Phi(q,L) = L^{\gamma_\Phi/\nu}\,\mathcal{F}\!\left((q-q_c)\,L^{1/\nu}\right),
+\end{equation}
+que é a Eq.~\eqref{eq:fss}. Toda a dependência em $L$ que não passa por $u$ está no
+prefator $L^{\gamma_\Phi/\nu}$.
+
+Cinco consequências da Eq.~\eqref{eq:fss} são usadas no texto.
+
+\emph{1. Lei de potência no limiar.} No limiar, $u=0$, e
+\begin{equation}
+    \Phi(q_c,L) = \mathcal{F}(0)\,L^{\gamma_\Phi/\nu} :
+\end{equation}
+a grandeza varia com $L$ como lei de potência, com expoente $\gamma_\Phi/\nu$. Para o
+parâmetro de ordem, $\gamma_\Phi=-\beta$, e
+\begin{equation}
+    P_\infty(q_c,L) \propto L^{-\beta/\nu},
+    \qquad
+    M = P_\infty L^{2} \propto L^{\,2-\beta/\nu} ,
+\end{equation}
+que é a massa do maior aglomerado do Apêndice~\ref{ap:dimensao-fractal},
+Eq.~\eqref{ap:eq-df-expoentes}.
+
+\emph{2. Cruzamento das curvas.} Para uma grandeza adimensional, $\gamma_\Phi=0$, e
+\begin{equation}
+    \Phi(q_c,L) = \mathcal{F}(0) ,
+\end{equation}
+que não depende de $L$: as curvas de diferentes tamanhos cruzam-se em $q_c$. É o caso de
+$R_L$ (Figura~\ref{fig:cruzamento}a,b).
+
+\emph{3. Largura da transição.} Derivando a Eq.~\eqref{eq:fss} em relação a $q$, com
+$\mathrm{d}u/\mathrm{d}q=L^{1/\nu}$,
+\begin{equation}
+    \frac{\partial\Phi}{\partial q} = L^{(\gamma_\Phi+1)/\nu}\,\mathcal{F}'(u) .
+\end{equation}
+Para $\gamma_\Phi=0$, a inclinação no limiar cresce como $L^{1/\nu}$: as curvas ficam mais
+íngremes com $L$, e a transição ocorre numa janela de ocupações de largura proporcional a
+$L^{-1/\nu}$.
+
+\emph{4. Limiar efetivo.} Um limiar efetivo $q_c(L)$, definido por um valor fixo de
+$\Phi\,L^{-\gamma_\Phi/\nu}$, por exemplo $R_L=1/2$, corresponde a um valor fixo $u^*$ de
+$u$. Da definição de $u$,
+\begin{equation}
+    q_c(L) - q_c = u^{*}\,L^{-1/\nu} ,
+\end{equation}
+e o limiar efetivo aproxima-se do limiar da rede infinita como lei de potência em $L$. A
+mesma forma, com o expoente tratado como parâmetro livre, é usada no
+Capítulo~\ref{cap:resultados} para extrapolar o limiar dinâmico,
+Eq.~\eqref{eq:res-extrapolacao}.
+
+\emph{5. Colapso dos dados.} Pela Eq.~\eqref{eq:fss},
+\begin{equation}
+    \Phi\,L^{-\gamma_\Phi/\nu} = \mathcal{F}(u) ,
+\end{equation}
+e o gráfico de $\Phi\,L^{-\gamma_\Phi/\nu}$ contra $u=(q-q_c)\,L^{1/\nu}$ é a própria função
+$\mathcal{F}$, a mesma para todos os tamanhos: os dados de diferentes $L$ colapsam numa
+única curva. O colapso só ocorre com os valores corretos de $q_c$ e de $\nu$, o que testa
+os dois ao mesmo tempo.
+
+A Figura~\ref{fig:cruzamento}c aplica o último teste aos dados de $R_L$ com a conectividade
+de Moore, com $\nu=4/3$ e $\pc=0{,}592746$. Como a figura usa a fração de buracos,
+$p-p_c=-(q-q_c)$, e o eixo horizontal está invertido em relação a $u$. A
+Tabela~\ref{tab:colapso} compara a maior diferença entre as curvas dos quatro tamanhos,
+$L=16$ a $128$, antes e depois do reescalonamento do eixo horizontal. Depois do
+reescalonamento, a diferença é compatível com o erro estatístico de $2000$ realizações por
+ponto,
+\begin{equation}
+    \sqrt{\frac{R_L(1-R_L)}{2000}} \approx \sqrt{\frac{0{,}25}{2000}} \approx 0{,}011
+    \qquad (R_L\approx1/2) .
+\end{equation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Maior diferença entre as curvas de $R_L$ dos tamanhos $L=16$, $32$, $64$ e
+    $128$ (conectividade de Moore), com o eixo horizontal sem e com o reescalonamento por
+    $L^{1/\nu}$.
+    \codigo{fig\_2\_17\_21\_percolacao.py}}
+    \label{tab:colapso}
+    \begin{tabular}{@{}lc@{}}
+        \toprule
+        eixo horizontal & maior diferença entre as curvas \\
+        \midrule
+        $p$ (sem reescalonamento) & $0{,}12$ \\
+        $(p-\pc)\,L^{1/\nu}$ & $0{,}011$ \\
+        erro estatístico esperado & $0{,}011$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+%==========================================================
+\section{Distância química e queima}
+\label{ap:sec-quimica}
+
+\subsection{Relação entre as dimensões}
+\label{ap:relacoes-quimicas}
+\citadoem{ap:relacoes-quimicas}
+
+Sem buracos, a distância química é a distância da rede,
+$\ellq=\ellq_0$, e as camadas podem ser contadas exatamente. Seja $(x,y)$ o deslocamento de
+um sítio em relação à origem.
+
+\emph{Vizinhança de Moore.} A distância é a de Chebyshev, $\ellq_0=\max(|x|,|y|)$. Os sítios
+com $\ellq_0\le t$ formam um quadrado de lado $2t+1$, e
+\begin{equation}
+    N_{\mathrm{queima}}(t) = (2t+1)^2 , \qquad
+    N_{\mathrm{cam}}(t) = (2t+1)^2-(2t-1)^2 = 8t \quad (t\ge1) .
+\end{equation}
+
+\emph{Vizinhança de von Neumann.} A distância é a de Manhattan, $\ellq_0=|x|+|y|$. Para
+$t\ge1$, a camada $|x|+|y|=t$ tem $4t$ sítios: os quatro sítios sobre os eixos e, em cada um
+dos quatro quadrantes, os $t-1$ sítios com $x,y\neq0$. Somando as camadas,
+\begin{equation}
+    N_{\mathrm{cam}}(t) = 4t \quad (t\ge1), \qquad
+    N_{\mathrm{queima}}(t) = 1 + \sum_{k=1}^{t}4k = 1 + 2t(t+1) = 2t^2+2t+1 .
+\end{equation}
+Nos dois casos, $N_{\mathrm{queima}}(t)/t^2$ tende a uma constante quando $t\to\infty$, $4$
+com Moore e $2$ com von Neumann: sem buracos, a dimensão química é a dimensão da rede,
+$d_\ellq=2$. Essas contagens são verificadas pelo \emph{script} da
+Figura~\ref{fig:queima-passos} (\texttt{fig\_2\_23\_queima.py}).
+
+No limiar, os sítios a uma distância química de até $\ellq$ da origem estão, tipicamente, a uma
+distância euclidiana de até $r(\ellq)\sim\ellq^{1/\dmin}$. Contando a massa de duas formas,
+\begin{equation}
+    N_{\mathrm{queima}}(\ellq) \sim M\!\left(r(\ellq)\right) \sim \left[r(\ellq)\right]^{\df} \sim \ellq^{\df/\dmin} ,
+\end{equation}
+o que dá $d_\ellq=\df/\dmin$. Com $\df=91/48$ e $\dmin=1{,}1307$,
+$d_\ellq\approx1{,}677$. A mesma troca de variáveis fornece o número de sítios na camada
+$\ellq$: $N_{\mathrm{cam}}(\ellq)=\dd N_{\mathrm{queima}}/\dd\ellq\sim\ellq^{\,d_\ellq-1}$
+\citep[Seç.~6.6]{benavraham2000diffusion}.
+
+\subsection{Mudança de regime e velocidade da frente}
+\label{ap:velocidade-queima}
+\citadoem{ap:velocidade-queima}
+
+Fora do limiar, o comprimento de correlação separa duas escalas
+(Seção~\ref{subsec:perc-expoentes}): em distâncias menores que $\xicorr$, o aglomerado é
+fractal, e $\ellq\sim r^{\dmin}$; em distâncias maiores, é homogêneo, como uma rede regular de
+blocos de lado $\xicorr$. A distância química entre dois sítios a uma distância $r\gg\xicorr$
+é obtida em três passos.
+\begin{enumerate}
+    \item \emph{Um bloco.} Dentro de um bloco de lado $\xicorr$, o aglomerado é fractal, e a
+    distância química para atravessá-lo é
+    \begin{equation*}
+        \ellq_\xi \sim \xicorr^{\,\dmin} .
+    \end{equation*}
+    \item \emph{O número de blocos.} Ao longo de uma distância $r$, o caminho atravessa
+    $r/\xicorr$ blocos.
+    \item \emph{A soma.} As distâncias químicas dos blocos se somam:
+    \begin{equation}
+        \ellq \sim \frac{r}{\xicorr}\,\ellq_\xi \sim \frac{r}{\xicorr}\,\xicorr^{\,\dmin}
+        = \xicorr^{\,\dmin-1}\, r ,
+        \label{ap:eq-soma-blocos}
+    \end{equation}
+    que é a segunda linha da Eq.~\eqref{eq:crossover-quimico}.
+\end{enumerate}
+As duas linhas da Eq.~\eqref{eq:crossover-quimico} coincidem em $r\sim\xicorr$, ambas
+dando $\xicorr^{\,\dmin}$, como deve ser.
+
+A velocidade euclidiana da queima para $r\gg\xicorr$
+segue em quatro passos.
+\begin{enumerate}
+    \item Na queima, a frente no instante $t$ está à distância química $\ellq=t$ da origem
+    (Seção~\ref{subsec:queima}). A Eq.~\eqref{ap:eq-soma-blocos} torna-se
+    \begin{equation*}
+        t \sim \xicorr^{\,\dmin-1}\, r .
+    \end{equation*}
+    \item Isolando $r$,
+    \begin{equation*}
+        r \sim \xicorr^{\,1-\dmin}\, t :
+    \end{equation*}
+    a distância percorrida cresce linearmente com o tempo.
+    \item A velocidade é o coeficiente de $t$:
+    \begin{equation*}
+        v = \frac{\dd r}{\dd t} \sim \xicorr^{\,1-\dmin} .
+    \end{equation*}
+    \item Com $\xicorr\sim|q-q_c|^{-\nu}$ e a regra da potência de potência,
+    \begin{equation}
+        v \sim \left(|q-q_c|^{-\nu}\right)^{1-\dmin} = |q-q_c|^{\,\nu(\dmin-1)} .
+    \end{equation}
+\end{enumerate}
+Com $\nu=4/3$ e $\dmin=1{,}1307$, o expoente é $\tfrac{4}{3}\times0{,}1307\approx0{,}174$. \citet[p.~24]{benavraham2000diffusion} dão $\approx0{,}16$; com o valor de $\dmin$ da
+própria tabela do livro (p.~25), o produto é o mesmo $0{,}174$ obtido aqui.
+
+\subsection{Sobrevivência da queima no limiar}
+\label{ap:sobrevivencia-queima}
+\citadoem{ap:sobrevivencia-queima}
+
+A queima iniciada num sítio só continua ativa no instante $t$ se o aglomerado desse sítio
+tiver extensão química de pelo menos $t$, isto é, extensão euclidiana de pelo menos
+$r\sim t^{1/\dmin}$. Seja $P_{>}(r)$ a probabilidade de o aglomerado da origem ter
+extensão euclidiana maior que $r$, em que $r$ é uma distância-alvo fixada. No limiar, ela é
+estimada por $P_\infty$ avaliado na distância ao limiar em que $\xicorr\sim r$:
+\begin{equation}
+    P_{>}(r) \sim |q-q_c|^{\beta}\Big|_{\xicorr\sim r} \sim r^{-\beta/\nu} .
+\end{equation}
+A probabilidade de sobrevivência é essa mesma probabilidade, com a distância-alvo
+$r\sim t^{1/\dmin}$:
+\begin{equation}
+    \Ps(t) = P_{>}\!\left(t^{1/\dmin}\right) \sim t^{-\beta/(\nu\dmin)}, \qquad
+    \delta = \frac{\beta}{\nu\,\dmin} = \frac{5/48}{1{,}1307} \approx 0{,}092 .
+\end{equation}
+
+Foram geradas $4000$ redes $801\times801$ de Moore em
+$\pbur=\pc$, com o sítio central ocupado, e medida a extensão química $\ellq_{\max}$ do
+aglomerado central (aglomerados que tocam a borda contam como sobreviventes;
+\texttt{sobrevivencia\_queima.py}). A fração com $\ellq_{\max}\ge t$ foi $0{,}904$,
+$0{,}866$, $0{,}821$, $0{,}775$, $0{,}730$ e $0{,}687$ para $t=8$, $16$, $32$, $64$, $128$ e
+$256$. As inclinações locais em escala log-log crescem de $0{,}061$, entre $t=8$ e $16$,
+para $0{,}088$, entre $t=128$ e $256$, e se aproximam do valor previsto, $0{,}092$, como é
+típico de correções de escala.
+
+\subsection{Cone de luz da invasão por imitação}
+\label{ap:cone-luz}
+\citadoem{ap:cone-luz}
+
+Considere a regra de imitar o melhor (ou a de Fermi) sem mutação,
+com atualização síncrona, a partir de uma condição inicial em que todos os cooperadores
+pertencem à colônia inicial, e seja $\ellq(i)$ a distância química de um sítio $i$ até
+essa colônia. Então todo sítio cooperador no instante $t$ satisfaz $\ellq(i)\le t$.
+
+Os dois termos não se confundem: o aglomerado é o conjunto fixo de sítios ocupados
+conectados, determinado apenas pelos buracos; a \emph{colônia} é o conjunto de cooperadores
+formado a partir da colônia inicial (Seção~\ref{subsec:colonia-def}), que muda a cada passo e ocupa
+sítios do aglomerado. O enunciado limita o avanço da colônia dentro do aglomerado
+(Figura~\ref{fig:cone-luz}). Na simulação da Figura~\ref{fig:cone-luz}, a colônia nunca sai do cone e, em parte da frente, fica atrás dele: em $t=12$, apenas $11$ dos $78$ sítios da camada $\ellq=12$ são cooperadores.
+
+A demonstração é por indução em $t$. Em $t=0$, todos os cooperadores estão na
+colônia inicial, onde $\ellq=0$. Suponha a afirmação válida em $t$ e seja $i$ um
+cooperador em $t+1$. Se $i$ já era cooperador em $t$, então $\ellq(i)\le t<t+1$. Caso
+contrário, $i$ era desertor e passou a cooperar por imitação; as regras só permitem
+copiar a estratégia de um vizinho, logo existe um vizinho $j$ de $i$ que era cooperador em
+$t$ e, pela hipótese de indução, $\ellq(j)\le t$. Como $i$ e $j$ são vizinhos e ambos
+ativos, $\ellq(i)\le\ellq(j)+1\le t+1$. \hfill$\square$
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cone_luz}
+    \caption{
+    Cone de luz da invasão por imitação. (a) e (b)~O passo de indução numa rede com buracos e
+    vizinhança de Moore: os números são as distâncias químicas $\ellq$ até a colônia inicial
+    ($\ellq=0$), e o cone é a região $\ellq\le t$, aqui com $t=2$. (c) a (f)~Simulação do jogo
+    ($\Tent=1{,}15$, $\epsP=0$, sem mutação) numa rede $61\times61$ com $\pbur=0{,}20$ e colônia
+    inicial $5\times5$; recorte central $35\times35$.
+    \codigo{fig\_A\_06\_cone\_luz.py}}
+    \label{fig:cone-luz}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Três observações completam o resultado. (i) Com atualização assíncrona, várias atualizações podem
+ocorrer em sequência dentro de um mesmo passo de Monte Carlo, e o argumento só vale por
+atualização elementar, não por passo. (ii) Com mutação, cooperadores podem surgir em
+qualquer lugar, e a colônia definida por contato pode absorvê-los; a
+desigualdade~\eqref{eq:cone-luz} deixa de ser uma cota rigorosa. (iii) Como a distância química é
+maior ou igual à distância da rede, o mesmo argumento dá
+$\|\Delta\bm{r}\|_\infty\le t$ para a vizinhança de Moore: a colônia avança no máximo
+um sítio por passo em cada direção, como no controle balístico do
+Capítulo~\ref{cap:validacao}.
+
+\subsection{Medida de \texorpdfstring{$\dmin$}{d\_min}}
+\label{ap:medida-dmin}
+\citadoem{ap:medida-dmin}
+
+Para cada realização, gera-se uma rede $1201\times1201$ com buracos independentes, ocupa-se
+o sítio central e calcula-se, por busca em largura, a distância química de todos os sítios
+do aglomerado central. Apenas realizações cujo aglomerado alcança $\ellq=400$ são usadas,
+para que todas as camadas até esse valor estejam completas e não afetadas pela borda.
+Para cada $\ellq$, acumula-se a distância euclidiana dos sítios da camada e a massa
+acumulada $N_{\mathrm{queima}}(\ellq)$. O ajuste de $\ln\langle r\rangle_\ellq$ contra $\ln\ellq$ em
+$20\le\ellq\le400$, com 40 realizações, dá $1/\dmin=0{,}870$ (Moore) e $0{,}871$
+(von Neumann), isto é, $\dmin\approx1{,}15$ em ambos os casos, e
+$\langle r\rangle_\ellq\propto\ellq^{1{,}04}$ para $\pbur=0{,}50$ (Moore). O valor assintótico,
+$1{,}1307$, exige distâncias muito maiores e tratamento explícito das correções de escala
+\citep{grassberger1999pair}.
+
+%==========================================================
+\section{Propagação de frentes}
+\label{ap:sec-frentes}
+
+\subsection{Frente reta numa rede sem buracos}
+\label{ap:frente-reta}
+\citadoem{ap:frente-reta}
+
+Considere a fronteira vertical entre cooperadores, nas colunas $r_1\le0$, e desertores, nas
+colunas $r_1\ge1$, com vizinhança de Moore e $\epsP\to0$
+(Figura~\ref{fig:ganhos-frente}a). A Tabela~\ref{tab:frente-reta} dá, para cada coluna, o
+ganho, o maior ganho de cada estratégia que o sítio vê na sua vizinhança fechada e a condição
+para mudar. O cooperador da fronteira tem cinco vizinhos cooperadores, nas colunas $-1$ e $0$,
+e três desertores, na coluna $1$; o desertor da fronteira tem três vizinhos cooperadores. Os
+sítios do interior só veem sítios da mesma estratégia ou a fronteira e não mudam.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ganhos numa frente reta, sem buracos, com vizinhança de Moore e $\epsP\to0$.}
+    \label{tab:frente-reta}
+    \small
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        coluna & estado & ganho & maior de $\estD$ visto & maior de $\estC$ visto & muda se \\
+        \midrule
+        $r_1\le-1$, interior & $\estC$ & $8$ & --- & $8$ & nunca \\
+        $r_1=0$, fronteira & $\estC$ & $5$ & $3\Tent$ & $8$, da coluna $-1$ & $3\Tent>8$ \\
+        $r_1=1$, fronteira & $\estD$ & $3\Tent$ & $3\Tent$ & $5$, da coluna $0$ & $5>3\Tent$ \\
+        $r_1\ge2$, interior & $\estD$ & $0$ & $3\Tent$ & --- & nunca \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Logo:
+\begin{itemize}
+    \item $\Tent<5/3$: toda a coluna $r_1=1$ passa a cooperar, e a fronteira avança um sítio por passo;
+    \item $5/3<\Tent<8/3$: nada muda;
+    \item $\Tent>8/3$: toda a coluna $r_1=0$ passa a desertar, e a fronteira recua um sítio por passo.
+\end{itemize}
+O terceiro regime completa a solução da comparação de ganhos, mas está fora do intervalo
+estudado: a condição $2R>T+S$, com $R=1$ e $S=0$, impõe $\Tent<2$. No intervalo
+$1<\Tent<2$, a frente reta numa rede sem buracos apenas avança ($\Tent<5/3$) ou fica parada
+($5/3<\Tent<2$); nunca recua. Os dois regimes foram confirmados com o modelo deste trabalho
+(valores $\Tent=1{,}2$, $1{,}5$ e $1{,}62$ avançam; $1{,}7$ e $1{,}9$ ficam parados;
+Figura~\ref{fig:regimes-frente}a,b).
+
+Com buracos, o recuo passa a ser possível dentro do intervalo: um cooperador da fronteira
+cujo melhor vizinho cooperador perdeu vizinhos para os buracos pode ter ganho máximo visto
+menor que $3\Tent$. A Figura~\ref{fig:regimes-frente}c mostra a mesma frente com $\Tent=1{,}5$
+num substrato com fração de buracos $0{,}12$: a frente avança onde pode, e cooperadores
+recuam localmente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{regimes_frente}
+    \caption{
+    Uma frente reta de cooperadores (azul) contra desertores (vermelho), com vizinhança de
+    Moore, de $t=0$ a $3$; buracos em preto; contorno amarelo: os sítios que mudaram naquele
+    passo. (a)~$\Tent=1{,}5$ e (b)~$\Tent=1{,}8$, sem buracos; (c)~$\Tent=1{,}5$, com
+    $\pbur=0{,}12$. Janela $12\times14$ de uma rede periódica $40\times40$.
+    \codigo{fig\_A\_07\_regimes\_frente.py}}
+    \label{fig:regimes-frente}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{Condição local de avanço com buracos}
+\label{ap:condicao-local}
+\citadoem{ap:condicao-local}
+
+Seja $i$ um desertor com $m_i$ vizinhos cooperadores, e seja $k_j$ o número de vizinhos
+cooperadores de um cooperador $j$, que é também o seu ganho (Seção~\ref{subsec:nowak-may}).
+Pela regra de imitar o melhor com desempate por inércia, $i$ passa a cooperar se, e somente
+se,
+\begin{equation}
+    \max_{j\,\in\,\Omega_i,\ s_j=\estC} k_j \;>\; \max_{l\,\in\,\Omega_i\cup\{i\},\ s_l=\estD} \payoff_l .
+    \label{ap:eq-condicao-local}
+\end{equation}
+Como o próprio $i$ está no lado direito, com $\payoff_i\ge\Tent m_i$, uma condição
+necessária é que exista um cooperador vizinho $j$ com $k_j>\Tent m_i$. A
+Figura~\ref{fig:ganhos-frente} mostra os ganhos que entram nessa condição em quatro
+configurações da fronteira.
+
+O número de vizinhos cooperadores de $j$ é limitado pelos sítios ativos ao seu redor:
+se $j$ tem $z_j$ vizinhos ativos e $d_j$ vizinhos desertores, então $k_j=z_j-d_j$, e
+$d_j\ge1$ porque $i$ é um deles. Buracos perto de $j$ reduzem $z_j$ e, com ele, a
+capacidade de $j$ converter vizinhos. Buracos perto dos desertores reduzem os $m_l$ e
+enfraquecem o lado direito da condição~\eqref{ap:eq-condicao-local}. Na forma
+$k_j > \Tent m_i$, a condição tem a estrutura de uma regra de limiar: o avanço exige que
+o cooperador tenha vizinhos cooperadores em número suficiente em relação à exposição do
+desertor. O limiar, $\Tent m_i$, depende da vizinhança de $i$, e não é um número fixo.
+
+\subsection{A razão crítica de um sítio}
+\label{ap:razao-critica}
+\citadoem{ap:razao-critica}
+
+A condição~\eqref{ap:eq-condicao-local} pode ser posta numa forma que isola completamente o papel
+de $\Tent$. Para um sítio $i$ qualquer, defina, sobre a vizinhança fechada
+$\Omega_i\cup\{i\}$,
+\begin{equation}
+    \hat{k}_i = \max_{s_j = \estC} k_j ,
+    \qquad
+    \hat{m}_i = \max_{s_l = \estD} m_l ,
+    \label{ap:eq-KM}
+\end{equation}
+com $k_j$ o número de vizinhos cooperadores de $j$ e $m_l$ o número de vizinhos cooperadores
+de $l$ (convenção: $\hat{k}_i=-1$ se não há cooperador, $\hat{m}_i=0$ se não há desertor). O ganho de um
+cooperador é $k_j$ e o de um desertor é $\Tent m_l + \epsP d_l$; como a regra é imitar o
+melhor, e o desempate é por inércia, o sítio $i$ é cooperador no passo seguinte se, e somente
+se, $\hat{k}_i > \Tent \hat{m}_i + \epsP d_*$, em que $d_*$ é o número de vizinhos desertores do desertor
+que realiza o máximo. Com $\epsP$ abaixo da cota da condição~\eqref{eq:cond-eps}, o termo em
+$\epsP$ nunca inverte uma desigualdade estrita entre inteiros, de modo que o critério é
+\begin{equation}
+    s_i(t+1) = \estC
+    \iff
+    \Tent < \hat{b}_i \equiv \frac{\hat{k}_i}{\hat{m}_i} .
+    \label{ap:eq-razao-critica}
+\end{equation}
+Cada sítio carrega, portanto, uma \emph{razão crítica} própria, uma fração de inteiros entre
+$0$ e $8$, e essa razão governa os dois sentidos: um desertor avança para cooperador quando
+$\Tent<\hat{b}_i$, e um cooperador recua para desertor quando $\Tent>\hat{b}_i$. É por isso que a dinâmica
+só muda quando $\Tent$ cruza uma razão $k/m$: entre duas razões consecutivas, nenhum sítio da
+rede troca de lado no critério~\eqref{ap:eq-razao-critica}.
+
+Há ainda uma restrição estrutural sobre o avanço. Se $i$ é desertor, todo cooperador $j$ da
+sua vizinhança tem $i$ como vizinho, e $i$ não é cooperador; logo $k_j\le z-1$. Para a
+vizinhança de Moore,
+\begin{equation}
+    i \text{ desertor} \implies \hat{k}_i \le 7 ,
+    \label{ap:eq-K-max-7}
+\end{equation}
+e nenhuma razão de numerador $8$ pode decidir um avanço. As razões $8/7$ e $8/5$ só podem,
+portanto, agir sobre a \emph{retirada}, isto é, sobre a conversão de cooperadores já
+existentes, para os quais $\hat{k}_i$ pode chegar a $8$, bastando que um vizinho cooperador esteja
+inteiramente cercado de cooperadores. A Seção~\ref{sec:res-mecanismo} verifica essa previsão
+no catálogo das razões que de fato decidem: $8/5$ aparece exclusivamente do lado dos
+cooperadores.
+
+\subsection{O limiar dinâmico não excede o geométrico}
+\label{ap:limiar-desigualdade}
+\citadoem{ap:limiar-desigualdade}
+
+Seja $\mathcal{K}$ o aglomerado do substrato que contém a colônia inicial (ou a união dos
+aglomerados, se ela tocar mais de um). Pelo argumento do Apêndice~\ref{ap:cone-luz}, sem
+mutação todo sítio que passa a cooperar é vizinho ativo de um sítio que já cooperava. Por
+indução, todos os cooperadores permanecem em $\mathcal{K}$ em todos os instantes. Para
+$\pbur>\pc$, com probabilidade $1$ os aglomerados são finitos, e a colônia não pode
+alcançar distâncias maiores que o diâmetro de $\mathcal{K}$; logo
+$P_\infty^{\mathrm{din}}(\pbur,\Tent)=0$. Pela definição~\eqref{eq:limiar-dinamico},
+$\pcdin(\Tent)\le\pc$.
+
+O argumento não usa a forma da vizinhança nem a regra de imitação. Vale para qualquer
+vizinhança simétrica, isto é, em que $i$ é vizinho de $j$ sempre que $j$ é vizinho de $i$, de
+qualquer profundidade $h$, e para qualquer regra que só copie estratégias de vizinhos, seja ela
+determinística ou estocástica, com atualização síncrona ou assíncrona, desde que $\pc$ seja o
+limiar de percolação da mesma vizinhança usada na imitação. O que muda de uma vizinhança para
+outra é o valor de $\pc$. Com mutação, o cone de luz deixa de valer para os cooperadores em
+geral, mas não para a colônia, que é definida por contato e, por isso, também não sai de
+$\mathcal{K}$; a desigualdade continua valendo para o alcance da colônia. Já a desigualdade
+estrita, $\pcdin(\Tent)<\pc$, não segue de nenhum argumento geométrico: é uma propriedade da
+dinâmica, e esta dissertação a mede apenas para a vizinhança de Moore com $h=1$.
+
+\subsection{Constância por partes do limiar dinâmico}
+\label{ap:limiar-por-partes}
+\citadoem{ap:limiar-por-partes}
+
+Pelo Apêndice~\ref{ap:ordem}, para dois valores $\Tent_1$ e $\Tent_2$ no mesmo intervalo
+entre limiares $k/m$ consecutivos, e com $\epsP<\epsP_{\max}$, a evolução de um passo é a
+mesma função do estado da rede. Para qualquer substrato e qualquer colônia inicial, as
+trajetórias são idênticas; em particular, a colônia alcança uma distância $r$ com
+$\Tent_1$ se, e somente se, a alcança com $\Tent_2$. Como $P_\infty^{\mathrm{din}}$ é uma
+média sobre substratos dessa propriedade, $P_\infty^{\mathrm{din}}(\pbur,\Tent_1)=
+P_\infty^{\mathrm{din}}(\pbur,\Tent_2)$ para todo $\pbur$, e
+$\pcdin(\Tent_1)=\pcdin(\Tent_2)$. O limiar dinâmico só pode mudar quando $\Tent$
+atravessa um valor $k/m$. Com mutação, a dinâmica deixa de ser determinística, mas as
+probabilidades de transição continuam dependendo de $\Tent$ apenas pela ordem dos ganhos,
+e o argumento se mantém.
+
+\subsection{Escala temporal do crescimento com mutação}
+\label{ap:escala-mutacao}
+\citadoem{ap:escala-mutacao}
+
+Suponha a colônia ancorada no instante $t_0$, e sejam $N_f$ o número de sítios da
+fronteira e $\varphi$ a fração deles cuja mutação destrava a frente. Em cada passo, cada
+sítio sofre erro com probabilidade $\taxamut$, de modo que o número de mutações
+destravadoras por passo tem média $\taxamut N_f\varphi$, e o tempo de espera até a próxima é,
+aproximadamente, exponencial com média $1/\Gamma$, $\Gamma=\taxamut N_f\varphi$.
+
+Seja $\tau_a$ a duração típica de uma avalanche, que não depende de $\taxamut$ porque a
+avalanche é determinística uma vez disparada. Se $\Gamma\tau_a\ll1$, as avalanches não se
+sobrepõem, e a história da colônia é uma sequência de configurações ancoradas
+$\mathcal{C}_0,\mathcal{C}_1,\ldots$, em que a probabilidade de passar de $\mathcal{C}_j$ a
+$\mathcal{C}_{j+1}$ depende apenas de quais sítios da fronteira de $\mathcal{C}_j$ sofrem
+erro, e não de $\taxamut$. Os instantes $t_j$ das transições são somas de tempos de espera
+com médias $1/(\taxamut N_f^{(j)}\varphi^{(j)})$, isto é, $\taxamut\,(t_j-t_0)$ tem
+distribuição independente de $\taxamut$. Qualquer grandeza da colônia, como $\Ncol$ ou
+$\Rdois$, é então uma função de $\taxamut(t-t_0)$, a menos de correções de ordem
+$\Gamma\tau_a$ e dos efeitos das mutações no interior da colônia.
+
+O regime deixa de valer quando $\Gamma\tau_a\gtrsim1$, isto é, para mutação alta ou
+fronteiras muito longas: novas mutações ocorrem antes que a avalanche anterior termine.
+
+As grandezas $\varphi$ e $\tau_a$ ficam acima como símbolos, mas não são inacessíveis: o protocolo quase-estático da
+Seção~\ref{subsec:protocolo-raro} as mede diretamente, e com elas a condição de validade
+deixa de ser simbólica,
+\begin{equation}
+    \taxamut \ll \frac{1}{N_f\,\varphi\,\tau_a} .
+    \label{ap:eq-teto-raro}
+\end{equation}
+Os valores medidos e o que deles decorre estão na Seção~\ref{sec:res-evento-raro}; aqui
+basta registrar duas consequências da forma da condição~\eqref{ap:eq-teto-raro}. A primeira é que
+o teto cai quando o sistema cresce, porque $N_f$ cresce: não existe uma taxa pequena o
+bastante de uma vez por todas. A segunda é que a previsão do tempo de alcance que decorre
+deste argumento, $t_{\mathrm{alc}}^{\mathrm{previsto}} = n_{\mathrm{alc}}/(\taxamut N_f)$ com $n_{\mathrm{alc}}$
+o número de mutações de fronteira necessárias para atravessar, só pode ser posta à prova nas
+taxas que respeitam a condição~\eqref{ap:eq-teto-raro}; fora delas, o tempo gasto nas próprias
+avalanches e as mutações no interior da colônia, aqui desprezados, deixam de ser correções
+pequenas (Seção~\ref{subsec:res-raro-previsao}).
+
+%==========================================================
+\section{Expoentes de espalhamento da queima}
+\label{ap:expoentes-queima}
+\citadoem{ap:expoentes-queima}
+
+No limiar de percolação, as camadas da queima obedecem a $N_{\mathrm{cam}}(\ellq)\sim\ellq^{\,d_\ellq-1}$
+(Apêndice~\ref{ap:relacoes-quimicas}), em que $N_{\mathrm{cam}}$ é o número de sítios na camada $\ellq$ de
+um aglomerado que chega até ela. Com $\ellq=t$, essa é a média \emph{condicionada à
+sobrevivência} do fogo. A média sobre todas as realizações, inclusive aquelas em que o fogo já se extinguiu,
+inclui o fator de sobrevivência do Apêndice~\ref{ap:sobrevivencia-queima}:
+\begin{equation}
+    N_{\mathrm{at}}(t) = \Ps(t)\,N_{\mathrm{cam}}(t) \sim t^{-\delta}\,t^{\,d_\ellq-1} = t^{\,d_\ellq-1-\delta} ,
+\end{equation}
+de modo que
+\begin{equation}
+    \eta = d_\ellq - 1 - \delta = \frac{\df}{\dmin} - 1 - \frac{\beta}{\nu\dmin}
+         = \frac{91/48}{1{,}1307} - 1 - \frac{5/48}{1{,}1307} \approx 0{,}585 .
+\end{equation}
+O alcance, medido sobre as sobreviventes, segue $\Rdois\sim t^{2/\dmin}\approx t^{1{,}769}$.
+
+Em 6000 realizações de redes $801\times801$ com
+conectividade de Moore em $\pbur=\pc$, partindo do sítio central, com $t\le200$, os ajustes
+em $20\le t\le200$ dão $\eta=0{,}565$, $\delta=0{,}084$ e $\Rdois\propto t^{1{,}747}$,
+contra as previsões $0{,}585$, $0{,}092$ e $1{,}769$. Os três valores medidos ficam
+ligeiramente abaixo do previsto, o que é coerente com as correções de escala observadas
+também nas medidas de $\dmin$ (Apêndice~\ref{ap:medida-dmin}).
+
+%==========================================================
+\section{Procedimentos estatísticos}
+\label{ap:sec-estatistica}
+
+\subsection{Estimadores em intervalos logarítmicos}
+\label{ap:estimadores}
+\citadoem{ap:estimadores}
+
+O alcance quadrático do protocolo de espalhamento é uma média
+ponderada pela massa,
+\begin{equation}
+    \Rdois(t) = \frac{\sum_{\alpha} N_{\mathrm{col},\alpha}(t)\,\Rdois_\alpha(t)}{\sum_{\alpha} N_{\mathrm{col},\alpha}(t)} ,
+\end{equation}
+em que $\alpha$ percorre as realizações vivas e válidas. Ao agrupar vários instantes num
+intervalo, somam-se numerador e denominador sobre os instantes do intervalo antes de
+dividir. Calcular a média das razões daria um peso desproporcional a realizações com
+poucos sítios, cuja razão é ruidosa. Como cada realização contribui com um par
+(numerador, denominador) por intervalo, a reamostragem (\emph{bootstrap}) consiste em sortear esses pares.
+
+Reamostram-se sementes, e não instantes, pelo seguinte motivo. Suponha uma grandeza medida em
+$n_t$ instantes de $n_r$ realizações. Se os $n_r n_t$ valores fossem independentes, o erro da
+média seria $\sigma/\sqrt{n_r n_t}$. Numa mesma realização, porém, valores em instantes próximos são
+quase iguais: a colônia muda pouco de um passo para o outro. No limite em que a série de
+uma realização é perfeitamente correlacionada, o erro verdadeiro é $\sigma/\sqrt{n_r}$,
+isto é, maior por um fator $\sqrt{n_t}$. Com $n_t=10^4$, isso é um fator de $100$. Reamostrar
+sementes inteiras preserva a correlação interna de cada série e estima o erro correto.
+
+\subsection{Erro binomial e reamostragem}
+\label{ap:binomial-bootstrap}
+\citadoem{ap:binomial-bootstrap}
+
+No protocolo de invasão, cada realização termina invasora ou não. Num ponto
+$(\pbur,\Tent,L)$ fixo, as $n_r$ realizações são independentes e cada uma invade com a mesma
+probabilidade $P$. Seja $X_\alpha$ a variável que vale $1$ se a realização $\alpha$ invade e
+$0$ se não invade. Então $\media{X_\alpha}=P$ e, como $X_\alpha^2=X_\alpha$,
+\begin{equation}
+    \mathrm{Var}(X_\alpha)=\media{X_\alpha^2}-\media{X_\alpha}^2=P-P^2=P(1-P) .
+\end{equation}
+O número de realizações invasoras, $k=\sum_\alpha X_\alpha$, é a soma de $n_r$ dessas
+variáveis independentes, de modo que $\mathrm{Var}(k)=n_rP(1-P)$, e a estimativa
+$\hat P=k/n_r$ tem
+\begin{equation}
+    \mathrm{Var}(\hat P)=\frac{\mathrm{Var}(k)}{n_r^2}=\frac{P(1-P)}{n_r} .
+    \label{ap:eq-binomial}
+\end{equation}
+O erro binomial da Seção~\ref{sec:estatistica} é a raiz dessa variância, com $P$ trocado pela
+sua estimativa $\hat P$.
+
+A Eq.~\eqref{ap:eq-binomial} vale para um ponto isolado, mas não descreve a incerteza de uma
+grandeza que combina vários pontos, como o cruzamento de duas curvas ou a meia altura de
+$P_{\mathrm{alc}}$. A realização $\alpha$ usa o mesmo sorteio em todo $\pbur$, e os buracos de
+um $\pbur$ menor estão contidos nos de um maior. Uma semente cujo substrato bloqueia a colônia
+perto da origem tende, assim, a não invadir em vários valores de $\pbur$ ao mesmo tempo: as
+variáveis $X_\alpha(\pbur)$ e $X_\alpha(\pbur')$ de uma mesma semente são correlacionadas. A
+incerteza de uma grandeza que depende da curva inteira depende dessas correlações, que a
+Eq.~\eqref{ap:eq-binomial}, aplicada ponto a ponto, ignora.
+
+A reamostragem (\emph{bootstrap}) estima a incerteza de uma grandeza $\hat\theta$ qualquer,
+calculada a partir das $n_r$ realizações, sem exigir uma fórmula para ela
+\citep{efron1993introduction}. A distribuição de todas as sementes possíveis é desconhecida,
+mas as $n_r$ sementes simuladas são uma amostra dela, e a distribuição que dá peso $1/n_r$ a
+cada uma é a melhor estimativa disponível. Sortear, com reposição, $n_r$ sementes dessa
+distribuição imita sortear um ensemble novo. Recalculando $\hat\theta$ em cada um de $B$ sorteios,
+obtêm-se valores $\hat\theta^*_1,\dots,\hat\theta^*_B$ cuja dispersão aproxima a que $\hat\theta$
+teria se o experimento inteiro fosse repetido. Como cada sorteio leva a semente inteira, com a
+sua curva em todos os valores de $\pbur$, as correlações do parágrafo anterior são preservadas
+sem precisar ser calculadas. Para um ponto isolado, o resultado coincide com o binomial:
+reamostrar $n_r$ valores de $X_\alpha$ com reposição dá uma contagem binomial de probabilidade
+$\hat P$, de variância $\hat P(1-\hat P)/n_r$.
+
+A aproximação é boa quando $n_r$ é grande e $\hat\theta$ depende suavemente dos dados, como
+médias, cruzamentos e meias alturas; ela falha para grandezas como o máximo de uma amostra e para
+ensembles muito pequenos. O número $B$ de sorteios não muda a incerteza, que é fixada por $n_r$:
+ele só reduz o ruído da própria estimativa da dispersão. Com $B=1000$, usado em todas as incertezas reportadas nesta
+dissertação, os percentis $16$ e $84$ ficam estáveis.
+
+\subsection{As duas cotas para o limiar dinâmico}
+\label{ap:cotas-limiar}
+\citadoem{ap:cotas-limiar}
+
+A medida de $\pcdin$ da Seção~\ref{sec:res-limiar} cerca o limiar entre dois estimadores de
+tamanho finito que erram para lados opostos. Esta subseção mostra por que cada um erra para o
+lado que erra (Seções~\ref{ap:cotas-inferior} e~\ref{ap:cotas-superior}), como a extrapolação é
+feita (Seção~\ref{ap:cotas-extrapolacao}), como um teste sem ajuste confere o resultado
+(Seção~\ref{ap:cotas-teste}) e de onde vêm as incertezas (Seção~\ref{ap:cotas-incertezas}).
+
+\subsubsection{A cota inferior: o território}
+\label{ap:cotas-inferior}
+
+O território é a fração dos sítios do aglomerado da colônia inicial, os únicos que a colônia
+pode alcançar, que ela ocupa no instante da decisão. Considere uma fração de buracos acima do
+limiar dinâmico e bem abaixo do geométrico, $\pcdin<\pbur\ll\pc$, como $\pbur=0{,}44$, contra
+$\pc=0{,}593$. A invasão para a uma distância típica $\xicorr^*$ da origem, independente de
+$L$. Longe do limiar geométrico, o substrato é homogêneo em escalas grandes, e a região
+invadida é compacta: tem área $\sim(\xicorr^*)^{2}$. O aglomerado da colônia inicial, por sua
+vez, ocupa quase toda a rede e cresce como $L^2$. Logo,
+\begin{equation}
+    \media{\mathcal{T}}(\pbur,L) \sim \left(\frac{\xicorr^*(\pbur)}{L}\right)^{2} ,
+    \qquad \pcdin<\pbur\ll\pc ,
+    \label{ap:eq-territorio-acima}
+\end{equation}
+e as curvas de tamanhos diferentes se separam, com os maiores por baixo: em $\Tent=1{,}07$ e
+$\pbur=0{,}44$, $\media{\mathcal{T}}$ vale $0{,}140$, $0{,}041$, $0{,}010$ e $0{,}002$ para
+$L=51$, $101$, $201$ e $401$, uma queda de três a cinco vezes a cada vez que $L$ dobra. Abaixo
+do limiar dinâmico, $\pbur<\pcdin$, a ordem se inverte, porque a colônia atravessa a rede e o
+território conquistado acompanha $L^2$: em $\pbur=0{,}28$, $\media{\mathcal{T}}$ vale
+$0{,}52$, $0{,}57$, $0{,}64$ e $0{,}69$ para os mesmos tamanhos. Duas curvas que trocam de ordem
+cruzam-se, e o cruzamento separa as duas regiões. A Figura~\ref{fig:territorio-cruzamento}
+mostra as quatro curvas em $\Tent=1{,}07$: as de tamanhos maiores começam por cima e terminam
+por baixo, e os três cruzamentos entre tamanhos consecutivos são os pontos azuis da
+Figura~\ref{fig:res-convergencia}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{territorio_cruzamento}
+    \caption{Território médio contra a fração de buracos, em $\Tent=1{,}07$, para os quatro
+    tamanhos de rede: (a)~toda a janela da varredura; (b)~a região dos cruzamentos. Círculos
+    vazios: os cruzamentos entre tamanhos consecutivos.
+    \codigo[varredura\_limiar\_dinamico.py]{fig\_A\_territorio\_cruzamento.py}}
+    \label{fig:territorio-cruzamento}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Nada garante, porém, que o cruzamento caia sobre $\pcdin$: perto do limiar $\xicorr^*$ é
+comparável a $L$, e a Eq.~\eqref{ap:eq-territorio-acima} ainda não vale. O que se observa é
+que ele sobe monotonicamente com $L$ (em $\Tent=1{,}07$, os pares $(51,101)$,
+$(101,201)$ e $(201,401)$ dão $0{,}321$, $0{,}345$ e $0{,}350$) e fica sempre abaixo
+da meia altura da subseção seguinte. É nesse sentido, empírico e não demonstrado, que o
+cruzamento é tratado como cota inferior.
+
+\subsubsection{A cota superior: a meia altura}
+\label{ap:cotas-superior}
+
+A meia altura $\pbur_{1/2}(L)$ é o valor de $\pbur$ em que $P_{\mathrm{alc}}=1/2$. Alcançar a
+distância $L/2-1$ é mais fácil do que invadir sem nunca parar:
+\begin{equation}
+    P_{\mathrm{alc}}(\pbur,\Tent,L) \;\ge\; P_\infty^{\mathrm{din}}(\pbur,\Tent) ,
+    \label{ap:eq-desigualdade-alcance}
+\end{equation}
+porque toda realização que alcança distâncias arbitrariamente grandes passa, em algum instante,
+pela distância $L/2-1$. Além disso, espera-se que $P_{\mathrm{alc}}$ decresça com $L$ a
+$\pbur$ fixo, já que uma travessia mais longa tem mais chances de ser bloqueada; não é uma
+demonstração, porque tamanhos diferentes são redes diferentes, mas é o que os dados mostram em
+todos os pontos. Das duas coisas segue que $\pbur_{1/2}(L)$ decresce com $L$ e permanece acima
+do valor $\pbur_{1/2}(\infty)$ definido por $P_\infty^{\mathrm{din}}(\pbur_{1/2}(\infty))=1/2$.
+
+Convém ser exato quanto ao que a meia altura estima. Quando $L\to\infty$, $P_{\mathrm{alc}}$
+não vira um degrau: tende ao parâmetro de ordem $P_\infty^{\mathrm{din}}$, que vai a zero de
+forma contínua no limiar. O limite da meia altura é, portanto, $\pbur_{1/2}(\infty)$, e
+$\pbur_{1/2}(\infty)\le\pcdin$, pois o parâmetro de ordem cai à metade um pouco antes de
+anular-se. Os próprios dados limitam a diferença. Em $\Tent=1{,}07$, $P_{\mathrm{alc}}$ em
+$\pbur=0{,}34$ vale $0{,}995$, $0{,}993$, $0{,}975$ e $0{,}978$ para $L=51,101,201,401$,
+praticamente independente de $L$, isto é, $P_\infty^{\mathrm{din}}(0{,}34)\approx0{,}98$,
+enquanto em $\pbur=0{,}36$ vale $0{,}973$, $0{,}920$, $0{,}870$ e $0{,}765$, decaindo cada vez
+mais rápido. Todo o intervalo em que $0<P_\infty^{\mathrm{din}}<1/2$ está contido, então,
+entre $0{,}34$ e $0{,}36$: a separação $\pcdin-\pbur_{1/2}(\infty)$ é menor que o passo da
+grade. Se o parâmetro de ordem seguisse $P_\infty^{\mathrm{din}}\propto(\pcdin-\pbur)^{\beta}$
+com o $\beta=5/36$ da percolação bidimensional, hipótese usada aqui só para estimar a ordem de
+grandeza, a calibração pelo valor medido em $\pbur=0{,}34$ daria uma separação da ordem de
+$10^{-4}$, muito abaixo da incerteza reportada. O viés é unilateral: empurra a estimativa final
+para baixo, nunca para cima.
+
+\subsubsection{A extrapolação}
+\label{ap:cotas-extrapolacao}
+
+A forma da extrapolação vem do escalonamento de tamanho finito
+(Apêndice~\apref[ap:fss]{ap:fss}). A variável de escala da Eq.~\eqref{eq:variavel-escala} é escrita em termos
+da fração de sítios ocupados; em termos da fração de buracos, $\pbur=1-q$, ela só troca de
+sinal, $(q-q_c)\,L^{1/\nu}=-(\pbur-\pc)\,L^{1/\nu}$, e o sinal pode ser absorvido na constante.
+Para a transição de invasão, escreve-se diretamente $(\pbur-\pcdin)\,L^{1/\nu^*}$. Se
+$P_{\mathrm{alc}}$ depender de $\pbur$ e $L$ apenas por essa combinação, a meia altura ocorre
+num valor fixo $u_{1/2}$ dela, e
+\begin{equation}
+    \left(\pbur_{1/2}(L)-\pcdin\right)L^{1/\nu^*}=u_{1/2}
+    \quad\Longrightarrow\quad
+    \pbur_{1/2}(L)=\pcdin+u_{1/2}\,L^{-1/\nu^*} ,
+    \label{ap:eq-meia-altura-fss}
+\end{equation}
+que é a Eq.~\eqref{eq:res-extrapolacao}, com $a=u_{1/2}$ e $\psi=1/\nu^*$; como
+$\pbur_{1/2}(L)$ decresce com $L$, $u_{1/2}>0$. Essa dedução supõe
+duas coisas que a dissertação não demonstra: que a transição de invasão é contínua, com um
+único comprimento $\xicorr^*$ que diverge no limiar, e que o termo dominante basta, sem as
+correções de escala que aparecem em tamanhos pequenos. Por isso $\psi$ é tratado como um
+parâmetro livre de extrapolação, ajustado aos dados, e não como uma medida de $1/\nu^*$
+(Seção~\ref{subsec:res-limiar-ressalvas}).
+
+Os quatro valores de $\pbur_{1/2}(L)$ são ajustados por
+$\pbur_{1/2}(L)=\pcdin+a\,L^{-\psi}$, três parâmetros para quatro pontos, minimizando a soma
+dos quadrados dos resíduos, $\mathrm{SQR}$,
+\begin{equation}
+    \mathrm{SQR}(\pcdin,a,\psi)=\sum_{i=1}^{4}\left[\pbur_{1/2}(L_i)-\pcdin-a\,L_i^{-\psi}\right]^2 .
+    \label{ap:eq-soma-quadrados}
+\end{equation}
+Para $\psi$ fixo, o modelo é linear em $\pcdin$ e $a$: com $x_i=L_i^{-\psi}$, anular as
+derivadas $\partial\,\mathrm{SQR}/\partial\pcdin$ e $\partial\,\mathrm{SQR}/\partial a$ dá as equações normais
+$\sum_i(y_i-\pcdin-a\,x_i)=0$ e $\sum_i x_i(y_i-\pcdin-a\,x_i)=0$, com $y_i=\pbur_{1/2}(L_i)$.
+Dividindo a primeira pelo número de pontos, $\pcdin=\media{y}-a\media{x}$. Levando isso à
+segunda,
+\begin{equation}
+    \sum_i x_i\left[(y_i-\media{y})-a\,(x_i-\media{x})\right]=0 ,
+    \label{ap:eq-normal-substituida}
+\end{equation}
+e, como $\sum_i\media{x}(y_i-\media{y})=0$ e $\sum_i\media{x}(x_i-\media{x})=0$, pode-se trocar
+$x_i$ por $x_i-\media{x}$ na frente dos colchetes:
+$\sum_i x_i(y_i-\media{y})=\sum_i(x_i-\media{x})(y_i-\media{y})$, que é $n$ vezes a covariância de
+$x$ e $y$, e $\sum_i x_i(x_i-\media{x})=\sum_i(x_i-\media{x})^2$, que é $n$ vezes a variância de
+$x$, com $n=4$. A solução é, portanto,
+\begin{equation}
+    a = \frac{\operatorname{Cov}\!\left(L^{-\psi},\pbur_{1/2}\right)}{\operatorname{Var}\!\left(L^{-\psi}\right)} ,
+    \qquad
+    \pcdin = \media{\pbur_{1/2}} - a\,\media{L^{-\psi}} ,
+    \label{ap:eq-cotas-solucao}
+\end{equation}
+isto é, uma regressão linear de $\pbur_{1/2}$ contra $L^{-\psi}$, cujo intercepto, o valor
+extrapolado para $L\to\infty$, onde $L^{-\psi}\to0$, é o limiar. As médias, a covariância e a
+variância são as simples, sobre os quatro tamanhos, sem pesos, calculadas pela função
+\texttt{extrapolar} do programa \texttt{fig\_5\_01\_03\_limiar\_dinamico.py}; os quatro pontos
+têm incertezas diferentes, mas o ajuste não as pondera, e a incerteza final vem da
+reamostragem (Seção~\ref{ap:cotas-incertezas}), que as leva em conta.
+
+Resta um único parâmetro genuinamente não linear, $\psi$, varrido numa grade de $0{,}20$ a
+$3{,}00$ em passos de $0{,}005$, retendo-se o valor de menor $\mathrm{SQR}$ sujeito a três condições:
+$a>0$, porque $\pbur_{1/2}(L)$ decresce com $L$ e a cota superior se aproxima do limiar por
+cima; $\pcdin\le\min_i\pbur_{1/2}(L_i)$, porque o limite de uma sequência decrescente fica
+abaixo de todos os seus termos; e $\pcdin\ge0$, porque se trata de uma fração de buracos.
+Para cada $\psi$ fixo, $\mathrm{SQR}$ é uma função quadrática de $\pcdin$ e $a$, com um único
+mínimo, que a Eq.~\eqref{ap:eq-cotas-solucao} dá exatamente; não há mínimos locais nessas duas
+variáveis. A única direção em que poderia haver mais de um mínimo é $\psi$, e ela é percorrida
+na grade inteira, e não por um otimizador: o método encontra o menor $\mathrm{SQR}$ da grade. Fixar
+$\pcdin$, em vez de $\psi$, não teria a mesma vantagem, porque $\psi$ continuaria no expoente e
+o problema continuaria não linear. Os extremos da grade, $0{,}20$ e $3{,}00$, são uma escolha
+prática, e não interferem no resultado: em nenhum valor de $\Tent$ alguma das $1000$
+reamostragens da Seção~\ref{ap:cotas-incertezas} encontra o mínimo num desses extremos.
+
+O caminho aparentemente mais direto, entregar os três parâmetros a um otimizador não linear,
+não é confiável, porque $\mathrm{SQR}$ tem um platô falso, que não é um mínimo, quando $\psi\to\infty$:
+nesse limite o termo $aL^{-\psi}$ se anula em todos os tamanhos, o modelo degenera numa
+constante e o ajuste devolve a média dos quatro pontos, onde o otimizador pode ficar preso,
+dependendo de onde parte. Em $\Tent=1{,}367$, cujos valores de $\pbur_{1/2}$ são
+$(0{,}300;\,0{,}245;\,0{,}227;\,0{,}215)$, a rotina de ajuste não linear, partindo de $\psi=1$
+ou $3$, encontra o mesmo mínimo que a varredura em $\psi$: $\pcdin=0{,}211$, $a=19{,}6$ e
+$\psi=1{,}37$, com $\mathrm{SQR}=1{,}0\times10^{-5}$. Partindo de $\psi=5$, porém, ela devolve
+$\pcdin=0{,}247$, que é a média dos quatro valores, com $\psi$ da ordem de $10^{6}$ e
+$\mathrm{SQR}=4{,}3\times10^{-3}$, a soma dos quadrados dos desvios em torno dessa média, quatrocentas
+vezes maior. Desse ponto de partida, o ajuste não linear não encontra o mínimo, e a varredura
+em $\psi$ elimina a dependência do ponto de partida. Com quatro pontos e três parâmetros resta
+um grau de liberdade, e nenhum teste de qualidade é possível; é mais um motivo para tratar
+$\psi$ como parâmetro de extrapolação, e não como medida de $1/\nu^*$.
+
+\subsubsection{Um teste sem ajuste}
+\label{ap:cotas-teste}
+
+Há uma verificação que não usa ajuste, extrapolação nem cruzamento, e que por isso serve de
+controle independente. Da definição~\eqref{eq:limiar-dinamico} segue que, a $\pbur$ fixo,
+\begin{equation}
+    \lim_{L\to\infty}P_{\mathrm{alc}}(\pbur,\Tent,L) =
+    \begin{cases}
+        P_\infty^{\mathrm{din}}(\pbur,\Tent) > 0, & \pbur<\pcdin \quad\text{(satura)},\\[2pt]
+        0, & \pbur>\pcdin \quad\text{(decai)} .
+    \end{cases}
+    \label{ap:eq-criterio-saturacao}
+\end{equation}
+O limite não é acessível, mas os dois maiores tamanhos simulados, $L=201$ e $401$, permitem
+uma versão de tamanho finito. Para cada $\Tent$, percorre-se a grade de $\pbur$ da
+Tabela~\ref{tab:res-limiar} comparando $P_{\mathrm{alc}}$ nos dois tamanhos: se é
+estatisticamente igual, o ponto \emph{satura}; se é menor em $L=401$, o ponto \emph{decai}. O
+limiar fica entre o último $\pbur$ que satura e o primeiro que decai, com a resolução da grade,
+$0{,}02$, e sem supor modelo de escala algum.
+
+O teste exige uma tolerância: com $400$ realizações, $P_{\mathrm{alc}}$ quase nunca é exatamente
+igual nos dois tamanhos, e abaixo do limiar ainda decresce devagar com $L$, em direção a
+$P_\infty^{\mathrm{din}}$. Adota-se como critério principal a sobreposição dos intervalos de
+Wilson \citep{wilson1927probable} dos dois tamanhos,
+\begin{equation}
+    P_\pm = \frac{\hat P + \zeta^2/2n_r \pm \zeta\sqrt{\hat P(1-\hat P)/n_r + \zeta^2/4n_r^2}}{1+\zeta^2/n_r},
+    \label{ap:eq-wilson}
+\end{equation}
+em que $\hat P$ é a fração de alcance entre as $n_r$ realizações, $P_-$ e $P_+$ são os extremos
+do intervalo e $\zeta$ é o quantil da distribuição normal; $\zeta=1$ corresponde a cerca de
+$68\%$ de confiança. O intervalo de Wilson é usado, e
+não o habitual $\hat P\pm \zeta\sqrt{\hat P(1-\hat P)/n_r}$, porque este falha perto de $0$ e de
+$1$, onde pode até ultrapassar esses extremos, e é justamente perto do limiar que
+$P_{\mathrm{alc}}$ passa por esses valores; é também o intervalo que o programa da varredura já
+associa a cada ponto. Os indecisos contam como ancoramento, como na
+Tabela~\ref{tab:res-limiar}.
+
+A Tabela~\ref{tab:teste-sem-ajuste} traz o intervalo que esse critério e três alternativas
+fixadas de antemão dão em cada $\Tent$. Com o critério principal, a estimativa da
+Tabela~\ref{tab:res-limiar} cai dentro do intervalo em oito dos dez valores de $\Tent$ com
+limiar não nulo. Nos outros dois, $\Tent=1{,}55$ e $1{,}633$, a queda lenta de
+$P_{\mathrm{alc}}$ com $L$ logo abaixo do limiar, que com $400$ realizações já é estatisticamente
+visível, é lida como decaimento desde $\pbur=0{,}10$, e a classificação deixa de ser monotônica
+em $\pbur$. Exigindo saturação pela razão $P_{\mathrm{alc}}(401)/P_{\mathrm{alc}}(201)\ge0{,}95$,
+a estimativa cai no intervalo nos dez valores; exigindo que a queda entre os dois tamanhos seja
+menor que duas vezes o desvio-padrão estatístico, em nove; menor que um desvio-padrão, em um.
+Os desacordos vêm sempre dos pontos abaixo do limiar: quanto mais estreita a tolerância, mais
+cedo a queda lenta de $P_{\mathrm{alc}}$ com $L$ é lida como decaimento. Contar os indecisos
+como alcance, em todos os pontos e também na estimativa, dá oito, nove, oito e um, na mesma
+ordem. O teste é, portanto, compatível com a estimativa quando a tolerância é a de uma ou duas
+barras estatísticas, mas, com amostras grandes, a escolha da tolerância passa a decidir o
+resultado, o que limita a sua força como controle independente.
+
+\begin{table}[htbp]
+    \centering
+    \caption{O teste sem ajuste: intervalo em que fica o limiar, entre o último $\pbur$ que
+    satura e o primeiro que decai, para cada critério de saturação, comparando $L=201$ e $401$;
+    indecisos contados como ancoramento. Em negrito, os intervalos que não contêm o $\pcdin$
+    da Tabela~\ref{tab:res-limiar}.
+    \codigo[varredura\_limiar\_dinamico.py]{teste\_sem\_ajuste.py}}
+    \label{tab:teste-sem-ajuste}
+    \small
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        $\Tent$ & $\pcdin$ & Wilson ($\zeta=1$) & razão $\ge0{,}95$ & queda $<2\sigma$ & queda $<1\sigma$ \\
+        \midrule
+        $1{,}07$ a $1{,}183$ & $0{,}356$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $\mathbf{0{,}28}$--$\mathbf{0{,}30}$ \\
+        $1{,}225$ e $1{,}24$ & $0{,}356$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $\mathbf{0{,}28}$--$\mathbf{0{,}30}$ \\
+        $1{,}29$ & $0{,}347$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $0{,}34$--$0{,}36$ & $\mathbf{0{,}28}$--$\mathbf{0{,}30}$ \\
+        $1{,}367$ & $0{,}203$ & $0{,}20$--$0{,}22$ & $0{,}20$--$0{,}22$ & $0{,}20$--$0{,}22$ & $\mathbf{0{,}14}$--$\mathbf{0{,}16}$ \\
+        $1{,}45$ & $0{,}208$ & $0{,}20$--$0{,}22$ & $0{,}20$--$0{,}22$ & $0{,}20$--$0{,}22$ & $0{,}20$--$0{,}22$ \\
+        $1{,}55$ & $0{,}131$ & $\mathbf{0{,}08}$--$\mathbf{0{,}10}$ & $0{,}12$--$0{,}14$ & $0{,}12$--$0{,}14$ & $\mathbf{0{,}08}$--$\mathbf{0{,}10}$ \\
+        $1{,}633$ & $0{,}140$ & $\mathbf{0{,}08}$--$\mathbf{0{,}10}$ & $0{,}14$--$0{,}16$ & $\mathbf{0{,}08}$--$\mathbf{0{,}10}$ & $\mathbf{0{,}08}$--$\mathbf{0{,}10}$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsubsection{As incertezas}
+\label{ap:cotas-incertezas}
+
+As bandas das duas cotas vêm de \emph{bootstrap} sobre sementes,
+pelas razões gerais da Seção~\ref{ap:estimadores}, com uma particularidade: como a semente
+$\alpha$ gera o mesmo substrato em todo $\pbur$, cada conjunto de índices reamostrado é aplicado
+simultaneamente a todos os $\pbur$ de um mesmo $L$, preservando o acoplamento entre pontos
+vizinhos da curva. Tamanhos diferentes são reamostrados de forma independente, por serem
+simulações separadas. A banda reportada são os percentis $16$ e $84$ de $1000$ reamostragens,
+o análogo não paramétrico de $\pm1\sigma$.
+
+\subsection{Tamanho do ensemble}
+\label{ap:tamanho-ensemble}
+\citadoem{ap:tamanho-ensemble}
+
+Este apêndice descreve um critério para avaliar se um ensemble é suficiente para uma
+precisão desejada. Nesta dissertação, os tamanhos foram fixados de antemão
+(Seção~\ref{sec:estatistica}); o critério serve de referência para julgá-los. Seja
+$\Phi_\alpha$ o valor medido na realização $\alpha$, com média $\media{\Phi}$ e desvio
+$\sigma$ estimados a partir de um piloto de $n_p$ realizações. Para um ensemble hipotético de
+$n_r$ realizações, a meia-largura do intervalo de confiança de $90\%$ da média é estimada por
+reamostragem: sorteiam-se, com reposição, $n_r$ valores do piloto, calcula-se a média, e
+repete-se $B$ vezes. O menor $n_r$ cuja meia-largura não excede a tolerância é o $n_r^*$
+procurado.
+
+É importante que a reamostragem seja com reposição. Permutar os $n_p$ valores sem
+reposição, como numa média cumulativa, faz a banda colapsar a zero em $n_r=n_p$ por
+construção, pois todas as permutações dão a mesma média: o $n_r^*$ obtido assim mede apenas quantas realizações foram rodadas, e não a precisão alcançada.
+
+Para o caso gaussiano, a meia-largura é $\zeta_{0{,}95}\,\sigma/\sqrt{n_r}$, com o quantil
+normal $\zeta_{0{,}95}\approx1{,}645$, o que dá
+\begin{equation}
+    n_r^* \simeq \left(\frac{1{,}645\,\sigma}{\text{tol}}\right)^{2} ,
+\end{equation}
+usada como referência. Uma tolerância natural é $\text{tol}=\text{atol}+\text{rtol}\,|\media{\Phi}|$,
+com $\text{atol}=1/N_a$, o menor incremento possível numa rede com $N_a$ sítios ativos, e
+$\text{rtol}$ da ordem de alguns por cento.

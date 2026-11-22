@@ -1,0 +1,523 @@
+\chapter{Modelo e Métodos}
+\label{cap:metodos}
+
+\section{O modelo}
+\label{sec:modelo}
+
+O modelo é um autômato celular estocástico com \emph{desordem congelada}, isto é, com
+buracos sorteados uma única vez e mantidos fixos durante toda a realização. Ele é definido
+por quatro
+elementos: o substrato, a condição inicial, os ganhos e a regra que leva o estado de um passo ao seguinte.
+
+O substrato é uma rede quadrada de $L\times L$ sítios com condições de
+contorno periódicas (Seção~\ref{subsec:automatos}). Sorteiam-se, sem reposição,
+$N_h=\operatorname{round}(L^2\pbur)$ sítios, que ficam permanentemente vazios; os
+$N_a=L^2-N_h$ restantes são os sítios \emph{ativos}. O número de buracos é, portanto, fixo em
+cada realização, e não binomial; as duas escolhas coincidem no limite de redes grandes.
+O substrato é sorteado uma única vez, no início, e não muda: a desordem é congelada.
+
+Na condição inicial, cada sítio ativo recebe uma estratégia. Nos protocolos de
+invasão, todos são desertores, exceto um bloco compacto de $n_0\times n_0$ sítios no
+centro da rede, que são cooperadores: é a \emph{colônia inicial}. Os buracos são sorteados
+sobre a rede inteira, inclusive sobre esse bloco: a colônia inicial não é protegida da
+diluição, e em $\pbur$ alto ela já nasce perfurada e, por vezes, partida. A origem
+$\bm{r}_0$ é o centro desse bloco, e serve de referência para todas as medidas
+geométricas. Alternativamente, para reproduzir os resultados clássicos do
+Capítulo~\ref{cap:validacao}, os sítios ativos podem receber estratégias sorteadas com uma
+dada fração inicial de cooperadores.
+
+A cada passo, cada sítio ativo joga com todos os seus vizinhos ativos
+e acumula o ganho da Eq.~\eqref{eq:ganho-acumulado}, com a matriz da
+Eq.~\eqref{eq:parametrizacao}. Sítios vazios não jogam e não contribuem.
+
+A atualização se faz em passos de tempo, e cada passo consiste em:
+\begin{enumerate}
+    \item calcular os ganhos de todos os sítios ativos a partir do estado atual;
+    \item determinar a estratégia proposta de cada sítio pela regra de imitação
+          (imitar o melhor com desempate por inércia, Eq.~\eqref{eq:imitar-melhor}, ou a
+          regra de Fermi, Eq.~\eqref{eq:fermi});
+    \item aplicar a mutação: a estratégia proposta é invertida com probabilidade
+          $\taxamut_{\estC}$ se o sítio é atualmente cooperador, ou $\taxamut_{\estD}$ se
+          é desertor (Seção~\ref{subsec:mutacao-espacial});
+    \item efetivar as mudanças. Na atualização síncrona, todos os sítios ativos mudam ao
+          mesmo tempo; com $\omega<1$, sorteia-se sem reposição um subconjunto de
+          $\operatorname{round}(\omega N_a)$ sítios ativos, e apenas eles mudam. É a
+          atualização por fração aleatória da Seção~\ref{subsec:atualizacao}, da qual a
+          assíncrona é o limite $\omega\to0$; ela não é usada nos resultados, em que
+          $\omega=1$.
+\end{enumerate}
+Os ganhos de um passo nunca influenciam o seguinte: eles são recalculados do zero. Note
+que a probabilidade de mutação é condicionada ao estado atual do sítio, enquanto o
+que é invertido é a decisão proposta; isso implementa a mutação como um erro de
+cópia.
+
+A Tabela~\ref{tab:parametros} resume os parâmetros. Salvo indicação em contrário, os
+resultados usam vizinhança de Moore com $h=1$, atualização síncrona, imitar o melhor e
+condição inicial de invasão.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parâmetros do modelo e valores usados nesta dissertação.}
+    \label{tab:parametros}
+    \begin{tabular}{@{}llp{6.8cm}@{}}
+        \toprule
+        símbolo & valores & significado \\
+        \midrule
+        $L$ & 51 a 401 & lado da rede \\
+        $\Tent$ & $1<\Tent<2$ & tentação; valores escolhidos no interior dos intervalos entre limiares $k/m$ \\
+        $\epsP$ & $10^{-5}$; $10^{-4}$ & punição, abaixo de $\epsP_{\max}(\Tent)$ da condição~\eqref{eq:cond-eps}: $10^{-5}$ nos resultados, $10^{-4}$ na validação \\
+        $\pbur$ & $0$ a $0{,}6$ & fração de buracos \\
+        $\taxamut_{\estC},\taxamut_{\estD}$ & $0$ a $3\times10^{-2}$ & taxas de erro de cópia \\
+        $T_{\max}$ & $1000$ a $20\,000$ & teto de passos por realização \\
+        regra de imitação & imitar o melhor & desempate por inércia, Eq.~\eqref{eq:imitar-melhor} \\
+        $\omega$ & $1$ & fração de sítios atualizados por passo \\
+        vizinhança & Moore, $h=1$ & $z=8$ \\
+                $n_0$ & 9 & lado da colônia inicial \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+As taxas de mutação formam uma grade logarítmica, $10^{-3}$, $3\times10^{-3}$, $10^{-2}$ e
+$3\times10^{-2}$, cada uma cerca de $\sqrt{10}$ vezes a anterior, porque o parâmetro varia
+por ordens de grandeza; uma faixa linear concentraria quase todos os pontos nas taxas altas.
+Abaixo de $10^{-3}$, o horizonte necessário passaria de $20\,000$ passos por realização, e só o teste da Seção~\ref{subsec:res-raro-h3} desce a $3\times10^{-4}$ e $10^{-4}$, em poucas células;
+em $3\times10^{-2}$, a fase cooperativa já se dissolve em $\Tent=1{,}45$
+(Seção~\ref{sec:res-mutacao}). Os horizontes $T_{\max}$ também foram fixados em cada
+experimento: $3000$ passos no limiar dinâmico, em que apenas $0{,}37\%$ das realizações ficam indecisas; $30/\taxamut$, com teto de $20\,000$, no experimento de mutação, o que dá
+a cada sítio cerca de trinta oportunidades de erro; e $2000$ no da frente, dez vezes o tempo
+que uma frente balística leva para cruzar metade da maior rede, $L=401$.
+
+%==========================================================
+\section{Implementação computacional}
+\label{sec:implementacao}
+
+O programa foi escrito em Python, com os núcleos numéricos compilados por Numba. Cada
+passo custa $\order{L^2}$ operações: o cálculo dos ganhos e a regra de imitação percorrem a
+rede uma vez, e a rotulagem de aglomerados, usada nos observáveis, é uma busca em largura
+que visita cada sítio uma vez.
+
+Para que os resultados sejam reprodutíveis, cada realização é identificada por uma semente, que
+inicializa o gerador de números aleatórios do NumPy. Todos os sorteios, inclusive os usados
+pela regra de Fermi e pela mutação, são feitos em NumPy e passados aos núcleos compilados.
+Essa escolha não é acidental: o Numba mantém um gerador próprio, que não é afetado
+por \verb|numpy.random.seed|, de modo que sortear números dentro dos núcleos tornaria as
+simulações irreprodutíveis.
+
+Além disso, a cada $\Delta t$ passos o estado completo é gravado num ponto de retomada:
+a rede, a máscara da colônia, o instante e o estado do gerador aleatório. Uma simulação
+interrompida é retomada exatamente de onde parou, e o resultado é idêntico ao de uma
+execução contínua (Seção~\ref{sec:val-consistencia}). Os dados são gravados
+incrementalmente num arquivo por semente, e a última linha é descartada na retomada, caso
+tenha ficado truncada.
+
+O programa também faz uma \emph{parada antecipada}. Quando não há mutação nem ruído e a atualização é síncrona,
+a dinâmica é determinística: se o estado da rede e a máscara da colônia se repetirem, o
+sistema entrou num ciclo e nada de novo acontecerá. O programa detecta ciclos comparando o estado atual com os anteriores e, ao encontrar um, completa a série repetindo o
+ciclo até o tempo final, o que preserva as médias do ensemble
+(Apêndice~\apref[ap:ciclos]{ap:ciclos}). Nos protocolos que gravam séries temporais, a comparação é feita
+contra uma janela dos últimos estados, o que detecta ciclos de período até o comprimento
+dessa janela. Nas varreduras do Capítulo~\ref{cap:resultados}, em que só interessa o
+desfecho, guarda-se em vez disso uma assinatura \emph{hash} de cada estado já visitado, e o
+ciclo é detectado em qualquer período. Isso é necessário, porque perto do
+limiar aparecem ciclos longos, que uma janela curta não enxerga e que fariam cada realização
+correr até $T_{\max}$. Em ambos os casos, a economia é de ordens
+de grandeza, pois a maioria das realizações ancora em poucas dezenas de passos.
+
+Antes de cada execução, o programa avisa se
+$\Tent$ coincide com um limiar $k/m$, se $\epsP$ viola a condição~\eqref{eq:cond-eps} e se
+$\pbur$ foi ajustado ao limiar de percolação da outra vizinhança.
+
+Cada realização gera: um arquivo de dados com uma linha por passo e as
+colunas da Tabela~\ref{tab:colunas}; um arquivo com o substrato e os mapas estáticos da
+Seção~\ref{sec:observaveis}, que permite refazer as análises geométricas sem repetir a
+simulação; e, opcionalmente, imagens da rede.
+
+%==========================================================
+\section{Observáveis}
+\label{sec:observaveis}
+
+Medir a expansão de uma colônia numa rede com buracos e com condições periódicas exige
+cuidados que não são evidentes. O Apêndice~\apref[ap:diagnostico]{ap:diagnostico} documenta as
+versões anteriores deste trabalho, em que a escolha dos observáveis e a
+separação automática dos trechos de crescimento produziam expoentes que dependiam da duração
+da simulação. Os observáveis descritos aqui foram construídos para evitar esses problemas.
+
+\subsection{Mapas estáticos do substrato}
+\label{subsec:mapas}
+
+Como o substrato não muda, suas propriedades geométricas são calculadas uma única vez, no
+início. Uma busca em largura com múltiplas fontes, partindo de todos os sítios da colônia
+inicial, percorre o aglomerado do substrato e atribui a cada sítio alcançável $i$:
+\begin{itemize}
+    \item a distância química $\ellq(i)$ até a colônia inicial
+          (Seção~\ref{subsec:distancia-quimica});
+    \item as \emph{coordenadas desembrulhadas} $(X,Y)$ relativas à origem, acumuladas ao
+          longo da árvore da busca, isto é, contadas sem o retorno do contorno periódico: um
+          sítio alcançado depois de atravessar a borda da rede recebe coordenada além de
+          $L$, em vez de reaparecer do outro lado.
+\end{itemize}
+As grandezas geométricas só são usadas enquanto a colônia não alcança a metade do lado da
+rede (Seção~\ref{subsec:grandezas}), e, nessa janela, as coordenadas desembrulhadas coincidem
+com o deslocamento medido diretamente na rede a partir da origem, porque a colônia, que parte
+do centro, ainda não encontrou a própria imagem pelo contorno periódico. Elas são usadas
+porque saem da mesma busca em largura que dá a distância química, sem custo adicional, e não
+dependem de a colônia partir do centro da rede
+(Apêndice~\apref[ap:coordenadas]{ap:coordenadas}). Sítios que não pertencem ao aglomerado da colônia inicial
+recebem $\ellq=-1$ e são excluídos das medidas, pois a colônia jamais poderá alcançá-los
+(Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade}). A Figura~\ref{fig:observaveis}(a) mostra um desses
+mapas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{observaveis_colonia}
+    \caption{
+    Observáveis num substrato com $\pbur=0{,}407$, $L=101$, $\Tent=6/5^+$ e $\taxamut=10^{-4}$,
+    parâmetros próximos aos da medida diagnosticada no Apêndice~\ref{ap:diagnostico}, que usa $L=201$. (a)~Mapa estático de
+    distância química a partir da colônia inicial (estrela), do claro ($\ellq=0$) ao escuro;
+    cinza: fora do aglomerado da colônia inicial. (b)~Estado em $t=400$: a colônia definida por
+    contato, os cooperadores fora dela, os desertores e os buracos.
+    \codigo{fig\_3\_01\_observaveis.py}}
+    \label{fig:observaveis}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+\subsection{A colônia}
+\label{subsec:colonia-def}
+
+O objeto de interesse é a colônia que se forma a partir da colônia inicial, e não o conjunto de todos os
+cooperadores: com mutação, cooperadores aparecem em qualquer lugar da rede. Define-se a
+colônia por \emph{contato}: no instante $t$, ela é a união dos aglomerados conexos de
+cooperadores que tocam a colônia do instante $t-1$, dilatada por uma vizinhança. Essa
+definição tem três propriedades desejáveis:
+\begin{itemize}
+    \item mutantes isolados, longe da colônia, não entram;
+    \item se a colônia se parte em dois pedaços, ambos continuam contando, o que evita
+          quedas artificiais quando um único sítio muda de estratégia num gargalo;
+    \item um núcleo que surge perto da colônia e se funde a ela passa a contar a partir do
+          contato.
+\end{itemize}
+A rotulagem dos aglomerados é feita no toro, com a mesma vizinhança do jogo, e detecta se
+algum aglomerado dá a volta na rede (Apêndice~\apref[ap:rotulagem]{ap:rotulagem}).
+
+\subsection{Grandezas medidas}
+\label{subsec:grandezas}
+
+Seja $\mathcal{C}(t)$ o conjunto de sítios da colônia, com $\Ncol=\#\mathcal{C}$, o número de
+sítios do conjunto, e sejam
+$(X_i,Y_i)$ as coordenadas desembrulhadas de seus sítios. As grandezas registradas a cada passo são as seguintes.
+
+A primeira é a massa $\Ncol(t)$, com o indicador de sobrevivência $\Ncol>0$, cujas médias sobre o
+ensemble dão $\media{\Ncol}$ e $\Ps(t)$ do protocolo da Seção~\ref{subsec:grassberger}.
+
+O observável central do protocolo de espalhamento é o alcance a partir da origem,
+\begin{equation}
+    \Rdois_\alpha(t) = \frac{1}{N_{\mathrm{col},\alpha}}\sum_{i\in\mathcal{C}_\alpha} \left(X_i^2 + Y_i^2\right) ,
+    \label{eq:R2-def}
+\end{equation}
+que é a distância quadrática média à origem dos sítios da colônia $\mathcal{C}_\alpha$ da
+realização $\alpha$, isto é, a que usa a $\alpha$-ésima semente do gerador aleatório,
+medida em relação à origem fixa, e não ao centro de massa. Sem o índice,
+$\Rdois$ denota a mesma média tomada sobre os sítios de todas as realizações vivas e válidas
+(Seção~\ref{sec:estatistica}).
+
+A forma da colônia é descrita pelo raio de giração, que vem do tensor de giração
+\begin{equation}
+    \mathbf{G} =
+    \begin{pmatrix}
+        \media{(X-X_{\mathrm{cm}})^2} & \media{(X-X_{\mathrm{cm}})(Y-Y_{\mathrm{cm}})} \\
+        \media{(X-X_{\mathrm{cm}})(Y-Y_{\mathrm{cm}})} & \media{(Y-Y_{\mathrm{cm}})^2}
+    \end{pmatrix} ,
+    \label{eq:tensor-giracao}
+\end{equation}
+com médias sobre os sítios da colônia e $(X_{\mathrm{cm}},Y_{\mathrm{cm}})$ o seu centro de
+massa:
+\begin{equation}
+    \Rg^2 = \operatorname{tr} \mathbf{G} ,
+    \label{eq:anisotropia}
+\end{equation}
+isto é, a soma dos elementos diagonais de $\mathbf{G}$, o desvio quadrático médio dos sítios em
+torno do centro de massa. Registra-se ainda o deslocamento quadrático do centro de massa em
+relação à origem.
+
+A frente química é descrita pela maior e pela média das distâncias químicas dos sítios da colônia, $\ellq_{\max}(t)$ e $\media{\ellq}(t)$. Esta última é a média de $\ellq(i)$ sobre os
+sítios da colônia no instante $t$: $\ellq(i)$ não muda, o que muda é a colônia. Pelo cone de luz
+(Apêndice~\apref[ap:cone-luz]{ap:cone-luz}), $\ellq_{\max}\le t$; a razão $\ellq_{\max}/t$ mede a
+eficiência da invasão frente à queima.
+
+A validade geométrica depende do \emph{alcance}, o maior afastamento de um sítio da
+colônia em relação à origem, medido ao longo de cada eixo,
+\begin{equation}
+    \mathrm{alc}(t) = \max_{i\in\mathcal{C}(t)} \max\left(|X_i|,|Y_i|\right) .
+    \label{eq:alcance}
+\end{equation}
+Ele e as marcas de percolação da colônia determinam a variável \verb|valido_geom|, que vale
+$1$ enquanto $\mathrm{alc}(t)<L/2-1$ e nenhum aglomerado da colônia dá a volta na rede. A
+metade do lado, $L/2$, é a distância a partir da qual a colônia, crescendo para os dois lados,
+encontraria a própria imagem pelo contorno periódico; todas as redes desta dissertação são
+quadradas, e numa rede retangular o papel de $L/2$ caberia à metade do menor lado. No estado da Figura~\ref{fig:observaveis}b, em $t=400$, há um único cooperador fora da colônia; $\Ncol=433$, $\Rdois=254$, $\Rg^2=163$, $\ellq_{\max}=22$, e o alcance, $25$, é metade de $L/2$: a geometria ainda é válida. Todas as
+grandezas geométricas devem ser descartadas a partir do instante em que essa variável se
+anula: é o fim da janela de validade da Seção~\ref{subsec:grassberger}.
+
+Registram-se também, para medir a fragmentação e a atividade, o número de componentes conexos da colônia, a massa
+do maior deles, o número total de aglomerados de cooperadores na rede, o número de sítios
+que mudaram de estratégia e o número de mutações efetivadas. As duas primeiras servem de
+diagnóstico: quando a massa do maior componente é bem menor que $\Ncol$, um observável
+baseado no ``maior aglomerado'' estaria subestimando a colônia.
+
+Por fim, registra-se a fração de cooperadores entre os sítios ativos,
+$\rhoC=N_{\estC}/N_a$, usada nos diagramas de fase com condição inicial aleatória.
+
+A Tabela~\ref{tab:colunas} lista as colunas gravadas.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Colunas do arquivo de dados de cada realização.}
+    \label{tab:colunas}
+    \small
+    \begin{tabular}{@{}llp{7.6cm}@{}}
+        \toprule
+        coluna & símbolo & significado \\
+        \midrule
+        \verb|step| & $t$ & passo de tempo: uma atualização síncrona de toda a rede ($t=0$: estado inicial) \\
+        \verb|rho_c| & $\rhoC$ & cooperadores por sítio ativo \\
+        \verb|frac_c|, \verb|frac_d| & & frações sobre $L^2$ (compatibilidade) \\
+        \verb|porosidade_p| & $\pbur$ & fração de buracos \\
+        \verb|atividade| & & sítios que mudaram de estratégia no passo \\
+        \verb|n_mutacoes| & & mutações efetivadas no passo \\
+        \verb|N_col| & $\Ncol$ & massa da colônia \\
+        \verb|R2_origem| & $\Rdois$ & Eq.~\eqref{eq:R2-def} \\
+        \verb|rg2| & $\Rg^2$ & Eq.~\eqref{eq:anisotropia} \\
+        \verb|anisotropia| & & forma da colônia (gravada, não usada nos resultados) \\
+        \verb|msd_cm| & & deslocamento quadrático do centro de massa (usado só no Apêndice~\ref{ap:diagnostico}) \\
+        \verb|ell_max|, \verb|ell_medio| & $\ellq_{\max}$, $\media{\ellq}$ & frente química \\
+        \verb|alcance| & & $\max(|X|,|Y|)$ na colônia \\
+        \verb|valido_geom| & & $1$ enquanto a geometria é confiável \\
+        \verb|percola| & & a colônia dá a volta na rede (gravada, não usada nos resultados) \\
+        \verb|n_comp_colonia| & & componentes conexos da colônia \\
+        \verb|massa_maior_comp| & & massa do maior componente (gravada, não usada nos resultados) \\
+        \verb|n_clusters_estrategia| & & aglomerados de cooperadores na rede (gravada, não usada nos resultados) \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\section{Protocolos de simulação}
+\label{sec:protocolos}
+
+Os resultados desta dissertação vêm de quatro protocolos, que diferem na condição inicial,
+nos parâmetros e no critério de parada. A Tabela~\ref{tab:experimentos} reúne, para cada
+experimento, o protocolo usado, os parâmetros e a seção em que o resultado aparece; os
+protocolos são descritos a seguir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Os experimentos desta dissertação. Em todos, vizinhança de Moore, regra de imitar o
+    melhor e atualização síncrona; $\epsP=10^{-5}$ nos resultados e $10^{-4}$ na validação. Entre
+    parênteses, o número de realizações por ponto em cada $L$. O horizonte é o teto de passos por
+    realização, salvo no evento raro, em que é o teto de mutações.}
+    \label{tab:experimentos}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        experimento & protocolo & $\Tent$ & $\pbur$ & $\taxamut$ & $L$ (realizações) & horizonte \\
+        \midrule
+        limiar dinâmico (Seção~\ref{sec:res-limiar}) & invasão determinística & onze valores, de $1{,}07$ a $1{,}70$ & grade de passo $0{,}02$ em torno de $\pcdin$ & $0$ & $51$, $101$, $201$, $401$ ($400$ em cada) & $3000$ \\
+        \addlinespace
+        catálogo das razões (Seção~\ref{sec:res-mecanismo}) & invasão determinística & seis, dois em cada degrau & dois logo acima de $\pcdin$ & $0$ & $101$ ($1000$) & $3000$ \\
+        \addlinespace
+        frente e queima (Seção~\ref{sec:res-frente}) & invasão determinística, com a queima no mesmo substrato & $1{,}07$, $1{,}45$ e $1{,}55$ & seis valores, de $0$ a cerca de $1{,}1\,\pcdin$ & $0$ & $201$, $401$ ($120$, $60$) & $2000$ \\
+        \addlinespace
+        mutação (Seção~\ref{sec:res-mutacao}) & espalhamento com mutação & $1{,}07$, $1{,}45$ e $1{,}55$ & grade de passo $0{,}02$ em torno da fronteira & $10^{-3}$ a $3\times10^{-2}$ & $101$, $201$ ($400$, $100$) & cerca de $30/\taxamut$ \\
+        \addlinespace
+        evento raro (Seção~\ref{sec:res-evento-raro}) & mutação única, quase-estática & $1{,}07$, $1{,}45$ e $1{,}55$ & $0{,}40$ a $0{,}46$, $0{,}36$ a $0{,}42$ e $0{,}16$ a $0{,}20$ & uma por vez & $101$, $201$ ($400$, $100$); $401$ ($30$) & $600$ e $2000$ mutações \\
+        teste decisivo de H3 (Seção~\ref{subsec:res-raro-h3}) & espalhamento com mutação & os mesmos & oito células do evento raro & $10^{-4}$ e $3\times10^{-4}$ & $101$ ($200$) & $30/\taxamut$ \\
+        \addlinespace
+        validação (Capítulo~\ref{cap:validacao}) & diagrama de fases estacionário & doze valores, de $1{,}07$ a $1{,}875$ & $0$ & $0$ & $100$ ($300$); $50$ a $400$ ($300$) & $2000$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\subsection{Invasão determinística}
+\label{subsec:protocolo-deterministico}
+
+Este é o protocolo usado para determinar o limiar dinâmico $\pcdin(\Tent)$. Fixam-se
+$\taxamut=0$, a regra de imitar o melhor e $\omega=1$, de modo que a dinâmica é inteiramente determinística
+(Seção~\ref{subsec:atualizacao}): a única fonte de aleatoriedade é o sorteio do substrato.
+Cada realização começa com a colônia de $n_0\times n_0$ cooperadores no centro e termina
+quando ocorre o primeiro dos eventos:
+\begin{enumerate}
+    \item \emph{alcance}: algum cooperador da colônia atinge o alcance $L/2-1$, medido nas
+    coordenadas desembrulhadas. A realização é classificada como \emph{invasora};
+    \item \emph{ciclo}: o estado se repete, em qualquer período, o que é detectado pela
+    assinatura \emph{hash} da Seção~\ref{sec:implementacao}, ou a colônia se extingue; em ambos os casos
+    nada de novo pode acontecer, e a realização é classificada como \emph{ancorada};
+    \item \emph{tempo máximo} $T_{\max}$ sem nenhum dos anteriores. A realização é
+    classificada como \emph{indecisa}, e o número dessas realizações é relatado junto com
+    os resultados.
+\end{enumerate}
+Registram-se a classificação, o instante da decisão, o \emph{território} e a frente química
+alcançada. O território é a fração dos sítios que a colônia poderia alcançar, isto é, dos sítios
+do aglomerado do substrato que contém a colônia inicial, que ela ocupa no instante da decisão. Numa realização invasora, o
+instante da decisão é o do alcance, e não o do estado que a colônia atingiria se continuasse.
+Sobre um ensemble de realizações, estimam-se a probabilidade de alcance
+$P_{\mathrm{alc}}(\pbur,\Tent,L)$, a fração das realizações invasoras, e o território médio
+$\media{\mathcal{T}}$, a média do território sobre as realizações. Varrendo $\pbur$ para vários $L$ e vários $\Tent$, obtém-se o diagrama do
+Capítulo~\ref{cap:resultados}. Como a maioria das realizações ancora em poucas dezenas de
+passos, este protocolo é barato, e ensembles de centenas de realizações por ponto são
+viáveis.
+
+\subsection{Espalhamento com mutação}
+\label{subsec:protocolo-mutacao}
+
+Aqui $\taxamut>0$. O erro está na cópia da estratégia (Seção~\ref{sec:mutacao}): a cada passo, depois da regra de imitação,
+cada sítio adota, com probabilidade $\taxamut$, a estratégia oposta à escolhida, o que
+corresponde à mutação dos modelos evolutivos. A taxa pode depender da estratégia atual do sítio,
+$\taxamut_{\estC}$ para os cooperadores e $\taxamut_{\estD}$ para os desertores; salvo indicação em
+contrário, as duas são iguais. A colônia continua definida por contato: um desertor que surge por
+mutação dentro dela pode dividi-la em pedaços, que continuam fazendo parte da colônia, e um
+cooperador que surge longe dela só passa a fazer parte da colônia se vier a tocá-la. A simulação roda até
+cerca de $30/\taxamut$ passos, entre $1000$ e $20\,000$, ou até $5000$ passos depois do alcance,
+o que vier primeiro; o alcance é o mesmo evento da Seção~\ref{subsec:protocolo-deterministico},
+a colônia atingir a distância $L/2-1$ da origem. A simulação grava as séries temporais da
+Seção~\ref{sec:observaveis} e registra a primeira nucleação, isto é, o aparecimento de um
+aglomerado de pelo menos nove cooperadores fora da colônia, com o passo e o tamanho em que esse
+aglomerado nasceu. O ensemble é formado por realizações independentes, cada uma com a sua semente
+e a sua sequência de mutações. As médias seguem o protocolo de espalhamento
+(Seção~\ref{subsec:grassberger}), e as grandezas geométricas são cortadas quando a janela de
+validade se fecha.
+
+O experimento da Seção~\ref{sec:res-mutacao} usa uma grade em $(\taxamut,\pbur)$ para três
+valores de $\Tent$, $1{,}07$, $1{,}45$ e $1{,}55$, com quatro taxas de $10^{-3}$ a
+$3\times10^{-2}$ e frações de buracos acima do limiar dinâmico de cada $\Tent$. A grade é lida de
+dois modos. Fixando $\Tent$ e $\pbur$ e variando $\taxamut$, testa-se a previsão de que o
+crescimento posterior ao ancoramento depende do tempo apenas pela combinação $\taxamut t$
+(Seção~\ref{subsec:desancoramento}). Fixando $\Tent$ e $\taxamut$ e variando $\pbur$, localiza-se
+a fronteira de invasão em função da diluição. A comparação com a queima (Figura~\ref{fig:res-espalhamento}) é um experimento à parte, sem mutação: nele $\taxamut=0$, e $\pbur$ varia em seis valores, de $0$ a $0{,}40$ em $\Tent=1{,}07$ e nas mesmas posições relativas ao limiar dinâmico em $\Tent=1{,}45$ e $1{,}55$ (Seções~\ref{sec:res-frente} e~\ref{subsec:res-frente-expoente}).
+
+\subsection{Mutação única, em regime quase-estático}
+\label{subsec:protocolo-raro}
+
+O protocolo anterior mede a mutação como taxa. Para alcançar o limite oposto, de mutação tão
+rara que uma avalanche termina antes de a seguinte começar, esperar é caro, porque o tempo
+de espera cresce como $1/\taxamut$. O protocolo quase-estático troca a espera pela
+intervenção.
+
+A simulação parte com $\taxamut=0$ e roda até a frente ancorar, no critério da
+Seção~\ref{subsec:protocolo-deterministico}. Então, repetidamente: sorteia-se uniformemente um
+sítio entre os \emph{candidatos de fronteira}, isto é, os desertores do aglomerado da colônia
+inicial que têm ao menos um cooperador da colônia na vizinhança; converte-se esse único sítio em
+cooperador, e deixa-se a dinâmica determinística relaxar até um novo estado ancorado, até o
+alcance, ou até um teto de passos. A mutação seguinte só é aplicada
+depois disso. Não há mutação em nenhum outro momento nem em nenhum outro sítio: a rede recebe
+exatamente uma perturbação de um sítio por avalanche.
+
+Registram-se, por mutação, quatro grandezas: se o estado ancorado mudou; o número de passos de
+transiente até reancorar, $\tau_a$; as variações de massa e de raio da colônia,
+$\Delta \Ncol$ e $\Delta r$; e o número $N_f$ de candidatos disponíveis no momento do sorteio.
+Ao fim, conta-se $n_{\mathrm{alc}}$, o número de mutações até o alcance, isto é, até a colônia
+atingir a distância $L/2-1$ da origem.
+
+Uma precaução é necessária na comparação de estados ancorados. Como o ancoramento é detectado
+por repetição de configuração, o estado ancorado pode ser um ciclo de período maior que um, e
+comparar a rede pós-relaxação com a rede pré-mutação registraria a oscilação do ciclo como se
+fosse mudança. O estado ancorado é portanto representado por um invariante do ciclo inteiro,
+e é esse invariante que decide se houve destravamento; $\Delta \Ncol$ usa a massa média ao longo
+do ciclo e $\Delta r$ o raio máximo nele.
+
+A escolha do sítio mutante usa um gerador aleatório próprio, independente do que sorteia o
+substrato, para que a realização $\alpha$ seja a mesma rede que nos demais protocolos. É isso que
+permite comparar, semente a semente, este protocolo com o da seção anterior.
+
+\subsection{Diagrama de fases estacionário}
+\label{subsec:protocolo-estacionario}
+
+Para comparar com a literatura e com os resultados clássicos do
+Capítulo~\ref{cap:validacao}, usa-se também a condição inicial aleatória: todos os sítios ativos começam
+cooperadores, e sorteia-se, sem reposição, um número fixo deles, a parte inteira mais próxima
+de $(1-\rhoC(0))N_a$, que passa a desertar, de modo que a fração inicial de cooperadores é
+exatamente $\rhoC(0)$. A convenção não depende de qual estratégia é tomada como mar e qual
+como invasora, e por isso a mesma semente reproduz a mesma realização em todos os programas
+(Apêndice~\apref[ap:codigo]{ap:codigo}). Mede-se a fração estacionária
+$\rhoC$, calculada como média temporal na janela final da série, e sua variância, sobre um
+ensemble de realizações. Esse protocolo responde a uma pergunta diferente da dos três
+anteriores: quanto de cooperação o sistema sustenta, e não se uma colônia localizada
+consegue invadir.
+
+%==========================================================
+\section{Análise estatística}
+\label{sec:estatistica}
+
+Todas as grandezas relatadas são médias sobre um ensemble de realizações independentes.
+Cada realização é identificada por uma semente, que determina o substrato, a condição
+inicial aleatória, quando houver, e toda a sequência de mutações. Realizações com sementes
+diferentes são estatisticamente independentes; instantes diferentes de uma mesma
+realização não são, e essa distinção orienta todo o tratamento a seguir.
+
+Conforme a
+Seção~\ref{subsec:grassberger}, a massa média da colônia, $\media{\Ncol}$, e a probabilidade de
+sobrevivência, $\Ps$, a de a colônia ainda ter cooperadores, incluem todas as realizações, e as
+grandezas geométricas incluem apenas as sobreviventes e dentro da janela de validade. Como
+as realizações saem da janela em instantes diferentes, restringir a média às que ainda são
+válidas privilegia, em tempos longos, justamente as colônias mais lentas. Para evitar esse
+viés, as curvas geométricas são cortadas no instante em que a fração de realizações vivas
+ainda válidas cai abaixo de $90\%$.
+
+As séries são gravadas em instantes
+espaçados geometricamente, com densidade aproximadamente constante por década: $60$ instantes
+em $2000$ passos no experimento da Seção~\ref{sec:res-frente}, cerca de $18$ por década, e $40$
+por realização no da Seção~\ref{sec:res-mutacao}, de $12$ a $20$ por década conforme o horizonte
+de cada taxa. O número de instantes define a resolução das curvas, e não os resultados. A
+amostragem geométrica dá o mesmo peso a cada década no gráfico e nos ajustes; sem esse cuidado, um ajuste em escala log-log é dominado pelos
+tempos longos, onde estão quase todos os pontos. Médias que envolvem razões, como
+$\Rdois=\sum_\alpha N_{\mathrm{col},\alpha} \Rdois_\alpha/\sum_\alpha N_{\mathrm{col},\alpha}$, são calculadas somando numerador e denominador dentro
+do intervalo, e não pela média de razões (Apêndice~\apref[ap:estimadores]{ap:estimadores}).
+
+As incertezas vêm de reamostragem (\emph{bootstrap}) sobre as
+sementes \citep{efron1993introduction}. Cada realização é identificada pela sua semente, o número que gera o seu substrato; ao longo
+do texto, \emph{realização} é a palavra usada ao contar simulações, e \emph{semente}, a usada
+quando importa que o mesmo substrato se repete, em vários parâmetros ou na reamostragem. Sendo
+$n_r$ o número de realizações do ensemble, sorteiam-se, com reposição, $n_r$ sementes do conjunto das $n_r$
+disponíveis, recalcula-se a curva inteira e repete-se o procedimento $B=1000$ vezes; as bandas
+mostradas são os percentis $16$ e $84$ dessa distribuição. O número $B$ não muda a incerteza,
+que é fixada por $n_r$; ele só reduz o ruído da própria estimativa
+(Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}).
+Reamostrar sementes, e não pontos no tempo, é essencial: os pontos de uma mesma
+realização são fortemente correlacionados, e tratá-los como independentes subestima as
+incertezas em ordens de grandeza (Apêndice~\apref[ap:estimadores]{ap:estimadores}). Probabilidades
+estimadas por contagem, como $P_{\mathrm{alc}}$, têm erro binomial $\sqrt{P_{\mathrm{alc}}(1-P_{\mathrm{alc}})/n_r}$
+em cada ponto isolado. Como a realização $\alpha$ usa o mesmo sorteio em todo $\pbur$, os
+substratos de valores diferentes de $\pbur$ são aninhados (os buracos de um $\pbur$ menor estão
+contidos nos de um maior, Seção~\ref{subsec:res-limiar-experimento}), e os pontos de uma mesma
+semente ficam correlacionados. Por isso as grandezas que combinam vários pontos (cruzamentos,
+meias alturas) têm a incerteza obtida por reamostragem de sementes inteiras
+(Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}).
+
+Para os expoentes, em vez de escolher intervalos de ajuste a olho, examina-se primeiro
+o expoente efetivo da Eq.~\eqref{eq:expoente-efetivo}, calculado entre intervalos
+logarítmicos consecutivos. Só onde ele exibe um patamar é que se ajusta uma lei de
+potência, e a incerteza do expoente é a dispersão dos ajustes refeitos em cada reamostragem
+do \emph{bootstrap}. Ao relatar um expoente, informam-se o número de realizações, a janela de ajuste
+e a origem da incerteza.
+
+Os tamanhos dos ensembles foram fixados de antemão em
+cada experimento, levando em conta o custo de cada realização, que cresce como $L^2$, isto é,
+proporcionalmente a $L^2$: no
+limiar dinâmico, $400$ realizações em cada tamanho, $L=51$, $101$, $201$ e $401$; nos
+demais experimentos, os números indicados em cada seção do Capítulo~\ref{cap:resultados}.
+Rodadas piloto curtas serviram apenas para conferir os programas e para centrar a grade de
+$\pbur$ na região de interesse. A precisão obtida com cada tamanho aparece nas barras de
+erro, e o Apêndice~\apref[ap:tamanho-ensemble]{ap:tamanho-ensemble} descreve um critério para
+avaliar se um ensemble é suficiente, com a estimativa analítica
+$n_r^*\simeq(\zeta_{0{,}95}\,\sigma/\text{tol})^2$ como referência. Perto de um ponto crítico, a
+dispersão entre realizações não diminui com $L$, e ensembles grandes passam a ser
+indispensáveis.
+
+As análises com vários $L$ seguem a
+Seção~\ref{subsec:fss}. Grandezas adimensionais, como a fração de território invadido, têm
+curvas que, para tamanhos grandes, se cruzam no limiar; em tamanhos finitos, o cruzamento se
+desloca com $L$ (Seção~\ref{sec:res-limiar}); grandezas que decaem com $L$ no ponto crítico, como a
+probabilidade de alcance a partir de uma colônia inicial, não se cruzam, e sua dependência com $L$
+é analisada em escala logarítmica: saturação de um lado do limiar, decaimento do outro.

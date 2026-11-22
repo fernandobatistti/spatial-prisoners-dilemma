@@ -1,0 +1,44 @@
+# Saída de benchmark_engine.py, rodado pelo autor na própria máquina e copiada da conversa de
+# 16/10/2026. É a fonte dos números do parágrafo "Custo computacional" (Seção 4.4).
+# Os tempos variam de uma execução para outra; o texto deve citar esta execução.
+
+====================================================================
+AMBIENTE
+====================================================================
+processador      : Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+sistema          : Windows-11-10.0.26200-SP0
+python           : 3.12.10
+numpy            : 2.5.2
+numba            : 0.67.0
+threads do numba : 16
+núcleos lógicos  : 16
+
+====================================================================
+COMPILAÇÃO (primeira chamada)
+====================================================================
+5 passos a frio  : 5.25 s
+5 passos a quente: 0.02 s
+compilação       : 5.23 s
+
+====================================================================
+CUSTO POR PASSO
+====================================================================
+protocolo                  L  passos     tempo   ms/passo  ns/sítio/passo
+invasão (colônia)        101    2000      6.4s       3.21           314.2
+invasão (colônia)        201    1000     10.6s      10.65           263.6
+invasão (colônia)        401     300     10.2s      33.98           211.3
+cond. inicial aleat.     101    2000      4.7s       2.34           229.8
+cond. inicial aleat.     201    1000      5.6s       5.55           137.4
+cond. inicial aleat.     401     300      5.3s      17.79           110.6
+
+====================================================================
+EXTRAPOLAÇÃO
+====================================================================
+rodada de 20000 passos em L=201: ~2.1 min por semente
+
+====================================================================
+VARREDURA DETERMINÍSTICA (mu = 0, com parada antecipada)
+====================================================================
+L=101: 0.38 s por realização (média de 5)
+L=201: 0.41 s por realização (média de 5)
+passos até travar: mediana 46, máximo 170 (em 10 realizações que travaram)
