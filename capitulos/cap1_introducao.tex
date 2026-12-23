@@ -7,7 +7,7 @@ Há situações em que o proveito de cada um, buscado com toda a racionalidade, 
 resultado pior para todos. O Dilema do Prisioneiro é a formulação mínima dessa situação: a
 deserção rende mais do que a cooperação qualquer que seja a escolha do adversário, e ainda
 assim dois cooperadores saem-se melhor do que dois desertores. Se os encontros são únicos e a
-população é bem misturada, a conclusão é implacável: a deserção invade, a cooperação
+população é homogênea, a conclusão é inexorável: a deserção invade, a cooperação
 desaparece, e a pergunta passa a ser por que existe cooperação no mundo
 \citep{nowak2006five}. A resposta clássica para encontros repetidos é a reciprocidade
 direta \citep{axelrod1981evolution}; aqui o interesse é outro, o da reciprocidade que
@@ -61,17 +61,21 @@ se a mutação basta para levar a invasão até o limiar geométrico.
 \section{Trabalhos relacionados}
 \label{sec:relacionados}
 
-O efeito de um meio diluído sobre a cooperação foi estudado primeiro por
-\citet{vainstein2001disordered}, no Dilema do Prisioneiro com a regra de Nowak e May, vizinhança de von Neumann sem autointeração e condição inicial aleatória. A diluição pode aumentar a fração de cooperadores,
-em até cerca de $40\%$ no intervalo $4/3<\Tent<3/2$, e o sistema apresenta uma transição
-dinâmica numa densidade de ocupação próxima de $0{,}95$: abaixo dela, as regiões em que as
-estratégias ainda mudam ficam presas pelos sítios vazios, embora a rede, com uma densidade de ocupação muito acima do limiar de percolação, isto é, com $\pbur\ll\pc$, tenha um aglomerado conectado que a atravessa. A conectividade, portanto, não
-garante que a dinâmica se propague. \citet{vainstein2007mobility} permitiram que os indivíduos se movessem ao acaso para sítios vazios vizinhos (mobilidade aleatória), e \citet{helbing2009outbreak}, que se mudassem para o sítio vazio próximo que lhes prometesse o maior ganho (migração orientada pelo sucesso), numa
-rede com metade dos sítios vazios e com mutações de estratégia: nesse caso, a cooperação surge de
-um núcleo que se forma pela coincidência de mutações em sítios vizinhos. No jogo dos bens
-públicos, \citet{wang2012percolation} encontraram a densidade ótima para a cooperação um pouco
-acima do limiar de percolação da rede, e associaram o ótimo à conectividade do substrato. Uma
-revisão ampla da física estatística da cooperação está em \citet{perc2017statistical}.
+O efeito de um meio diluído sobre a cooperação foi estudado primeiro por \citet{vainstein2001disordered},
+no Dilema do Prisioneiro com a regra de Nowak e May, vizinhança de von Neumann sem autointeração e
+condição inicial aleatória. A diluição pode aumentar a fração de cooperadores, em até cerca de $40\%$ no
+intervalo $4/3<\Tent<3/2$. Nesse mesmo intervalo, o sistema apresenta uma transição dinâmica numa
+densidade de ocupação próxima de $0{,}95$: abaixo dela, as regiões em que as estratégias ainda mudam
+ficam presas pelos sítios vazios, embora a rede, com uma densidade de ocupação muito acima do limiar de
+percolação, isto é, com $\pbur\ll\pc$, tenha um aglomerado conectado que a atravessa. A conectividade,
+portanto, não garante que a dinâmica se propague. \citet{vainstein2007mobility} permitiram que os
+indivíduos se movessem ao acaso para sítios vazios vizinhos (mobilidade aleatória), e
+\citet{helbing2009outbreak}, que se mudassem para o sítio vazio próximo que lhes prometesse o maior ganho
+(migração orientada pelo sucesso), numa rede com metade dos sítios vazios e com mutações de estratégia:
+nesse caso, a cooperação surge de um núcleo que se forma pela coincidência de mutações em sítios
+vizinhos. No jogo dos bens públicos, \citet{wang2012percolation} encontraram a densidade ótima para a
+cooperação um pouco acima do limiar de percolação da rede, e associaram o ótimo à conectividade do
+substrato. Uma revisão ampla da física estatística da cooperação está em \citet{perc2017statistical}.
 
 A invasão de um mundo de desertores a partir de um aglomerado de cooperadores foi estudada por
 \citet{langer2008spatial} e por \citet{fu2010invasion}, numa rede sem buracos, com vizinhança de
@@ -129,17 +133,25 @@ no Dilema do Prisioneiro espacial jogado em redes quadradas diluídas.
 As contribuições deste trabalho podem ser resumidas em cinco pontos.
 
 \begin{enumerate}
-    \item Uma medida do limiar dinâmico cercada por duas estimativas que se aproximam dele
-          por lados opostos, com a incerteza incluindo a distância entre elas e a sensibilidade
-          à forma da extrapolação.
-    \item A cooperação para muito antes de faltar caminho. Para a invasão de uma colônia,
-          mesmo no caso mais favorável, o limiar dinâmico fica em $\pcdin\approx0{,}356$, enquanto
-          o substrato permanece conectado até $\pc\approx0{,}593$;
+    \item Uma medida do limiar dinâmico por diagnósticos que não dependem de ajuste: a menor fração
+          de buracos em que nenhuma realização alcança a borda, o cruzamento das curvas de território
+          dos dois maiores tamanhos e o teste sem ajuste entre tamanhos, com uma estimativa de
+          ponto como valor convencional. A extrapolação foi testada fora da amostra com três tamanhos
+          maiores de rede, até $L=3201$: cada previsão saiu só dos tamanhos anteriores, dezesseis das
+          dezoito foram gravadas antes do teste do seu tamanho, com as ressalvas da
+          Seção~\ref{subsec:res-limiar-validacao}, e seis falharam.
+    \item A cooperação para muito antes de faltar caminho. Para a invasão de uma colônia, mesmo no
+          caso mais favorável, nenhuma realização de $L=3201$ alcança a borda a partir de
+          $\pbur=0{,}3675$, enquanto o substrato permanece conectado até $\pc\approx0{,}593$. Os
+          diagnósticos sem ajuste põem o limiar dinâmico perto de $0{,}36$, entre $0{,}350$ e
+          $0{,}3675$.
           \citet{vainstein2001disordered} já haviam observado, para a atividade a partir de uma
           condição inicial aleatória, que a conectividade não garante a propagação da dinâmica.
     \item A identificação dos limiares $k/m$ que importam. Dos nove limiares $k/m$
-          que a varredura atravessa, três deslocam o limiar dinâmico de forma apreciável e
-          outros dois, pouco, e as configurações locais responsáveis são identificadas.
+          que a varredura atravessa, três deslocam o limiar dinâmico de forma apreciável, dois o
+          deslocam pouco, mas de forma estatisticamente significativa, o efeito de um terceiro,
+          visto em $L=401$, não se confirmou em $L=801$, e três não o deslocam; um catálogo das razões
+          que decidem cada mudança de estratégia é compatível com esse padrão.
     \item O efeito da mutação sobre a frente aprisionada, medido separando o
           destravamento da frente do surgimento espontâneo de cooperadores longe dela.
     \item Uma previsão sem parâmetros livres para o regime de mutações raras,

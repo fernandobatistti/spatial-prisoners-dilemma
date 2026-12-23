@@ -1,0 +1,30 @@
+conferência de testes_degraus.py em 08/12/2026 14:16; Python 3.12.10, NumPy 2.5.2, Numba 0.67.0
+1. Marcos contra as funções de referência, com o teto igual ao marco
+  50 de 50 realizações com desfecho final e marcos iguais
+2. Marco t = 3000 contra os dados JÁ GRAVADOS da Tabela 5.1 (teto de 3000 passos)
+  b = 1.367, L = 401, p = 0.2, semente 0: igual (0.1 s)
+  b = 1.367, L = 401, p = 0.2, semente 1: igual (0.2 s)
+  b = 1.367, L = 401, p = 0.2, semente 2: igual (0.0 s)
+  b = 1.45, L = 401, p = 0.22, semente 0: igual (1.6 s)
+  b = 1.45, L = 401, p = 0.22, semente 1: igual (0.1 s)
+  b = 1.45, L = 401, p = 0.22, semente 2: igual (0.0 s)
+  b = 1.55, L = 401, p = 0.12, semente 0: igual (0.1 s)
+  b = 1.55, L = 401, p = 0.12, semente 1: igual (0.2 s)
+  b = 1.55, L = 401, p = 0.12, semente 2: igual (0.2 s)
+  b = 1.633, L = 401, p = 0.16, semente 0: igual (0.0 s)
+  b = 1.633, L = 401, p = 0.16, semente 1: igual (0.0 s)
+  b = 1.633, L = 401, p = 0.16, semente 2: igual (0.0 s)
+  b = 1.633, L = 201, p = 0.16, semente 3: igual (0.5 s)
+  b = 1.633, L = 201, p = 0.16, semente 4: igual (0.0 s)
+  b = 1.633, L = 201, p = 0.16, semente 5: igual (0.0 s)
+3. Desfecho final contra o Teste 2 já gravado (L = 801, teto de 20 000 passos)
+  b = 1.367, L = 801, p = 0.22, semente 0: igual (0.1 s; no Teste 2: 0 s)
+  b = 1.367, L = 801, p = 0.2, semente 1: igual (0.1 s; no Teste 2: 0 s)
+  b = 1.45, L = 801, p = 0.22, semente 2: igual (69.7 s; no Teste 2: 512 s)
+  b = 1.45, L = 801, p = 0.24, semente 0: igual (0.1 s; no Teste 2: 1 s)
+4. Tempo de duas realizações em L = 1601 (sementes 3000 e 3001, fora do teste; só o tempo)
+  16 s
+  57 s
+
+conferência: TUDO IGUAL, pode rodar
+(gravado em C:\Users\ferna\Documents\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\resultados_verificacao\conferir_degraus.txt)

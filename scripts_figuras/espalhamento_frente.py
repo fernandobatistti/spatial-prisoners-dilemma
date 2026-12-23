@@ -74,18 +74,20 @@ def meta():
                 topologia="toroide")
 
 
-def instantes():
-    return sorted(set(np.unique(np.geomspace(1, T_MAX, N_CHECK).astype(int)).tolist()))
+def instantes(t_max=None, n_check=None):
+    tm = T_MAX if t_max is None else t_max
+    nc = N_CHECK if n_check is None else n_check
+    return sorted(set(np.unique(np.geomspace(1, tm, nc).astype(int)).tolist()))
 
 
 # ==============================================================================
-# UMA REALIZAÇÃO
+# UMA REALIZAÇÃO (OTIMIZADA PARA MU = 0)
 # ==============================================================================
 CAMPOS = ('N_col', 'R2_origem', 'rg2', 'anisotropia', 'ell_max', 'ell_medio', 'alcance',
           'valido_geom', 'percola', 'n_comp_colonia', 'massa_maior_comp')
 
 
-def uma_rodada(L, p, semente, directions, buffers):
+def uma_rodada(L, p, semente, directions, buffers, parar_na_borda=False):
     labels, qr, qc, ox, oy, px, py, keep = buffers
     np.random.seed(semente)
     grid, paredes, colonia, origem = motor.inicializar_universo(L, p_buracos=p, p_coop=0.0)
@@ -93,54 +95,76 @@ def uma_rodada(L, p, semente, directions, buffers):
 
     # --- a queima, de graça: uma camada química por passo, no mesmo substrato ---
     dentro = ell >= 0
-    r2 = (ux.astype(np.float64) ** 2 + uy.astype(np.float64) ** 2)
     ells = ell[dentro]
-    r2s = r2[dentro]
+    r2s = (ux[dentro].astype(np.float64) ** 2 + uy[dentro].astype(np.float64) ** 2)
     ordem = np.argsort(ells, kind='stable')
-    ells, r2s = ells[ordem], r2s[ordem]
-    N_ac = np.arange(1, len(ells) + 1, dtype=np.float64)
-    R2_ac = np.cumsum(r2s) / N_ac
+    ells = ells[ordem]
+    R2_ac = np.cumsum(r2s[ordem]) / np.arange(1, len(ells) + 1, dtype=np.float64)
+    del ordem, r2s
 
     PM = motor.matriz_payoff()
     C = motor.INDICE_C
     di = np.zeros((1, 1), np.int32)
     du = np.zeros((1, 1))
     checks = instantes()
+    checks_set = set(checks)
     serie = {c: [] for c in CAMPOS}
+    serie['ativa'] = []
     serie['N_queima'] = []
     serie['R2_queima'] = []
     vistos = set()
     congelado = None
-    t = 0
+
     for t in range(1, T_MAX + 1):
         if congelado is None:
             _, _, pay = motor.censo_e_payoff_numba(grid, L, PM[0, 0], PM[0, 1], PM[1, 0],
                                                    PM[1, 1], directions)
             grid = motor.escolha_racional_numba(grid, pay, L, 0.0, 0.0, directions, di, du)
             grid[~ativo] = motor.INDICE_BURACO
-            nlab = motor.rotular_toro(grid == C, L, directions, labels, qr, qc, ox, oy, px, py)
-            colonia = motor.atualizar_colonia(labels, nlab, colonia, L, directions, keep)
             h = hash(grid.tobytes())
             if h in vistos or not (grid == C).any():
+                # Com mu = 0 e p_coop = 0, todo C pertence à colônia por contato (Seção 5.3.1)
+                colonia = (grid == C) & dentro
+                nlab = motor.rotular_toro(colonia, L, directions, labels, qr, qc, ox, oy, px, py)
                 tam = np.bincount(labels.ravel(), minlength=nlab + 1)
                 tam[0] = 0
                 congelado = motor.observaveis_colonia(colonia, ell, ux, uy, labels, tam,
                                                       px, py, L)
             vistos.add(h)
-        if t in checks:
+
+        if t in checks_set:
             if congelado is not None:
                 obs = congelado
+                esta_ativa = 0
             else:
+                colonia = (grid == C) & dentro
+                nlab = motor.rotular_toro(colonia, L, directions, labels, qr, qc, ox, oy, px, py)
                 tam = np.bincount(labels.ravel(), minlength=nlab + 1)
                 tam[0] = 0
                 obs = motor.observaveis_colonia(colonia, ell, ux, uy, labels, tam, px, py, L)
+                esta_ativa = 1
+
             for c in CAMPOS:
                 v = obs.get(c, np.nan)
                 serie[c].append(None if (isinstance(v, float) and not np.isfinite(v))
                                 else (round(float(v), 4) if isinstance(v, float) else int(v)))
+            serie['ativa'].append(esta_ativa)
             j = int(np.searchsorted(ells, t, side='right'))
             serie['N_queima'].append(int(j))
             serie['R2_queima'].append(round(float(R2_ac[j - 1]), 4) if j > 0 else 0.0)
+
+            # Parada antecipada opcional quando a colônia sai da janela de validade geométrica
+            if parar_na_borda and congelado is None and obs.get('valido_geom', 1) == 0:
+                pos_atual = len(serie['ativa'])
+                for t_rest in checks[pos_atual:]:
+                    for c in CAMPOS:
+                        serie[c].append(0 if c == 'valido_geom' else None)
+                    serie['ativa'].append(1)
+                    jr = int(np.searchsorted(ells, t_rest, side='right'))
+                    serie['N_queima'].append(int(jr))
+                    serie['R2_queima'].append(round(float(R2_ac[jr - 1]), 4) if jr > 0 else 0.0)
+                break
+
     return serie
 
 
@@ -220,6 +244,7 @@ def formatar_virgula(x, pos):
         x = round(x)
     return f"{x:g}".replace('.', '{,}')
 
+
 def formatar_potencia(x, pos):
     """Força o formato LaTeX 10^x rigoroso para eixos logarítmicos."""
     if x > 0:
@@ -244,9 +269,9 @@ def tipografia():
         'figure.constrained_layout.use': True
     })
 
+
 def salvar(fig, nome):
     os.makedirs(PASTA, exist_ok=True)
-    # Salvamos direto em PDF com qualidade de publicação
     fig.savefig(os.path.join(PASTA, f'{nome}.pdf'), format='pdf', transparent=True, dpi=600)
     plt.close(fig)
     print(f"  figura: {nome}.pdf")
@@ -260,15 +285,14 @@ def resumo():
     dados = {p: d for p, d in dados.items() if f"L{Lmax}" in d}
     if not dados:
         return
-        
-    # Gradiente de cores usando a paleta 'viridis' otimizada
+
     cores = plt.get_cmap('viridis')(np.linspace(0, 0.9, len(dados)))
 
     fig, axs = plt.subplots(2, 2, figsize=(12, 9))
     linhas = ["=" * 78, f"ESPALHAMENTO DA FRENTE (b = {B}, L = {Lmax})", "=" * 78,
               f"{'p':>6} {'N_col(fim)':>12} {'N_queima(fim)':>14} {'razão':>8} "
               f"{'R2(val)':>10} {'t(val)':>7} {'ell_max':>9} {'n_comp':>8}"]
-              
+
     for (p, d), cor in zip(sorted(dados.items()), cores):
         ent = d[f"L{Lmax}"]
         N, _ = media_serie(ent, 'N_col')
@@ -279,31 +303,26 @@ def resumo():
         R2q, _ = media_serie(ent, 'R2_queima')
         em, _ = media_serie(ent, 'ell_max')
         nc, _ = media_serie(ent, 'n_comp_colonia')
-        
+
         val, _ = media_serie(ent, 'valido_geom')
         dentro = np.where(val >= 0.9)[0]
         jc = int(dentro[-1]) + 1 if len(dentro) else len(ts)
         js = int(np.argmax(Nq >= 0.999 * Nq[-1])) + 1
-        
+
         str_p = f"{p:.2f}".replace('.', '{,}')
-        
-        # Painel A
+
         axs[0, 0].plot(ts, N, color=cor, lw=2.5, label=fr'$p = {str_p}$')
         axs[0, 0].plot(ts, Nq, color=cor, ls=':', lw=1.5, alpha=0.7)
-        # Painel B
         axs[0, 1].plot(ts[:jc], R2[:jc], color=cor, lw=2.5, label=fr'$p = {str_p}$')
         axs[0, 1].plot(ts[:jc], R2q[:jc], color=cor, ls=':', lw=1.5, alpha=0.7)
-        # Painel C
         axs[1, 0].plot(ts[:js], (np.array(N) / np.maximum(Nq, 1))[:js], color=cor, lw=2.5, label=fr'$p = {str_p}$')
         axs[1, 0].plot(ts[js - 1:], (np.array(N) / np.maximum(Nq, 1))[js - 1:], color=cor, ls='--', lw=1.5, alpha=0.5)
-        # Painel D
         axs[1, 1].plot(ts[:jc], nc[:jc], color=cor, lw=2.5, label=fr'$p = {str_p}$')
-        
+
         linhas.append(f"{p:>6.2f} {N[-1]:>12.0f} {Nq[-1]:>14.0f} "
                       f"{N[-1] / max(Nq[-1], 1):>8.3f} {R2[jv]:>10.0f} {ts[jv]:>7.0f} "
                       f"{em[-1]:>9.1f} {nc[-1]:>8.2f}")
 
-    # Organização de Títulos e Eixos
     paineis = [
         (axs[0, 0], r'(a) Massa $\langle N(t) \rangle$', r'$\langle N \rangle$ (linhas cheias)', True, True),
         (axs[0, 1], r'(b) Alcance quadrático $R^2(t)$', r'$R^2(t)$', True, True),
@@ -320,19 +339,18 @@ def resumo():
             ax.yaxis.set_major_formatter(ticker.FuncFormatter(formatar_potencia))
         else:
             ax.yaxis.set_major_formatter(ticker.FuncFormatter(formatar_virgula))
-            
+
         ax.set_xlabel(r'Tempo $t$')
         ax.set_ylabel(y_label)
         ax.set_title(titulo, pad=12)
         ax.grid(True, which='major', ls='-', alpha=0.2)
         ax.grid(True, which='minor', ls=':', alpha=0.1)
 
-    # Legenda em apenas um painel para não poluir
     axs[0, 0].legend(frameon=False, loc='upper left')
-    
+
     str_B = f"{B:.2f}".replace('.', '{,}')
     fig.suptitle(fr'Espalhamento da frente e limite de queima ($b = {str_B}$, malha $L = {Lmax}$)', fontsize=16)
-    
+
     salvar(fig, 'espalhamento_1_series')
 
     linhas.append("=" * 78)

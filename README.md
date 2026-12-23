@@ -9,7 +9,7 @@ desertores, no Dilema do Prisioneiro espacial com vizinhança de Moore, atualiza
 imitação do melhor vizinho, e compara esse limiar dinâmico com o limiar geométrico de percolação.
 O PDF da dissertação está em `Dissertacao.pdf`.
 
-A versão correspondente à dissertação é a etiqueta **v1.1**.
+A versão correspondente a este texto é a etiqueta **v1.2**.
 
 ## Estrutura
 
@@ -21,16 +21,17 @@ A versão correspondente à dissertação é a etiqueta **v1.1**.
 | `referencias.bib` | as referências |
 | `scripts_figuras/` | o motor (`engine_v2.py`), os executores dos experimentos, os scripts das figuras e tabelas e as pastas de dados |
 | `scripts_figuras/LEIA-ME.md` | **o guia de reprodução:** qual script gera cada figura, tabela e número do texto, de quais dados, e quanto tempo leva |
+| `scripts_figuras/PREREGISTRO_*.md` | as previsões e as regras de decisão escritas antes de cada teste (Apêndice F) |
 
 ## Reproduzir
 
 ```bash
 pip install -r requirements.txt
 cd scripts_figuras
-python gerar_figuras.py        # refaz todas as figuras a partir dos dados gravados, sem simular
+python gerar_figuras.py        # refaz todas as figuras a partir dos dados gravados
 ```
 
-Cada experimento tem um executor próprio, paralelo e retomável, com uma conferência rápida contra os
+Os executores dos experimentos são retomáveis e, quase todos, paralelos, com uma conferência rápida contra os
 dados gravados (`--conferir`). Os executores, os tempos e as pastas de dados estão no
 `scripts_figuras/LEIA-ME.md` e no Apêndice E da dissertação.
 
@@ -38,10 +39,10 @@ Para compilar o texto: `latexmk -pdf Dissertacao.tex`.
 
 ## Dados
 
-As pastas de dados ficam dentro de `scripts_figuras/` (cerca de 320 MB no total) e guardam o
+As pastas de dados ficam dentro de `scripts_figuras/` (cerca de 340 MB no total) e guardam o
 resultado de cada realização, e não médias. Por isso os testes pareados podem ser refeitos sem
-simular de novo. A semente de cada realização é a mesma em todos os experimentos.
+simular de novo. A semente de cada realização é a mesma em todos os experimentos do Capítulo 5.
 
 ## Licença
 
-MIT para o código e CC BY 4.0 para o texto e os dados.
+MIT para o código (`LICENSE`) e CC BY 4.0 para o texto e os dados (`LICENSE-TEXTO-E-DADOS.md`).

@@ -4,7 +4,8 @@ Figuras 2.17 a 2.21 — percolação de sítios.
     2.17  conectividade.pdf           a mesma configuração com conectividade de von Neumann e de Moore,
                                       com as massas dos aglomerados finitos (exemplo de chi)
     2.18  aglomerados_moore.pdf       maior aglomerado de Moore abaixo, no e acima do limiar
-    2.19  parametro_ordem.pdf         P_inf em 0 <= q <= 1, P_inf perto de q_c e chi (Moore)
+    2.19  parametro_ordem.pdf         P_inf em 0 <= q <= 1 e, perto de q_c, P_inf, a massa média chi
+                                      e o comprimento de correlação xi (Moore), painel 2 x 2
     2.20  comprimento_correlacao.pdf  esquema de xi e densidade M(r)/(pi r^2) do aglomerado infinito
     2.21  cruzamento_percolacao.pdf   probabilidade de cruzamento R_L (em função de p = 1 - q), von Neumann e Moore
 
@@ -110,15 +111,20 @@ def fig_aglomerados(L=150, ps=(0.50, 0.592746, 0.66)):
 # ==============================================================================
 # 2.19 — parâmetro de ordem P_inf e tamanho médio chi
 # ==============================================================================
-PARAM_ORDEM = dict(Ls=[32, 128, 512], n=[400, 100, 20], q=[0.30, 0.55, 26], semente=11)
-PARAM_GERAL = dict(L=1024, n=4, q=[0.0, 1.0, 51], semente=12)
+# 01/12/2026: dez vezes mais realizações, o dobro de pontos em q e o comprimento de correlação xi
+# (antes: n=[400, 100, 20], 26 pontos, sem xi). O cache é refeito sozinho (~5 min).
+PARAM_ORDEM = dict(Ls=[32, 128, 512], n=[4000, 4000, 4000], q=[0.30, 0.55, 51], semente=11, xi=True)
+PARAM_GERAL = dict(L=2000, n=100, q=[0.0, 1.0, 51], semente=12)
 
 
 def dados_ordem():
     """P_inf = fração dos sítios no maior aglomerado (estimativa do aglomerado infinito);
     chi = sum_k M_k^2 / sum_k M_k, com as somas sobre os aglomerados finitos (todos menos o
-    maior), isto é, o tamanho médio do aglomerado finito ao qual pertence um sítio ocupado
-    sorteado fora do maior aglomerado. Bordas abertas, conectividade de Moore."""
+    maior), isto é, a massa média do aglomerado finito ao qual pertence um sítio ocupado
+    sorteado fora do maior aglomerado (média sobre as realizações);
+    xi^2 = sum_k 2 Rg_k^2 M_k^2 / sum_k M_k^2, Eq. (2.32) da dissertação, sobre os mesmos
+    aglomerados finitos, com as somas acumuladas sobre todas as realizações do ponto.
+    Bordas abertas (Rg sem desembrulhar), conectividade de Moore."""
     arq = os.path.join(E.AQUI, 'percolacao_ordem.json')
     res = E.cache_valido(arq, PARAM_ORDEM)
     if res is not None:
@@ -128,20 +134,33 @@ def dados_ordem():
     qs = np.linspace(*PARAM_ORDEM['q'])
     res = {'q': qs.tolist()}
     for L, n in zip(PARAM_ORDEM['Ls'], PARAM_ORDEM['n']):
-        P, X = [], []
+        P, X, XI = [], [], []
+        ii, jj = np.indices((L, L))
+        ii, jj = ii.ravel().astype(float), jj.ravel().astype(float)
         for q in qs:
             pp, xx = [], []
+            num_xi = den_xi = 0.0
             for _ in range(n):
                 lab, _ = label(g.random((L, L)) < q, structure=S8)
-                s = np.bincount(lab.ravel())[1:]
+                r = lab.ravel()
+                s = np.bincount(r)[1:]
                 if len(s) == 0:
                     pp.append(0.0); xx.append(0.0); continue
                 k = s.argmax()
                 pp.append(s[k] / L**2)
                 f = np.delete(s, k).astype(float)
                 xx.append((f**2).sum() / f.sum() if f.sum() > 0 else 0.0)
+                if len(f):
+                    M = s.astype(float)
+                    sx = np.bincount(r, weights=ii)[1:]; sy = np.bincount(r, weights=jj)[1:]
+                    sxx = np.bincount(r, weights=ii * ii)[1:]; syy = np.bincount(r, weights=jj * jj)[1:]
+                    rg2 = (sxx + syy) / M - (sx / M) ** 2 - (sy / M) ** 2
+                    fin = np.ones(len(M), bool); fin[k] = False
+                    num_xi += float((2 * rg2[fin] * M[fin] ** 2).sum())
+                    den_xi += float((M[fin] ** 2).sum())
             P.append(float(np.mean(pp))); X.append(float(np.mean(xx)))
-        res[str(L)] = {'P': P, 'chi': X}
+            XI.append(float(np.sqrt(num_xi / den_xi)) if den_xi > 0 else 0.0)
+        res[str(L)] = {'P': P, 'chi': X, 'xi': XI}
     E.gravar_cache(arq, PARAM_ORDEM, res)
     return res
 
@@ -171,7 +190,8 @@ def fig_ordem():
     qc = 1 - PC['moore']
     cores = E.cores_tamanhos(PARAM_ORDEM['Ls'])
     marcas = E.marcas_tamanhos(PARAM_ORDEM['Ls'])
-    fig, axs = E.figura(1, 3, altura=5.6)
+    fig, axs = E.figura(2, 2, altura=10.8)
+    axs = axs.ravel()
     a = axs[0]
     a.plot(ger['q'], ger['P'], '-', color=E.VERMELHO, lw=1.2,
            label=rf'$L={PARAM_GERAL["L"]}$')
@@ -182,11 +202,12 @@ def fig_ordem():
     a.set_title(r'(a) Visão geral'); a.grid(ls=':'); a.legend(loc='upper left')
     E.virgula(a, eixos='y')
     for L in PARAM_ORDEM['Ls']:
-        for ax, ch in zip(axs[1:], ('P', 'chi')):
-            ax.plot(res['q'], res[str(L)][ch], marker=marcas[L], color=cores[L], ms=2.4,
+        for ax, ch in zip(axs[1:], ('P', 'chi', 'xi')):
+            ax.plot(res['q'], res[str(L)][ch], marker=marcas[L], color=cores[L], ms=1.8,
                     lw=0.9, label=rf'$L={L}$')
     for ax, rot, tit in ((axs[1], r'$P_\infty$', r'(b) $P_\infty$ perto de $q_c$'),
-                         (axs[2], r'$\chi$', r'(c) Tamanho médio $\chi$')):
+                         (axs[2], r'$\chi$', r'(c) Massa média $\chi$'),
+                         (axs[3], r'$\xi$', r'(d) Comprimento de correlação $\xi$')):
         ax.axvline(qc, color=E.REFERENCIA, ls='--', lw=0.8)
         ax.set_xlabel(r'Fração de sítios ocupados $q$')
         ax.set_ylabel(rot)
@@ -194,11 +215,12 @@ def fig_ordem():
         ax.grid(ls=':')
         E.virgula(ax)
     axs[1].legend(loc='upper left')
-    axs[2].set_yscale('log')
+    axs[2].set_yscale('log'); axs[3].set_yscale('log')
     E.salvar(fig, 'parametro_ordem')
     for L in PARAM_ORDEM['Ls']:
-        X = np.array(res[str(L)]['chi']); q = np.array(res['q'])
-        print(f"  L={L}: pico de chi = {X.max():.1f} em q = {q[X.argmax()]:.3f}")
+        X = np.array(res[str(L)]['chi']); XI = np.array(res[str(L)]['xi']); q = np.array(res['q'])
+        print(f"  L={L}: pico de chi = {X.max():.1f} em q = {q[X.argmax()]:.3f}; "
+              f"pico de xi = {XI.max():.2f} em q = {q[XI.argmax()]:.3f}")
     print(f"  P_inf(q=1) = {ger['P'][-1]:.3f}; P_inf(q=0,5) = {np.interp(0.5, ger['q'], ger['P']):.3f}")
 
 

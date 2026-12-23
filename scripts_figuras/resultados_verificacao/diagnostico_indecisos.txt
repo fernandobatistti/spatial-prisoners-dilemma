@@ -1,0 +1,40 @@
+DIAGNÓSTICO DOS INDECISOS: 282 realizações refeitas com teto maior que 3000
+decididas antes de t = 3000 (não deveriam): 0
+
+      b    L     p |   n | ciclo alcançou extinta indeciso | períodos (mín-máx) | extensão parada antes de t=1000
+  1.290  201  0.38 |   1 |     1        0       0        0 |          4620-4620 |              1 de 1             
+  1.367  201  0.22 |   1 |     1        0       0        0 |          7140-7140 |              1 de 1             
+  1.367  201  0.24 |   2 |     2        0       0        0 |          5460-7140 |              2 de 2             
+  1.367  201  0.28 |   1 |     1        0       0        0 |          5460-5460 |              1 de 1             
+  1.450  101  0.28 |   1 |     1        0       0        0 |          3570-3570 |              1 de 1             
+  1.450  201  0.22 |   7 |     3        0       0        4 |          4620-9240 |              7 de 7             
+  1.450  201  0.24 |   9 |     7        0       0        2 |         4620-15960 |              9 de 9             
+  1.450  201  0.28 |   1 |     1        0       0        0 |          5460-5460 |              1 de 1             
+  1.450  401  0.22 |  40 |    16        0       0       24 |         2520-19320 |             40 de 40            
+  1.550  201  0.14 |   3 |     1        0       0        2 |          9240-9240 |              3 de 3             
+  1.550  201  0.16 |   1 |     1        0       0        0 |          5460-5460 |              1 de 1             
+  1.633  101  0.14 |   1 |     1        0       0        0 |              12-12 |              1 de 1             
+  1.633  101  0.16 |  16 |    12        1       0        3 |         1932-13020 |             15 de 15            
+  1.633  101  0.18 |  13 |    12        0       0        1 |           36-17080 |             13 de 13            
+  1.633  101  0.20 |   5 |     5        0       0        0 |          4284-8886 |              5 de 5             
+  1.633  201  0.14 |   2 |     1        0       0        1 |              60-60 |              2 de 2             
+  1.633  201  0.16 |  99 |    49        1       0       49 |           12-17220 |             93 de 98            
+  1.633  201  0.18 |  32 |    17        1       0       14 |           24-17160 |             30 de 31            
+  1.633  201  0.20 |   5 |     4        0       0        1 |         4080-18480 |              5 de 5             
+  1.633  201  0.22 |   2 |     2        0       0        0 |          4550-5250 |              2 de 2             
+  1.633  401  0.16 |  40 |     8        0       0       32 |          840-13944 |             37 de 40            
+
+Por tamanho (linhas da tabela em LaTeX: L, refeitas, ciclo, alcançam, seguem indecisas, períodos dos ciclos, frente parada antes de t = 1000):
+        $101$ & $36$ & $31$ & $1$ & $4$ & $12$ a $17\,080$ & $35$ de $35$ \\
+        $201$ & $166$ & $91$ & $2$ & $73$ & $12$ a $18\,480$ & $158$ de $164$ \\
+        $401$ & $80$ & $24$ & $0$ & $56$ & $840$ a $19\,320$ & $77$ de $80$ \\
+        total & $282$ & $146$ & $3$ & $133$ & $12$ a $19\,320$ & $270$ de $279$ \\
+
+  L = 101: 36 refeitas; ciclo 31, alcançou 1, extinta 0, seguem indecisas 4
+     alcançou: b = 1.633, p = 0.16, semente 275, em t = 3684; maior intervalo com a extensão parada: 3530 passos, até t = 3677
+
+  L = 201: 166 refeitas; ciclo 91, alcançou 2, extinta 0, seguem indecisas 73
+     alcançou: b = 1.633, p = 0.16, semente 224, em t = 3985; maior intervalo com a extensão parada: 2872 passos, até t = 3613
+     alcançou: b = 1.633, p = 0.18, semente 264, em t = 3461; maior intervalo com a extensão parada: 3171 passos, até t = 3297
+
+  L = 401: 80 refeitas; ciclo 24, alcançou 0, extinta 0, seguem indecisas 56

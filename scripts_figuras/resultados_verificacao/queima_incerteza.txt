@@ -1,0 +1,13 @@
+INCERTEZA DOS EXPOENTES DA QUEIMA (Moore, p = p_c, L = 801, t <= 200)
+realizações: 6000
+simulação: 4.9 min; contribuições gravadas em queima_incerteza_dados.npz
+conferência com dados_espalhamento_queima.json (cache da Fig. 2.30): as três somas são IGUAIS, posição por posição
+
+grandeza                             medido   desvio              68 %   teoria  (med-teo)/desvio
+eta (massa por camada, N ~ t^eta)     0.565    0.006   [ 0.560,  0.571]    0.585              -3.3
+delta (sobrevivência, P ~ t^-delta)    0.084    0.003   [ 0.080,  0.087]    0.092              -2.6
+expoente de R^2 (2/d_min)             1.747    0.002   [ 1.745,  1.749]    1.769              -9.8
+média do expoente efetivo, t>=20      1.743    0.002   [ 1.741,  1.745]    1.769             -12.3
+
+Leitura: (med-teo)/desvio mede se a diferença para a teoria cabe na flutuação estatística.
+Se não couber, a diferença é sistemática (correções de escala em t <= 200), não ruído.

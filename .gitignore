@@ -17,4 +17,8 @@ __pycache__/
 .vscode/
 # pastas de teste dos executores (modo --teste)
 scripts_figuras/validacao_ampliada_teste/
-scripts_figuras/teste_*/
+scripts_figuras/teste_teste5/
+scripts_figuras/teste_testes_degraus/
+scripts_figuras/teste_testes_estresse/
+# cópias de segurança que os programas fazem dos dados
+*.antes_de_juntar_*

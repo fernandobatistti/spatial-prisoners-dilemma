@@ -1,0 +1,17 @@
+====================================================================================================
+INDEPENDÊNCIA ENTRE TAMANHOS DE REDE (regra em PREREGISTRO_independencia_tamanhos.md)
+====================================================================================================
+PARTE 1 — o substrato: a mesma semente em dois tamanhos vizinhos (sementes 2000 a 2399, p = 0.36)
+  acaso: 0.36 nas duas coincidências; erro-padrão de uma correlação com 400 sementes: 0.050
+  L =   51 e  101: coincidência por índice 0.400, por posição 0.360; correlação da fração de buracos, bloco 9: -0.061; bloco 25: +0.001; bloco 51: -0.000
+  L =  101 e  201: coincidência por índice 0.399, por posição 0.360; correlação da fração de buracos, bloco 9: +0.043; bloco 25: -0.035; bloco 51: -0.033
+  L =  201 e  401: coincidência por índice 0.399, por posição 0.360; correlação da fração de buracos, bloco 9: -0.050; bloco 25: -0.022; bloco 51: +0.038
+  L =  401 e  801: coincidência por índice 0.398, por posição 0.360; correlação da fração de buracos, bloco 9: +0.026; bloco 25: +0.030; bloco 51: -0.019
+
+PARTE 2 — os desfechos da mesma semente em tamanhos vizinhos (varredura fina, indecisas = não alcance)
+  L =  51 e 101: phi médio +0.005 em 19 células de transição (nulo -0.000 ± 0.012, z = +0.4); r_T médio -0.021 em 97 células (nulo +0.000 ± 0.008, z = -2.8) -> dentro de ±0.05
+  L = 101 e 201: phi médio -0.009 em 13 células de transição (nulo -0.000 ± 0.014, z = -0.6); r_T médio +0.006 em 97 células (nulo +0.000 ± 0.006, z = +1.0) -> dentro de ±0.05
+  L = 201 e 401: phi médio +0.033 em 9 células de transição (nulo +0.000 ± 0.017, z = +1.9); r_T médio +0.012 em 97 células (nulo +0.000 ± 0.006, z = +1.8) -> dentro de ±0.05
+  todos os pares: phi médio +0.007 (41 células); r_T médio -0.001 (291 células)
+
+VEREDITO: ACEITA — todas as médias em |phi| e |r_T| <= 0.05; os tamanhos podem ser tratados como independentes

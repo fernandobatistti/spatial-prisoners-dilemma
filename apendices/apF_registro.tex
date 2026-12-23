@@ -1,0 +1,137 @@
+\chapter{Registro dos testes com regras fixadas antes}
+\label{ap:registro}
+\citadoem{ap:registro}
+
+Este apêndice reúne os testes em que as regras de decisão foram escritas antes da rodada ou, quando os
+dados já existiam, antes de analisá-los (Seção~\ref{subsec:met-preregistro}). Em cada um, um arquivo com as previsões, as regras e
+as expectativas, que não eram regras, foi gravado antes da rodada e acompanha o código
+(Apêndice~\apref[ap:codigo]{ap:codigo}). O veredito de cada regra foi dado pelo programa de análise do
+teste, sem ajuste depois de ver os dados, e é relatado como saiu, inclusive quando a previsão falhou. A
+Tabela~\ref{tab:registro} lista as regras e os vereditos, e os parágrafos seguintes dizem o que cada
+teste perguntava e o que já se sabia quando as regras foram escritas.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Os testes com regras fixadas antes]{As regras fixadas antes de cada teste e os seus
+    vereditos. Data: quando as regras foram escritas, sempre em 2026. No primeiro teste fora da
+    amostra, a data é a do programa que calcula a previsão, entregue antes da simulação; a regra só
+    foi escrita em 08/12 e aplicada a ele depois. No teste da independência e no teste sem ajuste, os
+    dados já existiam; o segundo não é cego.}
+    \label{tab:registro}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.7cm}%
+        >{\raggedright\arraybackslash}p{2.6cm}@{}}
+        \toprule
+        teste & data & regra & veredito & onde \\
+        \midrule
+        quinto tamanho & 27/11 & previsão de $L=801$, $\Tent=1{,}07$ e $1{,}29$ & confirmada nos dois &
+            Tabela~\ref{tab:res-limiar-validacao} \\
+        \addlinespace
+        1 & 08/12 & previsão de $L=1601$, $\Tent=1{,}07$ e $1{,}29$ & confirmada em $1{,}07$ &
+            Tabela~\ref{tab:res-limiar-validacao} \\
+          & & colchete de seis tamanhos & mantido nos dois & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & valor de cinco tamanhos então adotado & mantido em $1{,}07$; a revisar em $1{,}29$ &
+            Seção~\ref{subsec:res-limiar-validacao} \\
+        \addlinespace
+        2 & 08/12 & deslocamento em $7/5$, $L=801$ & não confirmado & Seção~\ref{subsec:res-limiar-quais} \\
+        \addlinespace
+        3 & 08/12 & expoentes da queima & sem regra & Apêndice~\ref{ap:expoentes-queima} \\
+        \addlinespace
+        4 & 08/12 & previsão de $L=801$, quatro valores de $\Tent$ & confirmada nos quatro &
+            Tabela~\ref{tab:res-limiar-validacao} \\
+          & & previsão de $L=1601$, os mesmos & confirmada em $1{,}55$ e $1{,}633$ &
+            Tabela~\ref{tab:res-limiar-validacao} \\
+          & & colchete de cinco tamanhos & invertido em $1{,}633$ & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & colchete de seis tamanhos & invertido em $1{,}55$ e $1{,}633$ &
+            Seção~\ref{subsec:res-limiar-validacao} \\
+          & & valor de quatro tamanhos, com cinco e seis & a revisar em $1{,}633$; com seis, também em
+            $1{,}55$ & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & teto de $L=801$ & não pesa & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & degraus de $4/3$ e $3/2$ & resolvidos & Tabela~\ref{tab:res-degraus} \\
+          & & nenhuma invasão em $\Tent=1{,}70$ & confirmado & Seção~\ref{subsec:res-limiar-diagrama} \\
+        \addlinespace
+        5 & 10/12 & grade de passo $0{,}0025$ & a inversão desaparece & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & teto de $48\,000$ passos & a inversão persiste & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & previsão de $L=3201$ & confirmada em $1{,}07$, $1{,}29$ e $1{,}55$ &
+            Tabela~\ref{tab:res-limiar-validacao} \\
+          & & colchete de sete tamanhos & mantido nos seis & Seção~\ref{subsec:res-limiar-tamanho} \\
+          & & estimativa de ponto & mantida nos seis & Tabela~\ref{tab:res-limiar} \\
+        \addlinespace
+        nucleação & 14/12 & frações da Figura~\ref{fig:res-mutacao-diagrama} & sensíveis &
+            Seção~\ref{subsec:res-mut-janela} \\
+          & & alcance nas duas taxas menores & de pé & Seção~\ref{subsec:res-mut-janela} \\
+          & & alcance em $3\times10^{-2}$, $\Tent=1{,}07$ & não se sustenta & Seção~\ref{subsec:res-mut-janela} \\
+          & & o trio como núcleo típico & sensível & Seção~\ref{subsec:res-mut-janela} \\
+        \addlinespace
+        independência & 16/12 & tamanhos vizinhos & aceita & Seção~\ref{sec:estatistica} \\
+        \addlinespace
+        sem ajuste & 22/12 & teste com $L=1601$ e $3201$ & $\pbur=0{,}360$ decai em
+            $1{,}07$; ponta de baixo não estabelecida em $1{,}29$ & Apêndice \ref{ap:cotas-teste} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+O primeiro teste fora da amostra, com o quinto tamanho em $\Tent=1{,}07$ e $1{,}29$, veio antes desse
+procedimento. O programa da simulação, \texttt{varredura\_L801.py}, e o da análise,
+\texttt{analise\_L801.py}, foram entregues juntos em 27/11/2026, com a instrução de rodar a análise só
+depois da simulação. O programa da análise já calculava a previsão da meia altura de $L=801$ só com os
+quatro tamanhos anteriores, com reamostragem de semente fixa, e esse trecho não mudou desde então. Não
+havia, porém, arquivo de regras: a regra dos testes seguintes, escrita em 08/12/2026, foi aplicada a ele
+depois e o dá por confirmado nos dois valores de $\Tent$.
+
+Os Testes 1 a 3 foram escritos em 08/12/2026, no arquivo \texttt{PREREGISTRO\_testes.md}. O primeiro
+acrescentou o sexto tamanho, $L=1601$, em $\Tent=1{,}07$ e $1{,}29$, com a previsão da meia altura e o
+colchete de seis tamanhos. Antes da rodada, só cinco realizações de $L=1601$ tinham sido feitas, para
+medir o tempo, e nenhuma estimativa foi calculada com elas. O segundo repetiu em $L=801$ o confronto
+pareado em $7/5$, numa única célula, $\pbur=0{,}22$, com a regra de que o deslocamento só se
+confirmaria com valor-p abaixo de $0{,}05$ também no pior caso das indecisas. Uma terceira regra do
+primeiro teste mantinha o valor de cinco tamanhos então adotado se o de seis tamanhos ficasse dentro do
+seu intervalo; em $\Tent=1{,}29$, ele ficou fora, e o valor foi revisto. O terceiro não tinha
+regra de decisão: só dava a incerteza que faltava aos expoentes da queima no limiar de percolação, e as
+diferenças para os valores exatos saíram sistemáticas.
+
+O Teste 4, do mesmo dia, levou os tamanhos $801$ e $1601$ aos quatro valores de $\Tent$ entre $4/3$ e
+$5/3$, no arquivo \texttt{PREREGISTRO\_teste4.md}. Ele não era cego em $\Tent=1{,}367$ e $1{,}45$:
+parte das realizações de $L=801$ já era conhecida, do Teste 2. A previsão de $L=801$ passou nos quatro
+valores, e a de $L=1601$ falhou em $1{,}367$ e $1{,}45$. O colchete se inverteu em $1{,}633$ com cinco
+tamanhos e em $1{,}55$ e $1{,}633$ com seis, e, nesses casos, a regra do valor da Tabela~\ref{tab:res-limiar}
+deu ``a revisar'', porque o valor dependia do colchete. O teto de $L=801$ moveu as estimativas em no máximo
+$0{,}0001$, os degraus de $4/3$ e $3/2$ ficaram resolvidos, e nenhuma realização invadiu em
+$\Tent=1{,}70$.
+
+O Teste 5 nasceu dessa inversão e foi escrito em 10/12/2026, no arquivo \texttt{PREREGISTRO\_teste5.md}.
+Ele tinha quatro partes: a cauda de $P_{\mathrm{alc}}$ em $L=1601$, para a cota; a grade de passo
+$0{,}0025$ nas casas da inversão; o teto de $48\,000$ passos nas $478$ realizações indecisas de
+$\Tent=1{,}633$ em $L=1601$; e o sétimo tamanho, $L=3201$. As previsões de $L=3201$ foram gravadas em
+10/12/2026, e a sua grade, em 12/12/2026, antes de qualquer realização desse tamanho. Dois adendos,
+também anteriores a qualquer resultado da última parte, mudaram só a regra de interrupção e a divisão
+da rodada entre dois computadores. Com a grade fina, a inversão desapareceu; com o teto longo, ela
+persistiu, e a regra atribuiu a inversão à grade. Na última parte, a previsão de $L=3201$ passou em
+três dos seis valores de $\Tent$, o colchete de sete tamanhos valeu nos seis, e as estimativas de ponto
+de sete tamanhos ficaram dentro dos intervalos de seis. Das expectativas escritas antes, uma falhou: o
+cruzamento do novo maior par não subiu em $\Tent=1{,}07$ e $1{,}29$.
+
+Os dois últimos testes não tratam do limiar. O do critério de nucleação foi escrito em 14/12/2026, no
+arquivo \texttt{PREREGISTRO\_teste\_nucleacao.md}. Ele refez as realizações de $L=101$ da varredura
+com mutação, com as sementes de $0$ a $99$, registrando a nucleação com critérios de $5$, $9$ e $15$
+sítios. A leitura de que, nas duas taxas menores, o alcance é obra da frente ficou de pé. A de que, em
+$3\times10^{-2}$, quase todos os alcances vêm depois de uma nucleação não se sustentou e foi
+corrigida. As frações da Figura~\ref{fig:res-mutacao-diagrama} e o tamanho dos núcleos ao nascer se
+mostraram sensíveis ao critério, nos casos que a Seção~\ref{subsec:res-mut-janela} descreve. O teste da
+independência entre tamanhos foi escrito em 16/12/2026, no arquivo
+\texttt{PREREGISTRO\_independencia\_tamanhos.md}, antes de o programa ler os dados da varredura fina, que
+já existiam. Pela sua regra, os substratos e os desfechos de uma
+mesma semente em tamanhos vizinhos podem ser tratados como independentes
+(Seção~\ref{sec:estatistica}).
+
+O teste sem ajuste com o maior par de tamanhos, $L=1601$ e $3201$, foi escrito em 22/12/2026, no
+arquivo \texttt{PREREGISTRO\_saturacao\_3201.md}, depois de uma revisão do texto apontar que o teste sem
+ajuste parara em $L=1601$. Ele não é cego: os dados de $L=3201$ já existiam, e as contagens tinham sido
+deduzidas, na revisão, das meias alturas gravadas. O registro fixou, antes de rodar o teste, o modo de
+fazê-lo e como cada resultado entraria no texto. Em $\Tent=1{,}07$, $\pbur=0{,}360$ decaiu nos quatro
+critérios, e saíram do texto a leitura de $P_\infty^{\mathrm{din}}(0{,}360)$ perto de $0{,}69$ e o limite
+da separação que dependia dela. Em $\Tent=1{,}29$, os dois diagnósticos sem ajuste discordaram. A decisão
+de não redefinir a ponta de baixo do intervalo sem ajuste e de dizer que ela não está estabelecida ali
+foi tomada depois de ver o resultado (Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}).

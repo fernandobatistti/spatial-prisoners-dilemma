@@ -42,6 +42,8 @@ O que mede
     os "cooperadores da frente" são os cooperadores do aglomerado da semente com ao menos um
     vizinho desertor; mede-se o número médio de vizinhos cooperadores deles e a fração com pelo
     menos quatro, somando todos os sítios de frente das realizações ancoradas (média por sítio).
+    Nas sementes que ancoram dos dois lados, dá também a diferença entre os dois lados com a banda de
+    68% da reamostragem das 400 sementes (1000 vezes), cada uma levando os seus três valores de p.
 
 Saída: resultados_verificacao/mecanismo_pareado/<limiar>_p<p>.json (bruto, por semente) e
 resultados_verificacao/mecanismo_pareado.txt (resumo, o mesmo texto impresso).
@@ -291,6 +293,24 @@ def resumo():
             sk, nf, n4 = (sum(r[f'frente_{lado}'][i] for r in regs) for i in range(3))
             if nf:
                 out(f'  {b:>6}  par.  | {len(regs):>9} {nf:>16} {sk / nf:7.3f} {100 * n4 / nf:6.1f}%')
+    out('  diferença pareada (b maior menos b menor), ± meia largura da banda de 68% de 1000 reamostragens das sementes:')
+    for nome, b_lo, b_hi, ps in LIMIARES:
+        S = np.zeros((len(SEMENTES), 6))
+        for p in ps:
+            for r in tudo[(nome, p)]:
+                if r['frente_lo'] and r['frente_hi']:
+                    S[r['semente'] - SEMENTES[0]] += list(r['frente_lo']) + list(r['frente_hi'])
+
+        def dif(M):
+            return M[3] / M[4] - M[0] / M[1], 100 * (M[5] / M[4] - M[2] / M[1])
+        if S[:, 1].sum() == 0:
+            continue
+        rng = np.random.default_rng(20261223)
+        d0 = dif(S.sum(0))
+        B = np.array([dif(S[rng.integers(0, len(S), len(S))].sum(0)) for _ in range(1000)])
+        meia = (np.percentile(B, 84, axis=0) - np.percentile(B, 16, axis=0)) / 2
+        out(f"  {nome.replace('-', '/'):>6}: <k>: {d0[0]:+.3f} ± {meia[0]:.3f}; k >= 4: {d0[1]:+.1f} ± {meia[1]:.1f} "
+            f'pontos percentuais ({int((S[:, 1] > 0).sum())} sementes distintas)')
     out('=' * 104)
 
     os.makedirs(SAIDA, exist_ok=True)

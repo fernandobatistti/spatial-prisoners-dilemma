@@ -10,8 +10,11 @@ mutacao_v2_moore1_eps1e-05_n09/fina.jsonl (mutacao_v2.py). Figuras (em ../figura
                          (b) fração da massa total ganha carregada pelas maiores avalanches;
                          (c) a escada: o raio da colônia contra o número de mutações em realizações.
   raro_v2_decisivo.pdf   mu * mediana(t_alc) contra mu, nas oito células, com a previsão.
-Tabelas impressas em LaTeX: as grandezas por célula; as avalanches; o excesso e o teste do
-culpado (sorteio independente das avalanches medidas); o tamanho (parte C); o teste decisivo.
+Tabelas impressas em LaTeX e gravadas em resultados_verificacao/fig_5_07_evento_raro_v2.txt: as
+grandezas por célula; as avalanches; o excesso e o teste do culpado (sorteio independente das
+avalanches medidas); o tamanho (parte C); o teste decisivo. O teste decisivo usa só as sementes em
+que a frente ancora sem mutação, as mesmas da previsão, porque H3 trata da colônia aprisionada; as
+incertezas dele saem de analise_h3_estimador.py.
 """
 import json, os, collections
 import numpy as np
@@ -27,6 +30,15 @@ CEL = {1.07: [0.40, 0.42, 0.44, 0.46], 1.45: [0.36, 0.38, 0.40, 0.42], 1.55: [0.
 CEL_B = [(1.07, 0.40), (1.07, 0.42), (1.07, 0.44), (1.45, 0.36), (1.45, 0.38), (1.45, 0.40), (1.55, 0.16), (1.55, 0.18)]
 MUS = [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2]
 rng = np.random.default_rng(11)
+
+
+SAIDA = []
+
+
+def out(s=''):
+    """Imprime e guarda, para gravar em resultados_verificacao/."""
+    print(s)
+    SAIDA.append(s)
 
 
 def jl(arq):
@@ -62,7 +74,7 @@ def boot_cel(rods, n=300):
 
 
 G = {}
-print('% ---- Tabela: as grandezas por célula (parte A)')
+out('% ---- Tabela: as grandezas por célula (parte A)')
 for b, ps in CEL.items():
     for p in ps:
         for L in (101, 201):
@@ -78,18 +90,18 @@ for b, ps in CEL.items():
             parte1 = (f'${g["phi"]:.3f}({round(ep * 1000):d})$ & ${g["tau"]:.2f}({round(et * 100):d})$ & '
                       f'${g["nf"]:.0f}$ & ').replace('.', '{,}')
             nmed = f'${np.median(g["nal"]):.0f}$' if len(nal) else '---'
-            print(f'        {v(b, 2)} & {v(p, 2)} & ${L}$ & ${len(rs)}$ & ${g["n"]}$ & ' + parte1 +
+            out(f'        {v(b, 2)} & {v(p, 2)} & ${L}$ & ${len(rs)}$ & ${g["n"]}$ & ' + parte1 +
                   f'${100 * g["frac"]:.0f}\\%$ & ' + nmed + f' & {v(mus * 1e3, 2)} \\\\')
-print('% ---- Tabela: as avalanches (L = 101; avalanches que destravam)')
+out('% ---- Tabela: as avalanches (L = 101; avalanches que destravam)')
 for b, ps in CEL.items():
     for p in ps:
         g = G[(b, p, 101)]; x = g['dN']; pos = np.sort(x[x > 0])[::-1]
         se = np.std([rng.choice(x, len(x)).mean() for _ in range(200)])
         top = pos[:max(1, int(0.01 * len(pos)))].sum() / pos.sum()
-        print(f'        {v(b, 2)} & {v(p, 2)} & {v(np.median(x), 0)} & {v(np.percentile(x, 90), 0)} & '
+        out(f'        {v(b, 2)} & {v(p, 2)} & {v(np.median(x), 0)} & {v(np.percentile(x, 90), 0)} & '
               f'{v(np.percentile(x, 99), 0)} & ${x.mean():.1f}({round(se * 10):d})$ & {v(100 * np.mean(x < 0), 0)}\\% & '
               f'{v(100 * top, 0)}\\% \\\\'.replace('.', '{,}'))
-print('% ---- Tabela: mutações até o alcance: medido, previsão ingênua e sorteio independente (L = 101)')
+out('% ---- Tabela: mutações até o alcance: medido, previsão ingênua e sorteio independente (L = 101)')
 for b, ps in CEL.items():
     for p in ps:
         g = G[(b, p, 101)]
@@ -108,9 +120,9 @@ for b, ps in CEL.items():
                     acum += pool_r[i]
             sorteio.append(n)
         med = np.median(g['nal'])
-        print(f'        {v(b, 2)} & {v(p, 2)} & ${med:.0f}$ & ${ingenua:.0f}$ & ${np.median(sorteio):.0f}$ & '
+        out(f'        {v(b, 2)} & {v(p, 2)} & ${med:.0f}$ & ${ingenua:.0f}$ & ${np.median(sorteio):.0f}$ & '
               f'{v(med / ingenua, 1)} & {v(med / np.median(sorteio), 1)} \\\\')
-print('% ---- Tabela: o tamanho (parte C), eventos com N_f numa faixa comum, 300 primeiras mutações')
+out('% ---- Tabela: o tamanho (parte C), eventos com N_f numa faixa comum, 300 primeiras mutações')
 C = collections.defaultdict(list)
 for r in jl(os.path.join(F55, 'C_tamanho.jsonl')):
     C[(r['b'], round(r['p'], 2))].append(r)
@@ -119,7 +131,14 @@ for (b, p), faixa in (((1.07, 0.44), (60, 120)), ((1.45, 0.38), (120, 200))):
         rs = A[(b, p, L)] if L < 401 else C[(b, p)]
         a = np.array([e for r in rs for e in r['eventos'][:300]], float).reshape(-1, 6)
         m = (a[:, 4] >= faixa[0]) & (a[:, 4] < faixa[1]); d = a[m, 0] > 0
-        print(f'        {v(b, 2)} & {v(p, 2)} & ${faixa[0]}$ a ${faixa[1]}$ & ${L}$ & ${m.sum()}$ & {v(d.mean())} & {v(a[m][d, 1].mean(), 2)} \\\\')
+        # incerteza: reamostragem das realizações, com as mutações de cada uma na faixa
+        w = np.array([[len(x), (x[:, 0] > 0).sum(), x[x[:, 0] > 0, 1].sum()] for x in
+                      (y[(y[:, 4] >= faixa[0]) & (y[:, 4] < faixa[1])] for y in
+                       (np.array(r['eventos'][:300], float).reshape(-1, 6) for r in rs))], float)
+        gb = np.random.default_rng([11, L]); bt = np.array([w[gb.integers(0, len(w), len(w))].sum(0) for _ in range(1000)])
+        ep, et = np.std(bt[:, 1] / bt[:, 0]), np.std(bt[:, 2] / bt[:, 1])
+        out(f'        {v(b, 2)} & {v(p, 2)} & ${faixa[0]}$ a ${faixa[1]}$ & ${L}$ & ${m.sum()}$ & ' +
+            f'${d.mean():.3f}({round(ep * 1000):d})$ & ${a[m][d, 1].mean():.2f}({round(et * 100):d})$ \\\\'.replace('.', '{,}'))
 
 # ------------------------------------------------------------------ o teste decisivo
 T = collections.defaultdict(dict)
@@ -128,18 +147,20 @@ for r in jl(os.path.join(F55, 'B_decisivo.jsonl')):
 for r in jl(os.path.join(MV2, 'fina.jsonl')):
     if r['L'] == 101 and (r['b'], round(r['p'], 2)) in CEL_B:
         T[(r['b'], round(r['p'], 2), r['mu'])][r['s']] = r['t_alc']
-print('% ---- Tabela: teste decisivo, mu * mediana(t_alc) e a previsão mediana(n_alc)/<N_f>')
+# só as colônias que ancoram sem mutação; as que alcançam a borda sem precisar dela estão em analise_h3_estimador.py
+ANC = {(b, p): {r['s'] for r in G[(b, p, 101)]['anc']} for b, p in CEL_B}
+out('% ---- Tabela: teste decisivo: colônias que ancoram, mu * mediana(t_alc) e a previsão mediana(n_alc)/<N_f>')
 MT = {}
 for b, p in CEL_B:
     g = G[(b, p, 101)]
     lin = []
     for mu in MUS:
-        t = [x for x in T.get((b, p, mu), {}).values() if x > 0]
+        t = [x for s, x in T.get((b, p, mu), {}).items() if x > 0 and s in ANC[(b, p)]]
         MT[(b, p, mu)] = mu * np.median(t) if len(t) > 10 else np.nan
         lin.append(v(MT[(b, p, mu)], 2) if len(t) > 10 else '---')
     prev = np.median(g['nal']) / g['nf']; MT[(b, p, 'prev')] = prev
-    print(f'        {v(b, 2)} & {v(p, 2)} & ' + ' & '.join(lin) + f' & {v(prev, 2)} \\\\')
-print('% ---- Tabela: teste decisivo, Gamma tau_a e mediana (pareada) de previsto/medido')
+    out(f'        {v(b, 2)} & {v(p, 2)} & ${len(ANC[(b, p)])}$ & ' + ' & '.join(lin) + f' & {v(prev, 2)} \\\\')
+out('% ---- Tabela: teste decisivo, Gamma tau_a e mediana (pareada) de previsto/medido')
 for b, p in CEL_B:
     g = G[(b, p, 101)]
     nA = {r['s']: r['n_alc'] for r in g['anc'] if r['n_alc'] > 0}
@@ -149,7 +170,12 @@ for b, p in CEL_B:
         q = np.array([(nA[s] / (mu * g['nf'])) / tb[s] for s in ss])
         gt = mu * g['nf'] * g['phi'] * g['tau']
         lin.append(f'{v(gt, 3)} & {v(np.median(q), 2)}')
-    print(f'        {v(b, 2)} & {v(p, 2)} & ' + ' & '.join(lin) + r' \\')
+    out(f'        {v(b, 2)} & {v(p, 2)} & ' + ' & '.join(lin) + r' \\')
+
+_txt = os.path.join(AQUI, 'resultados_verificacao', 'fig_5_07_evento_raro_v2.txt')
+os.makedirs(os.path.dirname(_txt), exist_ok=True)
+open(_txt, 'w', encoding='utf-8', newline='\n').write('\n'.join(SAIDA) + '\n')
+print('  [gravado] resultados_verificacao/fig_5_07_evento_raro_v2.txt')
 
 # ------------------------------------------------------------------ figuras
 cores_b = {1.07: E.AZUL, 1.45: E.VERMELHO, 1.55: E.CINZA_ESCURO}

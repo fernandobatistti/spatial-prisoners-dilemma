@@ -53,7 +53,7 @@ médio da população inteira.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{campo_medio}
-    \caption{Aproximação de campo médio. À esquerda, o indivíduo em foco (preto) interage com
+    \caption[Aproximação de campo médio]{Aproximação de campo médio. À esquerda, o indivíduo em foco (preto) interage com
     vizinhos determinados (azul, cooperador; vermelho, desertor); à direita, ele interage
     apenas com o estado médio da população inteira, cuja cor mistura as duas estratégias na
     proporção em que elas ocorrem.
@@ -96,7 +96,7 @@ independente, como na Eq.~\eqref{eq:crescimento}. Na Figura~\ref{fig:simplex}, o
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{figura_simplex}
-    \caption{
+    \caption[O simplex de três estratégias]{
     Simplex $\mathcal{S}_3$ de uma população com três estratégias: cada ponto é uma composição
     da população, e as curvas são trajetórias da Eq.~\eqref{eq:replicador}, com aptidões
     $f_i = 1 - x_i$ (cada estratégia ganha $1$ contra as outras e $0$ contra si mesma). As retas
@@ -129,7 +129,7 @@ estratégias não são escolhidas, mas herdadas, e o ganho obtido em uma intera�
 
 As interações entre pares são descritas por uma \emph{matriz de ganhos}
 $A\in\Real^{n\times n}$, cujo elemento $A_{ij}$ é o ganho de um indivíduo com a estratégia
-$i$ ao interagir com um indivíduo com a estratégia $j$. Numa população bem misturada, a
+$i$ ao interagir com um indivíduo com a estratégia $j$. Numa população homogênea, a
 probabilidade de encontrar um oponente do tipo $j$ é $x_j$, de modo que a aptidão esperada
 de $i$ e a aptidão média são
 \begin{equation}
@@ -263,13 +263,13 @@ $\dot x\simeq-(\Tent-1)\,x^2$, e a extinção é apenas algébrica,
 Os dois comportamentos aparecem na Figura~\ref{fig:replicador-dp}; as soluções exatas
 e a primeira correção à Eq.~\eqref{eq:extincao-algebrica} são deduzidas no
 Apêndice~\apref[ap:dp-campo-medio]{ap:dp-campo-medio}. Em ambos os casos, o
-resultado qualitativo é o mesmo: numa população bem misturada, a cooperação é extinta para
+resultado qualitativo é o mesmo: numa população homogênea, a cooperação é extinta para
 qualquer $\Tent>1$. No painel (a) da Figura~\ref{fig:replicador-dp}, $\dot x<0$ em todo o intervalo: $x=0$ é o único atrator, e $x=1$, instável.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{replicador_dp}
-    \caption{
+    \caption[O Dilema do Prisioneiro no campo médio]{
     Dilema do Prisioneiro no campo médio, Eq.~\eqref{eq:replicador-nowak}, com $\Tent=1{,}65$.
     (a)~Velocidade $\dot x$ em função da fração de cooperadores; círculo cheio, o atrator $x=0$;
     vazio, o ponto instável $x=1$. (b)~Integração a partir de $x(0)=0{,}99$, com $\epsP=0$ (a
@@ -347,7 +347,7 @@ vizinhança de Moore com $h=1$, a mesma de \citet{nowak1992evolutionary}.
         \centering
         \includegraphics[width=0.8\textwidth]{vizinhancas}
     \end{subfigure}
-    \caption{Vizinhanças de um sítio focal (escuro) na rede quadrada. Os rótulos indicam
+    \caption[Vizinhanças de um sítio na rede quadrada]{Vizinhanças de um sítio focal (escuro) na rede quadrada. Os rótulos indicam
     a profundidade $h$ em que cada sítio passa a pertencer à vizinhança.
     \codigo{fig\_2\_04\_vizinhancas.py}}
     \label{fig:vizinhancas}
@@ -363,7 +363,7 @@ são equivalentes.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{Figura_Toroide}
-    \caption{Condições de contorno periódicas. (a)~As bordas opostas da rede são
+    \caption[Condições de contorno periódicas]{Condições de contorno periódicas. (a)~As bordas opostas da rede são
     identificadas. (b)~A superfície resultante é um toro.
     \codigo{fig\_2\_05\_06\_contornos.py}}
     \label{fig:toroide}
@@ -381,7 +381,7 @@ tamanho finito, tratados na Seção~\ref{subsec:fss}.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{Figura_Parede}
-    \caption{Condições de contorno de parede. Os sítios da borda externa são inativos, e
+    \caption[Condições de contorno de parede]{Condições de contorno de parede. Os sítios da borda externa são inativos, e
     a vizinhança de Moore de um sítio adjacente a eles fica truncada.
     \codigo{fig\_2\_05\_06\_contornos.py}}
     \label{fig:parede}
@@ -431,8 +431,8 @@ permanece simétrica.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.42\textwidth]{Figura_Imitate_Best}
-    \caption{Regra de imitar o melhor. O sítio focal ($\payoff_i=2{,}0$) adota a
-    estratégia do vizinho de maior ganho ($\payoff_j=3{,}2$).
+    \caption[A regra de imitar o melhor]{Regra de imitar o melhor, sem autointeração: o sítio focal ($\payoff_i=2{,}0$)
+    adota a estratégia do vizinho de maior ganho ($\payoff_j=3{,}2$).
     \codigo{fig\_2\_07\_08\_regras\_imitacao.py}}
     \label{fig:imitar-melhor}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -459,7 +459,7 @@ fica entre as variações sugeridas no Capítulo~\ref{cap:conclusoes}.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{Figura_Regra_Fermi}
-    \caption{Probabilidade de imitação da regra de Fermi, Eq.~\eqref{eq:fermi}, em
+    \caption[A probabilidade de imitação da regra de Fermi]{Probabilidade de imitação da regra de Fermi, Eq.~\eqref{eq:fermi}, em
     função da diferença de ganho $\payoff_j-\payoff_i$, para diferentes valores do ruído $K$.
     \codigo{fig\_2\_07\_08\_regras\_imitacao.py}}
     \label{fig:fermi}
@@ -500,7 +500,7 @@ medido em unidades de $1/\omega$ passos.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{sincrono_assincrono_real}
-    \caption{Esquemas de atualização. Os pontos marcam os instantes em que cada sítio
+    \caption[Esquemas de atualização]{Esquemas de atualização. Os pontos marcam os instantes em que cada sítio
     revisa sua estratégia. (a)~Síncrono: todos os sítios ao mesmo tempo.
     (b)~Assíncrono em tempo contínuo: instantes independentes para cada sítio.
     (c)~Fração aleatória: a cada passo, apenas parte dos sítios é atualizada.
@@ -578,7 +578,7 @@ são os do caso sem autointeração, como confirma o Capítulo~\ref{cap:validaca
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{comparacoes_ganhos}
-    \caption{
+    \caption[Os três tipos de comparação de ganhos]{
     Os três tipos de comparação de ganhos na regra de imitar o melhor. O sítio focal $i$
     compara os sítios da sua vizinhança (contorno preto), cada um com o ganho acumulado na
     própria vizinhança (tracejado, da cor do respectivo ganho). (a)~Dois cooperadores. (b)~Dois
@@ -628,7 +628,7 @@ dinâmica.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{limiares_km}
-    \caption{Limiares $k/m$ da vizinhança de Moore sem autointeração e destino de um
+    \caption[Os limiares $k/m$ e o destino de um desertor único]{Limiares $k/m$ da vizinhança de Moore sem autointeração e destino de um
     único desertor numa rede de cooperadores em cada intervalo, obtido por simulação sem
     autointeração ($\epsP=10^{-4}$). Até $8/5$ os resultados coincidem com os de
     \citet[p.~152]{nowak2006evolutionary}; as dinâmicas até $8/5$ são deduzidas no
@@ -658,7 +658,7 @@ ciclos.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{estrutura_desertor_unico}
-    \caption{Desertor único numa rede de cooperadores, com um valor de $\Tent$ em cada um dos
+    \caption[Desertor único nos três primeiros intervalos de $\Tent$]{Desertor único numa rede de cooperadores, com um valor de $\Tent$ em cada um dos
     três primeiros intervalos (recorte $7\times7$ de uma rede $21\times21$,
     $\epsP=10^{-4}$). São mostrados os passos até o fechamento de cada ciclo: período~2,
     período~3 e quadrado estável.
@@ -686,7 +686,7 @@ e~\ref{fig:invasao-cruz}). Na Figura~\ref{fig:invasao-cruz}, com $\Tent=1{,}70$,
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{estrutura_caleidoscopio}
-    \caption{Fractal dinâmico gerado por um único desertor no centro de uma rede
+    \caption[O fractal dinâmico de um desertor único]{Fractal dinâmico gerado por um único desertor no centro de uma rede
     $301\times301$ de cooperadores, com $\Tent=1{,}65$ ($8/5<\Tent<5/3$) e
     $\epsP=10^{-4}$. A frente avança um sítio por passo e não dá a volta no toro até
     $t=128$, de modo que as imagens são as mesmas para qualquer $L\ge257$. Padrões
@@ -699,7 +699,7 @@ e~\ref{fig:invasao-cruz}). Na Figura~\ref{fig:invasao-cruz}, com $\Tent=1{,}70$,
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{estrutura_invasao_cruz}
-    \caption{
+    \caption[Desertor único acima de $5/3$]{
     Desertor único numa rede $301\times301$ de cooperadores, acima de $5/3$ ($\epsP=10^{-4}$),
     no instante em que a dinâmica congela. (a)~$\Tent=1{,}70$, em $t=162$. (b)~$\Tent=1{,}90$,
     em $t=151$.
@@ -718,7 +718,7 @@ $3/2$, o mesmo aglomerado passa a crescer.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.75\textwidth]{estrutura_caminhante}
-    \caption{Caminhante de dez cooperadores num mundo de desertores, com $\Tent=1{,}65$,
+    \caption[Um caminhante de dez cooperadores]{Caminhante de dez cooperadores num mundo de desertores, com $\Tent=1{,}65$,
     nos quatro primeiros passos (recorte de uma rede $21\times21$, $\epsP=10^{-4}$). O
     aglomerado desloca-se um sítio por passo, e a perna alterna de lado a cada passo.
     \codigo{fig\_2\_12\_16\_estruturas.py}}
@@ -740,7 +740,7 @@ aleatórias (Seção~\ref{sec:val-fracao}).
 \begin{figure}[!tp]
     \centering
     \includegraphics[width=\textwidth]{estrutura_big_bang}
-    \caption{\emph{Big bang} de cooperação numa rede $51\times51$, com $\Tent=1{,}65$ e
+    \caption[O \emph{big bang} de cooperação]{\emph{Big bang} de cooperação numa rede $51\times51$, com $\Tent=1{,}65$ e
     $\epsP=10^{-4}$: dois caminhantes andam em sentidos opostos, lado a lado e separados
     por uma coluna de desertores. O encontro ocorre entre $t=5$ e $t=7$; a partir de $t=8$,
     os cooperadores se expandem.
@@ -865,7 +865,7 @@ vizinhança de von Neumann fundem-se (Figura~\ref{fig:conectividade}). Na config
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{conectividade}
-    \caption{
+    \caption[As duas conectividades numa mesma configuração]{
     A mesma configuração de sítios ocupados (cinza) e vazios (preto), numa rede $12\times12$ com
     $q=0{,}45$, com as duas conectividades. Pontos: sítios ocupados; segmentos: ligações entre
     vizinhos; números: massa de cada aglomerado, o maior em vermelho. (a)~Vizinhança de von
@@ -885,7 +885,7 @@ Figura~\ref{fig:aglomerados} mostra o maior aglomerado em três situações. Aba
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{aglomerados_moore}
-    \caption{
+    \caption[Percolação de sítios com conectividade de Moore]{
     Percolação de sítios com conectividade de Moore numa rede $150\times150$, abaixo do limiar
     ($p=0{,}50$), no limiar ($p=\pc\approx0{,}5927$) e acima dele ($p=0{,}66$). Buracos em preto;
     aglomerados finitos em cinza; o maior aglomerado em vermelho.
@@ -910,7 +910,7 @@ resume os valores.
 
 \begin{table}[htbp]
     \centering
-    \caption{Limiares de percolação de sítios na rede quadrada, em termos da ocupação
+    \caption[Limiares de percolação de sítios na rede quadrada]{Limiares de percolação de sítios na rede quadrada, em termos da ocupação
     $q_c$ e da fração de buracos $\pc=1-q_c$. O valor de von Neumann é numérico, de
     \citet{newman2000efficient}; a relação exata entre redes casadas,
     $q_c^{\mathrm{vN}}+q_c^{\mathrm{M}}=1$, é de \citet{sykes1964exact}; o valor de Moore
@@ -952,26 +952,28 @@ sítio pertencer ao aglomerado infinito (Figura~\ref{fig:parametro-ordem}a):
         > 0, & q > q_c ,
     \end{cases}
 \end{equation}
-e $P_\infty$ cresce com $q$ acima do limiar até $P_\infty=1$ em $q=1$. Numa rede finita, $P_\infty$ só se aproxima de zero abaixo do limiar à medida que $L$ cresce, e $\chi$ desenvolve ali um pico cada vez mais alto, limitado pelo tamanho da rede (Figura~\ref{fig:parametro-ordem}b,c, e Seção~\ref{subsec:fss}).
+e $P_\infty$ cresce com $q$ acima do limiar até $P_\infty=1$ em $q=1$. Numa rede finita, $P_\infty$ só se aproxima de zero abaixo do limiar à medida que $L$ cresce (Figura~\ref{fig:parametro-ordem}b).
 
-Duas outras grandezas descrevem os aglomerados finitos. Sejam $M_1, M_2, \ldots$ as massas
-(números de sítios) dos aglomerados finitos. Um sítio ocupado sorteado fora do aglomerado
+Duas outras grandezas descrevem apenas os aglomerados finitos; o aglomerado infinito, quando
+existe, fica de fora, porque sua massa é infinita \citep{benavraham2000diffusion}. Sejam
+$M_1, M_2, \ldots$ as massas (números de sítios) dos aglomerados finitos. Um sítio ocupado sorteado fora do aglomerado
 infinito pertence ao aglomerado $j$ com probabilidade
 \begin{equation}
     \frac{M_j}{\sum_l M_l} ,
 \end{equation}
-porque aglomerados maiores contêm mais sítios. O \emph{tamanho médio} $\chi$ do aglomerado ao
+porque aglomerados maiores contêm mais sítios. A \emph{massa média} $\chi$ do aglomerado finito ao
 qual pertence esse sítio é o valor esperado de $M_j$ com essas probabilidades:
 \begin{equation}
     \chi = \sum_j M_j\,\frac{M_j}{\sum_l M_l} = \frac{\sum_j M_j^2}{\sum_j M_j} .
     \label{eq:tamanho-medio}
 \end{equation}
-Na configuração da Figura~\ref{fig:conectividade}b, excluído o maior aglomerado, as massas
-são $13$, $8$, $4$, $4$ e $1$. Então
+Na configuração da Figura~\ref{fig:conectividade}b, a ocupação, $q=0{,}45$, está acima do limiar
+de Moore, $q_c=0{,}407$, e o maior aglomerado, de $40$ sítios, faz o papel do aglomerado infinito:
+por isso fica de fora. As massas dos aglomerados finitos são $13$, $8$, $4$, $4$ e $1$. Então
 \begin{equation}
     \chi = \frac{13^2+8^2+4^2+4^2+1^2}{13+8+4+4+1} \approx 8{,}87 .
 \end{equation}
-O tamanho médio é maior que a média simples das massas, $(13+8+4+4+1)/5=6$, porque o
+A massa média é maior que a média simples das massas, $(13+8+4+4+1)/5=6$, porque o
 sorteio favorece os aglomerados grandes.
 
 O \emph{comprimento de correlação} $\xicorr$ é a distância típica entre dois sítios do
@@ -993,6 +995,19 @@ $j$ \citep{stauffer1994introduction}. O nome vem de que sítios separados por di
 muito maiores que $\xicorr$ raramente pertencem ao mesmo aglomerado finito: $\xicorr$ é a
 escala de distância além da qual os sítios deixam de estar correlacionados.
 
+Numa rede finita, nem $\chi$ nem $\xicorr$ divergem: perto de $q_c$, os dois desenvolvem um pico
+cada vez mais alto à medida que $L$ cresce, limitado pelo tamanho da rede
+(Figura~\ref{fig:parametro-ordem}c,d, e Seção~\ref{subsec:fss}). Nas simulações, o maior
+aglomerado faz o papel do aglomerado infinito: $P_\infty$ é estimada pela fração dos sítios que
+pertencem a ele, e $\chi$ e $\xicorr$ são calculados sobre os demais, com bordas abertas e
+conectividade de Moore. A visão geral da Figura~\ref{fig:parametro-ordem}a usa uma rede de lado
+$2000$, com $100$ realizações em cada um dos $51$ valores de $q$; perto de $q_c$, os três tamanhos,
+$L=32$, $128$ e $512$, têm $4000$ realizações em cada um dos $51$ valores de $q$ entre $0{,}30$ e
+$0{,}55$. Com bordas abertas, os aglomerados finitos incluem os pedaços do aglomerado infinito
+cortados pela borda; acima de $q_c$, são eles que dominam as somas da
+Eq.~\eqref{eq:comprimento-correlacao} nas redes menores, e por isso $\xicorr$ fica, nelas, ruidoso e
+acima do valor de $L=512$ (Figura~\ref{fig:parametro-ordem}d).
+
 Acima do limiar, $\xicorr$ separa também duas escalas no aglomerado infinito: em distâncias
 menores que $\xicorr$, o aglomerado tem a estrutura ramificada do limiar; em distâncias
 maiores, é homogêneo, como uma rede regular de blocos de lado $\xicorr$
@@ -1010,12 +1025,15 @@ de potência (Figura~\ref{fig:parametro-ordem}):
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{parametro_ordem}
-    \caption{
-    Parâmetro de ordem $P_\infty$ e tamanho médio $\chi$ dos aglomerados finitos em função da
-    fração de sítios ocupados $q$, com conectividade de Moore e bordas abertas; o maior
-    aglomerado faz o papel do aglomerado infinito. (a)~$P_\infty$ em todo o intervalo, em
-    $L=1024$ (4 realizações por ponto). (b)~$P_\infty$ e (c)~$\chi$ perto de $q_c$, para três
-    tamanhos (400, 100 e 20 realizações por ponto).
+    \caption[Parâmetro de ordem, massa média e comprimento de correlação]{
+    Parâmetro de ordem $P_\infty$, massa média $\chi$ e comprimento de correlação $\xicorr$ em
+    função da fração de sítios ocupados $q$, com conectividade de Moore e bordas abertas; $\chi$ e
+    $\xicorr$ excluem o maior aglomerado. (a)~$P_\infty$ em todo o intervalo, numa rede de lado
+    $2000$, com $100$ realizações em cada um dos $51$ valores de $q$. (b) a (d)~$P_\infty$, $\chi$ e
+    $\xicorr$ perto de $q_c$, em $L=32$, $128$ e $512$, com $4000$ realizações em cada um dos $51$
+    valores de $q$. Tracejado: $q_c=1-\pc$. Acima de $q_c$, o ruído de $\xicorr$ nas duas redes menores
+    vem dos pedaços do aglomerado infinito cortados pela borda aberta, que contam como aglomerados
+    finitos.
     \codigo{fig\_2\_17\_21\_percolacao.py}}
     \label{fig:parametro-ordem}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -1028,8 +1046,9 @@ logaritmo e dividindo por $\ln|q-q_c|$,
 \begin{equation}
     \frac{\ln\Phi}{\ln|q-q_c|} \simeq \frac{\ln c}{\ln|q-q_c|} - \gamma_\Phi .
 \end{equation}
-Quando $q\to q_c$, $\ln|q-q_c|\to-\infty$, e o primeiro termo do lado direito se anula,
-o que dá a definição
+Quando $q\to q_c$, $\ln|q-q_c|\to-\infty$, e o primeiro termo do lado direito se anula. O
+limite que resta é a definição assintótica do expoente crítico $\gamma_\Phi$ associado à grandeza
+$\Phi$ perto do ponto crítico $q_c$:
 \begin{equation}
     \gamma_\Phi = -\lim_{q\to q_c} \frac{\ln \Phi}{\ln|q-q_c|} .
     \label{eq:def-expoente}
@@ -1069,7 +1088,7 @@ médio deixa de valer exatamente quando essa estrutura é decisiva.
 
 \begin{table}[htbp]
     \centering
-    \caption{Expoentes críticos da percolação em duas dimensões e na aproximação de campo
+    \caption[Expoentes críticos da percolação]{Expoentes críticos da percolação em duas dimensões e na aproximação de campo
     médio.}
     \label{tab:expoentes}
     \begin{tabular}{@{}lccc@{}}
@@ -1094,7 +1113,7 @@ substrato é desordenado em escalas menores que $\xicorr$ e homogêneo em escala
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{comprimento_correlacao}
-    \caption{
+    \caption[O comprimento de correlação]{
     Comprimento de correlação. (a)~Esquema do aglomerado infinito acima do limiar: triângulos
     de Sierpinski de lado $\xicorr$ numa rede regular. (b)~Densidade $M(r)/(\pi r^2)$ do maior
     aglomerado de Moore em discos de raio $r$ centrados nele, em redes $2048\times2048$ (3 redes
@@ -1137,7 +1156,7 @@ finito. Enquanto $\xicorr\ll L$, os aglomerados típicos cabem na rede, e o sist
 comporta-se como o infinito. Quando $\xicorr$ se aproxima de $L$, os aglomerados passam a
 ser limitados pelo tamanho da rede, e as leis de potência da Eq.~\eqref{eq:expoentes}
 deixam de valer: numa rede finita não há transição nítida, as grandezas variam suavemente
-com $q$, e o limiar aparente depende de $L$ (Figura~\ref{fig:parametro-ordem}b,c).
+com $q$, e o limiar aparente depende de $L$ (Figura~\ref{fig:parametro-ordem}b--d).
 
 A \emph{teoria de escalonamento de tamanho finito} transforma essa limitação em ferramenta
 \citep{stauffer1994introduction, christensen2005complexity}. Sua hipótese central é que o
@@ -1201,12 +1220,12 @@ propriedades do sistema infinito:
 
 O mesmo raciocínio é usado no Capítulo~\ref{cap:resultados}: o limiar dinâmico de invasão
 é medido em redes de vários tamanhos e extrapolado para $L\to\infty$ com uma forma
-análoga, Eq.~\eqref{eq:res-extrapolacao}.
+análoga, Eq.~\eqref{eq:met-extrapolacao}.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{cruzamento_percolacao}
-    \caption{
+    \caption[A probabilidade de cruzamento]{
     Probabilidade de cruzamento entre as bordas superior e inferior de uma rede $L\times L$ com
     bordas abertas, com 2000 realizações por ponto. (a) e (b)~Em função da fração de buracos
     $p=1-q$, nas duas vizinhanças; tracejado, o limiar. (c)~As curvas de Moore contra
@@ -1269,7 +1288,7 @@ manifestação da universalidade. Longe do limiar, a inclinação é próxima de
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{distancia_quimica}
-    \caption{
+    \caption[Distância química em redes diluídas]{
     Distância química em redes diluídas. (a)~Rede $1201\times1201$ de Moore no limiar, com o
     aglomerado do sítio central (estrela) colorido pela distância química até ele, do claro
     ($\ellq=0$) ao escuro; buracos em preto, outros aglomerados em cinza claro; tracejado, a
@@ -1358,7 +1377,7 @@ de Moore sem buracos. Assim como $\dmin$, a dimensão química é universal.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{queima_passos}
-    \caption{
+    \caption[O algoritmo de queima]{
     O algoritmo de queima a partir do sítio central: (a)~von Neumann e (b)~Moore numa rede sem
     buracos, de $t=0$ a $3$; (c)~Moore numa rede $27\times27$ no limiar, em $t=0$, $3$, $6$ e
     $12$. Vermelho: a frente, com $N_{\mathrm{cam}}(t)$ sítios em $\ellq=t$; cinza: os já
@@ -1437,11 +1456,12 @@ exigiria $\Tent>8/3$, fora desse intervalo. A diferença $5-3\Tent$ funciona com
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{ganhos_frente}
-    \caption{
+    \caption[Ganhos na fronteira entre cooperadores e desertores]{
     Ganhos na fronteira entre cooperadores (azul) e desertores (vermelho), com vizinhança de
     Moore e sem autointeração; buracos em preto. Cada célula mostra o seu ganho, $k$ para um
     cooperador e $m\Tent$ para um desertor com $k$ ou $m$ vizinhos cooperadores; contorno
-    amarelo: as células que mudam no passo seguinte, para o $\Tent$ indicado. (a)~Frente reta.
+    amarelo: as células que mudam no passo seguinte, para o $\Tent$ indicado, sempre dentro de um
+    intervalo entre limiares $k/m$. (a)~Frente reta.
     (b)~Buraco na segunda linha de cooperadores. (c)~Buraco na linha da frente. (d)~Uma
     reentrância (abaixo) e uma saliência (acima).
     \codigo{fig\_2\_24\_ganhos\_frente.py}}
@@ -1452,13 +1472,14 @@ exigiria $\Tent>8/3$, fora desse intervalo. A diferença $5-3\Tent$ funciona com
 Com buracos, essa força passa a variar de ponto a ponto. Um buraco tira um vizinho
 cooperador de todos os sítios ao seu redor: reduz o ganho $k$ dos cooperadores próximos e
 o ganho $m\Tent$ dos desertores próximos, e o efeito líquido depende de onde ele está. Um
-buraco atrás da frente enfraquece os cooperadores que o desertor vê: com ganho $4$ em vez
-de $5$, eles só o convertem se $4>3\Tent$, isto é, $\Tent<4/3$
+buraco logo atrás da frente enfraquece os três cooperadores de fronteira vizinhos dele, que passam a
+ter ganho $4$ em vez de $5$. O desertor que está diante do buraco só vê esses três, e só é convertido
+se $4>3\Tent$, isto é, $\Tent<4/3$; os desertores ao lado dele veem também um cooperador de ganho $5$
 (Figura~\ref{fig:ganhos-frente}b). Um buraco na própria linha da frente reduz a exploração
 dos desertores diante dele, que passam a ter ganho $2\Tent$, e um deles é convertido se
 $4>2\Tent$, o que vale em todo o intervalo $\Tent<2$ (Figura~\ref{fig:ganhos-frente}c).
-Os buracos permitem também o recuo: um cooperador da fronteira cujo melhor vizinho
-cooperador tem ganho $4$ deserta se $3\Tent>4$, isto é, $\Tent>4/3$, enquanto sem buracos o
+Os buracos permitem também o recuo: um cooperador da fronteira que não vê ganho acima de $4$
+entre os cooperadores da sua vizinhança fechada deserta se $3\Tent>4$, isto é, $\Tent>4/3$, enquanto sem buracos o
 recuo exigiria $\Tent>8/3$ (Apêndice~\apref[ap:frente-reta]{ap:frente-reta}).
 
 A Figura~\ref{fig:forca-local} mostra o resultado líquido para uma frente reta num
@@ -1472,7 +1493,7 @@ cortam justamente esse número.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{forca_local_frente}
-    \caption{
+    \caption[A resposta de uma frente reta em um passo]{
     Resposta de uma frente reta de cooperadores (à esquerda) e desertores (à direita) após um
     único passo, num substrato de Moore com fração de buracos $p$, em $L=200$ com cem
     realizações por ponto: fração dos (a)~desertores da fronteira que passam a cooperar e
@@ -1499,7 +1520,10 @@ por um trecho e para de novo, presa em outra imperfeição. Esses saltos são as
 
 No modelo estudado, a força é controlada por $\Tent$ e a desordem por $\pbur$. Uma
 frente avançando pode chegar a uma configuração em que nenhum desertor da fronteira
-satisfaz a condição de conversão: a partir daí, sem mutação, a colônia não cresce mais.
+satisfaz a condição de conversão. A frente para, mas rearranjos internos, como retiradas, ainda
+podem mudá-la e destravá-la mais tarde (Seção~\ref{subsec:res-limiar-ressalvas}). Só quando o estado
+inteiro para de mudar, ou só se repete, a colônia, sem mutação, não cresce mais: a frente está
+ancorada.
 A analogia não é apenas ilustrativa: perturbando uma frente já ancorada, um sítio de cada
 vez, as reacomodações que se seguem não têm escala típica
 (Seção~\ref{subsec:res-raro-avalanches}), que é a assinatura de avalanches em
@@ -1509,13 +1533,14 @@ dinâmica é determinística e a força só assume valores discretos, pois os ga
 inteiros ou múltiplos de $\Tent$. Segundo, a frente pode recuar localmente. Terceiro, a
 própria forma da frente altera a força. Numa \emph{reentrância}, um recuo da colônia em
 que um desertor fica cercado por cooperadores, os cooperadores ao redor têm mais vizinhos
-cooperadores, com ganho $7$, mas o desertor também explora mais cooperadores, com ganho
+cooperadores, com ganho de até $7$, mas o desertor também explora mais cooperadores, com ganho
 $5\Tent$; o recuo só é preenchido se $7>5\Tent$, isto é, $\Tent<7/5$, condição mais
 restritiva que a da frente reta. Numa \emph{saliência}, uma ponta da colônia que avança
 sobre os desertores, o cooperador da ponta tem poucos vizinhos cooperadores, e ela recua se
 $4\Tent>6$, isto é, $\Tent>3/2$ (Figura~\ref{fig:ganhos-frente}d). Irregularidades da
 frente favorecem, portanto, os desertores, como já observado por
-\citet[p.~155 e~164]{nowak2006evolutionary}. Como a força depende da forma da frente, e a
+\citet[p.~155 e~164]{nowak2006evolutionary} e, na mesma vizinhança, por
+\citet[Seção~6.5]{szabo2007evolutionary}. Como a força depende da forma da frente, e a
 forma muda à medida que a frente avança, é dessa interação que depende a continuidade do
 avanço inicial.
 
@@ -1532,8 +1557,11 @@ como
     \pcdin(\Tent) = \inf\left\{\pbur \,:\, P_\infty^{\mathrm{din}}(\pbur,\Tent) = 0\right\},
     \label{eq:limiar-dinamico}
 \end{equation}
-o menor valor da fração de buracos a partir do qual a invasão sempre para. Duas
-propriedades seguem dos resultados anteriores.
+o menor valor da fração de buracos em que a invasão para com probabilidade um. Como um buraco
+pode ajudar a frente localmente (Figura~\ref{fig:ganhos-frente}c), $P_\infty^{\mathrm{din}}$ não
+precisa decrescer com $\pbur$; se decresce, como sugere a probabilidade de alcance medida
+(Seção~\ref{sec:res-limiar}), $\pcdin$ é também a fração de buracos a partir da qual a invasão
+sempre para. Duas propriedades seguem dos resultados anteriores.
 
 \begin{enumerate}
     \item \emph{O limiar dinâmico não excede o geométrico}, $\pcdin(\Tent)\le\pc$. Pelo
@@ -1554,7 +1582,12 @@ A primeira propriedade é apenas uma cota. A hipótese H1 (Seção~\ref{sec:hipo
 a desigualdade é \emph{estrita}: por causa das condições locais discutidas na Seção~\ref{subsec:ancoramento}, a invasão deve parar num
 substrato que ainda percola, $\pcdin(\Tent)<\pc$. Entre os dois limiares, portanto, o substrato
 ainda tem caminhos que atravessam a rede, mas a dinâmica do jogo não consegue usá-los
-(Figuras~\ref{fig:limiares-eixo} e~\ref{fig:limiares-exemplos}). Em analogia com a percolação, espera-se que
+(Figuras~\ref{fig:limiares-eixo} e~\ref{fig:limiares-exemplos}). Não é o único caso em que uma
+regra local, e não só a conectividade, decide se uma estrutura atravessa a rede: na percolação
+\emph{bootstrap} \citep{chalupa1979bootstrap, adler2003bootstrap}, os sítios ocupados com menos que
+um número fixo de vizinhos ocupados são removidos, um a um, até a configuração se estabilizar, e só
+então se pergunta se o que resta atravessa a rede. Aqui, a regra compara ganhos e admite
+retiradas, e o crescimento não é monótono. Em analogia com a percolação, espera-se que
 perto de $\pcdin$ grandezas como a probabilidade de alcançar uma distância $r$ sigam leis
 de escala. Se os expoentes serão os da percolação comum ou outros é uma questão que esta
 dissertação deixa em aberto: o Capítulo~\ref{cap:resultados} mede o limiar sem supor
@@ -1564,9 +1597,9 @@ perspectivas. Na Figura~\ref{fig:limiares-exemplos}, a colônia alcança a borda
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{limiares_eixo}
-    \caption{
-    Os dois limiares e os três regimes, no eixo da fração de buracos. O $\pcdin$ marcado é o
-    medido para $\Tent<4/3$ (Tabela~\ref{tab:res-limiar}); as setas (a), (b) e (c) marcam as
+    \caption[Os dois limiares e os três regimes]{
+    Os dois limiares e os três regimes, no eixo da fração de buracos. O $\pcdin$ marcado é a estimativa de ponto de quatro tamanhos para $\Tent<5/4$,
+    $0{,}356$ (Tabela~\ref{tab:res-limiar}, última coluna); as setas (a), (b) e (c) marcam as
     realizações da Figura~\ref{fig:limiares-exemplos}.
     \codigo{fig\_2\_27\_28\_limiares.py}}
     \label{fig:limiares-eixo}
@@ -1576,7 +1609,7 @@ perspectivas. Na Figura~\ref{fig:limiares-exemplos}, a colônia alcança a borda
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{limiares_exemplos}
-    \caption{
+    \caption[Um estado final em cada regime]{
     O estado final de uma realização em cada regime da Figura~\ref{fig:limiares-eixo}, com
     $\Tent=1{,}07$, colônia inicial $9\times9$ e $L=101$: (a)~$\pbur=0{,}30$, abaixo de
     $\pcdin$; (b)~$\pbur=0{,}45$, entre os dois limiares; (c)~$\pbur=0{,}66$, acima de $\pc$. As
@@ -1599,8 +1632,11 @@ diluídas, a desordem estática pode aumentar a fração de cooperadores, e iden
 regime em que as fronteiras dos agrupamentos de cooperadores ficam ancoradas pelos sítios
 vazios, o que impede a invasão pelos desertores. \citet{wang2012percolation} mostraram, no
 jogo de bens públicos, que a densidade populacional ótima para a cooperação fica próxima do
-limiar de percolação. Ambos medem o nível estacionário de cooperação a partir de condições
-iniciais aleatórias; aqui a pergunta é outra, e o ancoramento aparece no sentido inverso:
+limiar de percolação. Mais recentemente, \citet{leivas2025anomalous} mostraram que, com a regra
+do replicador, que também é estocástica, na vizinhança de von Neumann, a cooperação não tem esse
+máximo perto do limiar de percolação, porque estruturas formadas por buracos e desertores prendem
+parte da rede num estado congelado; perturbações da regra desfazem o congelamento. Os três medem o
+nível estacionário de cooperação a partir de condições iniciais aleatórias; aqui a pergunta é outra, e o ancoramento aparece no sentido inverso:
 se uma colônia localizada de cooperadores consegue invadir, e onde essa capacidade se
 perde.
 
@@ -1684,7 +1720,7 @@ e seus expoentes são conhecidos numericamente com alta precisão
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{percolacao_direcionada}
-    \caption{
+    \caption[Percolação direcionada por ligações]{
     Percolação direcionada por ligações em uma dimensão; o tempo cresce para baixo. (a)~A regra:
     ligações abertas (traço cheio) com probabilidade $q$ e fechadas (pontilhado); sítios ativos
     e ligações que transmitem a atividade em preto. (b) a (d)~A partir de um único sítio ativo,
@@ -1799,9 +1835,14 @@ combinando a massa das camadas com a sobrevivência,
 \end{equation}
 (Apêndice~\apref[ap:expoentes-queima]{ap:expoentes-queima}). A Figura~\ref{fig:espalhamento-queima} mostra a
 medida desses três expoentes para a queima na vizinhança de Moore, e também o expoente
-efetivo de $\Rdois$. Os valores obtidos são sistematicamente um pouco menores que os
-previstos, como é típico das correções de escala nos tempos acessíveis, mas reproduzem as
-três leis. Os ajustes em $20\le t\le200$ dão $\eta=0{,}565$, $\delta=0{,}084$ e $\Rdois\propto t^{1{,}747}$, e o expoente efetivo de $\Rdois$ fica entre $1{,}73$ e $1{,}75$ desde os primeiros passos, um pouco abaixo de $2/\dmin\approx1{,}77$ e longe do valor $2$ da rede sem buracos (Figura~\ref{fig:espalhamento-queima}). A queima cumpre dois
+efetivo de $\Rdois$. Os ajustes em $20\le t\le200$ dão $\eta=0{,}565\pm0{,}006$,
+$\delta=0{,}084\pm0{,}003$ e $\Rdois\propto t^{1{,}747\pm0{,}002}$, com o desvio-padrão de $1000$
+reamostragens das redes, contra as previsões $0{,}585$, $0{,}092$ e $1{,}769$
+(Apêndice~\apref[ap:expoentes-queima]{ap:expoentes-queima}). Os três valores medidos ficam abaixo dos
+previstos por $3{,}3$, $2{,}6$ e $9{,}8$ desvios-padrão, calculados antes do arredondamento: a
+diferença é sistemática, e não flutuação
+estatística, como é típico das correções de escala nos tempos acessíveis, e as três leis são
+reproduzidas com essa ressalva. O expoente efetivo de $\Rdois$ fica entre $1{,}73$ e $1{,}75$ desde os primeiros passos, um pouco abaixo de $2/\dmin\approx1{,}77$ e longe do valor $2$ da rede sem buracos (Figura~\ref{fig:espalhamento-queima}). A queima cumpre dois
 papéis: valida a implementação do protocolo num caso de resposta conhecida, e serve de teto
 de comparação para a invasão, na Seção~\ref{sec:res-frente}. Medir os expoentes da própria
 transição de invasão em $\pcdin(\Tent)$, e compará-los com estes, exigiria tamanhos e grades
@@ -1811,7 +1852,7 @@ Capítulo~\ref{cap:conclusoes}.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{espalhamento_queima}
-    \caption{
+    \caption[O protocolo de espalhamento aplicado à queima]{
     Protocolo de espalhamento aplicado à queima, com vizinhança de Moore, no limiar, em 6000
     redes $801\times801$: (a)~sítios queimados na camada $t$; (b)~probabilidade de o fogo estar
     ativo; (c)~alcance quadrático médio, sobre as sobreviventes; (d)~seu expoente efetivo,

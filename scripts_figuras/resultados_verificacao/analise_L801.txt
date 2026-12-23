@@ -1,0 +1,83 @@
+ANÁLISE DA FASE 1 (L = 801)
+dados de L = 801: C:\Users\ferna\Documents\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\limiar_dinamico_L801_moore1_eps1e-05_n09\resultados_L801.jsonl
+conferência grade grossa x grade fina em L = 401 (b = 1,07), mesmas sementes: 0.34: igual, 0.36: igual, 0.38: igual
+
+====================================================================================================
+b = 1.07
+====================================================================================================
+sementes usadas: L = 51 a 401 (grade grossa): [400, 400, 400, 400]; L = 801: 400 (de 400)
+
+1. Probabilidade de alcance nos p da Fase 1 (teto 6000 em L = 801; 3000 nos dados antigos)
+      L      p |    n  P_alc   intervalo 68% | indec. | decididas depois de t=3000 | origem
+    401  0.340 |  400  0.978 [0.969, 0.984] |      0 |                          0 | grossa
+    401  0.350 |  400  0.943 [0.930, 0.953] |      0 |                          0 | fina
+    401  0.360 |  400  0.765 [0.743, 0.786] |      0 |                          0 | grossa
+    401  0.370 |  400  0.352 [0.329, 0.377] |      0 |                          0 | fina
+    401  0.380 |  400  0.052 [0.042, 0.065] |      0 |                          0 | grossa
+    801  0.340 |  400  0.975 [0.966, 0.982] |      0 |                          0 | Fase 1
+    801  0.350 |  400  0.925 [0.911, 0.937] |      0 |                          0 | Fase 1
+    801  0.360 |  400  0.713 [0.689, 0.735] |      0 |                          0 | Fase 1
+    801  0.370 |  400  0.080 [0.067, 0.095] |      0 |                          0 | Fase 1
+    801  0.380 |  400  0.000 [0.000, 0.002] |      0 |                          0 | Fase 1
+
+2. Teste fora da amostra: p_1/2(801)
+   ajuste com L = 51 a 401 (Tabela 5.1): p*_c = 0.3620, a = 5.677, x = 1.165
+   previsto p_1/2(801) = 0.3644  (68%: 0.3634 a 0.3652)
+   medido   p_1/2(801) = 0.3634  (68%: 0.3631 a 0.3636)  grade de L = 801: [0.34, 0.35, 0.36, 0.37, 0.38]
+   medido - previsto = -0.0010  (-1.1 vezes a meia largura combinada)
+   o mesmo medido só nos p da grade de passo 0,02: 0.3660
+
+3. Estimativa inferior: cruzamento do território entre L = 401 e 801
+   p comuns: [0.34, 0.35, 0.36, 0.37, 0.38]
+   cruzamento (401, 801) = 0.3553  (68%: 0.3542 a 0.3562);  o (201, 401) da Tabela 5.1 era 0.3497
+
+4. Estimativa superior com cinco tamanhos e o novo p*_c
+   p_1/2(L): 51: 0.4202, 101: 0.3884, 201: 0.3736, 401: 0.3674, 801: 0.3634
+   extrapolação com L = 51 a 801: 0.3610  (68%: 0.3601 a 0.3619), x = 1.120, a = 4.837
+   p*_c (cinco tamanhos) = 0.3582 ± 0.0038  (sistemática 0.0028, estatística 0.0010)
+   p*_c da Tabela 5.1 (quatro tamanhos) = 0.3559 ± 0.0077
+
+5. Sensibilidade ao teto de passos em L = 801
+   decisões depois de t = 3000, somadas sobre os p: 0 (alcances: 0; ancoramentos: 0)
+   teto 3000: P_alc = 0.34: 0.975, 0.35: 0.925, 0.36: 0.713, 0.37: 0.080, 0.38: 0.000;  p_1/2(801) = 0.3634
+   teto 6000: P_alc = 0.34: 0.975, 0.35: 0.925, 0.36: 0.713, 0.37: 0.080, 0.38: 0.000;  p_1/2(801) = 0.3634
+
+====================================================================================================
+b = 1.29
+====================================================================================================
+sementes usadas: L = 51 a 401 (grade grossa): [400, 400, 400, 400]; L = 801: 400 (de 400)
+
+1. Probabilidade de alcance nos p da Fase 1 (teto 6000 em L = 801; 3000 nos dados antigos)
+      L      p |    n  P_alc   intervalo 68% | indec. | decididas depois de t=3000 | origem
+    401  0.340 |  400  0.965 [0.955, 0.973] |      0 |                          0 | grossa
+    401  0.350 |  400  0.850 [0.831, 0.867] |      0 |                          0 | Fase 1
+    401  0.360 |  400  0.490 [0.465, 0.515] |      2 |                          0 | grossa
+    401  0.370 |  400  0.128 [0.112, 0.145] |      0 |                          0 | Fase 1
+    401  0.380 |  400  0.005 [0.003, 0.010] |      0 |                          0 | grossa
+    801  0.340 |  400  0.965 [0.955, 0.973] |      0 |                          0 | Fase 1
+    801  0.350 |  400  0.848 [0.829, 0.865] |      0 |                          1 | Fase 1
+    801  0.360 |  400  0.235 [0.214, 0.257] |      7 |                          8 | Fase 1
+    801  0.370 |  400  0.005 [0.003, 0.010] |      0 |                          2 | Fase 1
+    801  0.380 |  400  0.000 [0.000, 0.002] |      0 |                          0 | Fase 1
+
+2. Teste fora da amostra: p_1/2(801)
+   ajuste com L = 51 a 401 (Tabela 5.1): p*_c = 0.3495, a = 2.567, x = 0.925
+   previsto p_1/2(801) = 0.3548  (68%: 0.3533 a 0.3564)
+   medido   p_1/2(801) = 0.3557  (68%: 0.3554 a 0.3559)  grade de L = 801: [0.34, 0.35, 0.36, 0.37, 0.38]
+   medido - previsto = +0.0008  (+0.5 vezes a meia largura combinada)
+   o mesmo medido só nos p da grade de passo 0,02: 0.3527
+
+3. Estimativa inferior: cruzamento do território entre L = 401 e 801
+   p comuns: [0.34, 0.35, 0.36, 0.37, 0.38]
+   cruzamento (401, 801) = 0.3496  (68%: 0.3484 a 0.3509);  o (201, 401) da Tabela 5.1 era 0.3440
+
+4. Estimativa superior com cinco tamanhos e o novo p*_c
+   p_1/2(L): 51: 0.4171, 101: 0.3855, 201: 0.3685, 401: 0.3596, 801: 0.3557
+   extrapolação com L = 51 a 801: 0.3506  (68%: 0.3493 a 0.3518), x = 0.955, a = 2.845
+   p*_c (cinco tamanhos) = 0.3501 ± 0.0018  (sistemática 0.0005, estatística 0.0013)
+   p*_c da Tabela 5.1 (quatro tamanhos) = 0.3468 ± 0.0059
+
+5. Sensibilidade ao teto de passos em L = 801
+   decisões depois de t = 3000, somadas sobre os p: 11 (alcances: 0; ancoramentos: 11)
+   teto 3000: P_alc = 0.34: 0.965, 0.35: 0.848, 0.36: 0.235, 0.37: 0.005, 0.38: 0.000;  p_1/2(801) = 0.3557
+   teto 6000: P_alc = 0.34: 0.965, 0.35: 0.848, 0.36: 0.235, 0.37: 0.005, 0.38: 0.000;  p_1/2(801) = 0.3557

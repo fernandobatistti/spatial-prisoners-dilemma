@@ -59,4 +59,7 @@ limiar     p |    n  antes depois ganhou perdeu   valor-p | 1ª metade g/p 2ª m
     1.45  par.  |        63             9515   3.371   49.8%
     1.55  par.  |       162            24943   3.807   56.4%
    1.633  par.  |       162            26175   3.606   51.0%
+  diferença pareada (b maior menos b menor), ± meia largura da banda de 68% de 1000 reamostragens das sementes:
+     7/5: <k>: +0.006 ± 0.016; k >= 4: -0.6 ± 0.4 pontos percentuais (57 sementes distintas)
+     8/5: <k>: -0.201 ± 0.015; k >= 4: -5.4 ± 0.5 pontos percentuais (136 sementes distintas)
 ========================================================================================================

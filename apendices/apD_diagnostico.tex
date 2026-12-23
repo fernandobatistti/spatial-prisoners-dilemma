@@ -34,10 +34,10 @@ redesenha.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{diagrama_v3}
-    \caption{
+    \caption[O diagrama de fases da V3]{
     O diagrama de fases da V3: fração de cooperadores em $t=1000$, média de $50$ realizações
     em $L=100$ a partir de uma colônia $9\times9$; pontilhado: os limiares $4/3$, $3/2$ e $5/3$.
-    (a)~Sem mutação, com o $\pcdin(\Tent)$ do Capítulo~\ref{cap:resultados} (barras: da cota
+    (a)~Sem mutação, com o $\pcdin(\Tent)$ do Capítulo~\ref{cap:resultados} (barras: da estimativa
     inferior à superior). (b)~Com mutação de taxa $0{,}001$. Dados gravados pela V3, sem
     simulação nova.
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
@@ -53,7 +53,7 @@ Capítulo~\ref{cap:resultados} (Tabela~\ref{tab:diag-v3}).
 
 \begin{table}[htbp]
     \centering
-    \caption{A fronteira da invasão no diagrama da V3 ($\pbur$ em que a fração de
+    \caption[A fronteira da invasão no diagrama da V3]{A fronteira da invasão no diagrama da V3 ($\pbur$ em que a fração de
     cooperadores cai abaixo de $1/2$, média sobre as linhas de $\Tent$ de cada intervalo) e o
     limiar dinâmico do Capítulo~\ref{cap:resultados} nos mesmos intervalos.
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
@@ -83,7 +83,7 @@ o resultado depende do desempate, e o desempate favorecia o cooperador, e não a
 regra desta dissertação. A linha que o programa desenhava como limiar de percolação estava em
 $0{,}407$, que é o limiar da vizinhança de von Neumann (Seção~\ref{ap:diag-problemas}). E as
 taxas de mutação não tinham critério. O Capítulo~\ref{cap:resultados} responde à mesma pergunta
-com a probabilidade de alcance e o território como cotas, quatro tamanhos de rede e valores de
+com a probabilidade de alcance e o território como estimativas, quatro tamanhos de rede e valores de
 $\Tent$ no interior de cada intervalo entre limiares.
 
 \section{As análises da V4}
@@ -112,7 +112,7 @@ são feitas, portanto, sobre a mesma realização.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{projeto_anterior}
-    \caption{
+    \caption[As três análises da V4]{
     As três análises da V4, refeitas a partir da série gravada pelo motor daquela versão
     ($L=201$, semente $44$, $\Tent=1{,}2$, $\pbur=0{,}407$, $\taxamut=10^{-4}$, $20\,000$ passos):
     (a)~$\Rg^2$ do aglomerado rastreado, com os ajustes por trechos (pontilhado: fim do primeiro
@@ -229,7 +229,7 @@ não basta para medir nada; nada aqui é usado como resultado.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{diagnostico_semente44_L201}
-    \caption{
+    \caption[O diagnóstico da medida anterior]{
     Diagnóstico da medida anterior, na mesma realização da Figura~\ref{fig:projeto-anterior},
     apenas ilustrativa. (a)~Os dois observáveis na mesma rodada ($\taxamut=10^{-4}$).
     (b)~Aglomerado rastreado (cinza), colônia (azul) e maior componente da colônia (vermelho).

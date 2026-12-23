@@ -1,0 +1,201 @@
+TESTE SEM AJUSTE COM L = 1601 E 3201 (critérios de teste_sem_ajuste.py; tetos 12000 e 24000)
+Pré-registro: PREREGISTRO_saturacao_3201.md (22/12/2026, 22h39).
+Abaixo do limiar, P_alc também cai com L até se estabilizar: "satura" indica p abaixo do limiar;
+"decai" pode ser p acima dele ou rede ainda pequena demais.
+
+====================================================================================================
+b = 1.07  (estimativa de ponto 0.3590; cruzamento (1601, 3201) 0.3579)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.3500 |       377       373 |   0.9425   0.9325 |   +0.58 |     satura     satura     satura     satura
+    0.3550 |       358       346 |   0.8950   0.8650 |   +1.31 |     satura     satura     satura      decai
+    0.3600 |       275       222 |   0.6875   0.5550 |   +3.90 |      decai      decai      decai      decai
+    0.3650 |        57         4 |   0.1425   0.0100 |   +7.29 |      decai      decai      decai      decai
+    0.3675 |         9         0 |   0.0225   0.0000 |   +3.03 |      decai      decai      decai      decai
+    0.3700 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.3550 e 0.3600
+      wilson_z1: limiar entre 0.3550 e 0.3600
+     dif_2sigma: limiar entre 0.3550 e 0.3600
+     dif_1sigma: limiar entre 0.3500 e 0.3550
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.3500 |       377       373 |   0.9425   0.9325 |   +0.58 |     satura     satura     satura     satura
+    0.3550 |       358       346 |   0.8950   0.8650 |   +1.31 |     satura     satura     satura      decai
+    0.3600 |       275       222 |   0.6875   0.5550 |   +3.90 |      decai      decai      decai      decai
+    0.3650 |        57         4 |   0.1425   0.0100 |   +7.29 |      decai      decai      decai      decai
+    0.3675 |         9         0 |   0.0225   0.0000 |   +3.03 |      decai      decai      decai      decai
+    0.3700 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.3550 e 0.3600
+      wilson_z1: limiar entre 0.3550 e 0.3600
+     dif_2sigma: limiar entre 0.3550 e 0.3600
+     dif_1sigma: limiar entre 0.3500 e 0.3550
+
+====================================================================================================
+b = 1.29  (estimativa de ponto 0.3516; cruzamento (1601, 3201) 0.3508)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.3450 |       383       367 |   0.9575   0.9175 |   +2.34 |     satura      decai      decai      decai
+    0.3500 |       345       318 |   0.8625   0.7950 |   +2.54 |      decai      decai      decai      decai
+    0.3550 |       210       136 |   0.5250   0.3400 |   +5.38 |      decai      decai      decai      decai
+    0.3600 |        23         0 |   0.0575   0.0000 |   +4.94 |      decai      decai      decai      decai
+    0.3650 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.3450 e 0.3500
+      wilson_z1: decai já no primeiro ponto da grade
+     dif_2sigma: decai já no primeiro ponto da grade
+     dif_1sigma: decai já no primeiro ponto da grade
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.3450 |       383       367 |   0.9575   0.9175 |   +2.34 |     satura      decai      decai      decai
+    0.3500 |       345       318 |   0.8625   0.7950 |   +2.54 |      decai      decai      decai      decai
+    0.3550 |       225       205 |   0.5625   0.5125 |   +1.42 |      decai      decai     satura      decai
+    0.3600 |        54        36 |   0.1350   0.0900 |   +2.02 |      decai      decai      decai      decai
+    0.3650 |         4         2 |   0.0100   0.0050 |   +0.82 |      decai     satura     satura     satura
+     razao_0.95: limiar entre 0.3450 e 0.3500
+      wilson_z1: decai já no primeiro ponto da grade   [não monotônico]
+     dif_2sigma: decai já no primeiro ponto da grade   [não monotônico]
+     dif_1sigma: decai já no primeiro ponto da grade   [não monotônico]
+
+====================================================================================================
+b = 1.367  (estimativa de ponto 0.2054; cruzamento (1601, 3201) 0.2053)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.2000 |       360       359 |   0.9000   0.8975 |   +0.12 |     satura     satura     satura     satura
+    0.2100 |       170        71 |   0.4250   0.1775 |   +7.92 |      decai      decai      decai      decai
+    0.2200 |         2         0 |   0.0050   0.0000 |   +1.42 |      decai      decai     satura      decai
+    0.2225 |         1         0 |   0.0025   0.0000 |   +1.00 |      decai     satura     satura      decai
+    0.2250 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.2000 e 0.2100
+      wilson_z1: limiar entre 0.2000 e 0.2100   [não monotônico]
+     dif_2sigma: limiar entre 0.2000 e 0.2100   [não monotônico]
+     dif_1sigma: limiar entre 0.2000 e 0.2100
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.2000 |       361       359 |   0.9025   0.8975 |   +0.24 |     satura     satura     satura     satura
+    0.2100 |       251       224 |   0.6275   0.5600 |   +1.95 |      decai      decai     satura      decai
+    0.2200 |        56        55 |   0.1400   0.1375 |   +0.10 |     satura     satura     satura     satura
+    0.2225 |        35        38 |   0.0875   0.0950 |   -0.37 |     satura     satura     satura     satura
+    0.2250 |        31        28 |   0.0775   0.0700 |   +0.41 |      decai     satura     satura     satura
+     razao_0.95: limiar entre 0.2000 e 0.2100   [não monotônico]
+      wilson_z1: limiar entre 0.2000 e 0.2100   [não monotônico]
+     dif_2sigma: nenhum ponto decai na grade
+     dif_1sigma: limiar entre 0.2000 e 0.2100   [não monotônico]
+
+====================================================================================================
+b = 1.45  (estimativa de ponto 0.2080; cruzamento (1601, 3201) 0.2066)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.2000 |       367       364 |   0.9175   0.9100 |   +0.38 |     satura     satura     satura     satura
+    0.2100 |       244       189 |   0.6100   0.4725 |   +3.94 |      decai      decai      decai      decai
+    0.2200 |         7         0 |   0.0175   0.0000 |   +2.67 |      decai      decai      decai      decai
+    0.2225 |         1         0 |   0.0025   0.0000 |   +1.00 |      decai     satura     satura      decai
+    0.2250 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.2000 e 0.2100
+      wilson_z1: limiar entre 0.2000 e 0.2100   [não monotônico]
+     dif_2sigma: limiar entre 0.2000 e 0.2100   [não monotônico]
+     dif_1sigma: limiar entre 0.2000 e 0.2100
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.2000 |       368       365 |   0.9200   0.9125 |   +0.38 |     satura     satura     satura     satura
+    0.2100 |       317       318 |   0.7925   0.7950 |   -0.09 |     satura     satura     satura     satura
+    0.2200 |       184       175 |   0.4600   0.4375 |   +0.64 |     satura     satura     satura     satura
+    0.2225 |       137       155 |   0.3425   0.3875 |   -1.32 |     satura     satura     satura     satura
+    0.2250 |       113       117 |   0.2825   0.2925 |   -0.31 |     satura     satura     satura     satura
+     razao_0.95: nenhum ponto decai na grade
+      wilson_z1: nenhum ponto decai na grade
+     dif_2sigma: nenhum ponto decai na grade
+     dif_1sigma: nenhum ponto decai na grade
+
+====================================================================================================
+b = 1.55  (estimativa de ponto 0.1330; cruzamento (1601, 3201) 0.1323)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.1300 |       348       350 |   0.8700   0.8750 |   -0.21 |     satura     satura     satura     satura
+    0.1325 |       311       307 |   0.7775   0.7675 |   +0.34 |     satura     satura     satura     satura
+    0.1350 |       207       137 |   0.5175   0.3425 |   +5.08 |      decai      decai      decai      decai
+    0.1375 |        80         6 |   0.2000   0.0150 |   +8.85 |      decai      decai      decai      decai
+    0.1400 |         7         0 |   0.0175   0.0000 |   +2.67 |      decai      decai      decai      decai
+    0.1425 |         1         0 |   0.0025   0.0000 |   +1.00 |      decai     satura     satura      decai
+    0.1450 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.1325 e 0.1350
+      wilson_z1: limiar entre 0.1325 e 0.1350   [não monotônico]
+     dif_2sigma: limiar entre 0.1325 e 0.1350   [não monotônico]
+     dif_1sigma: limiar entre 0.1325 e 0.1350
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.1300 |       351       354 |   0.8775   0.8850 |   -0.33 |     satura     satura     satura     satura
+    0.1325 |       326       329 |   0.8150   0.8225 |   -0.28 |     satura     satura     satura     satura
+    0.1350 |       287       269 |   0.7175   0.6725 |   +1.38 |      decai     satura     satura      decai
+    0.1375 |       223       192 |   0.5575   0.4800 |   +2.20 |      decai      decai      decai      decai
+    0.1400 |       124       125 |   0.3100   0.3125 |   -0.08 |     satura     satura     satura     satura
+    0.1425 |        68        63 |   0.1700   0.1575 |   +0.48 |      decai     satura     satura     satura
+    0.1450 |        37        31 |   0.0925   0.0775 |   +0.76 |      decai     satura     satura     satura
+     razao_0.95: limiar entre 0.1325 e 0.1350   [não monotônico]
+      wilson_z1: limiar entre 0.1350 e 0.1375   [não monotônico]
+     dif_2sigma: limiar entre 0.1350 e 0.1375   [não monotônico]
+     dif_1sigma: limiar entre 0.1325 e 0.1350   [não monotônico]
+
+====================================================================================================
+b = 1.633  (estimativa de ponto 0.1461; cruzamento (1601, 3201) 0.1459)
+
+   indecisos como não alcance (convenção da Tabela 5.1)
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.1400 |       362       363 |   0.9050   0.9075 |   -0.12 |     satura     satura     satura     satura
+    0.1425 |       349       350 |   0.8725   0.8750 |   -0.11 |     satura     satura     satura     satura
+    0.1450 |       297       313 |   0.7425   0.7825 |   -1.33 |     satura     satura     satura     satura
+    0.1475 |       186       114 |   0.4650   0.2850 |   +5.35 |      decai      decai      decai      decai
+    0.1500 |        22         1 |   0.0550   0.0025 |   +4.50 |      decai      decai      decai      decai
+    0.1525 |         0         0 |   0.0000   0.0000 |     n/d |      decai      decai      decai      decai
+     razao_0.95: limiar entre 0.1450 e 0.1475
+      wilson_z1: limiar entre 0.1450 e 0.1475
+     dif_2sigma: limiar entre 0.1450 e 0.1475
+     dif_1sigma: limiar entre 0.1450 e 0.1475
+
+   indecisos como alcance
+         p |  alc 1601  alc 3201 |  P(1601)  P(3201) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+    0.1400 |       365       366 |   0.9125   0.9150 |   -0.13 |     satura     satura     satura     satura
+    0.1425 |       360       357 |   0.9000   0.8925 |   +0.35 |     satura     satura     satura     satura
+    0.1450 |       335       344 |   0.8375   0.8600 |   -0.89 |     satura     satura     satura     satura
+    0.1475 |       328       324 |   0.8200   0.8100 |   +0.36 |     satura     satura     satura     satura
+    0.1500 |       291       282 |   0.7275   0.7050 |   +0.71 |     satura     satura     satura     satura
+    0.1525 |       260       257 |   0.6500   0.6425 |   +0.22 |     satura     satura     satura     satura
+     razao_0.95: nenhum ponto decai na grade
+      wilson_z1: nenhum ponto decai na grade
+     dif_2sigma: nenhum ponto decai na grade
+     dif_1sigma: nenhum ponto decai na grade
+
+====================================================================================================
+RESUMO (convenção da Tabela 5.1)
+   b = 1.07     razao_0.95: limiar entre 0.3550 e 0.3600
+   b = 1.07      wilson_z1: limiar entre 0.3550 e 0.3600
+   b = 1.07     dif_2sigma: limiar entre 0.3550 e 0.3600
+   b = 1.07     dif_1sigma: limiar entre 0.3500 e 0.3550
+   b = 1.29     razao_0.95: limiar entre 0.3450 e 0.3500
+   b = 1.29      wilson_z1: decai já no primeiro ponto da grade
+   b = 1.29     dif_2sigma: decai já no primeiro ponto da grade
+   b = 1.29     dif_1sigma: decai já no primeiro ponto da grade
+   b = 1.367    razao_0.95: limiar entre 0.2000 e 0.2100
+   b = 1.367     wilson_z1: limiar entre 0.2000 e 0.2100   [não monotônico]
+   b = 1.367    dif_2sigma: limiar entre 0.2000 e 0.2100   [não monotônico]
+   b = 1.367    dif_1sigma: limiar entre 0.2000 e 0.2100
+   b = 1.45     razao_0.95: limiar entre 0.2000 e 0.2100
+   b = 1.45      wilson_z1: limiar entre 0.2000 e 0.2100   [não monotônico]
+   b = 1.45     dif_2sigma: limiar entre 0.2000 e 0.2100   [não monotônico]
+   b = 1.45     dif_1sigma: limiar entre 0.2000 e 0.2100
+   b = 1.55     razao_0.95: limiar entre 0.1325 e 0.1350
+   b = 1.55      wilson_z1: limiar entre 0.1325 e 0.1350   [não monotônico]
+   b = 1.55     dif_2sigma: limiar entre 0.1325 e 0.1350   [não monotônico]
+   b = 1.55     dif_1sigma: limiar entre 0.1325 e 0.1350
+   b = 1.633    razao_0.95: limiar entre 0.1450 e 0.1475
+   b = 1.633     wilson_z1: limiar entre 0.1450 e 0.1475
+   b = 1.633    dif_2sigma: limiar entre 0.1450 e 0.1475
+   b = 1.633    dif_1sigma: limiar entre 0.1450 e 0.1475

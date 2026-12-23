@@ -1,273 +1,287 @@
-# Scripts das figuras
+# Guia de reprodução
 
-Cada figura da dissertação tem um script com o **número da figura no nome**:
-`fig_<capítulo>_<número>_<assunto>.py`. Todos importam `estilo.py` (paleta, tipografia,
-tamanho final na página) e gravam em `../figuras/`, a pasta lida pelo LaTeX.
+Esta pasta tem o motor (`engine_v2.py`), os programas dos experimentos, os programas de análise, os scripts das figuras e
+tabelas e, em subpastas, os dados gravados. Os números de figuras, tabelas e seções abaixo são os da dissertação
+(`../Dissertacao.pdf`). O Apêndice E descreve cada programa, e o Apêndice F, os testes com regras fixadas antes.
 
-    python gerar_figuras.py            # refaz todas as figuras
+    pip install -r ../requirements.txt
+    python gerar_figuras.py            # refaz todas as figuras a partir dos dados gravados
     python gerar_figuras.py 2_1 5_0    # só as que casam com os trechos dados
-    python gerar_figuras.py evento     # idem
 
-Dependências: `numpy`, `scipy`, `matplotlib` com LaTeX instalado (as figuras usam `usetex`),
-`pandas` (Fig. 4.1 e D.1) e `sympy` (só `verificacoes_apendices.py`). Nenhum script de
-figura depende do Numba: os que simulam usam `nucleo_numpy.py`, equivalente passo a passo ao
-motor com a regra de imitar o melhor (`K_FERMI = 0` no motor).
+As figuras precisam de uma instalação de LaTeX (`usetex`) e vão para `../figuras/`, a pasta lida pelo texto. O nome do
+script vem de uma numeração antiga das figuras e pode não coincidir com o número atual; a tabela abaixo dá a
+correspondência. O nome do arquivo PDF é o que o LaTeX usa.
 
-## Figura -> script -> arquivo
+Quase todos os scripts de figura dispensam o Numba: usam `nucleo_numpy.py`, equivalente passo a passo ao motor com a regra de
+imitar o melhor (`K_FERMI = 0`). Quatro chamam o próprio motor: `fig_4_03_06_nowak_livro.py`, `fig_5_04b_decisao_local.py`,
+`fig_5_06b_nucleo.py` e `fig_5_07b_mutacao_encolhe.py`. `sympy` só é usado em `verificacoes_apendices.py`, e `powerlaw`, em
+`fig_D_02_projeto_anterior.py`.
 
-| figura | script | arquivo gerado | tempo |
+## Figuras
+
+| figura | assunto | script | arquivo | dados gravados por | tempo |
+|---|---|---|---|---|---|
+| 2.1 | Aproximação de campo médio | `fig_2_01_campo_medio.py` | `campo_medio.pdf` | — | s |
+| 2.2 | O simplex de três estratégias | `fig_2_02_simplex.py` | `figura_simplex.pdf` | — | s |
+| 2.3 | O Dilema do Prisioneiro no campo médio | `fig_2_03_replicador.py` | `replicador_dp.pdf` | — | s |
+| 2.4 | Vizinhanças de um sítio na rede quadrada | `fig_2_04_vizinhancas.py` | `vizinhancas.pdf` | — | s |
+| 2.5 | Condições de contorno periódicas | `fig_2_05_06_contornos.py` | `Figura_Toroide.pdf` | — | s |
+| 2.6 | Condições de contorno de parede | `fig_2_05_06_contornos.py` | `Figura_Parede.pdf` | — | s |
+| 2.7 | A regra de imitar o melhor | `fig_2_07_08_regras_imitacao.py` | `Figura_Imitate_Best.pdf` | — | s |
+| 2.8 | A probabilidade de imitação da regra de Fermi | `fig_2_07_08_regras_imitacao.py` | `Figura_Regra_Fermi.pdf` | — | s |
+| 2.9 | Esquemas de atualização | `fig_2_09_atualizacao.py` | `sincrono_assincrono_real.pdf` | — | s |
+| 2.10 | Os três tipos de comparação de ganhos | `fig_2_10_comparacoes.py` | `comparacoes_ganhos.pdf` | — | s |
+| 2.11 | Os limiares k/m e o destino de um desertor único | `fig_2_11_limiares_km.py` | `limiares_km.pdf` | — | s |
+| 2.12 | Desertor único nos três primeiros intervalos de b | `fig_2_12_16_estruturas.py` | `estrutura_desertor_unico.pdf` | — | ~30 s |
+| 2.13 | O fractal dinâmico de um desertor único | `fig_2_12_16_estruturas.py` | `estrutura_caleidoscopio.pdf` | — | ~30 s |
+| 2.14 | Desertor único acima de 5/3 | `fig_2_12_16_estruturas.py` | `estrutura_invasao_cruz.pdf` | — | ~30 s |
+| 2.15 | Um caminhante de dez cooperadores | `fig_2_12_16_estruturas.py` | `estrutura_caminhante.pdf` | — | ~30 s |
+| 2.16 | O big bang de cooperação | `fig_2_12_16_estruturas.py` | `estrutura_big_bang.pdf` | — | ~30 s |
+| 2.17 | As duas conectividades numa mesma configuração | `fig_2_17_21_percolacao.py` | `conectividade.pdf` | — | ~5 min* |
+| 2.18 | Percolação de sítios com conectividade de Moore | `fig_2_17_21_percolacao.py` | `aglomerados_moore.pdf` | — | ~5 min* |
+| 2.19 | Parâmetro de ordem, massa média e comprimento de correlação | `fig_2_17_21_percolacao.py` | `parametro_ordem.pdf` | — | ~5 min* |
+| 2.20 | O comprimento de correlação | `fig_2_17_21_percolacao.py` | `comprimento_correlacao.pdf` | — | ~5 min* |
+| 2.21 | A probabilidade de cruzamento | `fig_2_17_21_percolacao.py` | `cruzamento_percolacao.pdf` | — | ~5 min* |
+| 2.22 | Distância química em redes diluídas | `fig_2_22_distancia_quimica.py` | `distancia_quimica.pdf` | — | ~2 min* |
+| 2.23 | O algoritmo de queima | `fig_2_23_queima.py` | `queima_passos.pdf` | — | s |
+| 2.24 | Ganhos na fronteira entre cooperadores e desertores | `fig_2_24_ganhos_frente.py` | `ganhos_frente.pdf` | — | s |
+| 2.25 | A resposta de uma frente reta em um passo | `fig_2_25_forca_frente.py` | `forca_local_frente.pdf` | — | ~2 min* |
+| 2.26 | Os dois limiares e os três regimes | `fig_2_27_28_limiares.py` | `limiares_eixo.pdf` | — | s |
+| 2.27 | Um estado final em cada regime | `fig_2_27_28_limiares.py` | `limiares_exemplos.pdf` | — | s |
+| 2.28 | Percolação direcionada por ligações | `fig_2_29_percolacao_direcionada.py` | `percolacao_direcionada.pdf` | — | s |
+| 2.29 | O protocolo de espalhamento aplicado à queima | `fig_2_30_espalhamento_queima.py` | `espalhamento_queima.pdf` | — | ~6 min* |
+| 3.1 | Substratos aninhados | `fig_3_aninhamento.py` | `substrato_aninhado.pdf` | — | s |
+| 3.2 | Observáveis num substrato diluído | `fig_3_01_observaveis.py` | `observaveis_colonia.pdf` | — | ~1 min* |
+| 3.3 | Os pontos simulados do limiar dinâmico | `fig_3_grades_limiar.py` | `limiar_grades.pdf` | — | s |
+| 3.4 | Os três estimadores do limiar dinâmico | `fig_3_estimadores.py` | `estimadores_limiar.pdf` | `varredura_limiar_dinamico.py` | s |
+| 4.1 | Validação com condição inicial aleatória | `fig_4_01_validacao_nowak.py` | `validacao_rho_b.pdf` | `validacao_ampliada.py` | s |
+| 4.2 | Três realizações com condição inicial aleatória | `fig_4_02_aleatoria.py` | `validacao_aleatoria.pdf` | — | ~10 s |
+| 4.3 | Reprodução da Figura 9.2 de Nowak (2006) | `fig_4_03_06_nowak_livro.py` | `nowak_fig9_2.pdf` | — | ~1 min |
+| 4.4 | Reprodução da Figura 9.7 de Nowak (2006) | `fig_4_03_06_nowak_livro.py` | `nowak_fig9_7.pdf` | — | ~1 min |
+| 4.5 | Reprodução das Figuras 9.10 e 9.11 de Nowak (2006) | `fig_4_03_06_nowak_livro.py` | `nowak_fig9_10_11.pdf` | — | ~1 min |
+| 4.6 | Reprodução da Figura 9.12 de Nowak (2006) | `fig_4_03_06_nowak_livro.py` | `nowak_fig9_12.pdf` | — | ~1 min |
+| 4.7 | O controle balístico | `fig_4_07_controle_balistico.py` | `controle_balistico.pdf` | `validacao_ampliada.py` | s |
+| 5.1 | A probabilidade de alcance | `fig_5_01_03_limiar_dinamico.py` | `analise_3_alcance.pdf` | `varredura_grosseira.py` e `varredura_limiar_dinamico.py` | ~2 min |
+| 5.2 | O diagrama do limiar dinâmico | `fig_5_02_diagrama_limiar.py` | `limiar_diagrama.pdf` | `tabelas_limiar.py` | s |
+| 5.3 | Os estimadores do limiar contra o tamanho da rede | `fig_5_03_estimadores_L.py` | `limiar_tamanho_finito.pdf` | `tabelas_limiar.py` | s |
+| 5.4 | As razões críticas que decidem as mudanças de estratégia | `fig_5_04_razoes_criticas.py` | `mecanismo_1_razoes.pdf` | `mecanismo_fronteira.py` | s |
+| 5.5 | Um avanço real | `fig_5_04b_decisao_local.py` | `decisao_avanco.pdf` | `mecanismo_fronteira.py` | s |
+| 5.6 | O mesmo substrato dos dois lados de 8/5 | `fig_5_04b_decisao_local.py` | `par_8_5.pdf` | `mecanismo_fronteira.py` | s |
+| 5.7 | A frente comparada à queima | `fig_5_05_frente_queima.py` | `espalhamento_1_series.pdf` | `espalhamento_frente.py` | s |
+| 5.8 | O espalhamento da colônia nos três degraus | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_3_expoente.pdf` | `espalhamento_rmedio.py` | s |
+| 5.9 | O expoente efetivo perto do limiar | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_4_critico.pdf` | `espalhamento_rmedio.py` | s |
+| 5.10 | A probabilidade de alcance com mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2_alcance.pdf` | `mutacao_v2.py` | s |
+| 5.11 | Os alcances antes de qualquer nucleação | `fig_5_06_mutacao_v2.py` | `mutacao_v2_diagrama.pdf` | `mutacao_v2.py` | s |
+| 5.12 | O nascimento de um núcleo | `fig_5_06b_nucleo.py` | `mutacao_v2_nucleo.pdf` | `mutacao_v2.py` | ~1 min |
+| 5.13 | O raio da colônia contra t e contra μ t | `fig_5_06_mutacao_v2.py` | `mutacao_v2_colapso.pdf` | `mutacao_v2.py` | s |
+| 5.14 | φ e τ_a contra a fração de buracos | `fig_5_07_evento_raro_v2.py` | `raro_v2_locais.pdf` | `final_55.py` | ~1 min |
+| 5.15 | As avalanches em L=101 | `fig_5_07_evento_raro_v2.py` | `raro_v2_avalanches.pdf` | `final_55.py` | ~1 min |
+| 5.16 | Uma mutação que deixa a colônia menor | `fig_5_07b_mutacao_encolhe.py` | `raro_v2_encolhe.pdf` | `final_55.py` | ~1 min |
+| 5.17 | O teste decisivo contra a taxa de mutação | `fig_5_07_evento_raro_v2.py` | `raro_v2_decisivo.pdf` | `final_55.py` e `mutacao_v2.py` | ~1 min |
+| A.1 | Redes complementares | `fig_A_01_05_percolacao.py` | `redes_complementares.pdf` | — | ~15 s* |
+| A.2 | Dimensão por escala | `fig_A_01_05_percolacao.py` | `dimensao_escala.pdf` | — | ~15 s* |
+| A.3 | Fractais determinísticos | `fig_A_01_05_percolacao.py` | `fractais_deterministicos.pdf` | — | ~15 s* |
+| A.4 | A dimensão de massa do aglomerado de percolação | `fig_A_01_05_percolacao.py` | `massa_raio.pdf` | `fig_2_17_21_percolacao.py` | ~15 s* |
+| A.5 | A massa do maior aglomerado contra L | `fig_A_01_05_percolacao.py` | `massa_tamanho.pdf` | — | ~15 s* |
+| A.6 | O cone de luz da invasão por imitação | `fig_A_06_cone_luz.py` | `cone_luz.pdf` | — | s |
+| A.7 | Uma frente reta de cooperadores contra desertores | `fig_A_07_regimes_frente.py` | `regimes_frente.pdf` | — | s |
+| A.8 | O valor-p do teste de McNemar | `fig_A_mcnemar.py` | `mcnemar_binomial.pdf` | — | s |
+| B.1 | Os ganhos na evolução de um desertor único | `fig_B_01_02_ganhos.py` | `ganhos_desertor_unico.pdf` | — | s |
+| B.2 | Ganhos em volta de um aglomerado 3x3 de cooperadores | `fig_B_01_02_ganhos.py` | `ganhos_aglomerado_3x3.pdf` | — | s |
+| D.1 | O diagrama de fases da V3 | `fig_D_01_diagrama_v3.py` | `diagrama_v3.pdf` | — | s |
+| D.2 | As três análises da V4 | `fig_D_02_projeto_anterior.py` | `projeto_anterior.pdf` | — | s |
+| D.3 | O diagnóstico da medida anterior | `fig_D_03_diagnostico.py` | `diagnostico_semente44_L201.pdf` | — | s |
+
+\* só na primeira vez: esses scripts simulam e guardam o resultado em `dados_*.json`, `percolacao_*.json` ou `.npz`, com os
+parâmetros usados, e só recalculam se algum parâmetro mudar.
+
+## Tabelas
+
+As tabelas sem programa são de definições, de contas à mão ou resumos de outras.
+
+| tabela | assunto | programa | dados gravados por |
 |---|---|---|---|
-| 2.1 campo médio | `fig_2_01_campo_medio.py` | `campo_medio.pdf` | s |
-| 2.2 simplex e fluxo do replicador | `fig_2_02_simplex.py` | `figura_simplex.pdf` | s |
-| 2.3 replicador no DP | `fig_2_03_replicador.py` | `replicador_dp.pdf` | s |
-| 2.4 vizinhanças | `fig_2_04_vizinhancas.py` | `vizinhancas.pdf` | s |
-| 2.5 contorno periódico | `fig_2_05_06_contornos.py` | `Figura_Toroide.pdf` | s |
-| 2.6 contorno de parede | `fig_2_05_06_contornos.py` | `Figura_Parede.pdf` | (mesmo) |
-| 2.7 imitar o melhor | `fig_2_07_08_regras_imitacao.py` | `Figura_Imitate_Best.pdf` | s |
-| 2.8 regra de Fermi | `fig_2_07_08_regras_imitacao.py` | `Figura_Regra_Fermi.pdf` | (mesmo) |
-| 2.9 esquemas de atualização | `fig_2_09_atualizacao.py` | `sincrono_assincrono_real.pdf` | s |
-| 2.10 tipos de comparação de ganhos | `fig_2_10_comparacoes.py` | `comparacoes_ganhos.pdf` | s |
-| 2.11 limiares k/m | `fig_2_11_limiares_km.py` | `limiares_km.pdf` | s |
-| 2.12 desertor único | `fig_2_12_16_estruturas.py` | `estrutura_desertor_unico.pdf` | ~30 s |
-| 2.13 fractal dinâmico (caleidoscópio) | `fig_2_12_16_estruturas.py` | `estrutura_caleidoscopio.pdf` | (mesmo) |
-| 2.14 invasão e cruz diagonal | `fig_2_12_16_estruturas.py` | `estrutura_invasao_cruz.pdf` | (mesmo) |
-| 2.15 caminhante | `fig_2_12_16_estruturas.py` | `estrutura_caminhante.pdf` | (mesmo) |
-| 2.16 big bang | `fig_2_12_16_estruturas.py` | `estrutura_big_bang.pdf` | (mesmo) |
-| 2.17 conectividade de von Neumann e de Moore | `fig_2_17_21_percolacao.py` | `conectividade.pdf` | ~2 min* |
-| 2.18 aglomerados de Moore | `fig_2_17_21_percolacao.py` | `aglomerados_moore.pdf` | (mesmo) |
-| 2.19 parâmetro de ordem e tamanho médio | `fig_2_17_21_percolacao.py` | `parametro_ordem.pdf` | (mesmo) |
-| 2.20 comprimento de correlação | `fig_2_17_21_percolacao.py` | `comprimento_correlacao.pdf` | (mesmo) |
-| 2.21 probabilidade de cruzamento e colapso | `fig_2_17_21_percolacao.py` | `cruzamento_percolacao.pdf` | (mesmo) |
-| 2.22 distância química (rede inteira, janela, camadas) | `fig_2_22_distancia_quimica.py` | `distancia_quimica.pdf` | ~2 min* |
-| 2.23 queima passo a passo | `fig_2_23_queima.py` | `queima_passos.pdf` | s |
-| 2.24 ganhos na fronteira (frente reta, buracos, reentrância, saliência) | `fig_2_24_ganhos_frente.py` | `ganhos_frente.pdf` | s |
-| 2.25 força local na frente | `fig_2_25_forca_frente.py` | `forca_local_frente.pdf` | ~2 min* |
-| 2.27 os dois limiares e os três regimes (eixo) | `fig_2_27_28_limiares.py` | `limiares_eixo.pdf` | s |
-| 2.28 uma realização em cada regime | `fig_2_27_28_limiares.py` | `limiares_exemplos.pdf` | s |
-| 2.29 percolação direcionada (regra e estado absorvente) | `fig_2_29_percolacao_direcionada.py` | `percolacao_direcionada.pdf` | s |
-| 2.30 espalhamento da queima (6000 realizações) e expoente efetivo | `fig_2_30_espalhamento_queima.py` | `espalhamento_queima.pdf` | ~6 min* |
-| 3.1 observáveis da colônia | `fig_3_01_observaveis.py` | `observaveis_colonia.pdf` | ~1 min* |
-| 4.1 validação (Nowak–May), 300 sementes por b, e tamanho finito (c a e) | `fig_4_01_validacao_nowak.py` (lê `validacao_ampliada/validacao_300.csv` e `tamanho_300.csv`) | `validacao_rho_b.pdf` | s |
-| 4.2 três sementes da validação | `fig_4_02_aleatoria.py` | `validacao_aleatoria.pdf` | ~10 s |
-| Tabelas 4.2 a 4.7 (desfechos, tamanho finito, leituras da Fig. 9.2, b = 1,70, períodos, custo) | `tab_4_tabelas.py` (lê `validacao_ampliada/`, `resultados_verificacao/periodos_atratores.json` e `dados/benchmark_saida.txt`) | só imprime, em LaTeX | s |
-| 4.7 controle balístico | `fig_4_07_controle_balistico.py` (lê `validacao_ampliada/balistico/`) | `controle_balistico.pdf` | s |
-| B.1 e B.2 ganhos dos pequenos aglomerados | `fig_B_01_02_ganhos.py` | `ganhos_desertor_unico.pdf`, `ganhos_aglomerado_3x3.pdf` | s |
-| 5.1 probabilidade de alcance | `fig_5_01_03_limiar_dinamico.py` | `analise_3_alcance.pdf` | ~2 min |
-| 5.2 convergência das cotas | `fig_5_01_03_limiar_dinamico.py` | `analise_1_convergencia_L.pdf` | (mesmo) |
-| 5.3 diagrama p\*_c(b) | `fig_5_01_03_limiar_dinamico.py` | `analise_2_diagrama_pc_b.pdf` | (mesmo) |
-| 5.4 razões críticas | `fig_5_04_razoes_criticas.py` | `mecanismo_1_razoes.pdf` | s |
-| 5.5 frente contra queima | `fig_5_05_frente_queima.py` | `espalhamento_1_series.pdf` | s |
-| Seção 5.3.3: o expoente de espalhamento nos três degraus | `fig_5_05b_expoente_espalhamento.py` (lê `espalhamento_rmedio_b*_moore1_n09/`, gerados por `espalhamento_rmedio.py --b …`) | `espalhamento_3_expoente.pdf` | s |
-| Seção 5.4: alcance com mutação, diagrama da nucleação, colapso em μt, tabelas | `fig_5_06_mutacao_v2.py` (lê `mutacao_v2_moore1_eps1e-05_n09/`, gerado por `mutacao_v2.py`) | `mutacao_v2_alcance.pdf`, `mutacao_v2_diagrama.pdf`, `mutacao_v2_colapso.pdf` | s |
-| Seção 5.5: grandezas locais, avalanches, teste do culpado, tamanho, teste decisivo | `fig_5_07_evento_raro_v2.py` (lê `final_55_moore1_eps1e-05_n09/`, gerado por `final_55.py`, e `mutacao_v2_…`) | `raro_v2_locais.pdf`, `raro_v2_avalanches.pdf`, `raro_v2_decisivo.pdf` | 3 a 5 min |
-| Seção 5.5: a mutação que encolhe a colônia | `fig_5_07b_mutacao_encolhe.py` (refaz uma realização) | `raro_v2_encolhe.pdf` | ~1 min |
-| Seção 5.4: o nascimento de um núcleo | `fig_5_06b_nucleo.py` (refaz uma realização) | `mutacao_v2_nucleo.pdf` | ~1 min |
-| A.1 redes complementares | `fig_A_01_05_percolacao.py` | `redes_complementares.pdf` | ~15 s* |
-| A.2 dimensão por escala (segmento, quadrado, cubo) | `fig_A_01_05_percolacao.py` | `dimensao_escala.pdf` | (mesmo) |
-| A.3 fractais determinísticos (Koch, Sierpinski) | `fig_A_01_05_percolacao.py` | `fractais_deterministicos.pdf` | (mesmo) |
-| A.4 massa contida no raio r | `fig_A_01_05_percolacao.py` | `massa_raio.pdf` | (mesmo; usa o cache da Fig. 2.20) |
-| A.5 massa do maior aglomerado contra L | `fig_A_01_05_percolacao.py` | `massa_tamanho.pdf` | (mesmo) |
-| A.6 cone de luz da invasão | `fig_A_06_cone_luz.py` | `cone_luz.pdf` | s |
-| A.7 regimes da frente reta | `fig_A_07_regimes_frente.py` | `regimes_frente.pdf` | s |
-| Figs. 5.5 e 5.6, um avanço real e o mesmo substrato dos dois lados de 8/5 | `fig_5_04b_decisao_local.py` (refaz as realizações do catálogo) | `decisao_avanco.pdf`, `par_8_5.pdf` | s |
-| Tabela da retirada local (Seção 5.2.3) | `busca_canal_retirada.py` (função `estatisticas`) | só imprime | ~2 min |
-| Tabela de que lado caem os buracos (Seção 5.2.2) | `buracos_fronteira.py` | só imprime | ~10 min |
-| Fig. 5.1(a), varredura grosseira | `fig_5_01_03_limiar_dinamico.py` (lê `varredura_grosseira/varredura_grosseira.csv`, gerado por `varredura_grosseira.py`, ~10 a 30 min em paralelo) | `analise_3_alcance.pdf` | s |
-| Território contra p e os cruzamentos (Ap. A.11.3.1) | `fig_A_territorio_cruzamento.py` (lê os dados do experimento do limiar) | `territorio_cruzamento.pdf` | s |
-| Exemplo do ajuste não linear (Ap. A) | `verif_ajuste_nao_linear.py` | só imprime | s |
-| D.1 diagrama de fases da V3 | `fig_D_01_diagrama_v3.py` | `diagrama_v3.pdf` | s (dados da V3) |
-| D.2 análises da V4 | `fig_D_02_projeto_anterior.py` | `projeto_anterior.pdf` | s (depois de `diagnostico/run_projeto_anterior.py`) |
-| D.3 diagnóstico | `fig_D_03_diagnostico.py` | `diagnostico_semente44_L201.pdf` | s (dados externos) |
+| 2.1 | Limiares de percolação de sítios na rede quadrada | — | — |
+| 2.2 | Expoentes críticos da percolação | — | — |
+| 3.1 | Parâmetros do modelo | — | — |
+| 3.2 | Conferências do código | — | — |
+| 3.3 | Os outros experimentos sem mutação | — | — |
+| 3.4 | Os experimentos com mutação | — | — |
+| 4.1 | O destino de um desertor único | `verificacoes_apendices.py` | — |
+| 4.2 | Os estados finais com condição inicial aleatória | `tab_4_tabelas.py` | `validacao_ampliada.py` |
+| 4.3 | O tamanho finito com condição inicial aleatória | `tab_4_tabelas.py` | `validacao_ampliada.py` |
+| 4.4 | As três leituras da condição inicial da Figura 9.2 de Nowak (2006) | `tab_4_tabelas.py` | `validacao_ampliada.py` |
+| 4.5 | O painel de b=1,70 da Figura 9.2 de Nowak (2006) | `tab_4_tabelas.py` | `validacao_ampliada.py` |
+| 4.6 | Os períodos dos atratores | `tab_4_tabelas.py` | `periodos_atratores.py` |
+| 4.7 | O custo por passo do motor | `tab_4_tabelas.py` | `benchmark_engine.py` |
+| 5.1 | O limiar dinâmico de invasão | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.2 | O efeito de cada limiar k/m sobre a invasão | `tab_5_02_efeito_limiares.py` | `varredura_limiar_dinamico.py` |
+| 5.3 | O confronto pareado nos quatro tamanhos | `tab_5_03_pareado_limiares.py` | `varredura_limiar_dinamico.py` |
+| 5.4 | Os degraus do limiar | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.5 | A extrapolação com outras escolhas | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.6 | A meia altura e o cruzamento por tamanho | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.7 | Os testes fora da amostra | `analise_L801.py`, `analise_testes_estresse.py`, `analise_testes_degraus.py` e `analise_teste5.py` | `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.8 | As realizações indecisas refeitas com tetos maiores | `diagnostico_indecisos.py`, `analise_testes_degraus.py` e `analise_teste5.py` | `varredura_limiar_dinamico.py`, `testes_degraus.py` e `teste5.py` |
+| 5.9 | As verificações da estimativa com quatro tamanhos | `fig_5_01_robustez.py` | `testes_banca.py` |
+| 5.10 | As razões decisivas | `fig_5_04_razoes_criticas.py` | `mecanismo_fronteira.py` |
+| 5.11 | De que lado da fronteira caem os buracos | `buracos_fronteira.py` | `mecanismo_fronteira.py` |
+| 5.12 | A primeira divergência entre as trajetórias | `mecanismo_pareado.py` | — |
+| 5.13 | A frente no estado ancorado | `mecanismo_pareado.py` | — |
+| 5.14 | O mecanismo local da retirada em 8/5 | `busca_canal_retirada.py` | `mecanismo_fronteira.py` |
+| 5.15 | O confronto pareado em L=101 | `mecanismo_pareado.py` | — |
+| 5.16 | A dinâmica da frente | `fig_5_05_frente_queima.py` | `espalhamento_frente.py` |
+| 5.17 | Os expoentes efetivos em t ≈ 100 | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
+| 5.18 | O expoente efetivo perto do limiar, por instante | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
+| 5.19 | A fronteira com mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.20 | A fronteira com mutação e o horizonte de cada realização | `fig_5_01_robustez.py` | `testes_banca.py` e `mutacao_v2.py` |
+| 5.21 | A altura dos degraus com e sem mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.22 | A fronteira só com a mutação dos desertores | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.23 | O tamanho dos núcleos ao nascer | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.24 | O evento raro por célula | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.25 | φ e τ_a com a frente no mesmo estágio | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.26 | A massa ganha nas avalanches | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.27 | O número de mutações até o alcance | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.28 | O teste decisivo | `analise_h3_estimador.py` | `final_55.py` e `mutacao_v2.py` |
+| 5.29 | O tempo de alcance previsto contra o medido | `fig_5_07_evento_raro_v2.py` | `final_55.py` e `mutacao_v2.py` |
+| 6.1 | As hipóteses e o que a dissertação mediu | — | — |
+| A.1 | O maior valor admissível de ε | `verificacoes_apendices.py` | — |
+| A.2 | A dimensão por escala de objetos comuns e de fractais | — | — |
+| A.3 | A massa do maior aglomerado dentro de um disco | `fig_A_01_05_percolacao.py` | `fig_2_17_21_percolacao.py` |
+| A.4 | A massa do maior aglomerado contra o lado da rede | `fig_A_01_05_percolacao.py` | — |
+| A.5 | Expoentes e valores no limiar das grandezas de percolação | — | — |
+| A.6 | A maior diferença entre as curvas de R_L | `fig_2_17_21_percolacao.py` | — |
+| A.7 | Ganhos numa frente reta | — | — |
+| A.8 | O teste sem ajuste | `teste_sem_ajuste.py` | `varredura_limiar_dinamico.py` |
+| A.9 | O teste sem ajuste com L=801 e 1601 | `teste_sem_ajuste_1601.py` | `varredura_L801.py` e `testes_estresse.py` |
+| A.10 | O teste sem ajuste entre 4/3 e 5/3 | `analise_testes_degraus.py` | `testes_degraus.py` |
+| A.11 | O teste sem ajuste com L=1601 e 3201 | `teste_sem_ajuste_3201.py` | `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| A.12 | As quatro casas do confronto pareado | — | — |
+| B.1 | Ganhos em t=1 com o quadrado de desertores | — | — |
+| B.2 | Ganhos em t=2 com a cruz de desertores | — | — |
+| D.1 | A fronteira da invasão no diagrama da V3 | `fig_D_01_diagrama_v3.py` | — |
+| E.1 | Colunas do arquivo de dados | — | — |
+| F.1 | Os testes com regras fixadas antes | — | — |
 
-\* só na primeira vez: os scripts que simulam guardam o resultado em `dados_*.json`/`.npz`
-junto com os parâmetros usados, e só recalculam se algum parâmetro mudar.
+As tabelas do limiar saem todas de `tabelas_limiar.py`, que calcula cada estimativa uma única vez, grava os números em
+`resultados_verificacao/tabelas_limiar.json` (lido pelas Figuras 5.2 e 5.3 e pela Seção 5.4) e, com `--conferir`, compara as
+tabelas do texto com as que acabou de gerar.
 
-Os números das figuras podem mudar se o texto ganhar figuras novas; nesse caso, basta
-renomear o script. O nome do **arquivo gerado** é o que o LaTeX usa e não deve mudar.
+## Experimentos e dados
 
-## Números que os scripts imprimem
+Os arquivos guardam o resultado de cada realização, e não médias. A semente da realização s é 2000 + s em todos os experimentos
+do Capítulo 5: com o mesmo L e a mesma fração de buracos p, é o mesmo substrato. Quase todos os executores são paralelos e
+retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz realizações gravadas e compara, semente a semente.
 
-Além da figura, cada script imprime os números que o texto cita a partir dela:
+| experimento | programa | pasta | realizações | tamanho |
+|---|---|---|---|---|
+| limiar, L = 51 a 401, onze valores de b (Seção 5.1) | `varredura_limiar_dinamico.py`, completado por `limiar_400_paralelo.py` | `limiar_dinamico_v3_moore1_eps1e-05_n09/` | 156 800 | 6 MB |
+| varredura grosseira (Seção 5.1) | `varredura_grosseira.py` | `varredura_grosseira/` | 34 100 | 1 MB |
+| limiar, L = 801, b = 1,07 e 1,29 | `varredura_L801.py` | `limiar_dinamico_L801_moore1_eps1e-05_n09/` | 4800 | 0,5 MB |
+| limiar, L = 1601, b = 1,07 e 1,29; confronto em 7/5 em L = 801 | `testes_estresse.py` | `testes_estresse_moore1_eps1e-05_n09/` | 8000 | 0,9 MB |
+| os degraus com L = 801 e 1601; controle em b = 1,70 | `testes_degraus.py` | `testes_degraus_moore1_eps1e-05_n09/` | 33 600 | 7 MB |
+| cauda e grade fina em L = 1601, teto de 48 000 passos e L = 3201 | `teste5.py` (com `teste5_maquina2.py` e `juntar_teste5.py`) | `teste5_moore1_eps1e-05_n09/` | 28 078 | 6 MB |
+| as realizações indecisas com teto de 20 000 passos | `diagnostico_indecisos.py` | `diagnostico_indecisos_moore1_eps1e-05_n09/` | 282 | 0,1 MB |
+| grade fina, colônia inicial e horizonte da mutação | `testes_banca.py` | `testes_banca_moore1_eps1e-05/` | 30 150 | 3 MB |
+| catálogo das razões críticas (Seção 5.2) | `mecanismo_fronteira.py`, completado por `mecanismo_1000_paralelo.py` | `mecanismo_v1_moore1_eps1e-05_n09/` | 1000 por ponto | 109 MB |
+| frente e queima (Seção 5.3) | `espalhamento_frente.py` | `espalhamento_v1_b1.0700_moore1_n09/` | | 6 MB |
+| expoente de espalhamento nos três degraus | `espalhamento_rmedio.py --b ...` | `espalhamento_rmedio_b*_moore1_n09/` | 1080 por b | 16 MB |
+| espalhamento perto do limiar, L = 1001 e 2001 | `espalhamento_rmedio.py --critico --L ...` | `espalhamento_rmedio_critico_b1.0700_L*_moore1_n09/` | 420 e 240 | 3 MB |
+| mutação como ruído (Seção 5.4) | `mutacao_v2.py` | `mutacao_v2_moore1_eps1e-05_n09/` | 59 280 | 59 MB |
+| critério de nucleação | `teste_nucleacao.py` | `teste_nucleacao_moore1_eps1e-05_n09/` | 10 000 | 3 MB |
+| evento raro, teste decisivo de H3 e tamanho (Seção 5.5) | `final_55.py` | `final_55_moore1_eps1e-05_n09/` | 5500, 3200 e 60 | 89 MB |
+| validação (Capítulo 4) | `validacao_ampliada.py` | `validacao_ampliada/` | | 1 MB |
+| figuras do livro de Nowak (Seção 4.3) | `fig_4_03_06_nowak_livro.py` | `nowak_livro/` | | 4 MB |
+| versões anteriores do trabalho (Apêndice D) | programas em `diagnostico/` | `diagnostico/`, `v2_b1.2000_*/` | | 23 MB |
 
-| script | imprime |
-|---|---|
-| `fig_A_06` | cooperadores e sítios da camada ell = t em cada instante da Fig. A.6 (confere que a colônia não sai do cone) |
-| `fig_A_01_05` | M(r) nos discos da Fig. A.4a; razões <M(2r)>/<M(r)> (Tabela A.3); M(L) e d_f (Tabela A.4) |
-| `fig_2_17_21` | massas e chi do exemplo da Fig. 2.17; picos de chi; densidades da Fig. 2.20; dispersão entre tamanhos antes e depois do colapso (A.7.3) |
-| `fig_2_22` | d_min medido (Seção 2.5.1, Apêndice A.8.5) |
-| `fig_2_23` | N_queima(t) da Fig. 2.23c e o valor sem buracos; confere N_cam e N_queima exatos (Apêndice A.8.1) |
-| `fig_2_24` | confere as condições da Fig. 2.24 (5>3b, 3b>8, 4<3b, 4>2b, 7>5b, 4b>6) |
-| `fig_2_26` | densidade inicial, passos e fração final ativa das duas condições iniciais |
-| `fig_2_30` | expoentes η, δ e de R² da queima; expoente efetivo α_eff(t) |
-| `fig_A_07` | avanços e recuos na janela, em cada caso da Fig. A.7 |
-| `fig_3_01` | N_col, R², R_g², ℓ_max, alcance da legenda da Fig. 3.1 |
-| `fig_4_01` | ρ_C médio, fração de sementes extintas, média ± EP das sobreviventes (Seção 4.2) |
-| `fig_5_01_03` | Tabela 5.1 (grava também `analise_tabela.txt` na pasta de dados) |
-| `fig_5_04` | Tabela 5.3 |
-| `fig_5_05` | Tabela 5.4 e velocidades da Seção 5.3 |
-| `fig_5_06` | P(escape antes da nucleação) por (p, μ) |
+`mutacao_v1_moore1_eps1e-05_n09/` e `evento_raro_v1_moore1_eps1e-05_n09/` são versões anteriores dos dois experimentos com
+mutação; usam-nas as opções `--conferir` de `mutacao_v2.py` e de `final_55.py` e a conferência `verif_5_4_mutacao.py`.
+`rodada_janela.py` é o cálculo restrito à colônia, usado por `testes_estresse.py`, `testes_degraus.py` e `teste5.py`;
+`python rodada_janela.py --conferir` o compara com o motor.
 
-## Catálogo das razões com 1000 sementes (`mecanismo_1000_paralelo.py`)
+Os tamanhos maiores custam caro: os degraus levaram 246 h de processador, e L = 3201, cerca de 1640 h, com até 3,9 h por
+realização. O cabeçalho de cada programa dá a sua estimativa de tempo com 15 processos.
 
-O `mecanismo_fronteira.py` gravou 100 sementes por ponto; o `mecanismo_1000_paralelo.py` completou até 1000, em paralelo, nos mesmos JSON e na ordem das sementes (`--conferir` refaz algumas e compara). 10 800 realizações novas.
+## Testes com regras fixadas antes
 
-## Experimento A com 400 sementes (`limiar_400_paralelo.py`)
+Os arquivos `PREREGISTRO_*.md` têm as previsões, as regras de decisão e as expectativas, escritas antes de cada rodada ou, quando
+os dados já existiam, antes da análise. Os vereditos estão no Apêndice F.
 
-O `varredura_limiar_dinamico.py` gravou o experimento com 400, 200, 100 e 50 sementes em L = 51, 101, 201 e 401; o `limiar_400_paralelo.py` completou todos os pontos até 400 sementes, em paralelo, nos mesmos JSON e na ordem das sementes (as antigas não mudam; `--conferir` refaz algumas e compara). Na máquina do autor: 83 300 realizações, 12,4 h. O `N_SEMENTES` do script original já está em 400 para todos os L.
-
-## Validação ampliada do Cap. 4 (`validacao_ampliada.py`)
-
-`python validacao_ampliada.py` roda, pelo próprio motor, todas as medidas do Cap. 4 que precisam
-de muitas sementes, e grava em `validacao_ampliada/` (retomável; `--teste` roda com poucas
-sementes; uma parte por vez: `python validacao_ampliada.py b170`):
-
-| parte | saída | usada em |
+| arquivo | data | análise |
 |---|---|---|
-| `conferencia` | `conferencia.txt` | reproduz 15 sementes da validação antiga, semente a semente |
-| `validacao` | `validacao_300.csv` | Fig. 4.1 e Seção 4.2 (300 sementes por b) |
-| `b170` | `b170_1000.csv` | Seção 4.3, painel de b = 1,70 (1000 sementes, 50 % e 90 %) |
-| `tabela42` | `tabela42_100.csv` | Tabela 4.2 (100 sementes por célula) |
-| `caminhante` | `caminhante.txt` | Seção 4.1.2 |
-| `balistico` | `balistico/` | Fig. 4.7 e Seção 4.4 |
-| `equivalencia` | `equivalencia.txt` | Seção 4.5 (núcleos bit a bit e os três avisos) |
-| `tamanho` | `tamanho_300.csv` | Seção 4.2, tamanho finito (b = 1,55 e 1,65; L = 50, 100, 200 e 400; 300 sementes em cada L) |
+| `PREREGISTRO_testes.md` (Testes 1 a 3) | 08/12/2026 | `analise_testes_estresse.py`, `queima_incerteza.py` |
+| `PREREGISTRO_teste4.md` | 08/12/2026 | `analise_testes_degraus.py` |
+| `PREREGISTRO_teste5.md` | 10/12/2026 | `analise_teste5.py` |
+| `PREREGISTRO_teste_nucleacao.md` | 14/12/2026 | `teste_nucleacao.py` |
+| `PREREGISTRO_independencia_tamanhos.md` | 16/12/2026 | `verif_independencia_tamanhos.py` |
+| `PREREGISTRO_saturacao_3201.md` | 22/12/2026 | `teste_sem_ajuste_3201.py` |
 
-Na máquina do autor, com 16 *threads*, leva de 15 a 40 minutos.
-A parte `tamanho` leva mais 30 a 60 minutos (cada realização em L = 400 leva uns 40 s).
+As previsões e as grades fixadas antes estão em `resultados_verificacao/` (`previsoes_teste4.json`, `previsoes_teste5.json`,
+`grade_1601_teste4.json` e `grade_3201_teste5.json`), com a data e a hora em que foram gravadas. Duas ressalvas:
 
-**Condição inicial aleatória (para reproduzir sementes):** com `PROPORCAO_RANDOM_COOPERADORES`
-= f > 0, o `engine_v2.py` começa com todos os sítios ativos cooperadores e sorteia, sem
-reposição, round(N (1 - f)) desertores. Isso não depende de `ESTRATEGIA_MAR` nem de
-`ESTRATEGIA_INVASOR`, e é a convenção de todas as rodadas com condição inicial aleatória da
-dissertação: a mesma semente dá a mesma realização em qualquer programa. (Até a rodada 22, o
-motor sorteava a estratégia *invasora*, e o resultado dependia de MAR e INVASOR; a mudança não
-altera nenhum dado gravado.)
+- Em `previsoes_teste4.json`, o campo `havia_dados_do_tamanho_previsto` diz `false` nos quatro valores de b, porque o programa só
+  olhou os arquivos do próprio Teste 4. Em b = 1,367 e 1,45, parte das realizações de L = 801 já era conhecida, do Teste 2: essas
+  duas previsões não eram cegas.
+- A previsão de L = 801 em b = 1,07 e 1,29 não tem arquivo de regras. O programa que a calcula, `analise_L801.py`, foi escrito
+  antes da simulação; a regra de decisão foi escrita depois.
 
-## Validação contra o Capítulo 9 de Nowak (2006) (`fig_4_03_06_nowak_livro.py`)
+## Outros números do texto
 
-`python fig_4_03_06_nowak_livro.py` (ou só algumas: `python fig_4_03_06_nowak_livro.py fig9_2 fig9_12`)
-configura o **próprio motor** (`engine_v2.py`) para cada figura do capítulo do livro, roda,
-lê o que ele grava (CSV e os estados pedidos em `SALVAR_ESTADOS_EM`) e confere, por programa,
-o que o livro afirma sobre cada figura, com a página. O motor roda com `VALIDACAO = True`,
-o código de cores do livro (azul C que era C, vermelho D que era D, verde C que era D, amarelo
-D que era C). Com `--quadros`, o motor grava também os seus quadros em PDF. Cerca de 1 min.
+Estes programas dão os números do texto que não acompanham uma figura. Quase todos gravam o que imprimem em
+`resultados_verificacao/`.
 
-| no texto | figura do livro | PDF |
-|---|---|---|
-| Fig. 4.3 e Tab. 4.2 | 9.2 (p. 150-151), com a sensibilidade à condição inicial | `nowak_fig9_2.pdf` |
-| Fig. 4.4 | 9.7 (p. 158) | `nowak_fig9_7.pdf` |
-| Fig. 4.5 | 9.10 e 9.11 (p. 161) | `nowak_fig9_10_11.pdf` |
-| Fig. 4.6 | 9.12 (p. 163), von Neumann | `nowak_fig9_12.pdf` |
-| (conferidas, não no texto) | 9.3, 9.4, 9.6, 9.8, 9.9 e o caso b = 1,90 | `nowak_fig9_3.pdf` etc. |
+| programa | o que dá | simula? | tempo |
+|---|---|---|---|
+| `verificacoes_apendices.py` | as contas dos Apêndices A e B; `python verificacoes_apendices.py A5` roda uma seção | não | ~2 min |
+| `analise_h3_estimador.py` | a Tabela 5.28 e os números da Seção 5.5.6 | não | ~10 s |
+| `teste_sem_ajuste.py`, `teste_sem_ajuste_1601.py`, `teste_sem_ajuste_3201.py` | o teste sem ajuste do Apêndice A | não | s |
+| `cota_suporte.py` | a distância entre a cota e o limiar | não | s |
+| `verif_ajuste_nao_linear.py` | o exemplo do ajuste não linear do Apêndice A | não | s |
+| `diagnostico_critico.py` | o erro das curvas perto do limiar e a dimensão de massa | não | |
+| `indecisos_degraus.py` | o estado das realizações indecisas dos degraus | não | s |
+| `verif_5_4_mutacao.py` | os horizontes e a estacionariedade da Seção 5.4; a nucleação do Apêndice B | não; `--diagnostico` refaz um evento | s |
+| `verif_4_2_nucleos.py` | os primeiros passos da validação (Seção 4.2) | sim | ~10 s |
+| `verif_razao_critica.py` | o critério da razão crítica contra o motor (Seção 5.2.1) | sim | ~1 min |
+| `verifica_eps0.py` | o dilema estrito contra o fraco (Seção 3.1) | sim | ~10 min |
+| `periodos_atratores.py` | os períodos dos atratores (Seção 4.5) | sim | 5 a 20 min |
+| `mecanismo_pareado.py` | os dois lados de 7/5 e 8/5; `--resumo` só relê o que gravou | sim, 2400 pares | ~30 min |
+| `queima_incerteza.py`, `sobrevivencia_queima.py` | os expoentes da queima (Apêndice A) | sim | |
+| `benchmark_engine.py` | o custo por passo (Seção 4.5), em `dados/benchmark_saida.txt` | sim | ~1 min |
 
-Saídas: os PDFs em `figuras/`, o que o motor grava em `nowak_livro/<figura>/` e o relatório
-das conferências em `resultados_verificacao/nowak_livro.txt`.
+`python rodar_verificacoes.py` executa sete deles em sequência (cerca de 1 h); com `--teste`, os mais demorados rodam numa versão
+curta.
 
-## Quadros de uma simulação (`engine_v2.py`)
+## O motor
 
-Rodado diretamente (`python engine_v2.py`), o motor simula com os parâmetros do topo do
-arquivo. Opções de saída:
+`python engine_v2.py` simula com os parâmetros do topo do arquivo. As opções de imagem são:
 
 | opção | efeito |
 |---|---|
 | `GERAR_FRAMES`, `FRAME_SKIP` | grava um quadro a cada `FRAME_SKIP` passos, com o tabuleiro e um painel de observáveis |
-| `FRAME_FORMATO` | `'png'` (imagem, resolução `FRAME_DPI`) ou `'pdf'` (vetorial: com L ≤ 100, cada sítio é um retângulo) |
-| `GERAR_MAPA_QUIMICO` | grava, no início de cada realização, `mapa_quimico_L{L}`: o estado final da queima a partir da colônia inicial, com a distância química de cada sítio (cores claras perto, como nas Figs. 2.22 e 3.1) |
+| `FRAME_FORMATO` | `'png'` (resolução `FRAME_DPI`) ou `'pdf'` (vetorial; com L até 100, cada sítio é um retângulo) |
+| `GERAR_MAPA_QUIMICO` | grava, no início de cada realização, o estado final da queima, com a distância química de cada sítio |
 
-Cores: cooperador azul, desertor vermelho, buraco preto; sítios da estratégia invasora fora
-da colônia na versão clara da cor da estratégia (azul-claro ou vermelho-claro). A legenda
-mostra só as classes que podem aparecer.
+Cooperador em azul, desertor em vermelho, buraco em preto; os sítios da estratégia invasora fora da colônia aparecem na versão
+clara da cor. Com `VALIDACAO = True`, o código de cores é o do livro de Nowak (2006): azul, C que era C; vermelho, D que era D;
+verde, C que era D; amarelo, D que era C.
 
-## Quadros passo a passo das estruturas (`engine_exemplos.py`)
+Com `PROPORCAO_RANDOM_COOPERADORES = f > 0`, o motor começa com todos os sítios ativos cooperadores e sorteia, sem reposição,
+round(N(1 - f)) desertores. Essa é a convenção de todas as rodadas com condição inicial aleatória.
 
-`python engine_exemplos.py` grava, em `exemplos/`, um PDF vetorial por instante, numa pasta
-por estrutura (`desertor_unico/b_1.10`, `b_1.30`, `b_1.50`, `caleidoscopio`, `invasao`, `cruz_diagonal`, `caminhante`,
-`big_bang` e `aleatoria/<destino>_semente_<n>`), além dos painéis das Figuras 2.12–2.16 e
-4.2. Antes de desenhar, confere cada estrutura (sequências do desertor único, passo do
-caminhante, números do big bang, simetria do caleidoscópio, fração estacionária das três
-sementes). Opções: nomes das estruturas para rodar só algumas, `--sem-quadros`,
-`--sem-paineis`, `--png` e `--saida PASTA`.
+`python engine_exemplos.py` grava, em `exemplos/`, um PDF por passo das estruturas das Figuras 2.12 a 2.16 e 4.2 e confere cada
+uma antes de desenhar.
 
-Outras verificações: `verificacoes_apendices.py` (Apêndices A e B; `python
-verificacoes_apendices.py A5`, por exemplo, roda só uma seção) e `sobrevivencia_queima.py`
-(δ da queima, Apêndice A.8.3).
+## Apêndice D: as versões anteriores e o diagnóstico
 
-## Dados
+`diagnostico/` guarda, sem alterações, o programa do diagrama de fases da V3 (`diagnostico/v3/`) e o motor e o programa de
+análise da V4 (`engine.py` e `plotter_fases_analise.py`).
 
-| pasta | gerada por | usada por |
-|---|---|---|
-| `limiar_dinamico_v3_moore1_eps1e-05_n09/` | `varredura_limiar_dinamico.py` | Figs. 5.1–5.3 |
-| `mecanismo_v1_moore1_eps1e-05_n09/` | `mecanismo_fronteira.py` | Fig. 5.4 |
-| `espalhamento_v1_b1.0700_moore1_n09/` | `espalhamento_frente.py` | Fig. 5.5 |
-| `mutacao_v1_moore1_eps1e-05_n09/` | `varredura_mutacao.py` | versão anterior; só a conferência de `mutacao_v2.py` a usa |
-| `mutacao_v2_moore1_eps1e-05_n09/` | `mutacao_v2.py` | Seção 5.4 |
-| `evento_raro_v1_moore1_eps1e-05_n09/` | `evento_raro.py` | Figs. 5.7 e 5.8 |
-| `dados/resumo_validacao.csv` | `resumo_validacao.py` | Fig. 4.1 |
+- Figura D.1: `fig_D_01_diagrama_v3.py` lê as matrizes que a V3 gravou.
+- Figura D.2: `python diagnostico/run_projeto_anterior.py` (alguns minutos) roda o motor da V4 com a configuração da época;
+  depois, `fig_D_02_projeto_anterior.py` refaz as três análises.
+- Figura D.3: `fig_D_03_diagnostico.py` lê `diagnostico/diag_s44.npz` e `diag_mu0_p0.npz`, gravados por `run_diag.py` e
+  `run_mu.py`, e as pastas `v2_b1.2000_*`, gravadas por `run_v2.py`.
 
-Os `.json` de cada pasta acima precisam estar presentes para os scripts `fig_5_*` e de
-verificação rodarem. Se faltarem, copie-os da pasta de mesmo nome do repositório (`Github/`).
+## Figuras do artigo
 
-Os programas de experimento (`varredura_*.py`, `mecanismo_fronteira.py`,
-`espalhamento_frente.py`, `evento_raro.py`) rodam junto com `engine_v2.py` e também gravam
-figuras **de trabalho** dentro das próprias pastas de dados. Essas não são as da
-dissertação; as da dissertação são sempre as dos scripts `fig_*.py`.
-
-## Tabelas e números sem figura (verificações)
-
-Os números do texto que não acompanham uma figura saem destes programas; cada um grava o que
-imprime em `resultados_verificacao/`. Detalhes em `LEIA-ME_verificacoes.md`.
-
-    python rodar_verificacoes.py --teste   # confere que tudo roda (~5 min)
-    python rodar_verificacoes.py           # versão completa (~20 min nesta máquina)
-
-| trecho do texto | script | simula? | tempo |
-|---|---|---|---|
-| Tabela 5.2 | `tab_5_02_efeito_limiares.py` | não (lê o Exp. A) | s |
-| Ap. A, "Um teste sem ajuste"; Cap. 6 | `teste_sem_ajuste.py` | não (lê o Exp. A) | s |
-| Seção 4.2, "O destino se decide nos primeiros passos" | `verif_4_2_nucleos.py` | sim (`nucleo_numpy.py`) | ~10 s |
-| Seção 5.2.1, conferência do critério contra o motor | `verif_razao_critica.py` | sim (motor) | ~1 min |
-| Tabela 5.4; Seções 5.2.2 e 5.2.3 | `mecanismo_pareado.py` | sim (motor, 2400 pares) | ~15 min, retomável |
-| Seção 4.5, "Períodos observados" | `periodos_atratores.py` | sim (motor) | ~5–10 min |
-| Ap. B (nucleação); §5.4.1 e §5.4.3 (horizontes, estacionariedade) | `verif_5_4_mutacao.py` | não (lê o Exp. B); `--diagnostico` simula um evento | s / ~1 min |
-| Seção 4.5, "Custo computacional" | `benchmark_engine.py` -> `dados/benchmark_saida.txt` | sim | ~1 min |
-
-## Apêndice D: as versões anteriores deste trabalho e o diagnóstico (`fig_D_01` a `fig_D_03`)
-
-A pasta `diagnostico/` guarda o que veio das versões anteriores do programa, **sem alterações**:
-
-- `diagnostico/v3/`: o programa do diagrama de fases da V3 (`Estatística - Diagrama de Fases.py`)
-  e as matrizes e figuras que ele gravou (`Experimento_Diagrama_Fase_Mut_*/`);
-- `diagnostico/engine.py` e `diagnostico/plotter_fases_analise.py`: o motor e o programa de
-  análise da V4.
-
-**Figura D.1** (`diagrama_v3.pdf`), o diagrama de fases da V3: `python fig_D_01_diagrama_v3.py`.
-Lê as matrizes de μ = 0 e μ = 0,001 que a V3 gravou (L = 100, colônia 9 × 9, 1000 passos, 50
-realizações por ponto) e sobrepõe o p*_c(b) do Capítulo 5 (`limiar_dinamico_v3_.../analise_resumo.json`).
-Não simula nada. Imprime as fronteiras da V3 usadas no texto (0,366; 0,207; 0,139).
-
-**Figura D.2** (`projeto_anterior.pdf`), as análises da V4:
-
-1. `python diagnostico/run_projeto_anterior.py` (alguns minutos): roda o `engine.py` da V4 com a
-   configuração da época (L = 201, semente 44, b = 1,2, Moore, fração de buracos 0,407254,
-   μ_C = μ_D = 1e-4, ε = 0,01, colônia 9 × 9, 20000 passos) e depois o plotter da V4, que grava
-   as figuras da época em `diagnostico/b1.20_mutC0.0001_..._toroide/analise/`;
-2. `python fig_D_02_projeto_anterior.py`: lê a série gravada pelo motor da V4, refaz as três
-   análises com as mesmas regras do plotter (na série inteira e nos seus primeiros 4000 passos),
-   desenha a figura e imprime os números do texto e as conferências de que a trajetória é a
-   mesma do `engine_v2` e a dos dados da Figura D.3. Precisa do pacote `powerlaw`.
-
-**Figura D.3** (`diagnostico_semente44_L201.pdf`), o diagnóstico, precisa de:
-
-1. `python diagnostico/run_diag.py` (semente 44, L = 201, 20000 passos) -> `diagnostico/diag_s44.npz`;
-2. `python diagnostico/run_mu.py 0 300 0.0` -> `diagnostico/diag_mu0_p0.npz`;
-3. o `engine_v2.py` com semente 44, L = 201, `STEPS = 20000`, `b = 1.2`, `EPSILON_P = 0.01`,
-   `PROPORCAO_RANDOM_BURACOS = 0.407254` e μ = 0, 1e-5, 1e-4, 1e-3 (`python diagnostico/run_v2.py`);
-   aponte `PASTA_V2` para onde ficaram as pastas `v2_...`.
-
-`fig_D_03_diagnostico.py` imprime os números citados no texto (o fator 13 do R_g² antigo, as
-quedas da massa rastreada no platô).
-
-## Pasta `scripts_antigos/`
-
-Scripts anteriores ao módulo de estilo. Nenhuma figura da dissertação depende deles; os que
-geravam figuras usadas foram reescritos como `fig_2_01` a `fig_2_09`.
+`python figuras_artigo.py` desenha, em inglês e nas larguras da revista, as figuras do artigo tirado da dissertação, com os
+mesmos dados, em `../artigo_PRE/figs/`. Não regrava nenhuma figura da dissertação.

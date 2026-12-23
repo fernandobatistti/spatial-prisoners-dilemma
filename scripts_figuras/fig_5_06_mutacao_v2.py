@@ -8,7 +8,13 @@ Figuras (em ../figuras):
   mutacao_v2_diagrama.pdf  fração das realizações que alcançam antes de qualquer nucleação, no plano (p, mu).
   mutacao_v2_colapso.pdf   mediana do raio da colônia contra t (acima) e contra mu*t (abaixo).
 Tabelas (impressas em LaTeX): fronteiras; controle mu_C = 0; nascimento dos núcleos; densidade e
-percolação.
+percolação; altura dos degraus (Tabela 5.20, desde 19/12/2026 impressa aqui).
+Também imprime, desde 19/12/2026, as contagens da nucleação por célula (b, mu, L), em L = 101 e 201:
+realizações, alcances, alcances antes de qualquer nucleação e realizações com nucleação (Seção 5.4.4).
+19/12/2026: o p*_c sem mutação (coluna da Tabela 5.18, Tabela 5.20 e pontilhado da Figura 5.10) passa a
+ser o de sete tamanhos da Tabela 5.1, lido de resultados_verificacao/tabelas_limiar.json (gravado por
+tabelas_limiar.py); sem o arquivo, usa o de quatro tamanhos, como antes. As fronteiras com mutação, as
+incertezas e as figuras não mudam: os sorteios do bootstrap seguem a mesma ordem.
 """
 import json, os, collections
 import numpy as np
@@ -20,7 +26,21 @@ import matplotlib.pyplot as plt
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PASTA = os.path.join(AQUI, 'mutacao_v2_moore1_eps1e-05_n09')
 B_VALS, MUS = [1.07, 1.45, 1.55], [1e-3, 3e-3, 1e-2, 3e-2]
-PC_MU0 = {1.07: 0.3559, 1.45: 0.2076, 1.55: 0.1309}
+PC_MU0_QUATRO = {1.07: 0.3559, 1.45: 0.2076, 1.55: 0.1309}   # Tabela 5.1 até 18/12/2026: quatro tamanhos
+
+
+def _pc_mu0():
+    """p*_c sem mutação: o de sete tamanhos da Tabela 5.1, se tabelas_limiar.py já gravou o JSON."""
+    arq = os.path.join(AQUI, 'resultados_verificacao', 'tabelas_limiar.json')
+    if not os.path.exists(arq):
+        print('% aviso: falta resultados_verificacao/tabelas_limiar.json (rode tabelas_limiar.py); '
+              'p*_c de quatro tamanhos')
+        return dict(PC_MU0_QUATRO)
+    J = json.load(open(arq, encoding='utf-8'))['b']
+    return {b: J[f'{b:g}']['ponto'] for b in B_VALS}
+
+
+PC_MU0 = _pc_mu0()
 GRADE = {float(k): v for k, v in json.load(open(os.path.join(PASTA, 'grade_fina.json'))).items()}
 ROT_MU = {1e-3: r'$10^{-3}$', 3e-3: r'$3\times10^{-3}$', 1e-2: r'$10^{-2}$', 3e-2: r'$3\times10^{-2}$'}
 
@@ -111,6 +131,33 @@ for b, p in ((1.07, 0.42), (1.45, 0.36), (1.55, 0.16)):
         est = 'sim' if abs(rho - ant) < 0.01 else 'não'
         print(f'        $({b:.2f};\\,{p:.2f})$ & {ROT_MU[mu]} & {v(alc, 2)} & {v(rho)} & {v(ant)} & {v(perc, 2)} & {est} \\\\'.replace('.', '{,}', 2) if False else
               f'        {v(b, 2)} & {v(p, 2)} & {ROT_MU[mu]} & {v(alc, 2)} & {v(rho)} & {v(perc, 2)} & {est} \\\\')
+
+
+def fronteira0(I, b, L, mu):
+    """A fronteira sem reamostragem (não consome sorteios do gerador)."""
+    return fronteira(GRADE[b], [np.mean([alcanca(r) for r in I[(b, L, mu, p)]]) for p in GRADE[b]])
+
+
+print('% ---- Tabela: altura dos degraus, diferença das fronteiras de b vizinhos: sem mutação (p*_c) e com'
+      ' mutação (L = 101)')
+for b1, b2, rot in ((1.07, 1.45, r'$4/3$ ($\Tent=1{,}07\to1{,}45$)'), (1.45, 1.55, r'$3/2$ ($\Tent=1{,}45\to1{,}55$)')):
+    cel = [v(PC_MU0[b1] - PC_MU0[b2])]
+    for mu in MUS:
+        f1, f2 = fronteira0(F, b1, 101, mu), fronteira0(F, b2, 101, mu)
+        cel.append('---' if f1 is None or f2 is None else v(f1 - f2))
+    print(f'        {rot} & ' + ' & '.join(cel) + r' \\')
+print('% ---- Nucleação (Seção 5.4.4): por célula, somando a grade de p; R = alcances antes de qualquer'
+      ' nucleação / alcances')
+for b in B_VALS:
+    for mu in MUS:
+        for L in (101, 201):
+            rs = [r for k, x in F.items() if k[0] == b and k[1] == L and k[2] == mu for r in x]
+            alc = sum(alcanca(r) for r in rs)
+            ant = sum(antes_nuc(r) for r in rs)
+            nuc = sum(r['t_nuc'] >= 0 for r in rs)
+            R = f'{ant / alc:.3f}' if alc else '---'
+            print(f'%   b = {b:.2f}, mu = {mu:.0e}, L = {L}: {len(rs)} realizações, {alc} alcances, '
+                  f'{ant} antes de qualquer nucleação (R = {R}), {nuc} com nucleação')
 
 # ------------------------------------------------------------------ figura: P_alc contra p
 cores = {1e-3: E.AZUL, 3e-3: E.AZUL_PALIDO, 1e-2: E.VERMELHO_MEDIO, 3e-2: E.VERMELHO}

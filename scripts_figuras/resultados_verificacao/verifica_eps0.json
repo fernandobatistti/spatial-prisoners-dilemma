@@ -1,0 +1,241 @@
+{
+ "eps": 1e-05,
+ "parte1": {
+  "1.070000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.155000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.183000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.225000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.240000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.290000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.367000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.450000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.550000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.633000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.700000": {
+   "grupo": "entre limiares",
+   "configuracoes": 2000,
+   "diferentes": 0
+  },
+  "1.200000": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 760
+  },
+  "1.250000": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 861
+  },
+  "1.333333": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 1044
+  },
+  "1.400000": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 549
+  },
+  "1.500000": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 1050
+  },
+  "1.600000": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 346
+  },
+  "1.666667": {
+   "grupo": "sobre limiares (controle)",
+   "configuracoes": 2000,
+   "diferentes": 606
+  }
+ },
+ "parte2": {
+  "1.070000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 22423,
+   "desfechos": {
+    "alcancou": 302,
+    "travou": 148,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.155000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 22423,
+   "desfechos": {
+    "alcancou": 302,
+    "travou": 148,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.183000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 22431,
+   "desfechos": {
+    "alcancou": 302,
+    "travou": 148,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.225000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 22654,
+   "desfechos": {
+    "alcancou": 304,
+    "travou": 146,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.240000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 22654,
+   "desfechos": {
+    "alcancou": 304,
+    "travou": 146,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.290000": {
+   "L": 101,
+   "pontos_p": 10,
+   "realizacoes": 500,
+   "iguais": 500,
+   "passos_comparados": 25552,
+   "desfechos": {
+    "alcancou": 346,
+    "travou": 154,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.367000": {
+   "L": 101,
+   "pontos_p": 11,
+   "realizacoes": 550,
+   "iguais": 550,
+   "passos_comparados": 37437,
+   "desfechos": {
+    "alcancou": 334,
+    "travou": 216,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.450000": {
+   "L": 101,
+   "pontos_p": 11,
+   "realizacoes": 550,
+   "iguais": 550,
+   "passos_comparados": 39964,
+   "desfechos": {
+    "alcancou": 337,
+    "travou": 213,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.550000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 30605,
+   "desfechos": {
+    "alcancou": 274,
+    "travou": 176,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  },
+  "1.633000": {
+   "L": 101,
+   "pontos_p": 9,
+   "realizacoes": 450,
+   "iguais": 450,
+   "passos_comparados": 54519,
+   "desfechos": {
+    "alcancou": 226,
+    "travou": 222,
+    "indeciso": 2,
+    "diferem": 0
+   }
+  },
+  "1.700000": {
+   "L": 101,
+   "pontos_p": 3,
+   "realizacoes": 150,
+   "iguais": 150,
+   "passos_comparados": 635,
+   "desfechos": {
+    "alcancou": 0,
+    "travou": 150,
+    "indeciso": 0,
+    "diferem": 0
+   }
+  }
+ },
+ "rapido": false
+}

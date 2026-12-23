@@ -61,7 +61,7 @@ $q$              & Fração de sítios ocupados, $q=1-\pbur$ \\
 $N_h$            & Número de buracos da rede \\
 $q_c$, $\pc$     & Limiar geométrico de percolação, em ocupação e em fração de buracos ($\pc=1-q_c$) \\
 $P_\infty$       & Probabilidade de um sítio pertencer ao aglomerado infinito \\
-$\chi$           & Tamanho médio dos aglomerados finitos \\
+$\chi$           & Massa média dos aglomerados finitos \\
 $\xicorr$        & Comprimento de correlação da percolação \\
 $r$              & Distância euclidiana \\
 $M$, $M_j$       & Massa (número de sítios) de um aglomerado, ou da parte dele contida numa região de tamanho linear dado; $M_j$, a do $j$-ésimo aglomerado finito \\
@@ -89,6 +89,7 @@ $\eta$, $\delta$ & Expoentes de crescimento de $N_{\mathrm{at}}$ e de decaimento
 $\alphaeff$      & Expoente efetivo de crescimento de $\Rdois$ \\
 $n_0$            & Lado da colônia inicial quadrada \\
 $X$, $Y$         & Coordenadas desembrulhadas de um sítio, relativas à origem \\
+$r$              & Distância de um sítio à origem, $r=\sqrt{X^2+Y^2}$; $\media{r^2}$ é o $\Rdois$ da colônia \\
 $\mathcal{C}$    & Conjunto dos sítios da colônia \\
 $\Ncol$          & Número de sítios (massa) da colônia \\
 $\Rg^2$          & Raio de giração ao quadrado \\
@@ -102,10 +103,11 @@ $\kappa$         & Expoente de crescimento da massa média da colônia \\
 $\pcdin(\Tent)$  & Limiar dinâmico de invasão, em fração de buracos \\
 $P_\infty^{\mathrm{din}}$ & Probabilidade de a colônia alcançar distâncias arbitrariamente grandes, no sistema infinito \\
 $\xicorr^*$      & Distância típica em que a invasão para, acima de $\pcdin$ \\
-$\nu^*$, $\beta^*$ & Expoentes críticos da transição de invasão \\
+$\nu^*$, $\beta^*$, $z^*_{\mathrm{din}}$ & Expoentes críticos da transição de invasão \\
 $T_{\max}$       & Número máximo de passos por realização \\
 $P_{\mathrm{alc}}$ & Probabilidade de alcance: probabilidade de a colônia atingir a distância $L/2-1$ da origem \\
 $\pbur_{1/2}(L)$ & Ponto de meia altura: fração de buracos em que $P_{\mathrm{alc}}=1/2$ \\
+$\pbur_0(L)$ & Cota sem ajuste: menor fração de buracos a partir da qual nenhuma das realizações alcança a borda \\
 $a$, $\psi$ & Amplitude e expoente da extrapolação de $\pbur_{1/2}(L)$ \\
 $u$, $u_{1/2}$ & Variável de escala $(q-q_c)\,L^{1/\nu}$ do escalonamento de tamanho finito; seu valor na meia altura \\
 $\mathrm{SQR}$ & Soma dos quadrados dos resíduos de um ajuste \\
@@ -116,6 +118,7 @@ $N_f$ & Número de candidatos de fronteira: desertores do aglomerado da colônia
 $\varphi$        & Fração das mutações de fronteira que destravam a frente \\
 $\tau_a$         & Duração de uma avalanche, em passos \\
 $\Gamma$         & Taxa de mutações destravadoras por passo \\
+$\taxamut^*$     & Maior taxa de mutação do regime de evento raro, $1/(\media{N_f}\varphi\tau_a)$ \\
 $\Delta\Ncol$, $\Delta r$ & Massa e raio ganhos pela colônia numa avalanche ($\Delta r$ sem índice) \\
 $n_{\mathrm{alc}}$ & Número de mutações isoladas até o alcance \\
 $t_{\mathrm{alc}}$ & Tempo de alcance: instante em que a colônia atinge a distância $L/2-1$ da origem, num protocolo com mutação \\

@@ -1,0 +1,34 @@
+conferência de testes_estresse.py em 08/12/2026 03:49; Python 3.12.10, NumPy 2.5.2, Numba 0.67.0, 16 núcleos lógicos
+1. Núcleo da janela contra os núcleos de engine_v2 (um passo, configurações aleatórias)
+  um passo em configurações aleatórias: 3000 de 3000 iguais à rede inteira
+2. Realizações completas: janela contra varredura_limiar_dinamico.uma_rodada (120 realizações)
+  conferência: 120 de 120 realizações iguais nas três versões (desfecho, fração e instante); tempo 19 s na rede inteira, 1 s na janela
+3. Realizações completas contra os dados JÁ GRAVADOS no seu computador
+  b = 1.07, L = 401, p = 0.36, semente 0: igual (0.1 s)
+  b = 1.07, L = 401, p = 0.36, semente 1: igual (0.1 s)
+  b = 1.07, L = 401, p = 0.36, semente 2: igual (0.1 s)
+  b = 1.07, L = 401, p = 0.36, semente 3: igual (0.0 s)
+  b = 1.29, L = 401, p = 0.36, semente 0: igual (0.1 s)
+  b = 1.29, L = 401, p = 0.36, semente 1: igual (1.0 s)
+  b = 1.29, L = 401, p = 0.36, semente 2: igual (0.1 s)
+  b = 1.367, L = 401, p = 0.22, semente 0: igual (0.3 s)
+  b = 1.367, L = 401, p = 0.22, semente 1: igual (0.2 s)
+  b = 1.367, L = 401, p = 0.22, semente 2: igual (0.1 s)
+  b = 1.367, L = 401, p = 0.22, semente 3: igual (0.6 s)
+  b = 1.45, L = 401, p = 0.22, semente 0: igual (0.9 s)
+  b = 1.45, L = 401, p = 0.22, semente 1: igual (0.1 s)
+  b = 1.45, L = 401, p = 0.22, semente 2: igual (0.0 s)
+  b = 1.45, L = 401, p = 0.22, semente 3: igual (0.2 s)
+  b = 1.633, L = 201, p = 0.16, semente 0: igual (0.2 s)
+  b = 1.633, L = 201, p = 0.16, semente 1: igual (0.5 s)
+  b = 1.633, L = 201, p = 0.16, semente 2: igual (0.4 s)
+  b = 1.633, L = 201, p = 0.16, semente 3: igual (0.3 s)
+  b = 1.07, L = 801, p = 0.36, semente 0: igual (2.0 s; na rodada original: 251 s)
+  b = 1.07, L = 801, p = 0.36, semente 1: igual (2.2 s; na rodada original: 443 s)
+  b = 1.07, L = 801, p = 0.37, semente 0: igual (1.4 s; na rodada original: 344 s)
+  b = 1.29, L = 801, p = 0.35, semente 0: igual (1.8 s; na rodada original: 249 s)
+  b = 1.29, L = 801, p = 0.36, semente 0: igual (0.1 s; na rodada original: 168 s)
+  b = 1.29, L = 801, p = 0.36, semente 1: igual (0.8 s; na rodada original: 296 s)
+
+conferência: TUDO IGUAL, pode rodar
+(gravado em C:\Users\ferna\Documents\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\resultados_verificacao\conferir_estresse.txt)

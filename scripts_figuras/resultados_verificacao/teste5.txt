@@ -1,0 +1,101 @@
+ANÁLISE DO TESTE 5 (previsões guardadas em 2026-12-10 21:00:40)
+realizações do Teste 5 lidas: 27600 nas Partes A, B e D; 478 na Parte C
+
+====================================================================================================
+PARTE C — o destino das indecisas de b = 1,633 em L = 1601 (teto 48 000; regra 5C)
+====================================================================================================
+       p |    n | alcançam até 24 000 | até 48 000 | travam | seguem indecisas
+   0.140 |    3 |                   0 |          0 |      1 |                2
+   0.150 |  269 |                   0 |          2 |     16 |              251
+   0.160 |  153 |                   0 |          0 |     27 |              126
+   0.170 |   53 |                   0 |          0 |     21 |               32
+  seis tamanhos, teto 48 000 em 1601 cruzamento 0.1457  extrapolação 0.1448  p*_c 0.1453 ± 0.0010  (estatística 0.0005)  colchete INVERTIDO por 0.0010
+    REGRA 5C: com o teto de 48 000 em L = 1601, inversão PERSISTE (maior que a parte estatística)
+
+A cota com todos os dados (sem teto: com os desfechos da Parte C):
+       b |                            p0 por L (indecisas = travadas) |   menor | sem teto | p_c - p0
+   1.070 | 201: 0.4200, 401: 0.4200, 801: 0.3800, 1601: 0.3700, 3201: 0.3675 |  0.3675 |   0.3675 |   0.2252
+   1.290 | 201: 0.4200, 401: 0.4000, 801: 0.3800, 1601: 0.3650, 3201: 0.3600 |  0.3600 |   0.3750 |   0.2327
+   1.367 | 201: 0.3000, 401: 0.2600, 801: 0.2400, 1601: 0.2250, 3201: 0.2200 |  0.2200 |   0.2600 |   0.3727
+   1.450 | 201: 0.3000, 401: 0.2600, 801: 0.2400, 1601: 0.2250, 3201: 0.2200 |  0.2200 |   0.3000 |   0.3727
+   1.550 | 101: 0.2200, 201: 0.2000, 401: 0.1700, 801: 0.1500, 1601: 0.1450, 3201: 0.1400 |  0.1400 |   0.1600 |   0.4527
+   1.633 | 101: 0.2200, 201: 0.2000, 401: 0.1700, 801: 0.1600, 1601: 0.1525, 3201: 0.1525 |  0.1525 |   0.2200 |   0.4402
+  p0 é o primeiro p a partir do qual nenhuma das n realizações alcança; ali, P_alc <= 1 - 0,05^(1/n) (0,0075 com n = 400) com 95%.
+
+====================================================================================================
+PARTE A — a cota com a cauda de L = 1601
+====================================================================================================
+  b = 1.07: p0 (indecisas = travadas) 0.3700 -> 0.3675 (L = 3201); sem teto 0.3700 -> 0.3675
+  b = 1.29: p0 (indecisas = travadas) 0.3800 -> 0.3600 (L = 3201); sem teto 0.3800 -> 0.3750
+  b = 1.367: p0 (indecisas = travadas) 0.2300 -> 0.2200 (L = 3201); sem teto 0.2600 -> 0.2600
+  b = 1.45: p0 (indecisas = travadas) 0.2300 -> 0.2200 (L = 3201); sem teto 0.3000 -> 0.3000
+  b = 1.55: p0 (indecisas = travadas) 0.1500 -> 0.1400 (L = 3201); sem teto 0.1600 -> 0.1600
+  b = 1.633: p0 (indecisas = travadas) 0.1600 -> 0.1525 (L = 3201); sem teto 0.2200 -> 0.2200
+
+====================================================================================================
+PARTE B — a grade fina dentro das casas invertidas (regra 5B)
+====================================================================================================
+  b = 1.55
+    antes (Teste 4): cinco tamanhos 0.1304 contra 0.1329; seis 0.1334 contra 0.1328
+  cinco tamanhos, grade fina         cruzamento 0.1302  extrapolação 0.1339  p*_c 0.1321 ± 0.0031  (estatística 0.0012)  colchete vale
+  seis tamanhos, grade fina          cruzamento 0.1319  extrapolação 0.1338  p*_c 0.1329 ± 0.0017  (estatística 0.0007)  colchete vale
+    REGRA 5B (seis tamanhos): inversão DESAPARECE (o colchete vale)
+  b = 1.633
+    antes (Teste 4): cinco tamanhos 0.1453 contra 0.1449; seis 0.1457 contra 0.1443
+  cinco tamanhos, grade fina         cruzamento 0.1435  extrapolação 0.1464  p*_c 0.1450 ± 0.0023  (estatística 0.0009)  colchete vale
+  seis tamanhos, grade fina          cruzamento 0.1448  extrapolação 0.1465  p*_c 0.1457 ± 0.0013  (estatística 0.0005)  colchete vale
+    REGRA 5B (seis tamanhos): inversão DESAPARECE (o colchete vale)
+
+[grade da Parte D] já fixada em 2026-12-12 07:09:19: b = 1.07: 0.3500, 0.3550, 0.3600, 0.3650, 0.3675, 0.3700; b = 1.29: 0.3450, 0.3500, 0.3550, 0.3600, 0.3650; b = 1.367: 0.2000, 0.2100, 0.2200, 0.2225, 0.2250; b = 1.45: 0.2000, 0.2100, 0.2200, 0.2225, 0.2250; b = 1.55: 0.1300, 0.1325, 0.1350, 0.1375, 0.1400, 0.1425, 0.1450; b = 1.633: 0.1400, 0.1425, 0.1450, 0.1475, 0.1500, 0.1525
+
+====================================================================================================
+PARTE D — o sétimo tamanho, L = 3201 (regras 5D)
+====================================================================================================
+  b = 1.07: 400 sementes completas nos 6 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.3611 (68%: 0.3607 a 0.3615); medido 0.3605 (68%: 0.3603 a 0.3607); z = -1.3 -> previsão CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.3579  extrapolação 0.3602  p*_c 0.3590 ± 0.0015  (estatística 0.0004)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.3590 ± 0.0015: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.3579 (cruzamento 1601-3201) a 0.3675 (p0, L = 3201); antes, de 0.3588 a 0.3700
+  b = 1.29: 400 sementes completas nos 5 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.3535 (68%: 0.3530 a 0.3539); medido 0.3532 (68%: 0.3530 a 0.3535); z = -0.4 -> previsão CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.3508  extrapolação 0.3524  p*_c 0.3516 ± 0.0016  (estatística 0.0008)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.3516 ± 0.0016: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.3508 (cruzamento 1601-3201) a 0.3600 (p0, L = 3201); antes, de 0.3519 a 0.3800
+  b = 1.367: 400 sementes completas nos 5 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.2089 (68%: 0.2083 a 0.2092); medido 0.2055 (68%: 0.2053 a 0.2057); z = -7.2 -> previsão NÃO CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.2053  extrapolação 0.2054  p*_c 0.2054 ± 0.0007  (estatística 0.0006)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.2054 ± 0.0007: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.2053 (cruzamento 1601-3201) a 0.2200 (p0, L = 3201); antes, de 0.2037 a 0.2300
+  b = 1.45: 400 sementes completas nos 5 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.2122 (68%: 0.2117 a 0.2124); medido 0.2094 (68%: 0.2088 a 0.2099); z = -4.3 -> previsão NÃO CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.2066  extrapolação 0.2093  p*_c 0.2080 ± 0.0019  (estatística 0.0006)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.2080 ± 0.0019: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.2066 (cruzamento 1601-3201) a 0.2200 (p0, L = 3201); antes, de 0.2054 a 0.2300
+  b = 1.55: 400 sementes completas nos 7 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.1336 (68%: 0.1331 a 0.1341); medido 0.1341 (68%: 0.1340 a 0.1342); z = +1.0 -> previsão CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.1323  extrapolação 0.1336  p*_c 0.1330 ± 0.0011  (estatística 0.0004)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.1330 ± 0.0011: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.1323 (cruzamento 1601-3201) a 0.1400 (p0, L = 3201); antes, de 0.1334 a 0.1500
+  b = 1.633: 400 sementes completas nos 6 pontos de 3201
+    5D-1 p_1/2(3201): previsto 0.1447 (68%: 0.1443 a 0.1450); medido 0.1464 (68%: 0.1463 a 0.1465); z = +4.9 -> previsão NÃO CONFIRMADA
+  5D-2 sete tamanhos                 cruzamento 0.1459  extrapolação 0.1464  p*_c 0.1461 ± 0.0006  (estatística 0.0003)  colchete vale
+    5D-3 p*_c de sete tamanhos 0.1461 ± 0.0006: MANTIDO (dentro do intervalo de seis tamanhos)
+    5D-4 intervalo sem ajuste: de 0.1459 (cruzamento 1601-3201) a 0.1525 (p0, L = 3201); antes, de 0.1457 a 0.1600
+
+====================================================================================================
+RESUMO PARA A OPÇÃO B: intervalo sem ajuste [cruzamento do maior par, p0] e estimativa de ponto
+====================================================================================================
+       b |   intervalo sem ajuste | p0 sem teto |      estimativa de ponto | tamanhos
+   1.070 |    0.3579 a    0.3675 |      0.3675 |    0.3590 ±    0.0015 |     sete
+   1.290 |    0.3508 a    0.3600 |      0.3750 |    0.3516 ±    0.0016 |     sete
+   1.367 |    0.2053 a    0.2200 |      0.2600 |    0.2054 ±    0.0007 |     sete
+   1.450 |    0.2066 a    0.2200 |      0.3000 |    0.2080 ±    0.0019 |     sete
+   1.550 |    0.1323 a    0.1400 |      0.1600 |    0.1330 ±    0.0011 |     sete
+   1.633 |    0.1459 a    0.1525 |      0.2200 |    0.1461 ±    0.0006 |     sete
+
+  Os intervalos sem ajuste separam os degraus? (separa se o p0 do b maior fica abaixo do cruzamento do b menor, ou vice-versa)
+    8/5: b = 1.55 [0.1323, 0.1400] e b = 1.633 [0.1459, 0.1525] -> SEPARADOS
+    3/2: b = 1.45 [0.2066, 0.2200] e b = 1.55 [0.1323, 0.1400] -> SEPARADOS
+    4/3: b = 1.29 [0.3508, 0.3600] e b = 1.367 [0.2053, 0.2200] -> SEPARADOS
+    7/5: b = 1.367 [0.2053, 0.2200] e b = 1.45 [0.2066, 0.2200] -> sobrepostos
+    5/4: b = 1.07 [0.3579, 0.3675] e b = 1.29 [0.3508, 0.3600] -> sobrepostos

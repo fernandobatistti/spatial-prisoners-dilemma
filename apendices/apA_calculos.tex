@@ -290,7 +290,7 @@ ordens de grandeza acima desse erro.
 
 \begin{table}[htbp]
     \centering
-    \caption{Maior valor admissível de $\epsP$, condição~\eqref{eq:cond-eps}, para a
+    \caption[O maior valor admissível de $\epsP$]{Maior valor admissível de $\epsP$, condição~\eqref{eq:cond-eps}, para a
     vizinhança de Moore ($z=8$), e o par $(k,m)$ que o determina, em todas as tentações usadas nas simulações dos Capítulos~\ref{cap:validacao} e~\ref{cap:resultados}; $\Tent=1{,}65$ é usada também na Seção~\ref{subsec:estruturas}.
     \codigo{verificacoes\_apendices.py}}
     \label{tab:epsmax}
@@ -478,7 +478,7 @@ direita.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{redes_complementares}
-    \caption{
+    \caption[Redes complementares]{
     Redes complementares num quadrado $11\times11$ (ocupados em cinza, vazios em preto).
     (a)~Um caminho de ocupados, conectados pela vizinhança de von Neumann, de cima a baixo.
     (b)~Sem esse caminho, um caminho de vazios, conectados pela vizinhança de Moore, cruza da
@@ -549,7 +549,7 @@ $9$ cópias, e $\ln9/\ln3=2$.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{dimensao_escala}
-    \caption{Dimensão por escala. À esquerda, o objeto original; à direita, o mesmo objeto
+    \caption[Dimensão por escala]{Dimensão por escala. À esquerda, o objeto original; à direita, o mesmo objeto
     ampliado por $\Lambda=2$, desenhado na mesma escala. As cores distinguem as cópias do
     original contidas no objeto ampliado. (a)~O segmento contém $2$ cópias: $D=1$. (b)~O
     quadrado contém $4$: $D=2$. (c)~O cubo contém $8$: $D=3$.
@@ -611,7 +611,7 @@ A Tabela~\ref{tab:dimensoes} reúne os cinco objetos.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.83\textwidth]{fractais_deterministicos}
-    \caption{
+    \caption[Fractais determinísticos]{
     Fractais determinísticos: construção, nas gerações $n=0$ a $3$, e autossimilaridade da
     curva de Koch, (a) e (b), e do triângulo de Sierpinski, (c) e (d). Em (b) e (d), a figura e a
     mesma ampliada por $\Lambda=3$ e $\Lambda=2$, na mesma escala, com as cópias da original em
@@ -623,7 +623,7 @@ A Tabela~\ref{tab:dimensoes} reúne os cinco objetos.
 
 \begin{table}[htbp]
     \centering
-    \caption{Dimensão por escala, Eq.~\eqref{ap:eq-dimensao-log}, de objetos comuns e de
+    \caption[A dimensão por escala de objetos comuns e de fractais]{Dimensão por escala, Eq.~\eqref{ap:eq-dimensao-log}, de objetos comuns e de
     fractais determinísticos: fator de ampliação $\Lambda$, número $\mathcal{N}$ de cópias do
     original contidas no objeto ampliado e dimensão $D=\ln\mathcal{N}/\ln\Lambda$.}
     \label{tab:dimensoes}
@@ -722,13 +722,13 @@ geradas $3$ redes $2048\times2048$; em cada uma, $40$ sítios do maior aglomerad
 a mais de $400$ sítios da borda, servem de centros, e conta-se a massa do maior aglomerado
 em discos de raio até $400$ em torno de cada centro. As razões e o painel~(b) da
 Figura~\ref{fig:massa-raio} são calculados a partir desses dados por
-\texttt{fig\_A\_01\_05\_percolacao.py}. A razão é a mesma, dentro de $0{,}5\,\%$, nas três
+\texttt{fig\_A\_01\_05\_percolacao.py}. A razão é a mesma, dentro de $0{,}6\,\%$, nas três
 escalas, e a dimensão estimada por $\ln\!\left(\media{M(2r)}/\media{M(r)}\right)/\ln2$
 difere de $91/48$ em menos de $1\,\%$.
 
 \begin{table}[htbp]
     \centering
-    \caption{Massa média $\media{M(r)}$ do maior aglomerado de Moore no limiar, contida
+    \caption[A massa do maior aglomerado dentro de um disco]{Massa média $\media{M(r)}$ do maior aglomerado de Moore no limiar, contida
     num disco de raio $r$, e razão entre raios sucessivos. Os valores em $r=64$ e $128$
     foram interpolados, em escala log-log, entre os raios medidos vizinhos.
     \codigo[fig\_2\_17\_21\_percolacao.py]{fig\_A\_01\_05\_percolacao.py}}
@@ -752,7 +752,7 @@ difere de $91/48$ em menos de $1\,\%$.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{massa_raio}
-    \caption{
+    \caption[A dimensão de massa do aglomerado de percolação]{
     Dimensão de massa do aglomerado de percolação. (a)~Maior aglomerado de Moore (vermelho) numa
     rede $257\times257$ no limiar, com discos de raio $16$, $32$ e $64$ centrados num de seus
     sítios e a massa $M(r)$ de cada um; aglomerados finitos em cinza. (b)~$\media{M(r)}$ contra
@@ -803,7 +803,7 @@ $91/48\approx1{,}896$.
 
 \begin{table}[htbp]
     \centering
-    \caption{Massa média $M$ do maior aglomerado de Moore no limiar, em redes $L\times L$ com
+    \caption[A massa do maior aglomerado contra o lado da rede]{Massa média $M$ do maior aglomerado de Moore no limiar, em redes $L\times L$ com
     bordas abertas.
     \codigo{fig\_A\_01\_05\_percolacao.py}}
     \label{tab:massa-tamanho}
@@ -824,7 +824,7 @@ $91/48\approx1{,}896$.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.62\textwidth]{massa_tamanho}
-    \caption{Massa média do maior aglomerado de Moore no limiar em função do lado $L$ da
+    \caption[A massa do maior aglomerado contra $L$]{Massa média do maior aglomerado de Moore no limiar em função do lado $L$ da
     rede, em escala log-log, e o ajuste da lei de potência $M\propto L^{\df}$.
     \codigo{fig\_A\_01\_05\_percolacao.py}}
     \label{fig:massa-tamanho}
@@ -856,7 +856,7 @@ A Tabela~\ref{tab:gamma-phi} dá $\gamma_\Phi$ para as grandezas usadas no texto
 
 \begin{table}[htbp]
     \centering
-    \caption{Expoente $\gamma_\Phi$ e valor no limiar, numa rede de lado $L$, das grandezas
+    \caption[Expoentes e valores no limiar das grandezas de percolação]{Expoente $\gamma_\Phi$ e valor no limiar, numa rede de lado $L$, das grandezas
     de percolação usadas no texto.}
     \label{tab:gamma-phi}
     \begin{tabular}{@{}llcc@{}}
@@ -864,7 +864,7 @@ A Tabela~\ref{tab:gamma-phi} dá $\gamma_\Phi$ para as grandezas usadas no texto
         grandeza $\Phi$ & sistema infinito & $\gamma_\Phi$ & $\Phi(q_c,L)$ \\
         \midrule
         parâmetro de ordem $P_\infty$ & $(q-q_c)^{\beta}$ & $-\beta$ & $\propto L^{-\beta/\nu}$ \\
-        tamanho médio $\chi$ & $|q-q_c|^{-\gamma}$ & $\gamma$ & $\propto L^{\gamma/\nu}$ \\
+        massa média $\chi$ & $|q-q_c|^{-\gamma}$ & $\gamma$ & $\propto L^{\gamma/\nu}$ \\
         probabilidade de cruzamento $R_L$ & adimensional & $0$ & independe de $L$ \\
         \bottomrule
     \end{tabular}
@@ -950,7 +950,7 @@ $u$. Da definição de $u$,
 e o limiar efetivo aproxima-se do limiar da rede infinita como lei de potência em $L$. A
 mesma forma, com o expoente tratado como parâmetro livre, é usada no
 Capítulo~\ref{cap:resultados} para extrapolar o limiar dinâmico,
-Eq.~\eqref{eq:res-extrapolacao}.
+Eq.~\eqref{eq:met-extrapolacao}.
 
 \emph{5. Colapso dos dados.} Pela Eq.~\eqref{eq:fss},
 \begin{equation}
@@ -975,7 +975,7 @@ ponto,
 
 \begin{table}[htbp]
     \centering
-    \caption{Maior diferença entre as curvas de $R_L$ dos tamanhos $L=16$, $32$, $64$ e
+    \caption[A maior diferença entre as curvas de $R_L$]{Maior diferença entre as curvas de $R_L$ dos tamanhos $L=16$, $32$, $64$ e
     $128$ (conectividade de Moore), com o eixo horizontal sem e com o reescalonamento por
     $L^{1/\nu}$.
     \codigo{fig\_2\_17\_21\_percolacao.py}}
@@ -1140,7 +1140,7 @@ ativos, $\ellq(i)\le\ellq(j)+1\le t+1$. \hfill$\square$
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{cone_luz}
-    \caption{
+    \caption[O cone de luz da invasão por imitação]{
     Cone de luz da invasão por imitação. (a) e (b)~O passo de indução numa rede com buracos e
     vizinhança de Moore: os números são as distâncias químicas $\ellq$ até a colônia inicial
     ($\ellq=0$), e o cone é a região $\ellq\le t$, aqui com $t=2$. (c) a (f)~Simulação do jogo
@@ -1195,7 +1195,7 @@ sítios do interior só veem sítios da mesma estratégia ou a fronteira e não 
 
 \begin{table}[htbp]
     \centering
-    \caption{Ganhos numa frente reta, sem buracos, com vizinhança de Moore e $\epsP\to0$.}
+    \caption[Ganhos numa frente reta]{Ganhos numa frente reta, sem buracos, com vizinhança de Moore e $\epsP\to0$.}
     \label{tab:frente-reta}
     \small
     \begin{tabular}{@{}lccccc@{}}
@@ -1233,7 +1233,7 @@ recuam localmente.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{regimes_frente}
-    \caption{
+    \caption[Uma frente reta de cooperadores contra desertores]{
     Uma frente reta de cooperadores (azul) contra desertores (vermelho), com vizinhança de
     Moore, de $t=0$ a $3$; buracos em preto; contorno amarelo: os sítios que mudaram naquele
     passo. (a)~$\Tent=1{,}5$ e (b)~$\Tent=1{,}8$, sem buracos; (c)~$\Tent=1{,}5$, com
@@ -1292,9 +1292,11 @@ $\epsP$ nunca inverte uma desigualdade estrita entre inteiros, de modo que o cri
 \begin{equation}
     s_i(t+1) = \estC
     \iff
-    \Tent < \hat{b}_i \equiv \frac{\hat{k}_i}{\hat{m}_i} .
+    \Tent < \hat{b}_i \equiv \frac{\hat{k}_i}{\hat{m}_i} ,
     \label{ap:eq-razao-critica}
 \end{equation}
+com $\hat{b}_i=+\infty$ quando $\hat{m}_i=0\le\hat{k}_i$, o que só acontece quando não há desertor em
+$\Omega_i\cup\{i\}$, e $\hat{b}_i=-\infty$ quando $\hat{k}_i=-1$, isto é, quando não há cooperador.
 Cada sítio carrega, portanto, uma \emph{razão crítica} própria, uma fração de inteiros entre
 $0$ e $8$, e essa razão governa os dois sentidos: um desertor avança para cooperador quando
 $\Tent<\hat{b}_i$, e um cooperador recua para desertor quando $\Tent>\hat{b}_i$. É por isso que a dinâmica
@@ -1308,7 +1310,7 @@ vizinhança de Moore,
     i \text{ desertor} \implies \hat{k}_i \le 7 ,
     \label{ap:eq-K-max-7}
 \end{equation}
-e nenhuma razão de numerador $8$ pode decidir um avanço. As razões $8/7$ e $8/5$ só podem,
+e nenhuma razão irredutível de numerador $8$ pode decidir um avanço. As razões $8/7$ e $8/5$ só podem,
 portanto, agir sobre a \emph{retirada}, isto é, sobre a conversão de cooperadores já
 existentes, para os quais $\hat{k}_i$ pode chegar a $8$, bastando que um vizinho cooperador esteja
 inteiramente cercado de cooperadores. A Seção~\ref{sec:res-mecanismo} verifica essa previsão
@@ -1418,10 +1420,16 @@ O alcance, medido sobre as sobreviventes, segue $\Rdois\sim t^{2/\dmin}\approx t
 
 Em 6000 realizações de redes $801\times801$ com
 conectividade de Moore em $\pbur=\pc$, partindo do sítio central, com $t\le200$, os ajustes
-em $20\le t\le200$ dão $\eta=0{,}565$, $\delta=0{,}084$ e $\Rdois\propto t^{1{,}747}$,
-contra as previsões $0{,}585$, $0{,}092$ e $1{,}769$. Os três valores medidos ficam
-ligeiramente abaixo do previsto, o que é coerente com as correções de escala observadas
-também nas medidas de $\dmin$ (Apêndice~\ref{ap:medida-dmin}).
+em $20\le t\le200$ dão $\eta=0{,}565\pm0{,}006$, $\delta=0{,}084\pm0{,}003$ e
+$\Rdois\propto t^{1{,}747\pm0{,}002}$, contra as previsões $0{,}585$, $0{,}092$ e $1{,}769$. As
+incertezas são o desvio-padrão de $1000$ reamostragens das $6000$ redes, calculado pelo programa
+\texttt{queima\_incerteza.py}, que refaz as mesmas redes, com o mesmo gerador, guardando a
+contribuição de cada uma; as somas sobre as redes coincidem, posição por posição, com as da
+Figura~\ref{fig:espalhamento-queima}. Os três valores medidos ficam abaixo do previsto por $3{,}3$,
+$2{,}6$ e $9{,}8$ desvios-padrão, calculados antes do arredondamento: a diferença é sistemática, e não
+estatística, o que é coerente
+com as correções de escala observadas também nas medidas de $\dmin$
+(Apêndice~\ref{ap:medida-dmin}).
 
 %==========================================================
 \section{Procedimentos estatísticos}
@@ -1471,6 +1479,16 @@ $\hat P=k/n_r$ tem
 O erro binomial da Seção~\ref{sec:estatistica} é a raiz dessa variância, com $P$ trocado pela
 sua estimativa $\hat P$.
 
+Essa raiz se anula quando nenhuma das $n_r$ realizações invade e, por isso, não limita $P$ nesse caso.
+Uma cota vem da própria distribuição binomial: se a probabilidade fosse $P$, a chance de nenhuma das
+$n_r$ realizações independentes invadir seria $(1-P)^{n_r}$. Os valores de $P$ para os quais essa
+chance fica abaixo de $0{,}05$ são excluídos com $95\%$ de confiança, e sobra
+\begin{equation}
+    P \le 1-0{,}05^{1/n_r} \simeq \frac{3}{n_r} ,
+    \label{ap:eq-cota-zero}
+\end{equation}
+que dá $0{,}0075$ para $n_r=400$. É a cota da Seção~\ref{subsec:met-estimadores}.
+
 A Eq.~\eqref{ap:eq-binomial} vale para um ponto isolado, mas não descreve a incerteza de uma
 grandeza que combina vários pontos, como o cruzamento de duas curvas ou a meia altura de
 $P_{\mathrm{alc}}$. A realização $\alpha$ usa o mesmo sorteio em todo $\pbur$, e os buracos de
@@ -1499,17 +1517,30 @@ ensembles muito pequenos. O número $B$ de sorteios não muda a incerteza, que �
 ele só reduz o ruído da própria estimativa da dispersão. Com $B=1000$, usado em todas as incertezas reportadas nesta
 dissertação, os percentis $16$ e $84$ ficam estáveis.
 
-\subsection{As duas cotas para o limiar dinâmico}
+No teste perto do limiar (Seção~\ref{subsec:res-frente-critico}), cada ponto tem só $60$
+realizações, e a média é ponderada pela massa. Por isso, a reamostragem foi conferida de três
+maneiras, de $\pbur=0{,}358$ a $0{,}364$, nos dois tamanhos e em todos os instantes da
+Tabela~\ref{tab:res-frente-critico}. O \emph{jackknife}, que refaz a média deixando uma semente de
+fora de cada vez, dá o mesmo erro que o \emph{bootstrap}. O número efetivo de realizações da média
+ponderada pela massa, $(\sum\Ncol)^2/\sum\Ncol^2$, fica entre $27$ e $48$ das $60$, e nenhuma
+semente isolada desloca o expoente em mais de $0{,}05$. Em $t\approx300$ e $450$, quando os dois
+tamanhos discordam, nenhuma colônia tinha chegado à janela em nenhum deles
+(\texttt{diagnostico\_critico.py}, Apêndice~\apref[ap:codigo]{ap:codigo}).
+
+\subsection{As duas estimativas para o limiar dinâmico}
 \label{ap:cotas-limiar}
 \citadoem{ap:cotas-limiar}
 
-A medida de $\pcdin$ da Seção~\ref{sec:res-limiar} cerca o limiar entre dois estimadores de
-tamanho finito que erram para lados opostos. Esta subseção mostra por que cada um erra para o
-lado que erra (Seções~\ref{ap:cotas-inferior} e~\ref{ap:cotas-superior}), como a extrapolação é
+A medida de $\pcdin$ da Seção~\ref{sec:res-limiar} usa os três estimadores de tamanho finito da
+Seção~\ref{subsec:met-estimadores}. Os dois primeiros, o cruzamento do território e a meia altura de
+$P_{\mathrm{alc}}$, erram, nos tamanhos simulados, para lados opostos. O terceiro, a cota sem ajuste,
+fecha por cima o resultado principal, o intervalo sem ajuste. Esta subseção mostra por que os dois
+primeiros erram para o lado que erram, e até quando, e o que a cota garante
+(Seções~\ref{ap:cotas-inferior} e~\ref{ap:cotas-superior}). Mostra também como a extrapolação é
 feita (Seção~\ref{ap:cotas-extrapolacao}), como um teste sem ajuste confere o resultado
 (Seção~\ref{ap:cotas-teste}) e de onde vêm as incertezas (Seção~\ref{ap:cotas-incertezas}).
 
-\subsubsection{A cota inferior: o território}
+\subsubsection{A estimativa inferior: o território}
 \label{ap:cotas-inferior}
 
 O território é a fração dos sítios do aglomerado da colônia inicial, os únicos que a colônia
@@ -1527,37 +1558,33 @@ vez, ocupa quase toda a rede e cresce como $L^2$. Logo,
 e as curvas de tamanhos diferentes se separam, com os maiores por baixo: em $\Tent=1{,}07$ e
 $\pbur=0{,}44$, $\media{\mathcal{T}}$ vale $0{,}140$, $0{,}041$, $0{,}010$ e $0{,}002$ para
 $L=51$, $101$, $201$ e $401$, uma queda de três a cinco vezes a cada vez que $L$ dobra. Abaixo
-do limiar dinâmico, $\pbur<\pcdin$, a ordem se inverte, porque a colônia atravessa a rede e o
-território conquistado acompanha $L^2$: em $\pbur=0{,}28$, $\media{\mathcal{T}}$ vale
+do limiar dinâmico, $\pbur<\pcdin$, a colônia atravessa a rede e o território conquistado
+acompanha $L^2$, e a ordem, nos dados, se inverte: em $\pbur=0{,}28$, $\media{\mathcal{T}}$ vale
 $0{,}52$, $0{,}57$, $0{,}64$ e $0{,}69$ para os mesmos tamanhos. Duas curvas que trocam de ordem
-cruzam-se, e o cruzamento separa as duas regiões. A Figura~\ref{fig:territorio-cruzamento}
-mostra as quatro curvas em $\Tent=1{,}07$: as de tamanhos maiores começam por cima e terminam
-por baixo, e os três cruzamentos entre tamanhos consecutivos são os pontos azuis da
-Figura~\ref{fig:res-convergencia}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{territorio_cruzamento}
-    \caption{Território médio contra a fração de buracos, em $\Tent=1{,}07$, para os quatro
-    tamanhos de rede: (a)~toda a janela da varredura; (b)~a região dos cruzamentos. Círculos
-    vazios: os cruzamentos entre tamanhos consecutivos.
-    \codigo[varredura\_limiar\_dinamico.py]{fig\_A\_territorio\_cruzamento.py}}
-    \label{fig:territorio-cruzamento}
-    \par\smallskip\footnotesize Fonte: o autor.
-\end{figure}
+cruzam-se, e o cruzamento separa as duas regiões. Os painéis (a) e (b) da
+Figura~\ref{fig:estimadores} mostram as quatro curvas em $\Tent=1{,}07$: as de tamanhos maiores
+começam por cima e terminam por baixo, e os três cruzamentos entre tamanhos consecutivos são os
+pontos azuis da Figura~\ref{fig:res-convergencia}.
 
 Nada garante, porém, que o cruzamento caia sobre $\pcdin$: perto do limiar $\xicorr^*$ é
-comparável a $L$, e a Eq.~\eqref{ap:eq-territorio-acima} ainda não vale. O que se observa é
-que ele sobe monotonicamente com $L$ (em $\Tent=1{,}07$, os pares $(51,101)$,
-$(101,201)$ e $(201,401)$ dão $0{,}321$, $0{,}345$ e $0{,}350$) e fica sempre abaixo
-da meia altura da subseção seguinte. É nesse sentido, empírico e não demonstrado, que o
-cruzamento é tratado como cota inferior.
+comparável a $L$, e a Eq.~\eqref{ap:eq-territorio-acima} ainda não vale. O que se observa, nos sete
+tamanhos, é que ele sobe com $L$ até o par $(801,1601)$: em $\Tent=1{,}07$, de $0{,}321$ no par
+$(51,101)$ a $0{,}359$ no par $(801,1601)$ (Tabela~\ref{tab:res-limiar-tamanho}). Com $L=3201$, ele desce
+um pouco em $\Tent=1{,}07$ e $1{,}29$, de $0{,}3588$ para $0{,}3579$ e de $0{,}3519$ para $0{,}3508$,
+quedas do tamanho das suas bandas de $68\%$ (Seção~\ref{subsec:res-limiar-tamanho}). Em todos os pares,
+ele fica abaixo da meia altura do maior tamanho do par, a da subseção seguinte. Com a grade de passo
+$0{,}01$ em $L=1601$, o cruzamento entre $801$ e $1601$, $0{,}1457$, chegou a passar da meia altura de
+$L=1601$ em $\Tent=1{,}633$, $0{,}1448$. Com a grade de passo $0{,}0025$, essa meia altura vale
+$0{,}1472$, e o cruzamento, $0{,}1448$: a inversão vinha da interpolação dentro de uma casa da grade
+(Seção~\ref{subsec:res-limiar-validacao}). É nesse sentido, empírico e não demonstrado, que o
+cruzamento é tratado como estimativa inferior, e não como uma cota no sentido rigoroso.
 
-\subsubsection{A cota superior: a meia altura}
+\subsubsection{A meia altura}
 \label{ap:cotas-superior}
 
 A meia altura $\pbur_{1/2}(L)$ é o valor de $\pbur$ em que $P_{\mathrm{alc}}=1/2$. Alcançar a
-distância $L/2-1$ é mais fácil do que invadir sem nunca parar:
+distância $L/2-1$ é mais fácil do que invadir sem nunca parar, desde que o teto de passos seja longo
+o bastante para que as colônias que invadem cheguem à borda:
 \begin{equation}
     P_{\mathrm{alc}}(\pbur,\Tent,L) \;\ge\; P_\infty^{\mathrm{din}}(\pbur,\Tent) ,
     \label{ap:eq-desigualdade-alcance}
@@ -1565,25 +1592,72 @@ distância $L/2-1$ é mais fácil do que invadir sem nunca parar:
 porque toda realização que alcança distâncias arbitrariamente grandes passa, em algum instante,
 pela distância $L/2-1$. Além disso, espera-se que $P_{\mathrm{alc}}$ decresça com $L$ a
 $\pbur$ fixo, já que uma travessia mais longa tem mais chances de ser bloqueada; não é uma
-demonstração, porque tamanhos diferentes são redes diferentes, mas é o que os dados mostram em
-todos os pontos. Das duas coisas segue que $\pbur_{1/2}(L)$ decresce com $L$ e permanece acima
-do valor $\pbur_{1/2}(\infty)$ definido por $P_\infty^{\mathrm{din}}(\pbur_{1/2}(\infty))=1/2$.
+demonstração, porque tamanhos diferentes são redes diferentes, e os dados a confirmam só dentro da
+flutuação estatística. Nos pontos abaixo do limiar das Tabelas~\ref{tab:teste-sem-ajuste-1601}
+e~\ref{tab:teste-sem-ajuste-degraus}, entre $L=401$ e $801$ e entre $801$ e $1601$,
+$P_{\mathrm{alc}}$ cai no máximo $1{,}6$ desvio-padrão e sobe no máximo $2{,}0$, o que é compatível
+com a saturação em $P_\infty^{\mathrm{din}}>0$. Da desigualdade e dessa queda segue que
+$\pbur_{1/2}(L)$ decresce com $L$ e permanece acima do valor $\pbur_{1/2}(\infty)$ definido por
+$P_\infty^{\mathrm{din}}(\pbur_{1/2}(\infty))=1/2$. Com o par $(1601,3201)$, porém, $P_{\mathrm{alc}}$
+cai mais de dois desvios-padrão em $\Tent=1{,}29$ já abaixo do cruzamento
+(Tabela~\ref{tab:teste-sem-ajuste-3201}), e ali não se sabe se esses pontos estão abaixo do limiar.
 
 Convém ser exato quanto ao que a meia altura estima. Quando $L\to\infty$, $P_{\mathrm{alc}}$
-não vira um degrau: tende ao parâmetro de ordem $P_\infty^{\mathrm{din}}$, que vai a zero de
-forma contínua no limiar. O limite da meia altura é, portanto, $\pbur_{1/2}(\infty)$, e
-$\pbur_{1/2}(\infty)\le\pcdin$, pois o parâmetro de ordem cai à metade um pouco antes de
-anular-se. Os próprios dados limitam a diferença. Em $\Tent=1{,}07$, $P_{\mathrm{alc}}$ em
-$\pbur=0{,}34$ vale $0{,}995$, $0{,}993$, $0{,}975$ e $0{,}978$ para $L=51,101,201,401$,
-praticamente independente de $L$, isto é, $P_\infty^{\mathrm{din}}(0{,}34)\approx0{,}98$,
-enquanto em $\pbur=0{,}36$ vale $0{,}973$, $0{,}920$, $0{,}870$ e $0{,}765$, decaindo cada vez
-mais rápido. Todo o intervalo em que $0<P_\infty^{\mathrm{din}}<1/2$ está contido, então,
-entre $0{,}34$ e $0{,}36$: a separação $\pcdin-\pbur_{1/2}(\infty)$ é menor que o passo da
-grade. Se o parâmetro de ordem seguisse $P_\infty^{\mathrm{din}}\propto(\pcdin-\pbur)^{\beta}$
-com o $\beta=5/36$ da percolação bidimensional, hipótese usada aqui só para estimar a ordem de
-grandeza, a calibração pelo valor medido em $\pbur=0{,}34$ daria uma separação da ordem de
-$10^{-4}$, muito abaixo da incerteza reportada. O viés é unilateral: empurra a estimativa final
-para baixo, nunca para cima.
+não vira um degrau: tende ao parâmetro de ordem $P_\infty^{\mathrm{din}}$, que se anula acima do
+limiar. Caia ele a zero de forma contínua ou por um salto, cruza o valor $1/2$ no limiar ou antes
+dele; o limite da meia altura é, portanto, $\pbur_{1/2}(\infty)$, e
+$\pbur_{1/2}(\infty)\le\pcdin$, com igualdade só se $P_\infty^{\mathrm{din}}$ cair a zero por um salto
+maior que $1/2$. Fora desse caso, a meia altura só fica acima do limiar enquanto a rede é
+pequena. Ela desce com $L$ até $\pbur_{1/2}(\infty)$, que fica abaixo de $\pcdin$, enquanto o
+cruzamento sobe em direção a $\pcdin$, e as duas trocam de ordem em algum tamanho. Uma inversão do
+colchete em redes grandes é, então, o desfecho esperado, e não um defeito do método; depois dela, as
+duas estimativas ficam abaixo de $\pcdin$, e, se o cruzamento continuar abaixo do limiar, o limiar
+fica no cruzamento ou acima dele. Tudo isso vale para o limite verdadeiro da meia altura, e não para a
+extrapolação, que o estima com uma forma suposta. Se a forma estiver errada, a extrapolação pode ficar
+acima de $\pbur_{1/2}(\infty)$, e a Seção~\ref{subsec:res-limiar-tamanho} mostra que os sete tamanhos
+não a fixam.
+
+Os dados, sem ajuste, não limitam a separação. Em $\Tent=1{,}07$,
+$P_{\mathrm{alc}}$ em $\pbur=0{,}34$ vale $0{,}995$, $0{,}993$, $0{,}975$, $0{,}978$ e $0{,}975$ para
+$L=51$, $101$, $201$, $401$ e $801$, praticamente independente de $L$, isto é,
+$P_\infty^{\mathrm{din}}(0{,}34)\approx0{,}98$. Em $\pbur=0{,}36$, ele vale $0{,}973$, $0{,}920$, $0{,}870$,
+$0{,}765$, $0{,}713$ e $0{,}688$ para $L$ de $51$ a $1601$, e as duas últimas quedas, $0{,}052$ e
+$0{,}025$, são menores que a anterior, $0{,}105$. Entre $L=801$ e $1601$, os quatro critérios do teste
+sem ajuste classificam esse ponto como saturado (Tabela~\ref{tab:teste-sem-ajuste-1601}), o que
+sugeria $P_\infty^{\mathrm{din}}(0{,}360)$ perto de $0{,}69$. Com $L=3201$, porém, $P_{\mathrm{alc}}$ ali
+cai para $0{,}555$, e os quatro critérios classificam o ponto como decaindo
+(Tabela~\ref{tab:teste-sem-ajuste-3201}). Uma saturação vista entre dois tamanhos não garante,
+portanto, que o ponto esteja abaixo do limiar, e os dados não limitam a separação
+$\pcdin-\pbur_{1/2}(\infty)$ sem ajuste. Se o parâmetro de ordem seguisse $P_\infty^{\mathrm{din}}\propto(\pcdin-\pbur)^{\beta}$,
+a calibração por um ponto $\pbur_{\mathrm{ref}}$ abaixo do limiar daria
+\begin{equation}
+    \pcdin-\pbur_{1/2}(\infty)=(\pcdin-\pbur_{\mathrm{ref}})\left[2P_\infty^{\mathrm{din}}(\pbur_{\mathrm{ref}})\right]^{-1/\beta} ,
+    \label{ap:eq-separacao}
+\end{equation}
+que cresce com $\beta$ quando $P_\infty^{\mathrm{din}}(\pbur_{\mathrm{ref}})>1/2$. A calibração pelo
+valor medido em $\pbur=0{,}34$ supõe o limiar na estimativa de ponto, $\pcdin=0{,}3590$
+(\texttt{cota\_suporte.py}). Com o $\beta=5/36$ da percolação bidimensional, ela daria uma separação de
+$1{,}50\times10^{-4}$, muito abaixo da incerteza reportada. Mas $\beta$ não foi medido: com $\beta=1/2$,
+$1$ e $2$, a separação seria de $0{,}0050$, $0{,}0097$ e $0{,}0136$, maior que a barra da estimativa de
+ponto. Essa separação só pode pôr $\pbur_{1/2}(\infty)$ abaixo do limiar, nunca acima. A extrapolação,
+porém, estima $\pbur_{1/2}(\infty)$ com uma forma suposta, cujo erro pode ter qualquer sinal
+(Seção~\ref{subsec:res-limiar-tamanho}). Por isso, o sinal do viés do ponto médio não está
+estabelecido, e ele é só um valor convencional (Seção~\ref{subsec:met-estimadores}). O intervalo sem
+ajuste não depende dessa separação.
+
+A mesma lei diz quanto o limiar poderia ficar acima da cota sem ajuste. Com nenhum alcance em $400$
+realizações, $P_\infty^{\mathrm{din}}$ ainda pode valer até $0{,}0075$ na cota $\pbur_0$
+(Seção~\ref{subsec:met-estimadores}), e o limiar ficaria então acima dela. A estimativa de ponto, que fica
+abaixo da cota, não serve de calibração nesse caso. Supõe-se, em vez disso, que
+$P_\infty^{\mathrm{din}}(\pbur_0)=0{,}0075$, e a lei, calibrada em $\pbur_{\mathrm{ref}}=0{,}34$, dá
+\begin{equation*}
+    \pcdin-\pbur_0=(\pbur_0-\pbur_{\mathrm{ref}})\,\frac{r}{1-r} ,
+    \qquad r=\left[\frac{0{,}0075}{P_\infty^{\mathrm{din}}(\pbur_{\mathrm{ref}})}\right]^{1/\beta} .
+\end{equation*}
+Em $\Tent=1{,}07$, com $\pbur_0=0{,}3675$, a distância é da ordem de $10^{-17}$ com $\beta=5/36$, de
+$1{,}59\times10^{-6}$ com $\beta=1/2$, de $2{,}11\times10^{-4}$ com $\beta=1$ e de $2{,}63\times10^{-3}$ com
+$\beta=2$ (\texttt{cota\_suporte.py}). Mesmo a maior delas é mais de oitenta vezes menor que a margem até
+$\pc$ da Seção~\ref{subsec:res-limiar-diagrama}.
 
 \subsubsection{A extrapolação}
 \label{ap:cotas-extrapolacao}
@@ -1601,25 +1675,34 @@ num valor fixo $u_{1/2}$ dela, e
     \pbur_{1/2}(L)=\pcdin+u_{1/2}\,L^{-1/\nu^*} ,
     \label{ap:eq-meia-altura-fss}
 \end{equation}
-que é a Eq.~\eqref{eq:res-extrapolacao}, com $a=u_{1/2}$ e $\psi=1/\nu^*$; como
+que é a Eq.~\eqref{eq:met-extrapolacao}, com $a=u_{1/2}$ e $\psi=1/\nu^*$; como
 $\pbur_{1/2}(L)$ decresce com $L$, $u_{1/2}>0$. Essa dedução supõe
-duas coisas que a dissertação não demonstra: que a transição de invasão é contínua, com um
-único comprimento $\xicorr^*$ que diverge no limiar, e que o termo dominante basta, sem as
-correções de escala que aparecem em tamanhos pequenos. Por isso $\psi$ é tratado como um
-parâmetro livre de extrapolação, ajustado aos dados, e não como uma medida de $1/\nu^*$
-(Seção~\ref{subsec:res-limiar-ressalvas}).
+três coisas que a dissertação não demonstra: que a transição de invasão é contínua, com um
+único comprimento $\xicorr^*$ que diverge no limiar; que o termo dominante basta, sem as
+correções de escala que aparecem em tamanhos pequenos; e que $P_{\mathrm{alc}}$ no limiar não vá a
+zero com $L$. A terceira é a mais frágil. $P_{\mathrm{alc}}$ é o análogo da probabilidade de o
+aglomerado da origem passar de uma distância $r$, que, no limiar da percolação, decai como
+$r^{-\beta/\nu}$ (Apêndice~\apref[ap:sobrevivencia-queima]{ap:sobrevivencia-queima}), e não da
+probabilidade de cruzamento, que tende a um valor finito (Seção~\ref{subsec:fss}); é entre as
+grandezas que decaem com $L$ no ponto crítico que a Seção~\ref{sec:estatistica} já a coloca. Se
+$P_{\mathrm{alc}}$ decair assim no limiar, a meia altura não tende a $\pcdin$, e sim a
+$\pbur_{1/2}(\infty)$ (Seção~\ref{ap:cotas-superior}), e o termo
+constante da Eq.~\eqref{eq:met-extrapolacao} estima, a rigor, $\pbur_{1/2}(\infty)$. Por isso $\psi$
+é tratado como um parâmetro livre de extrapolação, ajustado aos dados, e não como uma medida de
+$1/\nu^*$ (Seção~\ref{subsec:res-limiar-ressalvas}).
 
-Os quatro valores de $\pbur_{1/2}(L)$ são ajustados por
-$\pbur_{1/2}(L)=\pcdin+a\,L^{-\psi}$, três parâmetros para quatro pontos, minimizando a soma
+Os $n$ valores de $\pbur_{1/2}(L)$, quatro nos valores de $\Tent$ simulados só até $L=401$ e sete
+nos demais (Tabela~\ref{tab:res-limiar-tamanho}), são ajustados por
+$\pbur_{1/2}(L)=\pbur_{1/2}(\infty)+a\,L^{-\psi}$, três parâmetros para $n$ pontos, minimizando a soma
 dos quadrados dos resíduos, $\mathrm{SQR}$,
 \begin{equation}
-    \mathrm{SQR}(\pcdin,a,\psi)=\sum_{i=1}^{4}\left[\pbur_{1/2}(L_i)-\pcdin-a\,L_i^{-\psi}\right]^2 .
+    \mathrm{SQR}(\pbur_{1/2}(\infty),a,\psi)=\sum_{i=1}^{n}\left[\pbur_{1/2}(L_i)-\pbur_{1/2}(\infty)-a\,L_i^{-\psi}\right]^2 .
     \label{ap:eq-soma-quadrados}
 \end{equation}
-Para $\psi$ fixo, o modelo é linear em $\pcdin$ e $a$: com $x_i=L_i^{-\psi}$, anular as
-derivadas $\partial\,\mathrm{SQR}/\partial\pcdin$ e $\partial\,\mathrm{SQR}/\partial a$ dá as equações normais
-$\sum_i(y_i-\pcdin-a\,x_i)=0$ e $\sum_i x_i(y_i-\pcdin-a\,x_i)=0$, com $y_i=\pbur_{1/2}(L_i)$.
-Dividindo a primeira pelo número de pontos, $\pcdin=\media{y}-a\media{x}$. Levando isso à
+Para $\psi$ fixo, o modelo é linear em $\pbur_{1/2}(\infty)$ e $a$: com $x_i=L_i^{-\psi}$, anular as
+derivadas $\partial\,\mathrm{SQR}/\partial\pbur_{1/2}(\infty)$ e $\partial\,\mathrm{SQR}/\partial a$ dá as equações normais
+$\sum_i(y_i-\pbur_{1/2}(\infty)-a\,x_i)=0$ e $\sum_i x_i(y_i-\pbur_{1/2}(\infty)-a\,x_i)=0$, com $y_i=\pbur_{1/2}(L_i)$.
+Dividindo a primeira pelo número de pontos, $\pbur_{1/2}(\infty)=\media{y}-a\media{x}$. Levando isso à
 segunda,
 \begin{equation}
     \sum_i x_i\left[(y_i-\media{y})-a\,(x_i-\media{x})\right]=0 ,
@@ -1629,30 +1712,30 @@ e, como $\sum_i\media{x}(y_i-\media{y})=0$ e $\sum_i\media{x}(x_i-\media{x})=0$,
 $x_i$ por $x_i-\media{x}$ na frente dos colchetes:
 $\sum_i x_i(y_i-\media{y})=\sum_i(x_i-\media{x})(y_i-\media{y})$, que é $n$ vezes a covariância de
 $x$ e $y$, e $\sum_i x_i(x_i-\media{x})=\sum_i(x_i-\media{x})^2$, que é $n$ vezes a variância de
-$x$, com $n=4$. A solução é, portanto,
+$x$. A solução é, portanto,
 \begin{equation}
     a = \frac{\operatorname{Cov}\!\left(L^{-\psi},\pbur_{1/2}\right)}{\operatorname{Var}\!\left(L^{-\psi}\right)} ,
     \qquad
-    \pcdin = \media{\pbur_{1/2}} - a\,\media{L^{-\psi}} ,
+    \pbur_{1/2}(\infty) = \media{\pbur_{1/2}} - a\,\media{L^{-\psi}} ,
     \label{ap:eq-cotas-solucao}
 \end{equation}
 isto é, uma regressão linear de $\pbur_{1/2}$ contra $L^{-\psi}$, cujo intercepto, o valor
-extrapolado para $L\to\infty$, onde $L^{-\psi}\to0$, é o limiar. As médias, a covariância e a
-variância são as simples, sobre os quatro tamanhos, sem pesos, calculadas pela função
-\texttt{extrapolar} do programa \texttt{fig\_5\_01\_03\_limiar\_dinamico.py}; os quatro pontos
+extrapolado para $L\to\infty$, onde $L^{-\psi}\to0$, é a extrapolação. As médias, a
+covariância e a variância são as simples, sobre os $n$ tamanhos, sem pesos, calculadas pela função
+\texttt{extrapolar} do programa \texttt{fig\_5\_01\_03\_limiar\_dinamico.py}; os pontos
 têm incertezas diferentes, mas o ajuste não as pondera, e a incerteza final vem da
 reamostragem (Seção~\ref{ap:cotas-incertezas}), que as leva em conta.
 
 Resta um único parâmetro genuinamente não linear, $\psi$, varrido numa grade de $0{,}20$ a
 $3{,}00$ em passos de $0{,}005$, retendo-se o valor de menor $\mathrm{SQR}$ sujeito a três condições:
-$a>0$, porque $\pbur_{1/2}(L)$ decresce com $L$ e a cota superior se aproxima do limiar por
-cima; $\pcdin\le\min_i\pbur_{1/2}(L_i)$, porque o limite de uma sequência decrescente fica
-abaixo de todos os seus termos; e $\pcdin\ge0$, porque se trata de uma fração de buracos.
-Para cada $\psi$ fixo, $\mathrm{SQR}$ é uma função quadrática de $\pcdin$ e $a$, com um único
+$a>0$, porque $\pbur_{1/2}(L)$ decresce com $L$ e se aproxima do seu limite por
+cima; $\pbur_{1/2}(\infty)\le\min_i\pbur_{1/2}(L_i)$, porque o limite de uma sequência decrescente fica
+abaixo de todos os seus termos; e $\pbur_{1/2}(\infty)\ge0$, porque se trata de uma fração de buracos.
+Para cada $\psi$ fixo, $\mathrm{SQR}$ é uma função quadrática de $\pbur_{1/2}(\infty)$ e $a$, com um único
 mínimo, que a Eq.~\eqref{ap:eq-cotas-solucao} dá exatamente; não há mínimos locais nessas duas
 variáveis. A única direção em que poderia haver mais de um mínimo é $\psi$, e ela é percorrida
 na grade inteira, e não por um otimizador: o método encontra o menor $\mathrm{SQR}$ da grade. Fixar
-$\pcdin$, em vez de $\psi$, não teria a mesma vantagem, porque $\psi$ continuaria no expoente e
+$\pbur_{1/2}(\infty)$, em vez de $\psi$, não teria a mesma vantagem, porque $\psi$ continuaria no expoente e
 o problema continuaria não linear. Os extremos da grade, $0{,}20$ e $3{,}00$, são uma escolha
 prática, e não interferem no resultado: em nenhum valor de $\Tent$ alguma das $1000$
 reamostragens da Seção~\ref{ap:cotas-incertezas} encontra o mínimo num desses extremos.
@@ -1663,14 +1746,16 @@ nesse limite o termo $aL^{-\psi}$ se anula em todos os tamanhos, o modelo degene
 constante e o ajuste devolve a média dos quatro pontos, onde o otimizador pode ficar preso,
 dependendo de onde parte. Em $\Tent=1{,}367$, cujos valores de $\pbur_{1/2}$ são
 $(0{,}300;\,0{,}245;\,0{,}227;\,0{,}215)$, a rotina de ajuste não linear, partindo de $\psi=1$
-ou $3$, encontra o mesmo mínimo que a varredura em $\psi$: $\pcdin=0{,}211$, $a=19{,}6$ e
+ou $3$, encontra o mesmo mínimo que a varredura em $\psi$: $\pbur_{1/2}(\infty)=0{,}211$, $a=19{,}6$ e
 $\psi=1{,}37$, com $\mathrm{SQR}=1{,}0\times10^{-5}$. Partindo de $\psi=5$, porém, ela devolve
-$\pcdin=0{,}247$, que é a média dos quatro valores, com $\psi$ da ordem de $10^{6}$ e
+$\pbur_{1/2}(\infty)=0{,}247$, que é a média dos quatro valores, com $\psi$ da ordem de $10^{6}$ e
 $\mathrm{SQR}=4{,}3\times10^{-3}$, a soma dos quadrados dos desvios em torno dessa média, quatrocentas
 vezes maior. Desse ponto de partida, o ajuste não linear não encontra o mínimo, e a varredura
 em $\psi$ elimina a dependência do ponto de partida. Com quatro pontos e três parâmetros resta
-um grau de liberdade, e nenhum teste de qualidade é possível; é mais um motivo para tratar
-$\psi$ como parâmetro de extrapolação, e não como medida de $1/\nu^*$.
+um grau de liberdade, e nenhum teste de qualidade é possível. Com sete, restam quatro, mas a
+extrapolação ainda errou a meia altura do tamanho seguinte em seis das dezoito previsões fora da amostra
+(Seção~\ref{subsec:res-limiar-validacao}). São mais dois motivos para tratar $\psi$ como parâmetro de
+extrapolação, e não como medida de $1/\nu^*$.
 
 \subsubsection{Um teste sem ajuste}
 \label{ap:cotas-teste}
@@ -1685,7 +1770,7 @@ controle independente. Da definição~\eqref{eq:limiar-dinamico} segue que, a $\
     \end{cases}
     \label{ap:eq-criterio-saturacao}
 \end{equation}
-O limite não é acessível, mas os dois maiores tamanhos simulados, $L=201$ e $401$, permitem
+O limite não é acessível, mas os dois maiores tamanhos da varredura fina, $L=201$ e $401$, permitem
 uma versão de tamanho finito. Para cada $\Tent$, percorre-se a grade de $\pbur$ da
 Tabela~\ref{tab:res-limiar} comparando $P_{\mathrm{alc}}$ nos dois tamanhos: se é
 estatisticamente igual, o ponto \emph{satura}; se é menor em $L=401$, o ponto \emph{decai}. O
@@ -1706,31 +1791,32 @@ $68\%$ de confiança. O intervalo de Wilson é usado, e
 não o habitual $\hat P\pm \zeta\sqrt{\hat P(1-\hat P)/n_r}$, porque este falha perto de $0$ e de
 $1$, onde pode até ultrapassar esses extremos, e é justamente perto do limiar que
 $P_{\mathrm{alc}}$ passa por esses valores; é também o intervalo que o programa da varredura já
-associa a cada ponto. Os indecisos contam como ancoramento, como na
+associa a cada ponto. Os indecisos contam como não alcance, como na
 Tabela~\ref{tab:res-limiar}.
 
-A Tabela~\ref{tab:teste-sem-ajuste} traz o intervalo que esse critério e três alternativas
-fixadas de antemão dão em cada $\Tent$. Com o critério principal, a estimativa da
-Tabela~\ref{tab:res-limiar} cai dentro do intervalo em oito dos dez valores de $\Tent$ com
-limiar não nulo. Nos outros dois, $\Tent=1{,}55$ e $1{,}633$, a queda lenta de
-$P_{\mathrm{alc}}$ com $L$ logo abaixo do limiar, que com $400$ realizações já é estatisticamente
-visível, é lida como decaimento desde $\pbur=0{,}10$, e a classificação deixa de ser monotônica
-em $\pbur$. Exigindo saturação pela razão $P_{\mathrm{alc}}(401)/P_{\mathrm{alc}}(201)\ge0{,}95$,
-a estimativa cai no intervalo nos dez valores; exigindo que a queda entre os dois tamanhos seja
-menor que duas vezes o desvio-padrão estatístico, em nove; menor que um desvio-padrão, em um.
-Os desacordos vêm sempre dos pontos abaixo do limiar: quanto mais estreita a tolerância, mais
-cedo a queda lenta de $P_{\mathrm{alc}}$ com $L$ é lida como decaimento. Contar os indecisos
-como alcance, em todos os pontos e também na estimativa, dá oito, nove, oito e um, na mesma
-ordem. O teste é, portanto, compatível com a estimativa quando a tolerância é a de uma ou duas
-barras estatísticas, mas, com amostras grandes, a escolha da tolerância passa a decidir o
-resultado, o que limita a sua força como controle independente.
+A Tabela~\ref{tab:teste-sem-ajuste} traz o intervalo que esse critério e três alternativas dão em cada
+$\Tent$. Com o critério principal, a estimativa de quatro tamanhos da Tabela~\ref{tab:res-limiar}, a da
+última coluna, cai dentro do intervalo em oito dos dez valores de $\Tent$ com limiar não nulo. Nos outros
+dois, $\Tent=1{,}55$ e $1{,}633$, a queda lenta de $P_{\mathrm{alc}}$ com $L$ logo abaixo do limiar, que
+com $400$ realizações já é estatisticamente visível, é lida como decaimento desde $\pbur=0{,}10$, e a
+classificação deixa de ser monotônica em $\pbur$. Exigindo saturação pela razão
+$P_{\mathrm{alc}}(401)/P_{\mathrm{alc}}(201)\ge0{,}95$, a estimativa cai no intervalo nos dez valores;
+exigindo que a queda entre os dois tamanhos seja menor que duas vezes o desvio-padrão estatístico, em
+nove; menor que um desvio-padrão, em um. Os desacordos vêm sempre dos pontos abaixo do limiar: quanto
+mais estreita a tolerância, mais cedo a queda lenta de $P_{\mathrm{alc}}$ com $L$ é lida como decaimento.
+Contar os indecisos como alcance, em todos os pontos e também na estimativa, dá oito, nove, oito e um, na
+mesma ordem. O teste é, portanto, compatível com a estimativa quando a tolerância é a sobreposição dos
+intervalos de Wilson, a razão ou duas barras estatísticas, mas, com amostras grandes, a escolha da
+tolerância passa a decidir o resultado, o que limita a sua força como controle independente.
+
 
 \begin{table}[htbp]
     \centering
-    \caption{O teste sem ajuste: intervalo em que fica o limiar, entre o último $\pbur$ que
-    satura e o primeiro que decai, para cada critério de saturação, comparando $L=201$ e $401$;
-    indecisos contados como ancoramento. Em negrito, os intervalos que não contêm o $\pcdin$
-    da Tabela~\ref{tab:res-limiar}.
+    \caption[O teste sem ajuste]{O teste sem ajuste: intervalo em que fica o limiar, entre o último $\pbur$ que
+    satura e o primeiro que decai, para cada critério de saturação, comparando $L=201$ e $401$, com
+    $400$ realizações por ponto e teto de $3000$ passos;
+    indecisos contados como não alcance. Em negrito, os intervalos que não contêm o $\pcdin$
+    de quatro tamanhos da Tabela~\ref{tab:res-limiar}, o da última coluna.
     \codigo[varredura\_limiar\_dinamico.py]{teste\_sem\_ajuste.py}}
     \label{tab:teste-sem-ajuste}
     \small
@@ -1750,16 +1836,197 @@ resultado, o que limita a sua força como controle independente.
     \par\smallskip\footnotesize Fonte: o autor.
 \end{table}
 
+Com $L=801$ e $1601$, os dois maiores tamanhos quando o teste foi feito
+(Seção~\ref{subsec:res-limiar-validacao}), numa grade de passo $0{,}005$, o teste fica menos sensível à tolerância
+(Tabela~\ref{tab:teste-sem-ajuste-1601}). Em $\Tent=1{,}07$, os quatro critérios, com as duas
+convenções para os indecisos, põem o limiar entre $0{,}360$ e $0{,}365$. Em $\Tent=1{,}29$, com os
+indecisos contados como não alcance, o critério principal, a razão e o de um desvio-padrão o põem
+entre $0{,}350$ e $0{,}355$, e o de dois desvios-padrão, entre $0{,}355$ e $0{,}360$, porque a queda
+em $\pbur=0{,}355$ vale $1{,}64$ desvio; contando os indecisos como alcance, os quatro dão
+$0{,}355$ a $0{,}360$. As estimativas de sete tamanhos, $0{,}3590\pm0{,}0015$ e
+$0{,}3516\pm0{,}0016$ (Tabela~\ref{tab:res-limiar}), são compatíveis, dentro das suas
+barras, com os intervalos do critério principal; em $\Tent=1{,}29$, o intervalo de $0{,}355$ a $0{,}360$,
+do critério de dois desvios-padrão e da outra convenção para os indecisos, fica logo acima da barra.
+Esse é o resultado com os tamanhos de então; com o par maior, a seguir, $\pbur=0{,}360$ deixa de saturar
+em $\Tent=1{,}07$.
+
+\begin{table}[htbp]
+    \centering
+    \caption[O teste sem ajuste com $L=801$ e $1601$]{O teste sem ajuste com $L=801$ e $1601$, com $400$ realizações por ponto e os mesmos
+    critérios da Tabela~\ref{tab:teste-sem-ajuste}; indecisos contados como não alcance. Queda:
+    $P_{\mathrm{alc}}(801)-P_{\mathrm{alc}}(1601)$; $\sigma$: o seu desvio-padrão estatístico. S:
+    satura; D: decai, na ordem razão $\ge0{,}95$, Wilson ($\zeta=1$), queda $<2\sigma$ e
+    queda $<1\sigma$.
+    \codigo[varredura\_L801.py e testes\_estresse.py]{teste\_sem\_ajuste\_1601.py}}
+    \label{tab:teste-sem-ajuste-1601}
+    \small
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & $P_{\mathrm{alc}}(801)$ & $P_{\mathrm{alc}}(1601)$ & queda & queda$/\sigma$ & critérios \\
+        \midrule
+        $1{,}07$ & $0{,}350$ & $0{,}9250$ & $0{,}9425$ & $-0{,}0175$ & $-1{,}00$ & S S S S \\
+                 & $0{,}355$ & $0{,}8525$ & $0{,}8950$ & $-0{,}0425$ & $-1{,}81$ & S S S S \\
+                 & $0{,}360$ & $0{,}7125$ & $0{,}6875$ & $+0{,}0250$ & $+0{,}77$ & S S S S \\
+                 & $0{,}365$ & $0{,}3450$ & $0{,}1425$ & $+0{,}2025$ & $+6{,}86$ & D D D D \\
+                 & $0{,}370$ & $0{,}0800$ & $0{,}0000$ & $+0{,}0800$ & $+5{,}90$ & D D D D \\
+        \addlinespace
+        $1{,}29$ & $0{,}340$ & $0{,}9650$ & $0{,}9700$ & $-0{,}0050$ & $-0{,}40$ & S S S S \\
+                 & $0{,}345$ & $0{,}9325$ & $0{,}9575$ & $-0{,}0250$ & $-1{,}55$ & S S S S \\
+                 & $0{,}350$ & $0{,}8475$ & $0{,}8625$ & $-0{,}0150$ & $-0{,}60$ & S S S S \\
+                 & $0{,}355$ & $0{,}5825$ & $0{,}5250$ & $+0{,}0575$ & $+1{,}64$ & D D S D \\
+                 & $0{,}360$ & $0{,}2350$ & $0{,}0575$ & $+0{,}1775$ & $+7{,}34$ & D D D D \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Nos quatro valores de $\Tent$ entre $4/3$ e $5/3$, os tamanhos da
+Seção~\ref{subsec:res-limiar-degraus} permitem o mesmo teste com dois pares, $L=401$ e $801$ e
+$L=801$ e $1601$, na grade de passo $0{,}01$ (Tabela~\ref{tab:teste-sem-ajuste-degraus}). Com os
+indecisos contados como não alcance, os intervalos contêm a estimativa de seis tamanhos em $31$ dos
+$32$ casos, quatro critérios em dois pares e quatro valores de $\Tent$. As estimativas de sete
+tamanhos da Tabela~\ref{tab:res-limiar} caem nos mesmos intervalos. A exceção é o critério de
+duas barras em $\Tent=1{,}45$ com o primeiro par: em $\pbur=0{,}21$, a queda vale $1{,}69$ desvio,
+menos de duas barras, e o ponto conta como saturado. Em $\Tent=1{,}55$ e $1{,}633$, onde o critério
+principal com $L=201$ e $401$ apontava $0{,}08$ a $0{,}10$ (Tabela~\ref{tab:teste-sem-ajuste}), a
+queda lenta abaixo do limiar não reaparece: entre os tamanhos maiores, $P_{\mathrm{alc}}$ cai ali no
+máximo $0{,}51$ desvio-padrão, e os quatro critérios dão o mesmo intervalo. Contando os indecisos
+como alcance, quase todos os intervalos de $\Tent=1{,}45$ e $1{,}633$, os dois valores com mais
+indecisos, sobem $0{,}01$ ou $0{,}02$, como sobe a própria estimativa nessa convenção
+(Seção~\ref{subsec:res-limiar-degraus}).
+
+\begin{table}[htbp]
+    \centering
+    \caption[O teste sem ajuste entre $4/3$ e $5/3$]{O teste sem ajuste nos quatro valores de $\Tent$ entre $4/3$ e $5/3$, com os tamanhos da
+    Seção~\ref{subsec:res-limiar-degraus}: $400$ realizações por ponto, grade de passo $0{,}01$ e os
+    mesmos critérios da Tabela~\ref{tab:teste-sem-ajuste}, comparando $L=401$ e $801$ e $L=801$ e
+    $1601$; indecisos contados como não alcance. $\pcdin$: a estimativa de seis tamanhos, com a grade
+    de passo $0{,}01$ em $L=1601$, a que valia quando o teste foi feito. Em negrito, o intervalo que não
+    a contém.
+    \codigo[testes\_degraus.py]{analise\_testes\_degraus.py}}
+    \label{tab:teste-sem-ajuste-degraus}
+    \small
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}
+        \toprule
+        $\Tent$ & $\pcdin$ & tamanhos & Wilson ($\zeta=1$) & razão $\ge0{,}95$ & queda $<2\sigma$ & queda $<1\sigma$ \\
+        \midrule
+        $1{,}367$ & $0{,}2060$ & $401$ e $801$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ \\
+                  & & $801$ e $1601$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ \\
+        \addlinespace
+        $1{,}45$ & $0{,}2086$ & $401$ e $801$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $\mathbf{0{,}21}$--$\mathbf{0{,}22}$ & $0{,}20$--$0{,}21$ \\
+                 & & $801$ e $1601$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ & $0{,}20$--$0{,}21$ \\
+        \addlinespace
+        $1{,}55$ & $0{,}1331$ & $401$ e $801$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ \\
+                 & & $801$ e $1601$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ & $0{,}13$--$0{,}14$ \\
+        \addlinespace
+        $1{,}633$ & $0{,}1450$ & $401$ e $801$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ \\
+                  & & $801$ e $1601$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ & $0{,}14$--$0{,}15$ \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+
+Com $L=3201$, simulado depois nos seis valores de $\Tent$ com os sete tamanhos, o teste foi refeito com
+o maior par, $L=1601$ e $3201$, na grade comum aos dois e nos tetos das estimativas
+(Tabela~\ref{tab:teste-sem-ajuste-3201}). Os critérios são os mesmos, e o modo de fazer o teste e de
+levar o resultado ao texto foi escrito antes de rodá-lo. O teste não é cego, porém, porque os dados já
+existiam (Apêndice~\apref[ap:registro]{ap:registro}). Em $\Tent=1{,}07$, $\pbur=0{,}360$, que saturava
+entre $L=801$ e $1601$, decai nos quatro critérios: $P_{\mathrm{alc}}$ cai de $0{,}6875$ para $0{,}5550$,
+$3{,}90$ desvios-padrão. Três critérios põem o limiar entre $0{,}355$ e $0{,}360$, e o de um
+desvio-padrão, entre $0{,}350$ e $0{,}355$. Em $\Tent=1{,}29$, $P_{\mathrm{alc}}$ cai $2{,}34$ e $2{,}54$
+desvios-padrão em $\pbur=0{,}345$ e $0{,}350$, abaixo do cruzamento, $0{,}3508$. Só a razão vê saturação,
+em $0{,}345$, e põe o limiar entre $0{,}345$ e $0{,}350$; os outros três critérios veem decaimento desde o
+primeiro ponto da grade. Nos outros quatro valores de $\Tent$, os quatro critérios põem o limiar na mesma
+casa da grade, que contém a estimativa de ponto: de $0{,}20$ a $0{,}21$ em $1{,}367$ e $1{,}45$, de
+$0{,}1325$ a $0{,}135$ em $1{,}55$ e de $0{,}145$ a $0{,}1475$ em $1{,}633$. Na cauda, onde só uma ou duas
+realizações de $L=1601$ alcançam, a sobreposição dos intervalos de Wilson e a queda menor que $2\sigma$
+contam alguns pontos como saturados. A classificação deixa de ser monotônica ali, sem mudar a casa
+do limiar. Contando os indecisos como alcance, $\Tent=1{,}45$ e $1{,}633$ não têm ponto que decaia na grade,
+como se espera onde as indecisas são muitas (\texttt{teste\_sem\_ajuste\_3201.txt}).
+
+O par maior torna visível uma ambiguidade do teste. Abaixo do limiar, $P_{\mathrm{alc}}$ também cai com
+$L$ até se estabilizar em $P_\infty^{\mathrm{din}}$. Um ponto que decai entre dois tamanhos pode,
+portanto, estar acima do limiar ou numa rede ainda pequena demais, e só a saturação é evidência de estar
+abaixo dele. Mesmo ela vale só entre os tamanhos comparados, como mostra $\pbur=0{,}360$ em
+$\Tent=1{,}07$. Em $\Tent=1{,}29$, os tamanhos simulados não separam as duas leituras, nem excluem que
+parte da queda venha de uma flutuação para cima em $L=1601$. A ponta de baixo do intervalo sem ajuste não
+está estabelecida ali (Seção~\ref{subsec:res-limiar-diagrama}).
+
+\begin{table}[htbp]
+    \centering
+    \caption[O teste sem ajuste com $L=1601$ e $3201$]{O teste sem ajuste com $L=1601$ e $3201$, nos seis
+    valores de $\Tent$ com os sete tamanhos, com $400$ realizações por ponto, tetos de $12\,000$ e
+    $24\,000$ passos e os mesmos critérios da Tabela~\ref{tab:teste-sem-ajuste}; indecisos contados como
+    não alcance. Grade: os $\pbur$ da grade de $L=3201$ que também estão na de $1601$; os pontos com
+    $P_{\mathrm{alc}}(1601)$ nulo, que decaem por definição, não aparecem. $\sigma$: o desvio-padrão
+    estatístico da queda $P_{\mathrm{alc}}(1601)-P_{\mathrm{alc}}(3201)$. S: satura; D: decai, na ordem
+    razão $\ge0{,}95$, Wilson ($\zeta=1$), queda $<2\sigma$ e queda $<1\sigma$.
+    \codigo[varredura\_L801.py, testes\_estresse.py, testes\_degraus.py e teste5.py]{teste\_sem\_ajuste\_3201.py}}
+    \label{tab:teste-sem-ajuste-3201}
+    \small
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccc@{}}
+        \toprule
+        $\Tent$ & $\pbur$ & $P_{\mathrm{alc}}(1601)$ & $P_{\mathrm{alc}}(3201)$ & queda$/\sigma$ & critérios \\
+        \midrule
+        $1{,}07$ & $0{,}350$ & $0{,}9425$ & $0{,}9325$ & $+0{,}58$ & S S S S \\
+         & $0{,}355$ & $0{,}8950$ & $0{,}8650$ & $+1{,}31$ & S S S D \\
+         & $0{,}360$ & $0{,}6875$ & $0{,}5550$ & $+3{,}90$ & D D D D \\
+         & $0{,}365$ & $0{,}1425$ & $0{,}0100$ & $+7{,}29$ & D D D D \\
+         & $0{,}3675$ & $0{,}0225$ & $0{,}0000$ & $+3{,}03$ & D D D D \\
+        \addlinespace
+        $1{,}29$ & $0{,}345$ & $0{,}9575$ & $0{,}9175$ & $+2{,}34$ & S D D D \\
+         & $0{,}350$ & $0{,}8625$ & $0{,}7950$ & $+2{,}54$ & D D D D \\
+         & $0{,}355$ & $0{,}5250$ & $0{,}3400$ & $+5{,}38$ & D D D D \\
+         & $0{,}360$ & $0{,}0575$ & $0{,}0000$ & $+4{,}94$ & D D D D \\
+        \addlinespace
+        $1{,}367$ & $0{,}20$ & $0{,}9000$ & $0{,}8975$ & $+0{,}12$ & S S S S \\
+         & $0{,}21$ & $0{,}4250$ & $0{,}1775$ & $+7{,}92$ & D D D D \\
+         & $0{,}22$ & $0{,}0050$ & $0{,}0000$ & $+1{,}42$ & D D S D \\
+         & $0{,}2225$ & $0{,}0025$ & $0{,}0000$ & $+1{,}00$ & D S S D \\
+        \addlinespace
+        $1{,}45$ & $0{,}20$ & $0{,}9175$ & $0{,}9100$ & $+0{,}38$ & S S S S \\
+         & $0{,}21$ & $0{,}6100$ & $0{,}4725$ & $+3{,}94$ & D D D D \\
+         & $0{,}22$ & $0{,}0175$ & $0{,}0000$ & $+2{,}67$ & D D D D \\
+         & $0{,}2225$ & $0{,}0025$ & $0{,}0000$ & $+1{,}00$ & D S S D \\
+        \addlinespace
+        $1{,}55$ & $0{,}130$ & $0{,}8700$ & $0{,}8750$ & $-0{,}21$ & S S S S \\
+         & $0{,}1325$ & $0{,}7775$ & $0{,}7675$ & $+0{,}34$ & S S S S \\
+         & $0{,}135$ & $0{,}5175$ & $0{,}3425$ & $+5{,}08$ & D D D D \\
+         & $0{,}1375$ & $0{,}2000$ & $0{,}0150$ & $+8{,}85$ & D D D D \\
+         & $0{,}140$ & $0{,}0175$ & $0{,}0000$ & $+2{,}67$ & D D D D \\
+         & $0{,}1425$ & $0{,}0025$ & $0{,}0000$ & $+1{,}00$ & D S S D \\
+        \addlinespace
+        $1{,}633$ & $0{,}140$ & $0{,}9050$ & $0{,}9075$ & $-0{,}12$ & S S S S \\
+         & $0{,}1425$ & $0{,}8725$ & $0{,}8750$ & $-0{,}11$ & S S S S \\
+         & $0{,}145$ & $0{,}7425$ & $0{,}7825$ & $-1{,}33$ & S S S S \\
+         & $0{,}1475$ & $0{,}4650$ & $0{,}2850$ & $+5{,}35$ & D D D D \\
+         & $0{,}150$ & $0{,}0550$ & $0{,}0025$ & $+4{,}50$ & D D D D \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
 \subsubsection{As incertezas}
 \label{ap:cotas-incertezas}
 
-As bandas das duas cotas vêm de \emph{bootstrap} sobre sementes,
+As bandas das duas estimativas vêm de \emph{bootstrap} sobre sementes,
 pelas razões gerais da Seção~\ref{ap:estimadores}, com uma particularidade: como a semente
 $\alpha$ gera o mesmo substrato em todo $\pbur$, cada conjunto de índices reamostrado é aplicado
 simultaneamente a todos os $\pbur$ de um mesmo $L$, preservando o acoplamento entre pontos
 vizinhos da curva. Tamanhos diferentes são reamostrados de forma independente, por serem
-simulações separadas. A banda reportada são os percentis $16$ e $84$ de $1000$ reamostragens,
-o análogo não paramétrico de $\pm1\sigma$.
+simulações separadas, com substratos sem relação geométrica entre si (Seção~\ref{sec:modelo}). A banda reportada são os percentis $16$ e $84$ de $1000$ reamostragens,
+o análogo não paramétrico de $\pm1\sigma$. A parte estatística da incerteza de $\pcdin$ é a
+maior das meias larguras dessas bandas, metade da distância entre os percentis $16$ e $84$,
+tomada entre as duas estimativas; a parte sistemática é a metade da distância entre elas, e a
+incerteza total é a soma das duas. Essa é a incerteza da estimativa de ponto, e ela não inclui três
+coisas. A primeira é a separação entre o limite da meia altura e o limiar
+(Seção~\ref{ap:cotas-superior}). A segunda é o efeito das realizações que seguem indecisas no teto de
+passos, que a cota sem teto mede. A terceira é o erro de interpolar dentro de uma casa da grade, que
+inverteu o colchete com a grade de passo $0{,}01$ e desaparece com a de $0{,}0025$ em $\Tent=1{,}55$ e
+$1{,}633$ (Seção~\ref{subsec:res-limiar-validacao}). Em $1{,}367$ e $1{,}45$, a queda ainda é amostrada com
+passo $0{,}01$. O intervalo sem ajuste não depende da primeira, e a cota que
+o fecha não depende da terceira, porque não interpola.
 
 \subsection{Tamanho do ensemble}
 \label{ap:tamanho-ensemble}
@@ -1787,3 +2054,139 @@ normal $\zeta_{0{,}95}\approx1{,}645$, o que dá
 usada como referência. Uma tolerância natural é $\text{tol}=\text{atol}+\text{rtol}\,|\media{\Phi}|$,
 com $\text{atol}=1/N_a$, o menor incremento possível numa rede com $N_a$ sítios ativos, e
 $\text{rtol}$ da ordem de alguns por cento.
+
+\subsection{O confronto pareado: teste de McNemar e correção de Bonferroni}
+\label{ap:mcnemar}
+\citadoem{ap:mcnemar}
+
+Os confrontos pareados das Seções~\ref{subsec:res-limiar-quais} e~\ref{subsec:res-mec-retirada}
+comparam dois valores de $\Tent$, um de cada lado de um limiar $k/m$, sobre os mesmos $n_r$
+substratos. Cada semente dá, portanto, um par de desfechos, um antes e outro depois do limiar, e cai
+numa das quatro casas da Tabela~\ref{tab:mcnemar-casas}. As casas $a$ e $d$ reúnem os pares
+concordantes, que invadem dos dois lados ou de nenhum. As casas $g$ e $l$ reúnem os discordantes: $g$
+conta as sementes que passam a invadir ao cruzar o limiar, e $l$, as que deixam de invadir.
+
+\begin{table}[htbp]
+    \centering
+    \caption[As quatro casas do confronto pareado]{As quatro casas do confronto pareado de $n_r$
+    sementes, antes e depois de um limiar $k/m$.}
+    \label{tab:mcnemar-casas}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & invade depois & não invade depois & total \\
+        \midrule
+        invade antes & $a$ & $l$ & $a+l$ \\
+        não invade antes & $g$ & $d$ & $g+d$ \\
+        total & $a+g$ & $l+d$ & $n_r$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+Comparar só os totais, $a+l$ invasões antes e $a+g$ depois, como se viessem de duas amostras
+independentes, desperdiçaria o pareamento. A maior parte das sementes invade dos dois lados ou de
+nenhum, porque o substrato decide, e essa variação entre substratos entraria no erro e esconderia um
+efeito pequeno. A diferença entre os totais é $g-l$, e toda a informação sobre o sentido do efeito
+está nos pares discordantes.
+
+A hipótese nula, $H_0$, é a de que cruzar o limiar não muda a probabilidade de invasão. Sejam
+$\pi_a$, $\pi_g$, $\pi_l$ e $\pi_d$ as probabilidades das quatro casas. Uma semente invade antes com
+probabilidade $\pi_a+\pi_l$ e depois com probabilidade $\pi_a+\pi_g$, de modo que $H_0$ equivale a
+$\pi_g=\pi_l$. Dado o número $N=g+l$ de pares discordantes, cada um deles é um ganho com probabilidade
+$\pi_g/(\pi_g+\pi_l)$, que vale $1/2$ sob $H_0$. Como as sementes são independentes, o número $X$ de
+ganhos segue, sob $H_0$, a distribuição binomial
+\begin{equation}
+    P(X=i)=\binom{N}{i}\left(\frac{1}{2}\right)^{N} , \qquad i=0,1,\dots,N .
+    \label{ap:eq-mcnemar-binomial}
+\end{equation}
+Os pares concordantes não entram, porque não dizem nada sobre o sentido do efeito. Sob $H_0$, cada
+par discordante funciona como o lançamento de uma moeda honesta.
+
+O valor-p responde a uma pergunta: supondo que cruzar o limiar não tenha efeito em sentido nenhum,
+qual é a probabilidade de um placar tão desequilibrado quanto o observado, ou ainda mais? Como o
+teste é bilateral, contam os desequilíbrios para os dois lados. Com $k=\min(g,l)$, os placares tão ou
+mais desequilibrados que o observado são os de $i\le k$ e os de $i\ge N-k$, e a simetria da binomial
+em torno de $N/2$ dá
+\begin{equation}
+    \text{valor-p}=\min\left[1,\;2\sum_{i=0}^{k}\binom{N}{i}\left(\frac{1}{2}\right)^{N}\right] .
+    \label{ap:eq-mcnemar-p}
+\end{equation}
+Quando $g=l$, ou quando $|g-l|=1$, todo placar possível é tão ou mais desequilibrado que o observado,
+e o valor-p vale $1$. É a versão exata do teste de McNemar \citep{mcnemar1947note}, que equivale ao
+teste do sinal aplicado aos pares discordantes.
+
+A primeira linha da Tabela~\ref{tab:res-pareado-L} dá um exemplo que se faz à mão. Ao cruzar $5/4$ em
+$L=51$ e $\pbur=0{,}42$, seis sementes passam a invadir e vinte e uma deixam de invadir, de modo que
+$N=27$ e $k=6$. A soma dos sete primeiros coeficientes binomiais é
+\begin{equation}
+    \sum_{i=0}^{6}\binom{27}{i}=1+27+351+2925+17\,550+80\,730+296\,010=397\,594 ,
+\end{equation}
+e, com $2^{27}=134\,217\,728$, o valor-p é $2\times397\,594/134\,217\,728=0{,}0059$, o $0{,}006$ da
+tabela. A Figura~\ref{fig:mcnemar-binomial}a mostra as duas caudas que formam essa soma. O controle
+$6/5$ em $L=401$ dá o caso oposto, com sete ganhos e oito perdas e valor-p $1$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{mcnemar_binomial}
+    \caption[O valor-p do teste de McNemar]{A distribuição do número de ganhos sob $H_0$,
+    Eq.~\eqref{ap:eq-mcnemar-binomial}, e o valor-p como a soma das barras escuras, os placares tão
+    ou mais desequilibrados que o observado. (a)~O limiar $5/4$ em $L=51$ e $\pbur=0{,}42$, a primeira
+    linha da Tabela~\ref{tab:res-pareado-L}: $6$ ganhos e $21$ perdas. (b)~O limiar $7/5$ em $L=801$
+    e $\pbur=0{,}22$, no pior caso das indecisas: $47$ ganhos e $45$ perdas. Os eixos mostram a parte
+    visível de cada distribuição; as barras de fora somam menos de $10^{-5}$.
+    \codigo{fig\_A\_mcnemar.py}}
+    \label{fig:mcnemar-binomial}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+Um valor-p pequeno diz que um desequilíbrio como o observado seria raro se o limiar não tivesse
+efeito, e por isso é lido como evidência de um efeito com sentido definido. O limite adotado é
+$0{,}05$, o mesmo da regra fixada antes do confronto em $L=801$. Um valor-p grande diz apenas que o
+placar é compatível com o acaso, e não prova que o efeito seja nulo: o efeito pode existir e ser
+pequeno demais para o número de pares discordantes. O valor-p também não é a probabilidade de $H_0$
+ser verdadeira, e sim a probabilidade de um placar tão ou mais desequilibrado, calculada supondo
+$H_0$.
+
+As realizações indecisas, que atingem o teto sem alcançar a borda nem ancorar, contam como não
+invasão, como nas demais estimativas. Como o desfecho delas depois do teto é desconhecido, o teste é
+repetido no pior caso, em que cada indecisa recebe o desfecho que mais enfraquece a assimetria
+observada. Se $g\ge l$, as indecisas de antes contam como invasão e as de depois, como não invasão,
+o que tira ganhos e acrescenta perdas; se $g<l$, faz-se o contrário. Um efeito que resiste ao pior
+caso não depende do destino das indecisas. No confronto em $7/5$ em $L=801$, por exemplo, $53$
+ganhos e $25$ perdas, com valor-p $0{,}002$, viram $47$ e $45$ no pior caso, com valor-p $0{,}92$
+(Figura~\ref{fig:mcnemar-binomial}b).
+
+Em cada tamanho, a Tabela~\ref{tab:res-pareado-L} mostra a fração de buracos com mais pares
+discordantes. A escolha usa só o número $N$ de cada célula, e não o sentido dos pares, e o teste é
+condicional a $N$. Sob $H_0$, portanto, a Eq.~\eqref{ap:eq-mcnemar-binomial} continua valendo na
+célula escolhida, e o valor-p não fica viciado.
+
+Escolher a célula pelo valor-p seria diferente. Se $m$ células são testadas e, em cada uma, a chance
+de um alarme falso é no máximo $\alpha$, a chance de pelo menos um alarme falso entre elas pode chegar
+a $m\alpha$. É o que diz a desigualdade de Boole,
+\begin{equation}
+    P\left(\bigcup_{j=1}^{m}A_j\right)\le\sum_{j=1}^{m}P(A_j)\le m\alpha ,
+\end{equation}
+em que $A_j$ é o evento de a célula $j$ dar, sob $H_0$, valor-p abaixo de $\alpha$. A correção de
+Bonferroni \citep{dunn1961multiple} multiplica o menor valor-p pelo número de células testadas,
+\begin{equation}
+    p_{\mathrm{Bonf}}=\min\left(1,\;m\,p_{\min}\right) ,
+    \label{ap:eq-bonferroni}
+\end{equation}
+e, pela mesma desigualdade, $p_{\mathrm{Bonf}}<\alpha$ só ocorre por acaso com probabilidade de no
+máximo $\alpha$, qualquer que seja a dependência entre as células. Entre as $44$ células comuns aos
+dois lados de $7/5$, $29$ têm ao menos um par discordante; as demais têm valor-p $1$ por construção e
+não podem dar alarme. O menor valor-p entre as $29$, de $0{,}004$ em $L=401$ e $\pbur=0{,}22$, vira
+$0{,}11$ com a correção.
+
+A correção é conservadora aqui. A desigualdade de Boole só vira igualdade quando os alarmes falsos de
+células diferentes nunca coincidem. As células de um mesmo tamanho fazem o contrário: com substratos
+aninhados em $\pbur$, elas tendem a errar juntas, e a chance real de um alarme falso fica abaixo de
+$m\alpha$. Por isso o resultado de $L=401$ não bastou para decidir, e o confronto foi repetido em
+$L=801$. A outra defesa contra escolher o menor valor-p é fixar a célula antes de olhar os dados, e
+foi o que se fez em $L=801$. Ali, a célula, o teto e a regra foram escritos antes da rodada, e um
+teste único não precisa de correção.
+
+Os valores-p vêm da função \texttt{binomtest} da biblioteca SciPy, que usa a binomial exata, nos
+programas \texttt{tab\_5\_03\_pareado\_limiares.py} e \texttt{mecanismo\_pareado.py}
+(Apêndice~\ref{ap:codigo}).

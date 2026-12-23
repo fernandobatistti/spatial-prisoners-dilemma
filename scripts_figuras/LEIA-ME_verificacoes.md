@@ -1,3 +1,6 @@
+> Guia antigo, de 16/10/2026, guardado como registro. Os números de seções e tabelas são os da época. O guia atual é o
+> `LEIA-ME.md`.
+
 # Scripts de verificação (16/10/2026)
 
 Estes scripts existem para que **todo número citado no texto saia de um programa salvo**. Cada

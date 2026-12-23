@@ -2,7 +2,10 @@
 Figura 5.4 — Razões críticas decisivas (mecanismo_1_razoes.pdf).
 
 Lê mecanismo_v1_moore1_eps1e-05_n09/mecanismo_resumo.json, gravado por
-mecanismo_fronteira.py, e desenha as ONZE razões da Tabela 5.3, na mesma ordem --- inclusive
+mecanismo_fronteira.py, imprime os números dos dois painéis (a porcentagem das mudanças decididas por cada
+razão, a da Tabela 5.3, e a porcentagem das realizações em que cada razão decidiu ao menos uma mudança),
+grava o que imprime em resultados_verificacao/fig_5_04_razoes_criticas.txt e desenha as ONZE razões da
+Tabela 5.3, na mesma ordem --- inclusive
 2/1, que decide de 13% a 30% das mudanças. (A versão anterior da figura omitia 2/1: a
 tabela iterava sobre as razões de (1,2) mais 2/1, a figura só sobre as de (1,2).)
 Não simula nada.
@@ -26,13 +29,27 @@ RAZOES = sorted((Fraction(r) for r in d[bs[0]] if not r.startswith('_')))
 dec = {b: [100 * d[b][str(r)][0] / d[b]['_totais'][2] for r in RAZOES] for b in bs}
 rea = {b: [100 * d[b][str(r)][1] / d[b]['_totais'][0] for r in RAZOES] for b in bs}
 
-print("  % das mudanças de estratégia  (compare com a Tabela 5.3)")
-print("  razão " + "".join(f"{'b=' + b:>9}" for b in bs))
+SAIDA = []
+
+
+def out(s=''):
+    """Imprime e guarda, para gravar em resultados_verificacao/."""
+    print(s)
+    SAIDA.append(s)
+
+
+out("  % das mudanças de estratégia  (compare com a Tabela 5.3)")
+out("  razão " + "".join(f"{'b=' + b:>9}" for b in bs))
 for i, r in enumerate(RAZOES):
-    print(f"  {str(r):>5} " + "".join(f"{dec[b][i]:9.2f}" for b in bs))
+    out(f"  {str(r):>5} " + "".join(f"{dec[b][i]:9.2f}" for b in bs))
 cinco = [RAZOES.index(Fraction(*f)) for f in ((3, 2), (2, 1), (4, 3), (5, 3), (5, 4))]
-print("  demais (<= 1 ou > 2): " + "  ".join(f"{100 - sum(dec[b]):.2f}%" for b in bs))
-print("  3/2+2/1+4/3+5/3+5/4: " + "  ".join(f"{sum(dec[b][i] for i in cinco):.1f}%" for b in bs))
+out("  demais (<= 1 ou > 2): " + "  ".join(f"{100 - sum(dec[b]):.2f}%" for b in bs))
+out("  3/2+2/1+4/3+5/3+5/4: " + "  ".join(f"{sum(dec[b][i] for i in cinco):.1f}%" for b in bs))
+out("  % das realizações em que a razão decidiu ao menos uma mudança (painel de baixo; "
+    + ", ".join(f"b={b}: {d[b]['_totais'][0]}" for b in bs) + " realizações)")
+out("  razão " + "".join(f"{'b=' + b:>9}" for b in bs))
+for i, r in enumerate(RAZOES):
+    out(f"  {str(r):>5} " + "".join(f"{rea[b][i]:9.1f}" for b in bs))
 
 # ------------------------------------------------------------------ barras de erro
 # acima: bootstrap sobre as sementes (as mudanças de uma mesma semente são correlacionadas);
@@ -73,10 +90,14 @@ def wilson(ph, n, z=1.0):
 
 
 err_rea = {b: wilson(rea[b], d[b]['_totais'][0]) for b in bs}
-print('  maior semilargura (pontos percentuais): mudanças ' +
-      ', '.join(f"b={b}: {max(np.max(err_dec[b][0]), np.max(err_dec[b][1])):.2f}" for b in bs))
-print('  maior semilargura (pontos percentuais): sementes ' +
-      ', '.join(f"b={b}: {max(np.max(err_rea[b][0]), np.max(err_rea[b][1])):.1f}" for b in bs))
+out('  maior semilargura (pontos percentuais): mudanças ' +
+    ', '.join(f"b={b}: {max(np.max(err_dec[b][0]), np.max(err_dec[b][1])):.2f}" for b in bs))
+out('  maior semilargura (pontos percentuais): sementes ' +
+    ', '.join(f"b={b}: {max(np.max(err_rea[b][0]), np.max(err_rea[b][1])):.1f}" for b in bs))
+_txt = os.path.join(E.AQUI, 'resultados_verificacao', 'fig_5_04_razoes_criticas.txt')
+os.makedirs(os.path.dirname(_txt), exist_ok=True)
+open(_txt, 'w', encoding='utf-8').write('\n'.join(SAIDA) + '\n')
+print('  [gravado] resultados_verificacao/fig_5_04_razoes_criticas.txt')
 
 x = np.arange(len(RAZOES))
 larg = 0.82 / len(bs)

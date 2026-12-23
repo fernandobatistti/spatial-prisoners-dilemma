@@ -4,8 +4,9 @@ Seções 5.1.6 e 5.4.2: as verificações pedidas pela avaliação externa (não
     python fig_5_01_robustez.py
 
 Lê testes_banca_moore1_eps1e-05/ (testes_banca.py), limiar_dinamico_v3_…/ e mutacao_v2_…/fina.jsonl.
-Imprime: a meia altura e o cruzamento do território na grade fina; a cota superior em função de
-psi (extrapolação da Eq. 5.1 com L = 51, 101, 201 e 401); a meia altura com colônias de 5, 9 e
+Imprime: a meia altura e o cruzamento do território na grade fina; a estimativa superior em função
+de psi (extrapolação da Eq. 5.1 com L = 51 e 101 na grade de passo 0,02 e L = 201 e 401 na grade fina);
+o ponto médio que resulta de usar a grade fina nas duas estimativas; a meia altura com colônias de 5, 9 e
 15; e a fronteira com mutação nos horizontes de 10/mu, 30/mu e 100/mu.
 """
 import json, os, collections
@@ -48,12 +49,14 @@ print('grade fina: meia altura L=201 %.4f (grossa %.4f); L=401 %.4f (grossa %.4f
 Ls = np.array([51, 101, 201, 401.])
 y = np.array([meia(pg, Pg[51]), meia(pg, Pg[101]), meia(pf, Pa[201]), meia(pf, Pa[401])])
 res = []
-for psi in np.arange(0.5, 2.51, 0.01):
+for psi in np.round(np.arange(50, 251) / 100, 2):   # arredondado: inclui psi = 1,40 na faixa de 0,9 a 1,4
     x = Ls ** -psi; a = np.cov(x, y, bias=True)[0, 1] / np.var(x); pc = y.mean() - a * x.mean()
     res.append((psi, pc, np.sum((y - pc - a * x) ** 2)))
 res = np.array(res); k = res[:, 2].argmin()
 ok = res[(res[:, 0] >= 0.9) & (res[:, 0] <= 1.4)]
 print('extrapolação: melhor psi %.2f -> %.4f; com 0,9 <= psi <= 1,4: %.4f a %.4f' % (res[k, 0], res[k, 1], ok[:, 1].min(), ok[:, 1].max()))
+cz = cruz(pf, Tm[201], Tm[401])
+print('ponto médio com a grade fina nas duas estimativas: (%.4f + %.4f)/2 = %.4f' % (cz, res[k, 1], 0.5 * (cz + res[k, 1])))
 N = collections.defaultdict(list)
 for r in jl(os.path.join(TB, 'N_colonia.jsonl')):
     N[(r['n0'], r['p'])].append(r)

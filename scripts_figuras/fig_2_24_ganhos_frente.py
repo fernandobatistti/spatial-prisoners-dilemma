@@ -4,11 +4,13 @@ Figura 2.24 — Ganhos na fronteira entre cooperadores e desertores (ganhos_fren
 Rede de Moore, R = 1, S = P = 0, T = b, sem autointeração: o ganho de um cooperador é o
 número k de vizinhos cooperadores, e o de um desertor é b vezes o número m de vizinhos
 cooperadores. Cada célula mostra o seu ganho; as células com contorno grosso mudam de
-estratégia no passo seguinte, para o valor de b indicado. Os quatro casos são calculados com
-o núcleo do jogo (nucleo_numpy.passo_racional), e o script confere as condições citadas
-no texto:
+estratégia no passo seguinte, para o valor de b indicado. Como em todo o trabalho, cada b fica
+dentro de um intervalo aberto entre limiares k/m (1,45 entre 7/5 e 3/2; 1,55 entre 3/2 e 8/5;
+1,8 entre 7/4 e 2): num limiar, o desempate dependeria da punição epsilon, que a figura não usa.
+Os quatro casos são calculados com o núcleo do jogo (nucleo_numpy.passo_racional), e o script
+confere as condições citadas no texto:
   (a) frente reta: o desertor da fronteira coopera se 5 > 3b; o cooperador deserta se 3b > 8;
-  (b) buraco atrás da frente: com b = 1,5 o desertor à frente do buraco não coopera (4 < 3b);
+  (b) buraco atrás da frente: com b = 1,45 o desertor à frente do buraco não coopera (4 < 3b);
   (c) buraco na linha da frente: com b = 1,8 (frente reta parada) o desertor à frente do
       buraco coopera (4 > 2b);
   (d) reentrância e saliência: o recuo é preenchido se 7 > 5b, a saliência recua se 4b > 6.
@@ -38,10 +40,10 @@ def casos():
     g_b = base(); g_b[12, 10] = 2
     g_c = base(); g_c[12, 11] = 2
     g_d = base(); g_d[12, 11] = 1; g_d[9, 12] = 0
-    return [(g_a, 1.5, r'(a) Frente reta, $b=1{,}5$'),
-            (g_b, 1.5, r'(b) Buraco atrás da frente, $b=1{,}5$'),
+    return [(g_a, 1.45, r'(a) Frente reta, $b=1{,}45$'),
+            (g_b, 1.45, r'(b) Buraco atrás da frente, $b=1{,}45$'),
             (g_c, 1.8, r'(c) Buraco na linha da frente, $b=1{,}8$'),
-            (g_d, 1.6, r'(d) Reentrância e saliência, $b=1{,}6$')]
+            (g_d, 1.55, r'(d) Reentrância e saliência, $b=1{,}55$')]
 
 
 def rotulo(g, nc, r, c):
@@ -90,7 +92,11 @@ def conferir():
     assert passo_racional(g, 1, 0, 1.45, 0)[0][12, 11] == 1
     assert passo_racional(g, 1, 0, 1.45, 0)[0][9, 12] == 0
     assert passo_racional(g, 1, 0, 1.55, 0)[0][9, 12] == 1
-    print('  condições conferidas: 5>3b, 3b>8, 4<3b, 4>2b, 7>5b, 4b>6')
+    # os b da figura ficam entre limiares k/m: o passo é o mesmo com P = 0 e com a punição P = 1e-5 do modelo
+    for g, b, _ in casos():
+        assert (passo_racional(g, 1, 0, b, 0)[0] == passo_racional(g, 1, 0, b, 1e-5)[0]).all()
+    print('  condições conferidas: 5>3b, 3b>8, 4<3b, 4>2b, 7>5b, 4b>6; '
+          'nos quatro painéis, o mesmo passo com P = 0 e P = 1e-5')
 
 
 def main():

@@ -1,0 +1,626 @@
+TESTE 4: OS DEGRAUS DEPOIS DE 4/3 E DE 3/2 COM L = 801 E 1601 (pré-registro de 08/12/2026: PREREGISTRO_teste4.md)
+dados novos: C:\Users\Fernando\OneDrive\Documentos\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\testes_degraus_moore1_eps1e-05_n09\resultados.jsonl
+
+====================================================================================================
+0. REPRODUÇÃO DA TABELA 5.1 (quatro tamanhos, L = 51 a 401, teto 3000) E PREVISÕES PARA L = 801
+====================================================================================================
+        b | inferior superior   psi | p*_c ± barra (analise_resumo.json) |                Tabela 5.1 | confere
+    1.367 |   0.1949   0.2111  1.37 |               0.2030 ± 0.0103 | 0.203 ± 0.010 (psi 1.37) | IGUAL
+    1.450 |   0.1997   0.2154  1.52 |               0.2076 ± 0.0106 | 0.208 ± 0.011 (psi 1.52) | IGUAL
+    1.550 |   0.1272   0.1346  1.08 |               0.1309 ± 0.0061 | 0.131 ± 0.006 (psi 1.08) | IGUAL
+    1.633 |   0.1356   0.1451  1.13 |               0.1403 ± 0.0064 | 0.140 ± 0.006 (psi 1.13) | IGUAL
+   -> os dados lidos são os da Tabela 5.1
+
+   Previsões (regra 4A): p_1/2(801) pelo ajuste p_1/2(L) = p*_c + a L^(-psi) com L = 51 a 401;
+   banda de 68% pelas reamostragens das sementes de L = 51 a 401 (nenhum dado de L = 801 entra)
+     b = 1.367: previsto p_1/2(801) = 0.2131  (68%: 0.2119 a 0.2147)
+     b = 1.450: previsto p_1/2(801) = 0.2168  (68%: 0.2153 a 0.2182)
+     b = 1.550: previsto p_1/2(801) = 0.1371  (68%: 0.1355 a 0.1386)
+     b = 1.633: previsto p_1/2(801) = 0.1468  (68%: 0.1461 a 0.1476)
+   previsões IGUAIS às guardadas em 08/12/2026 14:21:34 (antes de existir dado do tamanho previsto)
+
+conferência com o Teste 2 (mesmas realizações em L = 801, teto 20 000): 2400 de 2400 iguais
+
+====================================================================================================
+PARTE A, b = 1.367: cinco tamanhos (L = 51 a 801)
+====================================================================================================
+grade de L = 801: [0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25]
+sementes completas: L = 801 400, L = 401 na grade de 801 400 (de 400)
+
+   L = 801: P_alc com teto 3000 / 6000 / 12 000 / 20 000 (indecisos como não alcance), indecisas e território
+       p | P_alc 3000   6000  12000  20000 | Wilson 68% (6000) | indecisas 6000, 20000 | alcances após 3000, 6000 | território (6000)
+    0.17 |      0.988  0.988  0.988  0.988 |    [0.981, 0.992] |         0, 0         |            0, 0         |            0.5027
+    0.18 |      0.983  0.983  0.983  0.983 |    [0.975, 0.988] |         0, 0         |            0, 0         |            0.4397
+    0.19 |      0.958  0.958  0.958  0.958 |    [0.946, 0.966] |         0, 0         |            0, 0         |            0.3436
+    0.20 |      0.895  0.895  0.895  0.895 |    [0.879, 0.909] |         4, 2         |            0, 0         |            0.2208
+    0.21 |      0.603  0.603  0.603  0.603 |    [0.578, 0.627] |        27, 22        |            0, 0         |            0.1084
+    0.22 |      0.110  0.110  0.110  0.110 |    [0.095, 0.127] |        46, 26        |            0, 0         |            0.0349
+    0.23 |      0.007  0.007  0.007  0.007 |    [0.004, 0.013] |        15, 4         |            0, 0         |            0.0107
+    0.24 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         8, 2         |            0, 0         |            0.0057
+    0.25 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         2, 1         |            0, 0         |            0.0037
+   alcances depois de t = 3000, somados nos p: 0; depois de t = 6000: 0
+
+4A. Teste fora da amostra: p_1/2(801), teto 6000, previsto pelo ajuste de quatro tamanhos (Tabela 5.1)
+   previsto = 0.2131  (68%: 0.2119 a 0.2147)
+   medido   = 0.2121  (68%: 0.2117 a 0.2125)
+   medido - previsto = -0.0010 = -0.7 vezes a meia largura combinada
+   REGRA 4A (|z| <= 2): previsão CONFIRMADA
+
+4B. O colchete com cinco tamanhos (teto 6000 em L = 801)
+   p comuns a 401 e 801: [0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25]
+   inferior: cruzamento (401, 801) = 0.2025  (68%: 0.2011 a 0.2036);  o (201, 401) da Tabela 5.1 era 0.1949
+   p_1/2(L): 51: 0.3004, 101: 0.2447, 201: 0.2272, 401: 0.2150, 801: 0.2121
+   superior: extrapolação com L = 51 a 801 = 0.2103  (68%: 0.2090 a 0.2114), psi = 1.340 (68%: 1.23 a 1.45), a = 17.446;  a de quatro tamanhos era 0.2111
+   p*_c (cinco tamanhos) = 0.2064 ± 0.0051  (sistemática 0.0039, estatística 0.0012)
+   REGRA 4B (cruzamento (401, 801) <= extrapolação de cinco tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1949 -> 0.2025); meia altura desce com L: sim (0.2150 -> 0.2121)
+
+4C. O valor publicado com quatro tamanhos: 0.203 ± 0.010 = [0.193, 0.213]
+   REGRA 4C (cinco tamanhos): valor da Tabela 5.1 MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+
+4D. Horizonte de tempo: o mesmo colchete de cinco tamanhos com outros tetos em L = 801 (L <= 401: 3000)
+   teto em 801 | p_1/2(801) | cruzamento | extrapolação |    p*_c | psi
+          3000 |     0.2121 |     0.2025 |       0.2103 |  0.2064 | 1.340
+          6000 |     0.2121 |     0.2025 |       0.2103 |  0.2064 | 1.340
+         12000 |     0.2121 |     0.2025 |       0.2103 |  0.2064 | 1.340
+         20000 |     0.2121 |     0.2025 |       0.2103 |  0.2064 | 1.340
+   |p*_c(teto 20 000) - p*_c(teto 6000)| = 0.0000;  barra de cinco tamanhos = 0.0051
+   REGRA 4D: o horizonte de tempo NÃO PESA na precisão da barra
+
+   Convenção alternativa (indecisos como alcance, em todos os tamanhos; só os valores centrais):
+   p_1/2(L): 51: 0.3004, 101: 0.2447, 201: 0.2274, 401: 0.2158, 801: 0.2138;  extrapolação 0.2121;  p*_c 0.2073
+
+====================================================================================================
+PARTE A, b = 1.45: cinco tamanhos (L = 51 a 801)
+====================================================================================================
+grade de L = 801: [0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25]
+sementes completas: L = 801 400, L = 401 na grade de 801 400 (de 400)
+
+   L = 801: P_alc com teto 3000 / 6000 / 12 000 / 20 000 (indecisos como não alcance), indecisas e território
+       p | P_alc 3000   6000  12000  20000 | Wilson 68% (6000) | indecisas 6000, 20000 | alcances após 3000, 6000 | território (6000)
+    0.17 |      0.993  0.993  0.993  0.993 |    [0.987, 0.996] |         0, 0         |            0, 0         |            0.4977
+    0.18 |      0.993  0.993  0.993  0.993 |    [0.987, 0.996] |         0, 0         |            0, 0         |            0.4458
+    0.19 |      0.983  0.983  0.983  0.983 |    [0.975, 0.988] |         0, 0         |            0, 0         |            0.3682
+    0.20 |      0.935  0.935  0.935  0.935 |    [0.922, 0.946] |         4, 4         |            0, 0         |            0.2466
+    0.21 |      0.713  0.713  0.713  0.713 |    [0.689, 0.735] |        35, 28        |            0, 0         |            0.1275
+    0.22 |      0.180  0.180  0.180  0.180 |    [0.162, 0.200] |       141, 121       |            0, 0         |            0.0450
+    0.23 |      0.005  0.005  0.005  0.005 |    [0.003, 0.010] |        79, 48        |            0, 0         |            0.0132
+    0.24 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |        31, 19        |            0, 0         |            0.0064
+    0.25 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |        16, 6         |            0, 0         |            0.0036
+   alcances depois de t = 3000, somados nos p: 0; depois de t = 6000: 0
+
+4A. Teste fora da amostra: p_1/2(801), teto 6000, previsto pelo ajuste de quatro tamanhos (Tabela 5.1)
+   previsto = 0.2168  (68%: 0.2153 a 0.2182)
+   medido   = 0.2140  (68%: 0.2137 a 0.2143)
+   medido - previsto = -0.0028 = -1.9 vezes a meia largura combinada
+   REGRA 4A (|z| <= 2): previsão CONFIRMADA
+
+4B. O colchete com cinco tamanhos (teto 6000 em L = 801)
+   p comuns a 401 e 801: [0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25]
+   inferior: cruzamento (401, 801) = 0.2053  (68%: 0.2043 a 0.2062);  o (201, 401) da Tabela 5.1 era 0.1997
+   p_1/2(L): 51: 0.3024, 101: 0.2454, 201: 0.2278, 401: 0.2183, 801: 0.2140
+   superior: extrapolação com L = 51 a 801 = 0.2134  (68%: 0.2123 a 0.2140), psi = 1.435 (68%: 1.34 a 1.51), a = 25.023;  a de quatro tamanhos era 0.2154
+   p*_c (cinco tamanhos) = 0.2094 ± 0.0050  (sistemática 0.0041, estatística 0.0010)
+   REGRA 4B (cruzamento (401, 801) <= extrapolação de cinco tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1997 -> 0.2053); meia altura desce com L: sim (0.2183 -> 0.2140)
+
+4C. O valor publicado com quatro tamanhos: 0.208 ± 0.011 = [0.197, 0.219]
+   REGRA 4C (cinco tamanhos): valor da Tabela 5.1 MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+
+4D. Horizonte de tempo: o mesmo colchete de cinco tamanhos com outros tetos em L = 801 (L <= 401: 3000)
+   teto em 801 | p_1/2(801) | cruzamento | extrapolação |    p*_c | psi
+          3000 |     0.2140 |     0.2053 |       0.2134 |  0.2094 | 1.435
+          6000 |     0.2140 |     0.2053 |       0.2134 |  0.2094 | 1.435
+         12000 |     0.2140 |     0.2053 |       0.2134 |  0.2094 | 1.435
+         20000 |     0.2140 |     0.2053 |       0.2134 |  0.2094 | 1.435
+   |p*_c(teto 20 000) - p*_c(teto 6000)| = 0.0000;  barra de cinco tamanhos = 0.0050
+   REGRA 4D: o horizonte de tempo NÃO PESA na precisão da barra
+
+   Convenção alternativa (indecisos como alcance, em todos os tamanhos; só os valores centrais):
+   p_1/2(L): 51: 0.3024, 101: 0.2454, 201: 0.2289, 401: 0.2241, 801: 0.2210;  extrapolação 0.2210;  p*_c 0.2131
+
+====================================================================================================
+PARTE A, b = 1.55: cinco tamanhos (L = 51 a 801)
+====================================================================================================
+grade de L = 801: [0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18]
+sementes completas: L = 801 400, L = 401 na grade de 801 400 (de 400)
+
+   L = 801: P_alc com teto 3000 / 6000 / 12 000 / 20 000 (indecisos como não alcance), indecisas e território
+       p | P_alc 3000   6000  12000  20000 | Wilson 68% (6000) | indecisas 6000, 20000 | alcances após 3000, 6000 | território (6000)
+    0.08 |      1.000  1.000  1.000  1.000 |    [0.998, 1.000] |         0, 0         |            0, 0         |            0.5633
+    0.09 |      1.000  1.000  1.000  1.000 |    [0.998, 1.000] |         0, 0         |            0, 0         |            0.5512
+    0.10 |      1.000  1.000  1.000  1.000 |    [0.998, 1.000] |         0, 0         |            0, 0         |            0.5255
+    0.11 |      0.998  0.998  0.998  0.998 |    [0.993, 0.999] |         0, 0         |            0, 0         |            0.4821
+    0.12 |      0.983  0.983  0.983  0.983 |    [0.975, 0.988] |         0, 0         |            0, 0         |            0.3899
+    0.13 |      0.880  0.880  0.880  0.880 |    [0.863, 0.895] |         9, 5         |            0, 0         |            0.2026
+    0.14 |      0.195  0.195  0.195  0.195 |    [0.176, 0.216] |        84, 60        |            0, 0         |            0.0458
+    0.15 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |        14, 6         |            0, 0         |            0.0081
+    0.16 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         1, 1         |            0, 0         |            0.0032
+    0.17 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         2, 1         |            0, 0         |            0.0017
+    0.18 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         1, 0         |            0, 0         |            0.0011
+   alcances depois de t = 3000, somados nos p: 0; depois de t = 6000: 0
+
+4A. Teste fora da amostra: p_1/2(801), teto 6000, previsto pelo ajuste de quatro tamanhos (Tabela 5.1)
+   previsto = 0.1371  (68%: 0.1355 a 0.1386)
+   medido   = 0.1355  (68%: 0.1354 a 0.1358)
+   medido - previsto = -0.0015 = -1.0 vezes a meia largura combinada
+   REGRA 4A (|z| <= 2): previsão CONFIRMADA
+
+4B. O colchete com cinco tamanhos (teto 6000 em L = 801)
+   p comuns a 401 e 801: [0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18]
+   inferior: cruzamento (401, 801) = 0.1304  (68%: 0.1293 a 0.1316);  o (201, 401) da Tabela 5.1 era 0.1272
+   p_1/2(L): 51: 0.1835, 101: 0.1577, 201: 0.1461, 401: 0.1397, 801: 0.1355
+   superior: extrapolação com L = 51 a 801 = 0.1329  (68%: 0.1316 a 0.1339), psi = 1.005 (68%: 0.91 a 1.10), a = 2.625;  a de quatro tamanhos era 0.1346
+   p*_c (cinco tamanhos) = 0.1316 ± 0.0024  (sistemática 0.0013, estatística 0.0012)
+   REGRA 4B (cruzamento (401, 801) <= extrapolação de cinco tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1272 -> 0.1304); meia altura desce com L: sim (0.1397 -> 0.1355)
+
+4C. O valor publicado com quatro tamanhos: 0.131 ± 0.006 = [0.125, 0.137]
+   REGRA 4C (cinco tamanhos): valor da Tabela 5.1 MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+
+4D. Horizonte de tempo: o mesmo colchete de cinco tamanhos com outros tetos em L = 801 (L <= 401: 3000)
+   teto em 801 | p_1/2(801) | cruzamento | extrapolação |    p*_c | psi
+          3000 |     0.1355 |     0.1304 |       0.1329 |  0.1316 | 1.005
+          6000 |     0.1355 |     0.1304 |       0.1329 |  0.1316 | 1.005
+         12000 |     0.1355 |     0.1304 |       0.1329 |  0.1316 | 1.005
+         20000 |     0.1355 |     0.1304 |       0.1329 |  0.1316 | 1.005
+   |p*_c(teto 20 000) - p*_c(teto 6000)| = 0.0000;  barra de cinco tamanhos = 0.0024
+   REGRA 4D: o horizonte de tempo NÃO PESA na precisão da barra
+
+   Convenção alternativa (indecisos como alcance, em todos os tamanhos; só os valores centrais):
+   p_1/2(L): 51: 0.1835, 101: 0.1577, 201: 0.1463, 401: 0.1421, 801: 0.1381;  extrapolação 0.1369;  p*_c 0.1336
+
+====================================================================================================
+PARTE A, b = 1.633: cinco tamanhos (L = 51 a 801)
+====================================================================================================
+grade de L = 801: [0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19]
+sementes completas: L = 801 400, L = 401 na grade de 801 400 (de 400)
+
+   L = 801: P_alc com teto 3000 / 6000 / 12 000 / 20 000 (indecisos como não alcance), indecisas e território
+       p | P_alc 3000   6000  12000  20000 | Wilson 68% (6000) | indecisas 6000, 20000 | alcances após 3000, 6000 | território (6000)
+    0.09 |      1.000  1.000  1.000  1.000 |    [0.998, 1.000] |         0, 0         |            0, 0         |            0.2928
+    0.10 |      1.000  1.000  1.000  1.000 |    [0.998, 1.000] |         0, 0         |            0, 0         |            0.3005
+    0.11 |      0.995  0.995  0.995  0.995 |    [0.990, 0.997] |         0, 0         |            0, 0         |            0.2990
+    0.12 |      0.995  0.995  0.995  0.995 |    [0.990, 0.997] |         0, 0         |            0, 0         |            0.2876
+    0.13 |      0.965  0.965  0.965  0.965 |    [0.955, 0.973] |         0, 0         |            0, 0         |            0.2470
+    0.14 |      0.902  0.905  0.907  0.907 |    [0.889, 0.919] |         2, 0         |            2, 1         |            0.1569
+    0.15 |      0.258  0.297  0.305  0.305 |    [0.275, 0.321] |       186, 171       |           19, 3         |            0.0396
+    0.16 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |       176, 151       |            0, 0         |            0.0052
+    0.17 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |        74, 41        |            0, 0         |            0.0018
+    0.18 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |        29, 11        |            0, 0         |            0.0011
+    0.19 |      0.000  0.000  0.000  0.000 |    [0.000, 0.002] |         7, 4         |            0, 0         |            0.0008
+   alcances depois de t = 3000, somados nos p: 21; depois de t = 6000: 4
+
+4A. Teste fora da amostra: p_1/2(801), teto 6000, previsto pelo ajuste de quatro tamanhos (Tabela 5.1)
+   previsto = 0.1468  (68%: 0.1461 a 0.1476)
+   medido   = 0.1467  (68%: 0.1464 a 0.1469)
+   medido - previsto = -0.0002 = -0.2 vezes a meia largura combinada
+   REGRA 4A (|z| <= 2): previsão CONFIRMADA
+
+4B. O colchete com cinco tamanhos (teto 6000 em L = 801)
+   p comuns a 401 e 801: [0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19]
+   inferior: cruzamento (401, 801) = 0.1453  (68%: 0.1445 a 0.1460);  o (201, 401) da Tabela 5.1 era 0.1356
+   p_1/2(L): 51: 0.1844, 101: 0.1637, 201: 0.1528, 401: 0.1493, 801: 0.1467
+   superior: extrapolação com L = 51 a 801 = 0.1449  (68%: 0.1441 a 0.1457), psi = 1.120 (68%: 1.02 a 1.23), a = 3.231;  a de quatro tamanhos era 0.1451
+   p*_c (cinco tamanhos) = 0.1451 ± 0.0010  (sistemática 0.0002, estatística 0.0008)
+   REGRA 4B (cruzamento (401, 801) <= extrapolação de cinco tamanhos): colchete INVERTIDO (inferior acima da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1356 -> 0.1453); meia altura desce com L: sim (0.1493 -> 0.1467)
+
+4C. O valor publicado com quatro tamanhos: 0.140 ± 0.006 = [0.134, 0.146]
+   REGRA 4C (cinco tamanhos): valor da Tabela 5.1 A REVISAR: o colchete se inverteu, e o valor publicado depende dele
+
+4D. Horizonte de tempo: o mesmo colchete de cinco tamanhos com outros tetos em L = 801 (L <= 401: 3000)
+   teto em 801 | p_1/2(801) | cruzamento | extrapolação |    p*_c | psi
+          3000 |     0.1462 |     0.1451 |       0.1445 |  0.1448 | 1.095
+          6000 |     0.1467 |     0.1453 |       0.1449 |  0.1451 | 1.120
+         12000 |     0.1468 |     0.1454 |       0.1450 |  0.1452 | 1.125
+         20000 |     0.1468 |     0.1454 |       0.1450 |  0.1452 | 1.125
+   |p*_c(teto 20 000) - p*_c(teto 6000)| = 0.0001;  barra de cinco tamanhos = 0.0010
+   REGRA 4D: o horizonte de tempo NÃO PESA na precisão da barra
+
+   Convenção alternativa (indecisos como alcance, em todos os tamanhos; só os valores centrais):
+   p_1/2(L): 51: 0.1844, 101: 0.1655, 201: 0.1602, 401: 0.1608, 801: 0.1581;  extrapolação 0.1581;  p*_c 0.1517
+
+Previsões para a Parte B (regra 4E): p_1/2(1601) pelo ajuste de cinco tamanhos (51 a 801), teto 6000 em 801
+     b = 1.367: previsto p_1/2(1601) = 0.2111  (68%: 0.2102 a 0.2120)
+     b = 1.450: previsto p_1/2(1601) = 0.2141  (68%: 0.2132 a 0.2145)
+     b = 1.550: previsto p_1/2(1601) = 0.1345  (68%: 0.1337 a 0.1351)
+     b = 1.633: previsto p_1/2(1601) = 0.1458  (68%: 0.1453 a 0.1463)
+   previsões IGUAIS às guardadas em 08/12/2026 19:08:46 (antes de existir dado do tamanho previsto)
+   grade de L = 1601: IGUAL à fixada em 08/12/2026 19:08:46
+
+====================================================================================================
+PARTE B, b = 1.367: seis tamanhos (L = 51 a 1601)
+====================================================================================================
+grade de L = 1601: [0.19, 0.2, 0.21, 0.22, 0.23]; sementes completas: 400 (de 400)
+
+   L = 1601: P_alc com teto 3000 / 6000 / 12 000, indecisas e território
+       p | P_alc 3000   6000  12000 | indecisas 6000, 12000 | alcances após 6000 | território (12000)
+    0.19 |      0.968  0.968  0.968 |         0, 0         |                  0 |             0.4053
+    0.20 |      0.900  0.900  0.900 |         1, 1         |                  0 |             0.2430
+    0.21 |      0.403  0.425  0.425 |        88, 81        |                  0 |             0.0698
+    0.22 |      0.003  0.005  0.005 |        71, 54        |                  0 |             0.0100
+    0.23 |      0.000  0.000  0.000 |        15, 8         |                  0 |             0.0030
+   alcances depois de t = 6000, somados nos p: 0
+
+4E. Teste fora da amostra: p_1/2(1601), teto 12 000, previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.2111  (68%: 0.2102 a 0.2120)
+   medido   = 0.2084  (68%: 0.2080 a 0.2089)
+   medido - previsto = -0.0027 = -2.7 vezes a meia largura combinada
+   REGRA 4E (|z| <= 2): previsão NÃO CONFIRMADA
+
+4F. O colchete com seis tamanhos (teto 6000 em 801, 12 000 em 1601)
+   p comuns a 801 e 1601: [0.19, 0.2, 0.21, 0.22, 0.23]
+   inferior: cruzamento (801, 1601) = 0.2037  (68%: 0.2028 a 0.2044);  o (401, 801) era 0.2025
+   p_1/2(L): 51: 0.3004, 101: 0.2447, 201: 0.2272, 401: 0.2150, 801: 0.2121, 1601: 0.2084
+   superior: extrapolação com L = 51 a 1601 = 0.2084  (68%: 0.2077 a 0.2087), psi = 1.255, a = 12.702;  a de cinco tamanhos era 0.2103
+   p*_c (seis tamanhos) = 0.2060 ± 0.0032  (sistemática 0.0024, estatística 0.0008)
+   REGRA 4F (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.2025 -> 0.2037); meia altura desce com L: sim (0.2121 -> 0.2084)
+   REGRA 4C com seis tamanhos (substitui a de cinco no que vai para o artigo): valor da Tabela 5.1 MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+   horizonte em 1601 (descritivo): p*_c de seis tamanhos com teto 6000 em 1601 = 0.2060; com 12 000 = 0.2060
+   indecisos como alcance (só valores centrais): extrapolação 0.2120; p*_c 0.2078
+
+====================================================================================================
+PARTE B, b = 1.45: seis tamanhos (L = 51 a 1601)
+====================================================================================================
+grade de L = 1601: [0.19, 0.2, 0.21, 0.22, 0.23]; sementes completas: 400 (de 400)
+
+   L = 1601: P_alc com teto 3000 / 6000 / 12 000, indecisas e território
+       p | P_alc 3000   6000  12000 | indecisas 6000, 12000 | alcances após 6000 | território (12000)
+    0.19 |      0.970  0.970  0.970 |         0, 0         |                  0 |             0.4235
+    0.20 |      0.917  0.917  0.917 |         2, 1         |                  0 |             0.2809
+    0.21 |      0.598  0.610  0.610 |        78, 73        |                  0 |             0.0987
+    0.22 |      0.018  0.018  0.018 |       195, 177       |                  0 |             0.0130
+    0.23 |      0.000  0.000  0.000 |        81, 66        |                  0 |             0.0033
+   alcances depois de t = 6000, somados nos p: 0
+
+4E. Teste fora da amostra: p_1/2(1601), teto 12 000, previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.2141  (68%: 0.2132 a 0.2145)
+   medido   = 0.2119  (68%: 0.2115 a 0.2122)
+   medido - previsto = -0.0022 = -3.0 vezes a meia largura combinada
+   REGRA 4E (|z| <= 2): previsão NÃO CONFIRMADA
+
+4F. O colchete com seis tamanhos (teto 6000 em 801, 12 000 em 1601)
+   p comuns a 801 e 1601: [0.19, 0.2, 0.21, 0.22, 0.23]
+   inferior: cruzamento (801, 1601) = 0.2054  (68%: 0.2047 a 0.2062);  o (401, 801) era 0.2053
+   p_1/2(L): 51: 0.3024, 101: 0.2454, 201: 0.2278, 401: 0.2183, 801: 0.2140, 1601: 0.2119
+   superior: extrapolação com L = 51 a 1601 = 0.2118  (68%: 0.2113 a 0.2121), psi = 1.345, a = 17.809;  a de cinco tamanhos era 0.2134
+   p*_c (seis tamanhos) = 0.2086 ± 0.0039  (sistemática 0.0032, estatística 0.0007)
+   REGRA 4F (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.2053 -> 0.2054); meia altura desce com L: sim (0.2140 -> 0.2119)
+   REGRA 4C com seis tamanhos (substitui a de cinco no que vai para o artigo): valor da Tabela 5.1 MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+   horizonte em 1601 (descritivo): p*_c de seis tamanhos com teto 6000 em 1601 = 0.2086; com 12 000 = 0.2086
+   indecisos como alcance (só valores centrais): extrapolação 0.2188; p*_c 0.2121
+
+====================================================================================================
+PARTE B, b = 1.55: seis tamanhos (L = 51 a 1601)
+====================================================================================================
+grade de L = 1601: [0.12, 0.13, 0.14, 0.15, 0.16]; sementes completas: 400 (de 400)
+
+   L = 1601: P_alc com teto 3000 / 6000 / 12 000, indecisas e território
+       p | P_alc 3000   6000  12000 | indecisas 6000, 12000 | alcances após 6000 | território (12000)
+    0.12 |      0.978  0.978  0.978 |         0, 0         |                  0 |             0.4469
+    0.13 |      0.870  0.870  0.870 |         5, 3         |                  0 |             0.2187
+    0.14 |      0.015  0.018  0.018 |       141, 117       |                  0 |             0.0146
+    0.15 |      0.000  0.000  0.000 |        14, 10        |                  0 |             0.0019
+    0.16 |      0.000  0.000  0.000 |         0, 0         |                  0 |             0.0007
+   alcances depois de t = 6000, somados nos p: 0
+
+4E. Teste fora da amostra: p_1/2(1601), teto 12 000, previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.1345  (68%: 0.1337 a 0.1351)
+   medido   = 0.1343  (68%: 0.1342 a 0.1345)
+   medido - previsto = -0.0001 = -0.2 vezes a meia largura combinada
+   REGRA 4E (|z| <= 2): previsão CONFIRMADA
+
+4F. O colchete com seis tamanhos (teto 6000 em 801, 12 000 em 1601)
+   p comuns a 801 e 1601: [0.12, 0.13, 0.14, 0.15, 0.16]
+   inferior: cruzamento (801, 1601) = 0.1334  (68%: 0.1323 a 0.1343);  o (401, 801) era 0.1304
+   p_1/2(L): 51: 0.1835, 101: 0.1577, 201: 0.1461, 401: 0.1397, 801: 0.1355, 1601: 0.1343
+   superior: extrapolação com L = 51 a 1601 = 0.1328  (68%: 0.1320 a 0.1334), psi = 1.000, a = 2.579;  a de cinco tamanhos era 0.1329
+   p*_c (seis tamanhos) = 0.1331 ± 0.0013  (sistemática 0.0003, estatística 0.0010)
+   REGRA 4F (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete INVERTIDO (inferior acima da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1304 -> 0.1334); meia altura desce com L: sim (0.1355 -> 0.1343)
+   REGRA 4C com seis tamanhos (substitui a de cinco no que vai para o artigo): valor da Tabela 5.1 A REVISAR: o colchete se inverteu, e o valor publicado depende dele
+   horizonte em 1601 (descritivo): p*_c de seis tamanhos com teto 6000 em 1601 = 0.1331; com 12 000 = 0.1331
+   indecisos como alcance (só valores centrais): extrapolação 0.1362; p*_c 0.1348
+
+====================================================================================================
+PARTE B, b = 1.633: seis tamanhos (L = 51 a 1601)
+====================================================================================================
+grade de L = 1601: [0.13, 0.14, 0.15, 0.16, 0.17]; sementes completas: 400 (de 400)
+
+   L = 1601: P_alc com teto 3000 / 6000 / 12 000, indecisas e território
+       p | P_alc 3000   6000  12000 | indecisas 6000, 12000 | alcances após 6000 | território (12000)
+    0.13 |      0.963  0.963  0.963 |         0, 0         |                  0 |             0.2871
+    0.14 |      0.868  0.902  0.905 |         5, 3         |                  1 |             0.1892
+    0.15 |      0.003  0.035  0.055 |       287, 269       |                  8 |             0.0151
+    0.16 |      0.000  0.000  0.000 |       178, 153       |                  0 |             0.0012
+    0.17 |      0.000  0.000  0.000 |        79, 53        |                  0 |             0.0005
+   alcances depois de t = 6000, somados nos p: 9
+
+4E. Teste fora da amostra: p_1/2(1601), teto 12 000, previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.1458  (68%: 0.1453 a 0.1463)
+   medido   = 0.1448  (68%: 0.1447 a 0.1449)
+   medido - previsto = -0.0010 = -1.9 vezes a meia largura combinada
+   REGRA 4E (|z| <= 2): previsão CONFIRMADA
+
+4F. O colchete com seis tamanhos (teto 6000 em 801, 12 000 em 1601)
+   p comuns a 801 e 1601: [0.13, 0.14, 0.15, 0.16, 0.17]
+   inferior: cruzamento (801, 1601) = 0.1457  (68%: 0.1452 a 0.1461);  o (401, 801) era 0.1453
+   p_1/2(L): 51: 0.1844, 101: 0.1637, 201: 0.1528, 401: 0.1493, 801: 0.1467, 1601: 0.1448
+   superior: extrapolação com L = 51 a 1601 = 0.1443  (68%: 0.1437 a 0.1447), psi = 1.075, a = 2.749;  a de cinco tamanhos era 0.1449
+   p*_c (seis tamanhos) = 0.1450 ± 0.0012  (sistemática 0.0007, estatística 0.0005)
+   REGRA 4F (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete INVERTIDO (inferior acima da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.1453 -> 0.1457); meia altura desce com L: sim (0.1467 -> 0.1448)
+   REGRA 4C com seis tamanhos (substitui a de cinco no que vai para o artigo): valor da Tabela 5.1 A REVISAR: o colchete se inverteu, e o valor publicado depende dele
+   horizonte em 1601 (descritivo): p*_c de seis tamanhos com teto 6000 em 1601 = 0.1449; com 12 000 = 0.1450
+   indecisos como alcance (só valores centrais): extrapolação 0.1566; p*_c 0.1511
+
+====================================================================================================
+TESTE SEM AJUSTE COM OS PARES DE TAMANHOS NOVOS (descritivo; critérios de teste_sem_ajuste.py)
+====================================================================================================
+
+ b = 1.367
+   (401, 801) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.17 |  0.9975  0.9875 |   +1.64 |     satura      decai     satura      decai
+      0.18 |  0.9825  0.9825 |   +0.00 |     satura     satura     satura     satura
+      0.19 |  0.9650  0.9575 |   +0.55 |     satura     satura     satura     satura
+      0.20 |  0.8925  0.8950 |   -0.11 |     satura     satura     satura     satura
+      0.21 |  0.7425  0.6025 |   +4.27 |      decai      decai      decai      decai
+      0.22 |  0.3675  0.1100 |   +8.96 |      decai      decai      decai      decai
+      0.23 |  0.1275  0.0075 |   +6.97 |      decai      decai      decai      decai
+      0.24 |  0.0225  0.0000 |   +3.03 |      decai      decai      decai      decai
+      0.25 |  0.0100  0.0000 |   +2.01 |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.20 a 0.21  (contém p*_c final)
+       dif_2sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+   (401, 801) | indecisos como alcance
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.17 |  0.9975  0.9875 |   +1.64 |     satura      decai     satura      decai
+      0.18 |  0.9825  0.9825 |   +0.00 |     satura     satura     satura     satura
+      0.19 |  0.9650  0.9575 |   +0.55 |     satura     satura     satura     satura
+      0.20 |  0.8950  0.9050 |   -0.47 |     satura     satura     satura     satura
+      0.21 |  0.7625  0.6700 |   +2.92 |      decai      decai      decai      decai
+      0.22 |  0.3950  0.2250 |   +5.29 |      decai      decai      decai      decai
+      0.23 |  0.1675  0.0450 |   +5.74 |      decai      decai      decai      decai
+      0.24 |  0.0375  0.0200 |   +1.48 |      decai      decai     satura      decai
+      0.25 |  0.0125  0.0050 |   +1.14 |      decai     satura     satura      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.20 a 0.21  (contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.20 a 0.21  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+   (801, 1601) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.19 |  0.9575  0.9675 |   -0.74 |     satura     satura     satura     satura
+      0.20 |  0.8950  0.9000 |   -0.23 |     satura     satura     satura     satura
+      0.21 |  0.6025  0.4250 |   +5.10 |      decai      decai      decai      decai
+      0.22 |  0.1100  0.0050 |   +6.55 |      decai      decai      decai      decai
+      0.23 |  0.0075  0.0000 |   +1.74 |      decai      decai     satura      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.20 a 0.21  (contém p*_c final)
+       dif_2sigma: limiar entre 0.20 a 0.21  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+   (801, 1601) | indecisos como alcance
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.19 |  0.9575  0.9675 |   -0.74 |     satura     satura     satura     satura
+      0.20 |  0.9050  0.9025 |   +0.12 |     satura     satura     satura     satura
+      0.21 |  0.6700  0.6275 |   +1.26 |      decai     satura     satura      decai
+      0.22 |  0.2250  0.1400 |   +3.13 |      decai      decai      decai      decai
+      0.23 |  0.0450  0.0200 |   +2.00 |      decai      decai     satura      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+       dif_2sigma: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+
+ b = 1.45
+   (401, 801) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.17 |  0.9975  0.9925 |   +1.00 |     satura     satura     satura      decai
+      0.18 |  0.9850  0.9925 |   -1.01 |     satura     satura     satura     satura
+      0.19 |  0.9700  0.9825 |   -1.16 |     satura     satura     satura     satura
+      0.20 |  0.9025  0.9350 |   -1.69 |     satura     satura     satura     satura
+      0.21 |  0.7650  0.7125 |   +1.69 |      decai      decai     satura      decai
+      0.22 |  0.4625  0.1800 |   +8.98 |      decai      decai      decai      decai
+      0.23 |  0.1775  0.0050 |   +8.88 |      decai      decai      decai      decai
+      0.24 |  0.0450  0.0000 |   +4.34 |      decai      decai      decai      decai
+      0.25 |  0.0125  0.0000 |   +2.25 |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.20 a 0.21  (contém p*_c final)
+       dif_2sigma: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+   (401, 801) | indecisos como alcance
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.17 |  0.9975  0.9925 |   +1.00 |     satura     satura     satura      decai
+      0.18 |  0.9850  0.9925 |   -1.01 |     satura     satura     satura     satura
+      0.19 |  0.9700  0.9825 |   -1.16 |     satura     satura     satura     satura
+      0.20 |  0.9150  0.9450 |   -1.67 |     satura     satura     satura     satura
+      0.21 |  0.7950  0.8000 |   -0.18 |     satura     satura     satura     satura
+      0.22 |  0.5975  0.5325 |   +1.86 |      decai      decai     satura      decai
+      0.23 |  0.3300  0.2025 |   +4.12 |      decai      decai      decai      decai
+      0.24 |  0.1225  0.0775 |   +2.13 |      decai      decai      decai      decai
+      0.25 |  0.0600  0.0400 |   +1.30 |      decai     satura     satura      decai
+       razao_0.95: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+        wilson_z1: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.22 a 0.23  (NÃO contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+   (801, 1601) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.19 |  0.9825  0.9700 |   +1.16 |     satura     satura     satura      decai
+      0.20 |  0.9350  0.9175 |   +0.95 |     satura     satura     satura     satura
+      0.21 |  0.7125  0.6100 |   +3.08 |      decai      decai      decai      decai
+      0.22 |  0.1800  0.0175 |   +8.01 |      decai      decai      decai      decai
+      0.23 |  0.0050  0.0000 |   +1.42 |      decai      decai     satura      decai
+       razao_0.95: limiar entre 0.20 a 0.21  (contém p*_c final)
+        wilson_z1: limiar entre 0.20 a 0.21  (contém p*_c final)
+       dif_2sigma: limiar entre 0.20 a 0.21  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.20 a 0.21  (contém p*_c final)
+   (801, 1601) | indecisos como alcance
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.19 |  0.9825  0.9700 |   +1.16 |     satura     satura     satura      decai
+      0.20 |  0.9450  0.9200 |   +1.41 |     satura     satura     satura      decai
+      0.21 |  0.8000  0.7925 |   +0.26 |     satura     satura     satura     satura
+      0.22 |  0.5325  0.4600 |   +2.06 |      decai      decai      decai      decai
+      0.23 |  0.2025  0.1650 |   +1.37 |      decai     satura     satura      decai
+       razao_0.95: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+        wilson_z1: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.21 a 0.22  (NÃO contém p*_c final)
+
+ b = 1.55
+   (401, 801) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.08 |  1.0000  1.0000 |    +nan |     satura     satura     satura     satura
+      0.09 |  1.0000  1.0000 |    +nan |     satura     satura     satura     satura
+      0.10 |  0.9950  1.0000 |   -1.42 |     satura     satura     satura     satura
+      0.11 |  0.9925  0.9975 |   -1.00 |     satura     satura     satura     satura
+      0.12 |  0.9650  0.9825 |   -1.55 |     satura     satura     satura     satura
+      0.13 |  0.8850  0.8800 |   +0.22 |     satura     satura     satura     satura
+      0.14 |  0.4925  0.1950 |   +9.33 |      decai      decai      decai      decai
+      0.15 |  0.0600  0.0000 |   +5.05 |      decai      decai      decai      decai
+      0.16 |  0.0050  0.0000 |   +1.42 |      decai      decai     satura      decai
+      0.17 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+      0.18 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.13 a 0.14  (contém p*_c final)
+        wilson_z1: limiar entre 0.13 a 0.14  (contém p*_c final)
+       dif_2sigma: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.13 a 0.14  (contém p*_c final)
+   (401, 801) | indecisos como alcance
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.08 |  1.0000  1.0000 |    +nan |     satura     satura     satura     satura
+      0.09 |  1.0000  1.0000 |    +nan |     satura     satura     satura     satura
+      0.10 |  0.9950  1.0000 |   -1.42 |     satura     satura     satura     satura
+      0.11 |  0.9925  0.9975 |   -1.00 |     satura     satura     satura     satura
+      0.12 |  0.9650  0.9825 |   -1.55 |     satura     satura     satura     satura
+      0.13 |  0.8875  0.9025 |   -0.69 |     satura     satura     satura     satura
+      0.14 |  0.5575  0.4050 |   +4.37 |      decai      decai      decai      decai
+      0.15 |  0.1000  0.0350 |   +3.70 |      decai      decai      decai      decai
+      0.16 |  0.0175  0.0025 |   +2.14 |      decai      decai      decai      decai
+      0.17 |  0.0050  0.0050 |   +0.00 |     satura     satura     satura     satura
+      0.18 |  0.0000  0.0025 |   -1.00 |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+        wilson_z1: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+   (801, 1601) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.12 |  0.9825  0.9775 |   +0.51 |     satura     satura     satura     satura
+      0.13 |  0.8800  0.8700 |   +0.43 |     satura     satura     satura     satura
+      0.14 |  0.1950  0.0175 |   +8.51 |      decai      decai      decai      decai
+      0.15 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+      0.16 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.13 a 0.14  (contém p*_c final)
+        wilson_z1: limiar entre 0.13 a 0.14  (contém p*_c final)
+       dif_2sigma: limiar entre 0.13 a 0.14  (contém p*_c final)
+       dif_1sigma: limiar entre 0.13 a 0.14  (contém p*_c final)
+   (801, 1601) | indecisos como alcance
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.12 |  0.9825  0.9775 |   +0.51 |     satura     satura     satura     satura
+      0.13 |  0.9025  0.8775 |   +1.13 |     satura     satura     satura      decai
+      0.14 |  0.4050  0.3100 |   +2.82 |      decai      decai      decai      decai
+      0.15 |  0.0350  0.0250 |   +0.83 |      decai     satura     satura     satura
+      0.16 |  0.0025  0.0000 |   +1.00 |      decai     satura     satura      decai
+       razao_0.95: limiar entre 0.13 a 0.14  (contém p*_c final)
+        wilson_z1: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.13 a 0.14  (contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.12 a 0.13  (NÃO contém p*_c final)   [não monotônico]
+
+ b = 1.633
+   (401, 801) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.09 |  0.9975  1.0000 |   -1.00 |     satura     satura     satura     satura
+      0.10 |  0.9900  1.0000 |   -2.01 |     satura     satura     satura     satura
+      0.11 |  0.9925  0.9950 |   -0.45 |     satura     satura     satura     satura
+      0.12 |  0.9850  0.9950 |   -1.42 |     satura     satura     satura     satura
+      0.13 |  0.9625  0.9650 |   -0.19 |     satura     satura     satura     satura
+      0.14 |  0.8925  0.9050 |   -0.59 |     satura     satura     satura     satura
+      0.15 |  0.4300  0.2975 |   +3.93 |      decai      decai      decai      decai
+      0.16 |  0.0450  0.0000 |   +4.34 |      decai      decai      decai      decai
+      0.17 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+      0.18 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+      0.19 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.14 a 0.15  (contém p*_c final)
+        wilson_z1: limiar entre 0.14 a 0.15  (contém p*_c final)
+       dif_2sigma: limiar entre 0.14 a 0.15  (contém p*_c final)
+       dif_1sigma: limiar entre 0.14 a 0.15  (contém p*_c final)
+   (401, 801) | indecisos como alcance
+         p |  P(401)  P(801) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.09 |  0.9975  1.0000 |   -1.00 |     satura     satura     satura     satura
+      0.10 |  0.9900  1.0000 |   -2.01 |     satura     satura     satura     satura
+      0.11 |  0.9925  0.9950 |   -0.45 |     satura     satura     satura     satura
+      0.12 |  0.9850  0.9950 |   -1.42 |     satura     satura     satura     satura
+      0.13 |  0.9625  0.9650 |   -0.19 |     satura     satura     satura     satura
+      0.14 |  0.9100  0.9100 |   +0.00 |     satura     satura     satura     satura
+      0.15 |  0.7050  0.7625 |   -1.84 |     satura     satura     satura     satura
+      0.16 |  0.5175  0.4400 |   +2.20 |      decai      decai      decai      decai
+      0.17 |  0.2275  0.1850 |   +1.49 |      decai      decai     satura      decai
+      0.18 |  0.0675  0.0725 |   -0.28 |     satura     satura     satura     satura
+      0.19 |  0.0400  0.0175 |   +1.91 |      decai      decai     satura      decai
+       razao_0.95: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)   [não monotônico]
+        wilson_z1: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)   [não monotônico]
+       dif_2sigma: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)   [não monotônico]
+       dif_1sigma: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)   [não monotônico]
+   (801, 1601) | indecisos como ancoramento (convenção da Tabela 5.1)
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.13 |  0.9650  0.9625 |   +0.19 |     satura     satura     satura     satura
+      0.14 |  0.9050  0.9050 |   +0.00 |     satura     satura     satura     satura
+      0.15 |  0.2975  0.0550 |   +9.49 |      decai      decai      decai      decai
+      0.16 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+      0.17 |  0.0000  0.0000 |    +nan |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.14 a 0.15  (contém p*_c final)
+        wilson_z1: limiar entre 0.14 a 0.15  (contém p*_c final)
+       dif_2sigma: limiar entre 0.14 a 0.15  (contém p*_c final)
+       dif_1sigma: limiar entre 0.14 a 0.15  (contém p*_c final)
+   (801, 1601) | indecisos como alcance
+         p |  P(801) P(1601) | queda/σ | razao_0.95  wilson_z1 dif_2sigma dif_1sigma
+      0.13 |  0.9650  0.9625 |   +0.19 |     satura     satura     satura     satura
+      0.14 |  0.9100  0.9125 |   -0.12 |     satura     satura     satura     satura
+      0.15 |  0.7625  0.7275 |   +1.14 |     satura     satura     satura      decai
+      0.16 |  0.4400  0.3825 |   +1.66 |      decai      decai     satura      decai
+      0.17 |  0.1850  0.1325 |   +2.04 |      decai      decai      decai      decai
+       razao_0.95: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)
+        wilson_z1: limiar entre 0.15 a 0.16  (NÃO contém p*_c final)
+       dif_2sigma: limiar entre 0.16 a 0.17  (NÃO contém p*_c final)
+       dif_1sigma: limiar entre 0.14 a 0.15  (contém p*_c final)
+
+====================================================================================================
+4G. OS DEGRAUS (hipótese H2) COM AS ESTIMATIVAS FINAIS
+====================================================================================================
+   4/3: p*_c(1.29) - p*_c(1.367) = 0.3521 - 0.2060 = +0.1461; soma das barras 0.0043 -> resolvido   [regra 4G]   (seis tamanhos, Tabela 5.8; seis tamanhos)
+   3/2: p*_c(1.45) - p*_c(1.55) = 0.2086 - 0.1331 = +0.0755; soma das barras 0.0053 -> resolvido   [regra 4G]   (seis tamanhos; seis tamanhos)
+   7/5: p*_c(1.367) - p*_c(1.45) = 0.2060 - 0.2086 = -0.0026; soma das barras 0.0071 -> NÃO resolvido   [descritivo]   (seis tamanhos; seis tamanhos)
+   8/5: p*_c(1.55) - p*_c(1.633) = 0.1331 - 0.1450 = -0.0119; soma das barras 0.0025 -> resolvido   [descritivo]   (seis tamanhos; seis tamanhos)
+
+====================================================================================================
+4H. CONTROLE ACIMA DE 5/3: b = 1.7, L = 801, teto 20 000
+====================================================================================================
+   p = 0.00: 400 realizações; alcançam 0; indecisas 0
+   p = 0.10: 400 realizações; alcançam 0; indecisas 0
+   p = 0.20: 400 realizações; alcançam 0; indecisas 0
+   REGRA 4H: "acima de 5/3 não há invasão" CONFIRMADO: nenhuma realização invade
+
+====================================================================================================
+TEMPO DE PROCESSADOR GASTO
+   L =  401: 8400 realizações, 4.5 h de processador (média 1.9 s; máxima 222 s)
+   L =  801: 17200 realizações, 66.4 h de processador (média 13.9 s; máxima 1547 s)
+   L = 1601: 8000 realizações, 174.9 h de processador (média 78.7 s; máxima 2143 s)
+
+====================================================================================================
+RESUMO DOS VEREDITOS
+  b = 1.367: 4A CONFIRMADA; 4B MANTIDO (inferior abaixo da superior); 4C (cinco) MANTIDO: colchete válido e ponto médio dentro do intervalo publicado; 4D NÃO PESA na precisão da barra
+           4E NÃO CONFIRMADA; 4F MANTIDO (inferior abaixo da superior); 4C (seis) MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+           p*_c final (seis tamanhos) = 0.2060 ± 0.0032
+  b = 1.45: 4A CONFIRMADA; 4B MANTIDO (inferior abaixo da superior); 4C (cinco) MANTIDO: colchete válido e ponto médio dentro do intervalo publicado; 4D NÃO PESA na precisão da barra
+           4E NÃO CONFIRMADA; 4F MANTIDO (inferior abaixo da superior); 4C (seis) MANTIDO: colchete válido e ponto médio dentro do intervalo publicado
+           p*_c final (seis tamanhos) = 0.2086 ± 0.0039
+  b = 1.55: 4A CONFIRMADA; 4B MANTIDO (inferior abaixo da superior); 4C (cinco) MANTIDO: colchete válido e ponto médio dentro do intervalo publicado; 4D NÃO PESA na precisão da barra
+           4E CONFIRMADA; 4F INVERTIDO (inferior acima da superior); 4C (seis) A REVISAR: o colchete se inverteu, e o valor publicado depende dele
+           p*_c final (seis tamanhos) = 0.1331 ± 0.0013
+  b = 1.633: 4A CONFIRMADA; 4B INVERTIDO (inferior acima da superior); 4C (cinco) A REVISAR: o colchete se inverteu, e o valor publicado depende dele; 4D NÃO PESA na precisão da barra
+           4E CONFIRMADA; 4F INVERTIDO (inferior acima da superior); 4C (seis) A REVISAR: o colchete se inverteu, e o valor publicado depende dele
+           p*_c final (seis tamanhos) = 0.1450 ± 0.0012
+  4G: degrau em 4/3 resolvido
+  4G: degrau em 3/2 resolvido
+  4H: CONFIRMADO: nenhuma realização invade

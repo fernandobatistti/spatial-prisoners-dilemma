@@ -5,7 +5,7 @@ Figuras 2.27 e 2.28 — Os dois limiares e os três regimes.
                                  o limiar geométrico p_c e os três valores de p da Figura 2.28
     2.28  limiares_exemplos.pdf  o estado final de uma realização em cada regime
 
-O valor de p*_c marcado é o medido no Capítulo 5 para b < 4/3 (Tabela 5.1: 0,356);
+O valor de p*_c marcado é o medido no Capítulo 5 para b < 5/4 (Tabela 5.1: 0,356);
 p_c = 0,592746 (Tabela 2.2). As realizações usam b = 1,07, colônia inicial 9 x 9 no centro de
 uma rede 101 x 101 com contorno periódico, sem mutação, e a dinâmica de nucleo_numpy.py
 (imitar o melhor, síncrona, Moore, epsilon = 1e-5). Cada realização para quando um

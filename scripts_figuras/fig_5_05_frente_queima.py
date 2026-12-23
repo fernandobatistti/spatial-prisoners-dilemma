@@ -6,7 +6,9 @@ espalhamento_v1_b1.0700_moore1_n09/espalhamento_p*.json, gravados por espalhamen
 e imprime os números da Tabela 5.5 e da Seção 5.3. Não simula nada.
 
 (a) massa da colônia (cheio) e da queima (pontilhado); (b) alcance quadrático, até o corte de
-validade geométrica; (c) razão colônia/queima, tracejada depois que a queima satura; (d) número
+validade geométrica, com a média ponderada pela massa da Seção 3.5 (soma de N R^2 sobre soma de N,
+nas realizações válidas; a queima, ponderada por N_queima; até 18/11/2026 era a média simples);
+(c) razão colônia/queima, tracejada depois que a queima satura; (d) número
 médio de componentes da colônia, tracejado depois do corte de validade (é uma grandeza
 topológica, que o rotulador periódico mede corretamente mesmo depois que a colônia dá a volta).
 """
@@ -40,6 +42,23 @@ def media(ent, campo, apenas_validas=False):
         return np.nanmean(M, axis=0), np.sum(np.isfinite(M), axis=0)
 
 
+def media_massa(ent, campo, peso, apenas_validas=False):
+    """Média ponderada pela massa (Seção 3.5): soma de peso*campo sobre soma de peso, instante a instante."""
+    M, W = [], []
+    for sr in ent['series']:
+        v = [np.nan if x is None else float(x) for x in sr[campo]]
+        w = [np.nan if x is None else float(x) for x in sr[peso]]
+        if apenas_validas:
+            v = [a if bv == 1 else np.nan for a, bv in zip(v, sr['valido_geom'])]
+        M.append(v)
+        W.append(w)
+    M, W = np.array(M, float), np.array(W, float)
+    W = np.where(np.isfinite(M) & np.isfinite(W), W, 0.0)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', RuntimeWarning)
+        return np.nansum(np.where(W > 0, M * W, 0.0), axis=0) / W.sum(axis=0)
+
+
 dados = {}
 for arq in sorted(glob.glob(os.path.join(PASTA, 'espalhamento_p*.json'))):
     p = float(os.path.basename(arq)[len('espalhamento_p'):-5])
@@ -58,8 +77,8 @@ for p, cor in zip(ps, cores):
     ent = dados[p]
     N, _ = media(ent, 'N_col')
     Nq, _ = media(ent, 'N_queima')
-    R2, _ = media(ent, 'R2_origem', apenas_validas=True)
-    R2q, _ = media(ent, 'R2_queima')
+    R2 = media_massa(ent, 'R2_origem', 'N_col', apenas_validas=True)
+    R2q = media_massa(ent, 'R2_queima', 'N_queima')
     em, _ = media(ent, 'ell_max')
     nc, _ = media(ent, 'n_comp_colonia')
     val, _ = media(ent, 'valido_geom')

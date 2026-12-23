@@ -1,0 +1,100 @@
+TESTES DE ESTRESSE DO ARTIGO 1 (pré-registro de 08/12/2026: PREREGISTRO_testes.md)
+dados novos: C:\Users\ferna\Documents\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\testes_estresse_moore1_eps1e-05_n09\resultados.jsonl
+
+====================================================================================================
+TESTE 1, b = 1.07
+====================================================================================================
+sementes completas: L = 801 (grade da Fase 1) 400, L = 801 (com os p novos) 400, L = 1601 400 (de 400)
+
+0. Reprodução (analise_L801.txt): p_1/2(801) = 0.3634 (publicado 0.3634); cruzamento (401, 801) = 0.3553 (0.3553); extrapolação de cinco tamanhos = 0.3610 (0.361), a = 4.837 (4.837), x = 1.120 (1.12) -> IGUAL
+
+   P_alc (alcance) e território final médio, nos p de L = 1601
+       L      p |    n  P_alc   intervalo 68% | território | indec. | decididas depois de t = 3000, 6000 | t máx. (alc.)
+     801  0.350 |  400  0.925 [0.911, 0.937] |     0.3180 |      0 |                           0,     0 |         1075
+     801  0.355 |  400  0.853 [0.834, 0.869] |     0.2194 |      0 |                           0,     0 |          951
+     801  0.360 |  400  0.713 [0.689, 0.735] |     0.1397 |      0 |                           0,     0 |         1383
+     801  0.365 |  400  0.345 [0.322, 0.369] |     0.0689 |      0 |                           0,     0 |         1486
+     801  0.370 |  400  0.080 [0.067, 0.095] |     0.0313 |      0 |                           0,     0 |         1243
+    1601  0.350 |  400  0.943 [0.930, 0.953] |     0.3822 |      0 |                           0,     0 |         1428
+    1601  0.355 |  400  0.895 [0.879, 0.909] |     0.2547 |      0 |                           0,     0 |         2346
+    1601  0.360 |  400  0.688 [0.664, 0.710] |     0.1286 |      0 |                           0,     0 |         2896
+    1601  0.365 |  400  0.142 [0.126, 0.161] |     0.0369 |      0 |                           1,     0 |         2882
+    1601  0.370 |  400  0.000 [0.000, 0.002] |     0.0108 |      0 |                           0,     0 |            0
+
+1A. Teste fora da amostra: p_1/2(1601) previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.3622  (68%: 0.3617 a 0.3628)   [pré-registro: 0.3622]
+   medido   = 0.3617  (68%: 0.3616 a 0.3619)
+   medido - previsto = -0.0005 = -0.9 vezes a meia largura combinada
+   REGRA 1A (|medido - previsto| <= 2 meias larguras combinadas): previsão CONFIRMADA
+
+1B. O colchete com o sexto tamanho
+   p comuns a 801 e 1601: [0.35, 0.355, 0.36, 0.365, 0.37]
+   estimativa inferior: cruzamento (801, 1601) = 0.3588  (68%: 0.3581 a 0.3595);  o (401, 801) era 0.3553
+   p_1/2(L): 51: 0.4202, 101: 0.3884, 201: 0.3736, 401: 0.3674, 801: 0.3634, 1601: 0.3617
+   estimativa superior: extrapolação com L = 51 a 1601 = 0.3607  (68%: 0.3601 a 0.3612), x = 1.105, a = 4.583;  a de cinco tamanhos era 0.3610
+   sensibilidade: com p_1/2(801) na grade fina de 801 (0.3629), a extrapolação dá 0.3605 (x = 1.100)
+   p*_c (seis tamanhos) = 0.3597 ± 0.0016  (sistemática 0.0009, estatística 0.0007)
+   REGRA 1B (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.3553 -> 0.3588); meia altura desce com L: sim (0.3634 -> 0.3617)
+
+1C. O valor publicado com cinco tamanhos: 0.3582 ± 0.0038 = [0.3544, 0.3620]
+   REGRA 1C: valor do artigo MANTIDO: colchete válido e valor central de seis tamanhos dentro do intervalo publicado
+
+====================================================================================================
+TESTE 1, b = 1.29
+====================================================================================================
+sementes completas: L = 801 (grade da Fase 1) 400, L = 801 (com os p novos) 400, L = 1601 400 (de 400)
+
+0. Reprodução (analise_L801.txt): p_1/2(801) = 0.3557 (publicado 0.3557); cruzamento (401, 801) = 0.3496 (0.3496); extrapolação de cinco tamanhos = 0.3506 (0.3506), a = 2.845 (2.845), x = 0.955 (0.955) -> IGUAL
+
+   P_alc (alcance) e território final médio, nos p de L = 1601
+       L      p |    n  P_alc   intervalo 68% | território | indec. | decididas depois de t = 3000, 6000 | t máx. (alc.)
+     801  0.340 |  400  0.965 [0.955, 0.973] |     0.3649 |      0 |                           0,     0 |          811
+     801  0.345 |  400  0.932 [0.919, 0.944] |     0.2787 |      0 |                           0,     0 |          814
+     801  0.350 |  400  0.848 [0.829, 0.865] |     0.1950 |      0 |                           1,     0 |         1294
+     801  0.355 |  400  0.583 [0.558, 0.607] |     0.1114 |      3 |                           8,     0 |         1401
+     801  0.360 |  400  0.235 [0.214, 0.257] |     0.0530 |      7 |                           8,     0 |         1512
+    1601  0.340 |  400  0.970 [0.960, 0.977] |     0.4335 |      0 |                           0,     0 |         1495
+    1601  0.345 |  400  0.958 [0.946, 0.966] |     0.3467 |      0 |                           0,     0 |         1720
+    1601  0.350 |  400  0.863 [0.844, 0.879] |     0.2072 |      0 |                           1,     0 |         2161
+    1601  0.355 |  400  0.525 [0.500, 0.550] |     0.0907 |     15 |                          37,     8 |         3461
+    1601  0.360 |  400  0.058 [0.047, 0.070] |     0.0264 |     31 |                          52,    11 |         2912
+
+1A. Teste fora da amostra: p_1/2(1601) previsto pelo ajuste de cinco tamanhos (51 a 801)
+   previsto = 0.3531  (68%: 0.3524 a 0.3539)   [pré-registro: 0.3531]
+   medido   = 0.3553  (68%: 0.3550 a 0.3555)
+   medido - previsto = +0.0022 = +2.7 vezes a meia largura combinada
+   REGRA 1A (|medido - previsto| <= 2 meias larguras combinadas): previsão NÃO CONFIRMADA
+
+1B. O colchete com o sexto tamanho
+   p comuns a 801 e 1601: [0.34, 0.345, 0.35, 0.355, 0.36]
+   estimativa inferior: cruzamento (801, 1601) = 0.3519  (68%: 0.3508 a 0.3527);  o (401, 801) era 0.3496
+   p_1/2(L): 51: 0.4171, 101: 0.3855, 201: 0.3685, 401: 0.3596, 801: 0.3557, 1601: 0.3553
+   estimativa superior: extrapolação com L = 51 a 1601 = 0.3523  (68%: 0.3516 a 0.3529), x = 1.010, a = 3.452;  a de cinco tamanhos era 0.3506
+   sensibilidade: com p_1/2(801) na grade fina de 801 (0.3562), a extrapolação dá 0.3525 (x = 1.015)
+   p*_c (seis tamanhos) = 0.3521 ± 0.0011  (sistemática 0.0002, estatística 0.0009)
+   REGRA 1B (cruzamento (801, 1601) <= extrapolação de seis tamanhos): colchete MANTIDO (inferior abaixo da superior)
+   monotonicidade: cruzamento sobe com L: sim (0.3496 -> 0.3519); meia altura desce com L: sim (0.3557 -> 0.3553)
+
+1C. O valor publicado com cinco tamanhos: 0.3501 ± 0.0018 = [0.3483, 0.3519]
+   REGRA 1C: valor do artigo A REVISAR: o valor central de seis tamanhos cai fora do intervalo publicado
+
+====================================================================================================
+TESTE 2: o deslocamento em 7/5 (b = 1,367 -> 1,45), L = 801, mesmas 400 sementes dos dois lados
+====================================================================================================
+desfecho: alcançou = 1; travou e indeciso (teto 20000) contam como não alcançou, como na Tabela IX
+      p   teto |    n antes depois | passam a invadir deixam de |  McNemar |  pior caso dos indecisos | indecisos (antes, depois)
+   0.20  20000 |  400   358    374 |               33        17 |    0.033 |    31 x 17    p =    0.059 |           2, 4          
+   0.20   3000 |  400   358    374 |               33        17 |    0.033 |    29 x 18    p =     0.14 |           5, 6          
+   0.22  20000 |  400    44     72 |               53        25 |    0.002 |    47 x 45    p =     0.92 |          26, 121          <- célula fixada
+   0.22   3000 |  400    44     72 |               53        25 |    0.002 |    32 x 89    p =     2e-7 |          85, 172        
+   0.24  20000 |  400     0      0 |                0         0 |     1.00 |     0 x 2     p =     0.50 |           2, 19         
+   0.24   3000 |  400     0      0 |                0         0 |     1.00 |     0 x 12    p =     5e-4 |          12, 46         
+  referência, L = 401, p = 0.22 (teto 3000): antes 147, depois 185, 101 x 63, p = 0.004  (Tabela IX: 147, 185, 101 x 63, 0,004)
+  REGRA 2 (célula p = 0.22, teto 20000, alfa = 0,05, um único teste): deslocamento em 7/5 NÃO CONFIRMADO (p >= 0,05 ou não resiste ao pior caso dos indecisos)
+
+====================================================================================================
+RESUMO DOS VEREDITOS
+  b = 1.07: 1A previsão CONFIRMADA; 1B colchete MANTIDO (inferior abaixo da superior); 1C valor do artigo MANTIDO: colchete válido e valor central de seis tamanhos dentro do intervalo publicado
+  b = 1.29: 1A previsão NÃO CONFIRMADA; 1B colchete MANTIDO (inferior abaixo da superior); 1C valor do artigo A REVISAR: o valor central de seis tamanhos cai fora do intervalo publicado
+  7/5: NÃO CONFIRMADO (p >= 0,05 ou não resiste ao pior caso dos indecisos)

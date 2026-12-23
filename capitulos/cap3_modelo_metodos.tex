@@ -15,12 +15,32 @@ $N_h=\operatorname{round}(L^2\pbur)$ sítios, que ficam permanentemente vazios; 
 $N_a=L^2-N_h$ restantes são os sítios \emph{ativos}. O número de buracos é, portanto, fixo em
 cada realização, e não binomial; as duas escolhas coincidem no limite de redes grandes.
 O substrato é sorteado uma única vez, no início, e não muda: a desordem é congelada.
+Os buracos são os primeiros $N_h$ sítios de uma ordem aleatória dos $L^2$ sítios, fixada pela
+semente da realização. Com a mesma semente, portanto, os buracos de um $\pbur$ menor estão contidos
+nos de um maior: os substratos de uma realização são \emph{aninhados} em $\pbur$
+(Figura~\ref{fig:substrato-aninhado}). Entre tamanhos diferentes não há relação desse tipo. Cada
+tamanho tem a sua própria ordem aleatória dos $L^2$ sítios, e o substrato que uma semente dá em
+$L=101$ não está contido no que ela dá em $L=111$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{substrato_aninhado}
+    \caption[Substratos aninhados]{O mesmo sorteio em duas frações de buracos, numa rede com $L=31$ e
+    a semente $2000$: (a)~$\pbur=0{,}40$, com $384$ buracos (preto); (b)~$\pbur=0{,}41$, com os mesmos
+    $384$ e mais $10$ (cinza). Quadrado azul: o bloco $9\times9$ da colônia inicial, que também recebe
+    buracos. \codigo{fig\_3\_aninhamento.py}}
+    \label{fig:substrato-aninhado}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
 
 Na condição inicial, cada sítio ativo recebe uma estratégia. Nos protocolos de
 invasão, todos são desertores, exceto um bloco compacto de $n_0\times n_0$ sítios no
 centro da rede, que são cooperadores: é a \emph{colônia inicial}. Os buracos são sorteados
 sobre a rede inteira, inclusive sobre esse bloco: a colônia inicial não é protegida da
-diluição, e em $\pbur$ alto ela já nasce perfurada e, por vezes, partida. A origem
+diluição, e em $\pbur$ alto ela já nasce perfurada e, por vezes, partida. O lado $n_0=9$ foi escolhido
+para que a colônia resistisse aos buracos nos primeiros passos sem ocupar parte apreciável da rede;
+colônias de $5\times5$ e $15\times15$ mudam a meia altura em $L=201$ menos que a metade da incerteza de
+$\pcdin$ (Seção~\ref{subsec:res-limiar-ressalvas}). A origem
 $\bm{r}_0$ é o centro desse bloco, e serve de referência para todas as medidas
 geométricas. Alternativamente, para reproduzir os resultados clássicos do
 Capítulo~\ref{cap:validacao}, os sítios ativos podem receber estratégias sorteadas com uma
@@ -57,45 +77,78 @@ condição inicial de invasão.
 
 \begin{table}[htbp]
     \centering
-    \caption{Parâmetros do modelo e valores usados nesta dissertação.}
+    \caption[Parâmetros do modelo]{Parâmetros do modelo e valores usados nesta dissertação. Resultados:
+    os do Capítulo~\ref{cap:resultados}; verificações: valores usados apenas para conferir os resultados.}
     \label{tab:parametros}
-    \begin{tabular}{@{}llp{6.8cm}@{}}
+    \small
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
         \toprule
-        símbolo & valores & significado \\
+        símbolo & significado & resultados & verificações \\
         \midrule
-        $L$ & 51 a 401 & lado da rede \\
-        $\Tent$ & $1<\Tent<2$ & tentação; valores escolhidos no interior dos intervalos entre limiares $k/m$ \\
-        $\epsP$ & $10^{-5}$; $10^{-4}$ & punição, abaixo de $\epsP_{\max}(\Tent)$ da condição~\eqref{eq:cond-eps}: $10^{-5}$ nos resultados, $10^{-4}$ na validação \\
-        $\pbur$ & $0$ a $0{,}6$ & fração de buracos \\
-        $\taxamut_{\estC},\taxamut_{\estD}$ & $0$ a $3\times10^{-2}$ & taxas de erro de cópia \\
-        $T_{\max}$ & $1000$ a $20\,000$ & teto de passos por realização \\
-        regra de imitação & imitar o melhor & desempate por inércia, Eq.~\eqref{eq:imitar-melhor} \\
-        $\omega$ & $1$ & fração de sítios atualizados por passo \\
-        vizinhança & Moore, $h=1$ & $z=8$ \\
-                $n_0$ & 9 & lado da colônia inicial \\
+        $L$ & lado da rede & $51$ a $3201$ & --- \\
+        $\Tent$ & tentação & $1{,}07$ a $1{,}875$ & limiares $6/5$ a $5/3$ \\
+        $\epsP$ & punição & $10^{-5}$ & $0$; $10^{-4}$ \\
+        $\pbur$ & fração de buracos & $0$ a $0{,}60$ & --- \\
+        $\taxamut_{\estC},\taxamut_{\estD}$ & taxas de erro de cópia & $0$; $10^{-4}$ a $3\times10^{-2}$ & --- \\
+        $T_{\max}$ & teto de passos & $1000$ a $300\,000$ & até $48\,000$ \\
+        $n_0$ & lado da colônia inicial & $9$ & $5$; $15$ \\
+        $\omega$ & fração atualizada por passo & $1$ & --- \\
+        $h$ & profundidade da vizinhança & $1$ ($z=8$) & --- \\
+        --- & regra de imitação & imitar o melhor & --- \\
         \bottomrule
-    \end{tabular}
+    \end{tabular*}
     \par\smallskip\footnotesize Fonte: o autor.
 \end{table}
+
+A punição $\epsP$ torna o dilema estrito, $T>R>P>S$. O valor $10^{-5}$ fica abaixo de
+$\epsP_{\max}(\Tent)$ da condição~\eqref{eq:cond-eps} (Apêndice~\apref[ap:cond-eps]{ap:cond-eps}) em
+todos os valores de $\Tent$ usados, e esses valores estão no interior dos intervalos entre limiares
+$k/m$. Nessas condições, a dinâmica é idêntica à do Dilema do Prisioneiro fraco, com $\epsP=0$, o de
+\citet{nowak1992evolutionary}. Com $\epsP=0$, o ganho $k$ de um cooperador e o ganho $\Tent m$ de um
+desertor só são iguais quando os dois são nulos, e esse empate nunca decide uma estratégia. Um
+cooperador de ganho nulo não tem vizinho cooperador, e um desertor vizinho dele teria ganho de pelo
+menos $\Tent$. Se o maior ganho de uma vizinhança é nulo, portanto, ou o sítio é um cooperador sem
+vizinhos ativos, ou são todos desertores, e nada muda. Nas demais comparações, o resultado com
+$0<\epsP<\epsP_{\max}$ é o mesmo que com $\epsP=0$. A Tabela~\ref{tab:verificacoes-codigo} confere essa
+equivalência passo a passo e traz, como controle, valores de $\Tent$ exatamente sobre os limiares
+$k/m$, onde $\epsP$ desfaz empates e a comparação acusa diferenças. O valor $10^{-4}$, também abaixo
+de $\epsP_{\max}$, é o da validação do Capítulo~\ref{cap:validacao}.
 
 As taxas de mutação formam uma grade logarítmica, $10^{-3}$, $3\times10^{-3}$, $10^{-2}$ e
 $3\times10^{-2}$, cada uma cerca de $\sqrt{10}$ vezes a anterior, porque o parâmetro varia
 por ordens de grandeza; uma faixa linear concentraria quase todos os pontos nas taxas altas.
-Abaixo de $10^{-3}$, o horizonte necessário passaria de $20\,000$ passos por realização, e só o teste da Seção~\ref{subsec:res-raro-h3} desce a $3\times10^{-4}$ e $10^{-4}$, em poucas células;
+Abaixo de $10^{-3}$, o horizonte necessário passaria de $20\,000$ passos por realização, e só o
+teste da Seção~\ref{subsec:res-raro-h3} desce a $3\times10^{-4}$ e $10^{-4}$, em poucas células;
 em $3\times10^{-2}$, a fase cooperativa já se dissolve em $\Tent=1{,}45$
 (Seção~\ref{sec:res-mutacao}). Os horizontes $T_{\max}$ também foram fixados em cada
-experimento: $3000$ passos no limiar dinâmico, em que apenas $0{,}37\%$ das realizações ficam indecisas; $30/\taxamut$, com teto de $20\,000$, no experimento de mutação, o que dá
-a cada sítio cerca de trinta oportunidades de erro; e $2000$ no da frente, dez vezes o tempo
-que uma frente balística leva para cruzar metade da maior rede, $L=401$.
+experimento: $3000$ passos no limiar dinâmico, em que apenas $0{,}37\%$ das realizações ficam
+indecisas; $30/\taxamut$, com teto de $20\,000$, no experimento de mutação, o que dá
+a cada sítio trinta erros em média, e vinte na menor taxa; e $2000$ no da frente, dez vezes o tempo
+que uma frente balística leva para cruzar metade da maior rede, $L=401$. Nos tamanhos maiores do
+limiar, as estimativas usam $6000$, $12\,000$ e $24\,000$ passos em $L=801$, $1601$ e $3201$,
+horizontes proporcionais a $L$ (Seção~\ref{sec:experimentos}).
 
 %==========================================================
 \section{Implementação computacional}
 \label{sec:implementacao}
 
-O programa foi escrito em Python, com os núcleos numéricos compilados por Numba. Cada
-passo custa $\order{L^2}$ operações: o cálculo dos ganhos e a regra de imitação percorrem a
+O programa foi escrito em Python, com os núcleos numéricos compilados por Numba, no arquivo
+\texttt{engine\_v2.py} (Apêndice~\apref[ap:codigo]{ap:codigo}). Cada passo custa $\order{L^2}$
+operações: o cálculo dos ganhos e a regra de imitação percorrem a
 rede uma vez, e a rotulagem de aglomerados, usada nos observáveis, é uma busca em largura
 que visita cada sítio uma vez.
+
+Nos maiores tamanhos do limiar, o cálculo foi restrito a uma janela em volta da colônia, sem mudar o
+modelo. Sem mutação, um sítio só passa a cooperar se houver um cooperador na sua vizinhança fechada;
+um desertor a duas ou mais casas de todos os cooperadores, portanto, não muda, e em cada passo só
+podem mudar a colônia e os seus vizinhos. O programa \texttt{rodada\_janela.py} faz esse cálculo com
+margem suficiente para que cada ganho usado seja o mesmo da rede inteira, e o custo de um passo passa
+a ser o da janela. Esse cálculo foi usado em $L=1601$ e $3201$ e
+em parte das rodadas de $L=401$ e $801$ (Apêndice~\apref[ap:codigo]{ap:codigo}). Nas seis
+realizações de $L=801$ refeitas na conferência, em $\Tent=1{,}07$ e $1{,}29$, o cálculo na janela levou
+de $0{,}1$ a $2{,}2$ segundos, contra $168$ a $443$ segundos das rodadas originais no motor. O
+resultado foi o mesmo, passo a passo e realização a realização
+(Tabela~\ref{tab:verificacoes-codigo}). As realizações que seguem indecisas até o teto levam mais.
 
 Para que os resultados sejam reprodutíveis, cada realização é identificada por uma semente, que
 inicializa o gerador de números aleatórios do NumPy. Todos os sorteios, inclusive os usados
@@ -121,7 +174,13 @@ dessa janela. Nas varreduras do Capítulo~\ref{cap:resultados}, em que só inter
 desfecho, guarda-se em vez disso uma assinatura \emph{hash} de cada estado já visitado, e o
 ciclo é detectado em qualquer período. Isso é necessário, porque perto do
 limiar aparecem ciclos longos, que uma janela curta não enxerga e que fariam cada realização
-correr até $T_{\max}$. Em ambos os casos, a economia é de ordens
+correr até $T_{\max}$. Nas varreduras do limiar, a assinatura é um resumo BLAKE2b
+de $128$ bits da rede inteira; no cálculo restrito à colônia, o resumo é o da caixa que contém os
+cooperadores e do seu conteúdo, que determinam a rede inteira. Nos demais experimentos com parada
+por ciclo, é o \emph{hash} de $64$ bits do próprio Python. Para $n$ estados visitados, a chance de duas configurações diferentes
+terem a mesma assinatura é da ordem de $n^2/2^{129}$ no primeiro caso e de $n^2/2^{65}$ no
+segundo, desprezível nos dois (Apêndice~\apref[ap:ciclos]{ap:ciclos}). Como, sem mutação, o estado
+seguinte depende só da rede, basta comparar a rede. Em ambos os casos, a economia é de ordens
 de grandeza, pois a maioria das realizações ancora em poucas dezenas de passos.
 
 Antes de cada execução, o programa avisa se
@@ -129,9 +188,55 @@ $\Tent$ coincide com um limiar $k/m$, se $\epsP$ viola a condição~\eqref{eq:co
 $\pbur$ foi ajustado ao limiar de percolação da outra vizinhança.
 
 Cada realização gera: um arquivo de dados com uma linha por passo e as
-colunas da Tabela~\ref{tab:colunas}; um arquivo com o substrato e os mapas estáticos da
+colunas da Tabela~\ref{tab:colunas}, no Apêndice~\apref[ap:codigo]{ap:codigo}; um arquivo com o substrato e os mapas estáticos da
 Seção~\ref{sec:observaveis}, que permite refazer as análises geométricas sem repetir a
 simulação; e, opcionalmente, imagens da rede.
+
+A Tabela~\ref{tab:verificacoes-codigo} reúne as conferências do código em que se apoiam os
+resultados do limiar. Cada uma compara duas maneiras de obter o mesmo resultado, e a última coluna dá
+o número de diferenças encontradas. As conferências gerais do motor, contra uma implementação
+independente e contra resultados da literatura, estão no Capítulo~\ref{cap:validacao}.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Conferências do código]{Conferências do código usado nos resultados do limiar. Janela: o
+    cálculo restrito à colônia; motor: o cálculo na rede inteira. Programas de \texttt{scripts\_figuras},
+    sem a extensão \texttt{.py}. No primeiro grupo, o passo único usa também $\Tent$ sobre os limiares
+    $k/m$ e $\epsP=0$, e as realizações completas comparam desfecho, território e instante; os estados
+    anotados, os de $3000$, $6000$ e $12\,000$ passos, são comparados com rodadas que pararam nesses
+    tetos. No último grupo, o controle usa os sete limiares de $6/5$ a $5/3$, com $2000$ configurações
+    cada, e as diferenças vão do menor ao maior número entre eles; as trajetórias completas somam
+    $301\,297$ passos.}
+    \label{tab:verificacoes-codigo}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{6.0cm}llr@{}}
+        \toprule
+        comparação & programa & casos & diferenças \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{O cálculo na janela contra o motor}} \\
+        \enspace um passo, de uma configuração sorteada & \texttt{rodada\_janela} & $3000$ configurações & $0$ \\
+        \enspace realizações completas & \texttt{rodada\_janela} & $120$ realizações & $0$ \\
+        \enspace realizações já gravadas, $6$ em $L=801$ & \texttt{rodada\_janela} & $25$ realizações & $0$ \\
+        \addlinespace
+        \multicolumn{4}{@{}l}{\textit{Rodadas refeitas}} \\
+        \enspace estado anotado contra rodada curta & \texttt{testes\_degraus} & $50$ realizações & $0$ \\
+        \enspace realizações gravadas, refeitas & \texttt{testes\_degraus} & $19$ realizações & $0$ \\
+        \enspace realizações gravadas, refeitas & \texttt{teste5} & $8$ realizações & $0$ \\
+        \enspace $L=801$, comuns a duas rodadas & \texttt{analise\_testes\_degraus} & $2400$ realizações & $0$ \\
+        \addlinespace
+        \multicolumn{4}{@{}l}{\textit{A regra local e os intervalos entre limiares}} \\
+        \enspace regra $\hat{k}_i>\Tent\hat{m}_i$ contra o motor & \texttt{verif\_razao\_critica} & $8\,977\,200$ sítios & $0$ \\
+        \enspace $\Tent=1{,}225$ contra $1{,}24$ & \texttt{varredura\_limiar\_dinamico} & $14\,400$ realizações & $0$ \\
+        \addlinespace
+        \multicolumn{4}{@{}l}{\textit{A punição: $\epsP=10^{-5}$ contra $\epsP=0$}} \\
+        \enspace um passo, nos onze valores de $\Tent$ & \texttt{verifica\_eps0} & $22\,000$ configurações & $0$ \\
+        \enspace controle: $\Tent$ sobre os limiares & \texttt{verifica\_eps0} & $14\,000$ configurações & $346$ a $1050$ \\
+        \enspace trajetórias completas em $L=101$ & \texttt{verifica\_eps0} & $4900$ realizações & $0$ \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
 
 %==========================================================
 \section{Observáveis}
@@ -171,7 +276,7 @@ mapas.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{observaveis_colonia}
-    \caption{
+    \caption[Observáveis num substrato diluído]{
     Observáveis num substrato com $\pbur=0{,}407$, $L=101$, $\Tent=6/5^+$ e $\taxamut=10^{-4}$,
     parâmetros próximos aos da medida diagnosticada no Apêndice~\ref{ap:diagnostico}, que usa $L=201$. (a)~Mapa estático de
     distância química a partir da colônia inicial (estrela), do claro ($\ellq=0$) ao escuro;
@@ -268,77 +373,18 @@ baseado no ``maior aglomerado'' estaria subestimando a colônia.
 Por fim, registra-se a fração de cooperadores entre os sítios ativos,
 $\rhoC=N_{\estC}/N_a$, usada nos diagramas de fase com condição inicial aleatória.
 
-A Tabela~\ref{tab:colunas} lista as colunas gravadas.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Colunas do arquivo de dados de cada realização.}
-    \label{tab:colunas}
-    \small
-    \begin{tabular}{@{}llp{7.6cm}@{}}
-        \toprule
-        coluna & símbolo & significado \\
-        \midrule
-        \verb|step| & $t$ & passo de tempo: uma atualização síncrona de toda a rede ($t=0$: estado inicial) \\
-        \verb|rho_c| & $\rhoC$ & cooperadores por sítio ativo \\
-        \verb|frac_c|, \verb|frac_d| & & frações sobre $L^2$ (compatibilidade) \\
-        \verb|porosidade_p| & $\pbur$ & fração de buracos \\
-        \verb|atividade| & & sítios que mudaram de estratégia no passo \\
-        \verb|n_mutacoes| & & mutações efetivadas no passo \\
-        \verb|N_col| & $\Ncol$ & massa da colônia \\
-        \verb|R2_origem| & $\Rdois$ & Eq.~\eqref{eq:R2-def} \\
-        \verb|rg2| & $\Rg^2$ & Eq.~\eqref{eq:anisotropia} \\
-        \verb|anisotropia| & & forma da colônia (gravada, não usada nos resultados) \\
-        \verb|msd_cm| & & deslocamento quadrático do centro de massa (usado só no Apêndice~\ref{ap:diagnostico}) \\
-        \verb|ell_max|, \verb|ell_medio| & $\ellq_{\max}$, $\media{\ellq}$ & frente química \\
-        \verb|alcance| & & $\max(|X|,|Y|)$ na colônia \\
-        \verb|valido_geom| & & $1$ enquanto a geometria é confiável \\
-        \verb|percola| & & a colônia dá a volta na rede (gravada, não usada nos resultados) \\
-        \verb|n_comp_colonia| & & componentes conexos da colônia \\
-        \verb|massa_maior_comp| & & massa do maior componente (gravada, não usada nos resultados) \\
-        \verb|n_clusters_estrategia| & & aglomerados de cooperadores na rede (gravada, não usada nos resultados) \\
-        \bottomrule
-    \end{tabular}
-    \par\smallskip\footnotesize Fonte: o autor.
-\end{table}
+A Tabela~\ref{tab:colunas}, no Apêndice~\apref[ap:codigo]{ap:codigo}, lista as colunas gravadas.
 
 \section{Protocolos de simulação}
 \label{sec:protocolos}
 
 Os resultados desta dissertação vêm de quatro protocolos, que diferem na condição inicial,
-nos parâmetros e no critério de parada. A Tabela~\ref{tab:experimentos} reúne, para cada
-experimento, o protocolo usado, os parâmetros e a seção em que o resultado aparece; os
-protocolos são descritos a seguir.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Os experimentos desta dissertação. Em todos, vizinhança de Moore, regra de imitar o
-    melhor e atualização síncrona; $\epsP=10^{-5}$ nos resultados e $10^{-4}$ na validação. Entre
-    parênteses, o número de realizações por ponto em cada $L$. O horizonte é o teto de passos por
-    realização, salvo no evento raro, em que é o teto de mutações.}
-    \label{tab:experimentos}
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
-        \toprule
-        experimento & protocolo & $\Tent$ & $\pbur$ & $\taxamut$ & $L$ (realizações) & horizonte \\
-        \midrule
-        limiar dinâmico (Seção~\ref{sec:res-limiar}) & invasão determinística & onze valores, de $1{,}07$ a $1{,}70$ & grade de passo $0{,}02$ em torno de $\pcdin$ & $0$ & $51$, $101$, $201$, $401$ ($400$ em cada) & $3000$ \\
-        \addlinespace
-        catálogo das razões (Seção~\ref{sec:res-mecanismo}) & invasão determinística & seis, dois em cada degrau & dois logo acima de $\pcdin$ & $0$ & $101$ ($1000$) & $3000$ \\
-        \addlinespace
-        frente e queima (Seção~\ref{sec:res-frente}) & invasão determinística, com a queima no mesmo substrato & $1{,}07$, $1{,}45$ e $1{,}55$ & seis valores, de $0$ a cerca de $1{,}1\,\pcdin$ & $0$ & $201$, $401$ ($120$, $60$) & $2000$ \\
-        \addlinespace
-        mutação (Seção~\ref{sec:res-mutacao}) & espalhamento com mutação & $1{,}07$, $1{,}45$ e $1{,}55$ & grade de passo $0{,}02$ em torno da fronteira & $10^{-3}$ a $3\times10^{-2}$ & $101$, $201$ ($400$, $100$) & cerca de $30/\taxamut$ \\
-        \addlinespace
-        evento raro (Seção~\ref{sec:res-evento-raro}) & mutação única, quase-estática & $1{,}07$, $1{,}45$ e $1{,}55$ & $0{,}40$ a $0{,}46$, $0{,}36$ a $0{,}42$ e $0{,}16$ a $0{,}20$ & uma por vez & $101$, $201$ ($400$, $100$); $401$ ($30$) & $600$ e $2000$ mutações \\
-        teste decisivo de H3 (Seção~\ref{subsec:res-raro-h3}) & espalhamento com mutação & os mesmos & oito células do evento raro & $10^{-4}$ e $3\times10^{-4}$ & $101$ ($200$) & $30/\taxamut$ \\
-        \addlinespace
-        validação (Capítulo~\ref{cap:validacao}) & diagrama de fases estacionário & doze valores, de $1{,}07$ a $1{,}875$ & $0$ & $0$ & $100$ ($300$); $50$ a $400$ ($300$) & $2000$ \\
-        \bottomrule
-    \end{tabular}
-    \par\smallskip\footnotesize Fonte: o autor.
-\end{table}
+nos parâmetros e no critério de parada, descritos a seguir. Os experimentos sem mutação usam a
+invasão determinística (Seção~\ref{subsec:protocolo-deterministico}), exceto a validação, que usa o
+diagrama de fases estacionário (Seção~\ref{subsec:protocolo-estacionario}); os com mutação usam o
+espalhamento com mutação (Seção~\ref{subsec:protocolo-mutacao}), exceto o evento raro, que aplica uma
+mutação por vez (Seção~\ref{subsec:protocolo-raro}). Os experimentos e os seus parâmetros estão na
+Seção~\ref{sec:experimentos}.
 
 \subsection{Invasão determinística}
 \label{subsec:protocolo-deterministico}
@@ -369,6 +415,10 @@ Capítulo~\ref{cap:resultados}. Como a maioria das realizações ancora em pouca
 passos, este protocolo é barato, e ensembles de centenas de realizações por ponto são
 viáveis.
 
+A classificação como ancorada é definitiva: sem mutação, um estado que se repete se repete para
+sempre, e uma colônia extinta não renasce. Apenas a classificação como indecisa depende do teto, e é
+por ela que o teto entra nas estimativas do limiar (Seção~\ref{subsec:met-estimadores}).
+
 \subsection{Espalhamento com mutação}
 \label{subsec:protocolo-mutacao}
 
@@ -382,9 +432,14 @@ cooperador que surge longe dela só passa a fazer parte da colônia se vier a to
 cerca de $30/\taxamut$ passos, entre $1000$ e $20\,000$, ou até $5000$ passos depois do alcance,
 o que vier primeiro; o alcance é o mesmo evento da Seção~\ref{subsec:protocolo-deterministico},
 a colônia atingir a distância $L/2-1$ da origem. A simulação grava as séries temporais da
-Seção~\ref{sec:observaveis} e registra a primeira nucleação, isto é, o aparecimento de um
-aglomerado de pelo menos nove cooperadores fora da colônia, com o passo e o tamanho em que esse
-aglomerado nasceu. O ensemble é formado por realizações independentes, cada uma com a sua semente
+Seção~\ref{sec:observaveis} e registra a primeira nucleação, isto é, o primeiro passo em que um
+aglomerado de cooperadores fora da colônia chega a nove sítios. O valor nove é uma convenção. Ele
+fica acima dos menores aglomerados capazes de sobreviver, como o trio e o bloco $2\times2$
+(Seção~\ref{subsec:res-mut-janela}), e um aglomerado que chega a nove sítios, em geral, já cresceu
+depois de nascer. O efeito dessa convenção foi testado depois, com critérios de $5$ e $15$ sítios
+(Seção~\ref{subsec:res-mut-janela}). Registra-se também o nascimento desse aglomerado: o passo e o número de sítios de
+quando ele apareceu, em geral três ou quatro (Tabela~\ref{tab:res-mutacao-nucleos}), como no trio da
+Figura~\ref{fig:res-mutacao-nucleo}. O ensemble é formado por realizações independentes, cada uma com a sua semente
 e a sua sequência de mutações. As médias seguem o protocolo de espalhamento
 (Seção~\ref{subsec:grassberger}), e as grandezas geométricas são cortadas quando a janela de
 validade se fecha.
@@ -406,7 +461,8 @@ de espera cresce como $1/\taxamut$. O protocolo quase-estático troca a espera p
 intervenção.
 
 A simulação parte com $\taxamut=0$ e roda até a frente ancorar, no critério da
-Seção~\ref{subsec:protocolo-deterministico}. Então, repetidamente: sorteia-se uniformemente um
+Seção~\ref{subsec:protocolo-deterministico}. As colônias que alcançam a borda antes de ancorar não recebem
+mutação e ficam fora das grandezas definidas abaixo. Nas demais, repetidamente: sorteia-se uniformemente um
 sítio entre os \emph{candidatos de fronteira}, isto é, os desertores do aglomerado da colônia
 inicial que têm ao menos um cooperador da colônia na vizinhança; converte-se esse único sítio em
 cooperador, e deixa-se a dinâmica determinística relaxar até um novo estado ancorado, até o
@@ -419,6 +475,16 @@ transiente até reancorar, $\tau_a$; as variações de massa e de raio da colôn
 $\Delta \Ncol$ e $\Delta r$; e o número $N_f$ de candidatos disponíveis no momento do sorteio.
 Ao fim, conta-se $n_{\mathrm{alc}}$, o número de mutações até o alcance, isto é, até a colônia
 atingir a distância $L/2-1$ da origem.
+
+Dessas medidas saem as grandezas da Seção~\ref{sec:res-evento-raro}, todas calculadas por célula
+$(\Tent,\pbur)$. A fração $\varphi$ é a das mutações de fronteira que destravam a frente, isto é, que
+levam a um estado ancorado diferente, entre todas as mutações da célula. O tempo $\tau_a$ da célula é
+a média da duração das avalanches sobre as mutações que destravam, e faz o papel de um tempo de
+relaxação; $\media{N_f}$ é o número médio de candidatos, sobre todas as mutações. A massa $\Delta\Ncol$ ganha
+numa avalanche é a diferença entre os estados ancorados de depois e de antes, e pode ser negativa; o
+número $n_{\mathrm{alc}}$ é contado em cada realização que alcança a borda. Das três primeiras saem a
+taxa das mutações que destravam, $\Gamma=\taxamut\media{N_f}\varphi$, e a maior taxa do regime de
+evento raro, $\taxamut^*=1/(\media{N_f}\varphi\tau_a)$.
 
 Uma precaução é necessária na comparação de estados ancorados. Como o ancoramento é detectado
 por repetição de configuração, o estado ancorado pode ser um ciclo de período maior que um, e
@@ -435,26 +501,155 @@ permite comparar, semente a semente, este protocolo com o da seção anterior.
 \label{subsec:protocolo-estacionario}
 
 Para comparar com a literatura e com os resultados clássicos do
-Capítulo~\ref{cap:validacao}, usa-se também a condição inicial aleatória: todos os sítios ativos começam
-cooperadores, e sorteia-se, sem reposição, um número fixo deles, a parte inteira mais próxima
-de $(1-\rhoC(0))N_a$, que passa a desertar, de modo que a fração inicial de cooperadores é
-exatamente $\rhoC(0)$. A convenção não depende de qual estratégia é tomada como mar e qual
+Capítulo~\ref{cap:validacao}, usa-se também a condição inicial aleatória, em que uma fração
+$\rhoC(0)$ dos sítios ativos começa cooperando e os demais, desertando. O número de desertores é
+fixo, a parte inteira mais próxima de $(1-\rhoC(0))N_a$, e eles são sorteados sem reposição; a fração
+inicial de cooperadores é, assim, a mesma em todas as realizações. Na validação, sem buracos,
+$N_a=L^2$. A convenção não depende de qual estratégia é tomada como mar e qual
 como invasora, e por isso a mesma semente reproduz a mesma realização em todos os programas
 (Apêndice~\apref[ap:codigo]{ap:codigo}). Mede-se a fração estacionária
 $\rhoC$, calculada como média temporal na janela final da série, e sua variância, sobre um
 ensemble de realizações. Esse protocolo responde a uma pergunta diferente da dos três
-anteriores: quanto de cooperação o sistema sustenta, e não se uma colônia localizada
+anteriores: qual fração de cooperadores o sistema sustenta, e não se uma colônia localizada
 consegue invadir.
+
+%==========================================================
+\section{Os experimentos}
+\label{sec:experimentos}
+
+As Tabelas~\ref{tab:experimentos} e~\ref{tab:experimentos-mutacao} e a Figura~\ref{fig:grades-limiar}
+reúnem os experimentos, com os parâmetros e a seção em que cada resultado aparece. Em todos, a
+vizinhança é a de Moore, a regra é a de imitar o melhor e a atualização é síncrona; salvo indicação
+em contrário, a colônia inicial é de $9\times9$ sítios e $\epsP=10^{-5}$, e, na validação, a condição
+inicial é aleatória e $\epsP=10^{-4}$. Nas tabelas, o número entre parênteses é o de realizações por
+ponto em cada $L$, e o horizonte é o teto de passos por realização, salvo no evento raro, em que é o
+teto de mutações. Uma faixa escrita como $0{,}33$--$0{,}38$ ($0{,}0025$) vai de $0{,}33$ a $0{,}38$ com
+passo $0{,}0025$.
+
+A Figura~\ref{fig:grades-limiar} mostra a campanha do limiar dinâmico: os valores de $\pbur$
+simulados em cada $\Tent$ e em cada tamanho. Todos os pontos têm $400$ realizações e usam as mesmas
+sementes, de modo que, em cada tamanho, os substratos são aninhados em $\pbur$
+(Figura~\ref{fig:substrato-aninhado}) e idênticos entre valores de $\Tent$. A figura usa as grades do programa \texttt{tabelas\_limiar.py},
+que as confere contra os pontos gravados e imprime a lista exata dos valores. O passo em $\pbur$
+diminui nos tamanhos maiores, em que a queda de $P_{\mathrm{alc}}$ é mais estreita, isto é, em que
+uma pequena mudança de $\pbur$ já muda muito $P_{\mathrm{alc}}$. A grade também foi adensada onde a
+interpolação entre dois pontos vizinhos não bastava (Seção~\ref{subsec:met-estimadores}). Algumas rodadas foram além do teto usado nas estimativas do seu
+tamanho; nelas, o estado de cada realização foi anotado em $3000$, $6000$, $12\,000$ e $24\,000$
+passos, e assim todas as estimativas de um mesmo tamanho usam o mesmo teto, dado na legenda.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{limiar_grades}
+    \caption[Os pontos simulados do limiar dinâmico]{Os valores de $\pbur$ simulados no limiar
+    dinâmico, em cada $\Tent$ e cada tamanho, todos com $400$ realizações por ponto e as mesmas
+    sementes. Preto: $L\le401$; azul: $L\ge801$. Em $\Tent=1{,}155$, $1{,}183$, $1{,}225$ e $1{,}24$, só
+    $L=51$ a $401$, na grade de $1{,}07$; em $\Tent=1{,}70$, sem invasão, $\pbur=0$, $0{,}10$ e $0{,}20$,
+    em $L=51$ a $401$ e $801$. Tetos nas estimativas: $3000$ passos até $L=401$, $6000$ em $801$,
+    $12\,000$ em $1601$ e $24\,000$ em $3201$.
+    \codigo{fig\_3\_grades\_limiar.py}}
+    \label{fig:grades-limiar}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+A Tabela~\ref{tab:experimentos} traz os demais experimentos sem mutação e as rodadas feitas apenas
+para conferir a robustez do limiar; a Tabela~\ref{tab:experimentos-mutacao}, os experimentos com
+mutação.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Os outros experimentos sem mutação]{Os experimentos sem mutação além da campanha do
+    limiar, e as rodadas feitas apenas para conferir a robustez do limiar. Varredura grosseira:
+    $\Tent=1{,}07$, $1{,}155$, $1{,}183$, $1{,}225$, $1{,}29$, $1{,}367$, $1{,}45$, $1{,}55$, $1{,}633$,
+    $1{,}708$ e $1{,}875$. Validação: doze valores de $\Tent$, de $1{,}07$ a $1{,}875$. Indecisos
+    refeitos: as realizações da varredura fina que atingiram o teto de $3000$ passos, todas em
+    $L=101$ e $201$ e $80$ em $401$, refeitas com horizonte maior. Teto longo: as $478$ realizações
+    de $L=1601$, somadas nos quatro valores de $\pbur$, que seguiam indecisas em $12\,000$ passos,
+    refeitas com teto de $48\,000$.}
+    \label{tab:experimentos}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllp{4.2cm}ll@{}}
+        \toprule
+        experimento & seção & $\Tent$ & $\pbur$ & $L$ (realizações) & horizonte \\
+        \midrule
+        \multicolumn{6}{@{}l}{\textit{Experimentos}} \\
+        varredura grosseira & \ref{sec:res-limiar} & $11$ valores & $0$--$0{,}60$ ($0{,}02$) & $101$ ($100$) & $3000$ \\
+        confronto em $7/5$ & \ref{subsec:res-limiar-quais} & $1{,}367$; $1{,}45$ & $0{,}20$; $0{,}22$; $0{,}24$ & $801$ ($400$) & $20\,000$ \\
+        catálogo das razões & \ref{sec:res-mecanismo} & $1{,}07$; $1{,}29$ & $0{,}38$; $0{,}42$ & $101$ ($1000$) & $3000$ \\
+        & & $1{,}367$ & $0{,}22$; $0{,}26$ & & \\
+        & & $1{,}45$ & $0{,}24$; $0{,}28$ & & \\
+        & & $1{,}55$ & $0{,}16$; $0{,}20$ & & \\
+        & & $1{,}633$ & $0{,}18$; $0{,}22$ & & \\
+        trajetórias pareadas & \ref{subsec:res-mec-retirada} & $1{,}367$; $1{,}45$ & $0{,}18$; $0{,}20$; $0{,}22$ & $101$ ($400$) & $3000$ \\
+        & & $1{,}55$; $1{,}633$ & $0{,}12$; $0{,}14$; $0{,}16$ & & \\
+        frente e queima & \ref{sec:res-frente} & $1{,}07$ & $0$; $0{,}20$; $0{,}30$; $0{,}34$; $0{,}36$; $0{,}40$ & $201$ ($120$); $401$ ($60$) & $2000$ \\
+        & & $1{,}45$ & $0$; $0{,}12$; $0{,}18$; $0{,}20$; $0{,}21$; $0{,}24$ & & \\
+        & & $1{,}55$ & $0$; $0{,}08$; $0{,}11$; $0{,}12$; $0{,}13$; $0{,}15$ & & \\
+        frente perto do limiar & \ref{subsec:res-frente-critico} & $1{,}07$ & $0{,}354$ a $0{,}370$ & $1001$; $2001$ ($60$) & $1500$; $2000$ \\
+        validação & \ref{cap:validacao} & $12$ valores & $0$ & $100$ ($300$) & $2000$ \\
+        & & & & $50$ a $400$ ($300$) & \\
+        \addlinespace
+        \multicolumn{6}{@{}l}{\textit{Verificações do limiar}} \\
+        grade fina & \ref{subsec:res-limiar-ressalvas} & $1{,}07$ & $0{,}33$--$0{,}38$ ($0{,}0025$) & $201$; $401$ ($400$) & $3000$ \\
+        colônia $5\times5$ e $15\times15$ & \ref{subsec:res-limiar-ressalvas} & $1{,}07$ & $0{,}30$--$0{,}40$ ($0{,}02$) & $201$ ($400$) & $3000$ \\
+        indecisos refeitos & \ref{subsec:res-limiar-ressalvas} & --- & --- & $101$; $201$; $401$ & $20\,000$ \\
+        teto longo & \ref{subsec:res-limiar-degraus} & $1{,}633$ & $0{,}14$--$0{,}17$ ($0{,}01$) & $1601$ & $48\,000$ \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption[Os experimentos com mutação]{Os experimentos com mutação. Mutação: $\taxamut=10^{-3}$,
+    $3\times10^{-3}$, $10^{-2}$ e $3\times10^{-2}$; em cada $\Tent$ e $\taxamut$, a grade de $\pbur$, de passo
+    $0{,}02$, fica em torno da fronteira de invasão (texto); horizonte de cerca de $30/\taxamut$ passos,
+    entre $1000$ e $20\,000$. Horizonte da fronteira: a mesma medida com horizontes de $10/\taxamut$ e
+    $100/\taxamut$, com $100$ e $50$ realizações em $L=201$. Evento raro: uma mutação por vez, com
+    horizonte em número de mutações ($600$ em $L=101$, $2000$ em $201$ e $300$ em $401$). Teste decisivo de
+    H3: as oito células do evento raro em que a maioria das realizações alcança a borda em
+    $\taxamut=10^{-3}$, com horizonte de $30/\taxamut$ sem o teto de $20\,000$; nas contas, só entram as
+    colônias que ancoram sem mutação.}
+    \label{tab:experimentos-mutacao}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.1cm}lllll>{\raggedright\arraybackslash}p{1.5cm}@{}}
+        \toprule
+        experimento & seção & $\Tent$ & $\pbur$ & $\taxamut$ & $L$ (realizações) & horizonte \\
+        \midrule
+        mutação & \ref{sec:res-mutacao} & $1{,}07$; $1{,}45$; $1{,}55$ & passo $0{,}02$ & $10^{-3}$ a $3\times10^{-2}$ & $101$ ($400$); $201$ ($100$) & $30/\taxamut$ \\
+        \addlinespace
+        horizonte da fronteira & \ref{subsec:res-mut-limiar} & $1{,}07$ & $0{,}40$--$0{,}56$ ($0{,}02$) & $3\times10^{-3}$ & $101$ ($400$); $201$ & $10/\taxamut$; $100/\taxamut$ \\
+        \addlinespace
+        evento raro & \ref{sec:res-evento-raro} & $1{,}07$ & $0{,}40$--$0{,}46$ ($0{,}02$) & --- & $101$ ($400$); $201$ ($100$) & $600$; $2000$ \\
+        & & $1{,}45$ & $0{,}36$--$0{,}42$ ($0{,}02$) & & & \\
+        & & $1{,}55$ & $0{,}16$--$0{,}20$ ($0{,}02$) & & & \\
+        & & $1{,}07$; $1{,}45$ & $0{,}44$; $0{,}38$ & & $401$ ($30$) & $300$ \\
+        \addlinespace
+        teste decisivo de H3 & \ref{subsec:res-raro-h3} & $1{,}07$ & $0{,}40$; $0{,}42$; $0{,}44$ & $10^{-4}$; $3\times10^{-4}$ & $101$ ($200$) & $30/\taxamut$ \\
+        & & $1{,}45$ & $0{,}36$; $0{,}38$; $0{,}40$ & & & \\
+        & & $1{,}55$ & $0{,}16$; $0{,}18$ & & & \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
 
 %==========================================================
 \section{Análise estatística}
 \label{sec:estatistica}
 
-Todas as grandezas relatadas são médias sobre um ensemble de realizações independentes.
-Cada realização é identificada por uma semente, que determina o substrato, a condição
-inicial aleatória, quando houver, e toda a sequência de mutações. Realizações com sementes
-diferentes são estatisticamente independentes; instantes diferentes de uma mesma
-realização não são, e essa distinção orienta todo o tratamento a seguir.
+Todas as grandezas relatadas são médias sobre um ensemble de realizações independentes. Cada realização é
+identificada por uma semente, que determina o substrato, a condição inicial aleatória, quando houver, e
+toda a sequência de mutações. Realizações com sementes diferentes são estatisticamente independentes;
+instantes diferentes de uma mesma realização não são, e essa distinção orienta todo o tratamento a
+seguir. Realizações de tamanhos diferentes também são tratadas como independentes, mesmo com a mesma
+semente, porque os seus substratos não guardam relação geométrica entre si (Seção~\ref{sec:modelo}). Os
+desfechos de uma mesma semente em tamanhos vizinhos também não se correlacionam além da tolerância fixada
+antes do teste (\texttt{verif\_independencia\_tamanhos.py}). Esse teste usa a varredura fina, até
+$L=401$; nos tamanhos maiores, a independência se apoia só na geometria dos substratos.
+
+\subsection{Médias e incertezas}
+\label{subsec:met-medias}
 
 Conforme a
 Seção~\ref{subsec:grassberger}, a massa média da colônia, $\media{\Ncol}$, e a probabilidade de
@@ -478,10 +673,14 @@ do intervalo, e não pela média de razões (Apêndice~\apref[ap:estimadores]{ap
 As incertezas vêm de reamostragem (\emph{bootstrap}) sobre as
 sementes \citep{efron1993introduction}. Cada realização é identificada pela sua semente, o número que gera o seu substrato; ao longo
 do texto, \emph{realização} é a palavra usada ao contar simulações, e \emph{semente}, a usada
-quando importa que o mesmo substrato se repete, em vários parâmetros ou na reamostragem. Sendo
+quando importa que o mesmo substrato se repete, em vários valores de $\pbur$ e de $\Tent$ ou na
+reamostragem. Sendo
 $n_r$ o número de realizações do ensemble, sorteiam-se, com reposição, $n_r$ sementes do conjunto das $n_r$
 disponíveis, recalcula-se a curva inteira e repete-se o procedimento $B=1000$ vezes; as bandas
-mostradas são os percentis $16$ e $84$ dessa distribuição. O número $B$ não muda a incerteza,
+mostradas são os percentis $16$ e $84$ dessa distribuição. Duas exceções dão, em vez disso, o
+desvio-padrão das reamostragens: os expoentes efetivos das Seções~\ref{subsec:res-frente-expoente}
+e~\ref{subsec:res-frente-critico}, com $200$ reamostragens das sementes, e os expoentes da queima da
+Seção~\ref{subsec:grassberger}, com $1000$ reamostragens das redes. O número $B$ não muda a incerteza,
 que é fixada por $n_r$; ele só reduz o ruído da própria estimativa
 (Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}).
 Reamostrar sementes, e não pontos no tempo, é essencial: os pontos de uma mesma
@@ -490,12 +689,20 @@ incertezas em ordens de grandeza (Apêndice~\apref[ap:estimadores]{ap:estimadore
 estimadas por contagem, como $P_{\mathrm{alc}}$, têm erro binomial $\sqrt{P_{\mathrm{alc}}(1-P_{\mathrm{alc}})/n_r}$
 em cada ponto isolado. Como a realização $\alpha$ usa o mesmo sorteio em todo $\pbur$, os
 substratos de valores diferentes de $\pbur$ são aninhados (os buracos de um $\pbur$ menor estão
-contidos nos de um maior, Seção~\ref{subsec:res-limiar-experimento}), e os pontos de uma mesma
+contidos nos de um maior, Figura~\ref{fig:substrato-aninhado}), e os pontos de uma mesma
 semente ficam correlacionados. Por isso as grandezas que combinam vários pontos (cruzamentos,
 meias alturas) têm a incerteza obtida por reamostragem de sementes inteiras
 (Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}).
 
-Para os expoentes, em vez de escolher intervalos de ajuste a olho, examina-se primeiro
+Os substratos idênticos entre valores de $\Tent$ permitem ainda comparar os dois lados de um limiar
+$k/m$ realização a realização. Em cada ponto $(L,\pbur)$, contam-se as realizações que passam a
+invadir ao cruzar o limiar e as que deixam de invadir. O teste exato de McNemar diz se a diferença
+entre as duas contagens é maior do que o acaso explicaria \citep{mcnemar1947note}. Quando vários
+pontos são testados, a correção de Bonferroni impede que o menor valor-p entre eles, escolhido depois
+de ver os dados, seja lido como efeito \citep{dunn1961multiple}. O
+Apêndice~\apref[ap:mcnemar]{ap:mcnemar} deduz o teste, com um exemplo numérico, e a correção.
+
+Para os expoentes, examina-se primeiro
 o expoente efetivo da Eq.~\eqref{eq:expoente-efetivo}, calculado entre intervalos
 logarítmicos consecutivos. Só onde ele exibe um patamar é que se ajusta uma lei de
 potência, e a incerteza do expoente é a dispersão dos ajustes refeitos em cada reamostragem
@@ -503,10 +710,10 @@ do \emph{bootstrap}. Ao relatar um expoente, informam-se o número de realizaç�
 e a origem da incerteza.
 
 Os tamanhos dos ensembles foram fixados de antemão em
-cada experimento, levando em conta o custo de cada realização, que cresce como $L^2$, isto é,
-proporcionalmente a $L^2$: no
-limiar dinâmico, $400$ realizações em cada tamanho, $L=51$, $101$, $201$ e $401$; nos
-demais experimentos, os números indicados em cada seção do Capítulo~\ref{cap:resultados}.
+cada experimento, levando em conta o custo de cada realização: no limiar dinâmico, $400$ realizações
+em cada ponto de cada tamanho, de $L=51$ a $401$ nos onze valores de $\Tent$ e, em seis dos dez valores
+com invasão, também em $L=801$, $1601$ e $3201$ (Figura~\ref{fig:grades-limiar}); nos demais
+experimentos, os números das Tabelas~\ref{tab:experimentos} e~\ref{tab:experimentos-mutacao}.
 Rodadas piloto curtas serviram apenas para conferir os programas e para centrar a grade de
 $\pbur$ na região de interesse. A precisão obtida com cada tamanho aparece nas barras de
 erro, e o Apêndice~\apref[ap:tamanho-ensemble]{ap:tamanho-ensemble} descreve um critério para
@@ -515,9 +722,148 @@ $n_r^*\simeq(\zeta_{0{,}95}\,\sigma/\text{tol})^2$ como referência. Perto de um
 dispersão entre realizações não diminui com $L$, e ensembles grandes passam a ser
 indispensáveis.
 
+\subsection{Estimadores do limiar}
+\label{subsec:met-estimadores}
+
 As análises com vários $L$ seguem a
 Seção~\ref{subsec:fss}. Grandezas adimensionais, como a fração de território invadido, têm
 curvas que, para tamanhos grandes, se cruzam no limiar; em tamanhos finitos, o cruzamento se
 desloca com $L$ (Seção~\ref{sec:res-limiar}); grandezas que decaem com $L$ no ponto crítico, como a
 probabilidade de alcance a partir de uma colônia inicial, não se cruzam, e sua dependência com $L$
 é analisada em escala logarítmica: saturação de um lado do limiar, decaimento do outro.
+
+Nenhum dos dois observáveis dá $\pcdin$ diretamente em tamanho finito. Das curvas de
+$P_{\mathrm{alc}}$ e do território médio contra $\pbur$ saem três estimadores, mostrados na
+Figura~\ref{fig:estimadores} para $\Tent=1{,}07$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{estimadores_limiar}
+    \caption[Os três estimadores do limiar dinâmico]{Os três estimadores do limiar dinâmico, em
+    $\Tent=1{,}07$, com os dados da varredura fina ($400$ realizações por ponto, teto de $3000$
+    passos). (a)~Território médio contra a fração de buracos; círculos vazios: os cruzamentos entre
+    tamanhos consecutivos. (b)~A mesma figura perto dos cruzamentos. (c)~Probabilidade de alcance;
+    marcadores vazios sobre a linha tracejada: as meias alturas $\pbur_{1/2}(L)$; triângulos abaixo
+    do zero: as cotas $\pbur_0(L)$ dos tamanhos em que $P_{\mathrm{alc}}$ chega a zero dentro da
+    janela. \codigo[varredura\_limiar\_dinamico.py]{fig\_3\_estimadores.py}}
+    \label{fig:estimadores}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{figure}
+
+O primeiro é o cruzamento das curvas de território $\media{\mathcal{T}}$ entre dois tamanhos
+(Figura~\ref{fig:estimadores}a e b). As
+curvas se cruzam porque trocam de ordem: acima do limiar a invasão para a uma distância típica
+$\xicorr^*$ e o território cai como $(\xicorr^*/L)^{2}$, com os tamanhos maiores por baixo; abaixo
+dele, nos dados, o território cresce com $L$. Nos tamanhos simulados, o cruzamento sobe com $L$ até o
+par $(801,1601)$ e fica abaixo da meia altura do maior tamanho do par. No último par, com $L=3201$, ele
+ainda sobe em quatro valores de $\Tent$ e desce um pouco em $\Tent=1{,}07$ e $1{,}29$
+(Seção~\ref{subsec:res-limiar-tamanho}). Não está demonstrado que o cruzamento fique sempre
+abaixo de $\pcdin$ (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}). É o que os dados sugerem, salvo em
+$\Tent=1{,}29$ (Seção~\ref{subsec:res-limiar-diagrama}), e por isso o cruzamento dos dois maiores tamanhos
+é chamado aqui de \emph{estimativa inferior}.
+
+O segundo é o ponto de meia altura $\pbur_{1/2}(L)$, o valor em que $P_{\mathrm{alc}}=1/2$
+(Figura~\ref{fig:estimadores}c). Numa
+rede pequena, ele fica acima do limiar, porque basta uma travessia curta, que a desordem ainda não
+consegue bloquear, e o valor decresce monotonicamente com $L$. Os valores de
+todos os tamanhos são extrapolados com
+\begin{equation}
+    \pbur_{1/2}(L) = \pbur_{1/2}(\infty) + a\,L^{-\psi} ,
+    \label{eq:met-extrapolacao}
+\end{equation}
+varrendo $\psi$ numa grade e resolvendo exatamente, para cada $\psi$ fixo, o problema de mínimos
+quadrados, que é linear nos outros dois parâmetros (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}).
+O termo constante estima $\pbur_{1/2}(\infty)$, e não $\pcdin$. Quando $L\to\infty$, $P_{\mathrm{alc}}$
+tende ao parâmetro de ordem $P_\infty^{\mathrm{din}}$, que passa pelo valor $1/2$ no limiar ou antes
+dele; portanto, $\pbur_{1/2}(\infty)\le\pcdin$. Nos tamanhos simulados, a extrapolação fica acima
+do cruzamento, mas não é uma estimativa superior do limiar, porque o seu alvo não passa de
+$\pcdin$. Se o alvo ficar abaixo de $\pcdin$ e o cruzamento continuar subindo em direção a
+$\pcdin$, as duas estimativas trocam de ordem em redes grandes o bastante. O expoente $\psi$ é apenas
+um parâmetro de ajuste e não deve ser lido como expoente crítico.
+
+O terceiro estimador, a \emph{cota sem ajuste}, não depende de interpolação nem de ajuste. Para cada
+tamanho, $\pbur_0(L)$ é o menor valor da grade a partir do qual nenhuma das $400$ realizações alcança a
+borda, nele e em todos os valores acima (Figura~\ref{fig:estimadores}c). Se nenhuma de $n_r$ realizações
+alcança, a probabilidade de alcançar a borda dentro do teto é de no máximo $1-0{,}05^{1/n_r}$, com $95\%$
+de confiança (Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}), o que dá $0{,}0075$ para
+$n_r=400$. A cota de cada $\Tent$ é o menor $\pbur_0(L)$ entre os tamanhos.
+
+A cota não marca onde a invasão deixa de ser possível, porque nenhum alcance em $400$ realizações não
+exclui uma probabilidade pequena e positiva. Ela depende também do tratamento das indecisas, e por isso
+é medida de dois modos. No primeiro, o das demais estimativas, as indecisas contam como não alcance.
+Como uma indecisa ainda poderia alcançar a borda depois do teto, a cota medida assim depende do teto e
+não limita o parâmetro de ordem. No segundo, chamado aqui de \emph{sem teto}, uma realização só conta
+como não alcance se ancorou. Como o ancoramento é definitivo
+(Seção~\ref{subsec:protocolo-deterministico}), a cota sem teto vale para qualquer teto. Ali, como
+$P_{\mathrm{alc}}\ge P_\infty^{\mathrm{din}}$ (Eq.~\eqref{ap:eq-desigualdade-alcance}), o parâmetro de
+ordem também fica abaixo de $0{,}0075$.
+
+O resultado principal de cada $\Tent$ é o \emph{intervalo sem ajuste}, que vai do cruzamento dos dois
+maiores tamanhos até a cota. Nenhum dos dois extremos depende de um ajuste, mas nenhum é uma cota
+demonstrada do limiar. O de baixo é empírico, e o de cima marca onde a probabilidade de alcançar a borda
+dentro do teto de passos fica abaixo de $0{,}0075$. Ele só limita $P_\infty^{\mathrm{din}}$ onde coincide
+com a cota sem teto. Como valor convencional, dá-se também uma estimativa de ponto, que depende da
+extrapolação. Adota-se o ponto médio entre o cruzamento dos dois maiores tamanhos e a extrapolação e,
+como incerteza sistemática, a metade da distância entre eles, somada à incerteza estatística do
+\emph{bootstrap}, que é a maior das meias larguras das bandas de $68\%$ das duas estimativas. Essa
+incerteza não inclui a da forma da extrapolação nem a das indecisas. O ponto médio não está centrado
+no limiar. O cruzamento é uma estimativa inferior empírica, e a extrapolação estima
+$\pbur_{1/2}(\infty)$, que não passa de $\pcdin$: se ela acertasse o seu alvo, as duas ficariam abaixo
+do limiar. Mas a forma da Eq.~\eqref{eq:met-extrapolacao} é suposta, e a extrapolação pode ficar acima
+do seu alvo (Seção~\ref{subsec:res-limiar-tamanho}); por isso, o sinal do viés do ponto médio não está
+estabelecido. Enquanto o cruzamento fica abaixo da extrapolação,
+diz-se que o colchete entre eles vale; o nome, que vem das regras dos testes da
+Seção~\ref{subsec:met-preregistro}, indica a ordem das duas estimativas, e não que elas cerquem o
+limiar. Como $\pbur_{1/2}(\infty)\le\pcdin$, o colchete pode se inverter em redes grandes o bastante,
+e, nesse caso, só o intervalo sem ajuste continua a valer.
+
+Duas escolhas técnicas pesam sobre todas essas estimativas. A primeira é a grade de $\pbur$. O
+cruzamento e a meia altura são obtidos por interpolação linear entre pontos vizinhos da grade, e,
+quando a queda de $P_{\mathrm{alc}}$ de um tamanho cabe numa única casa, a interpolação pode
+deslocá-los mais do que a incerteza estatística; é por isso que o passo em $\pbur$ diminui nos
+maiores tamanhos (Figura~\ref{fig:grades-limiar}). A segunda é o teto, que
+entra pelas indecisas: todas as estimativas de um mesmo tamanho usam o mesmo teto, proporcional a $L$,
+e, salvo a cota sem teto, contam as indecisas como não alcance.
+
+\subsection{Testes com regras fixadas antes}
+\label{subsec:met-preregistro}
+
+Parte das conclusões foi posta à prova fora da amostra, com tamanhos novos de rede. Antes de simular cada
+tamanho novo, o programa de análise gravou, com data e hora, as previsões feitas apenas com os tamanhos
+já existentes e a grade do tamanho novo, e as regras de decisão foram escritas nos arquivos
+\texttt{PREREGISTRO\_testes.md}, \texttt{PREREGISTRO\_teste4.md} e \texttt{PREREGISTRO\_teste5.md}, que
+acompanham o código (Apêndice~\apref[ap:codigo]{ap:codigo}). Só depois o teste foi rodado, e cada
+resultado é relatado como saiu, inclusive quando a previsão falhou. Antes dele, as únicas realizações do
+tamanho novo foram algumas para medir o tempo, sem nenhuma estimativa calculada com elas
+(Apêndice~\apref[ap:registro]{ap:registro}). Em $L=801$, porém, parte das realizações de $\Tent=1{,}367$
+e $1{,}45$ já existia, do confronto em $7/5$ (Seção~\ref{subsec:res-limiar-quais}). As previsões desses
+dois valores foram gravadas antes do teste, mas não são cegas.
+
+O mesmo procedimento foi seguido no teste da independência entre tamanhos (Seção~\ref{sec:estatistica}) e
+no do critério de nucleação (Seção~\ref{subsec:res-mut-janela}), com os arquivos
+\texttt{PREREGISTRO\_independencia\_tamanhos.md} e \texttt{PREREGISTRO\_teste\_nucleacao.md}. No da
+independência, os dados já existiam, e a regra foi escrita antes de o programa lê-los. O
+Apêndice~\apref[ap:registro]{ap:registro} reúne esses testes, com a data das regras, o que cada um previu
+e o que saiu. A exceção é o primeiro teste fora da amostra, o quinto tamanho em $\Tent=1{,}07$ e
+$1{,}29$, que veio antes desse procedimento. O programa que calcula a sua previsão, só com os tamanhos
+anteriores, foi entregue junto com o da simulação, mas a regra de decisão só foi escrita depois dos
+resultados.
+
+Três regras se repetem nesses testes. A primeira confirma a previsão da meia altura do tamanho novo,
+$\pbur_{1/2}^{\mathrm{prev}}$, feita com o ajuste da Eq.~\eqref{eq:met-extrapolacao} sobre os tamanhos
+anteriores, se a medida não se afastar dela mais que duas meias larguras combinadas,
+\begin{equation}
+    \left|\pbur_{1/2}^{\mathrm{med}}-\pbur_{1/2}^{\mathrm{prev}}\right| \le
+    2\sqrt{\sigma_{\mathrm{med}}^2+\sigma_{\mathrm{prev}}^2} ,
+    \label{eq:met-previsao}
+\end{equation}
+com $\sigma_{\mathrm{med}}$ e $\sigma_{\mathrm{prev}}$ as meias larguras das bandas de $68\%$ da medida e da
+previsão, o análogo não paramétrico do desvio-padrão. A soma em quadratura supõe a medida e a
+previsão independentes, e elas podem ser tratadas assim porque vêm de tamanhos diferentes
+(Seção~\ref{sec:estatistica}). As tabelas do Capítulo~\ref{cap:resultados} dão a diferença entre
+medida e previsão em meias larguras combinadas, e a previsão é confirmada quando esse número fica
+entre $-2$ e $2$. A segunda diz que o colchete do conjunto ampliado vale se o novo cruzamento ficar abaixo da
+nova extrapolação. A terceira mantém a estimativa de ponto anterior se a nova cair dentro do seu
+intervalo, e a revê em caso contrário. Os testes que decidem entre explicações alternativas seguem o
+mesmo modelo: as previsões, a leitura de cada desfecho possível e a regra que decide entre eles são
+escritas antes da rodada.

@@ -1,0 +1,27 @@
+PREVISÕES DO TESTE 5 (só com os dados de antes: Tabela 5.1, L801, Teste 1 e Teste 4)
+====================================================================================================
+Reprodução dos valores publicados de seis tamanhos (Tabelas 5.7 e 5.10):
+  b = 1.07 (seis tamanhos)           cruzamento 0.3588  extrapolação 0.3605  p*_c 0.3596 ± 0.0015  (estatística 0.0006)  colchete vale
+      publicado: 0.3588 e 0.3607 -> DIFERENTE; previsão de p_1/2(3201) = 0.3611 (68%: 0.3607 a 0.3615)
+  b = 1.29 (seis tamanhos)           cruzamento 0.3519  extrapolação 0.3525  p*_c 0.3522 ± 0.0012  (estatística 0.0009)  colchete vale
+      publicado: 0.3519 e 0.3523 -> DIFERENTE; previsão de p_1/2(3201) = 0.3535 (68%: 0.3530 a 0.3539)
+  b = 1.367 (seis tamanhos)          cruzamento 0.2037  extrapolação 0.2084  p*_c 0.2060 ± 0.0031  (estatística 0.0008)  colchete vale
+      publicado: 0.2037 e 0.2083 -> DIFERENTE; previsão de p_1/2(3201) = 0.2089 (68%: 0.2083 a 0.2092)
+  b = 1.45 (seis tamanhos)           cruzamento 0.2054  extrapolação 0.2118  p*_c 0.2086 ± 0.0039  (estatística 0.0007)  colchete vale
+      publicado: 0.2054 e 0.2118 -> IGUAL; previsão de p_1/2(3201) = 0.2122 (68%: 0.2117 a 0.2124)
+  b = 1.55 (seis tamanhos)           cruzamento 0.1334  extrapolação 0.1328  p*_c 0.1331 ± 0.0014  (estatística 0.0010)  colchete INVERTIDO por 0.0006
+      publicado: 0.1334 e 0.1328 -> IGUAL; previsão de p_1/2(3201) = 0.1336 (68%: 0.1331 a 0.1341)
+  b = 1.633 (seis tamanhos)          cruzamento 0.1457  extrapolação 0.1443  p*_c 0.1450 ± 0.0012  (estatística 0.0005)  colchete INVERTIDO por 0.0014
+      publicado: 0.1457 e 0.1443 -> IGUAL; previsão de p_1/2(3201) = 0.1447 (68%: 0.1443 a 0.1450)
+
+A cota de antes (dados de antes do Teste 5):
+       b |                            p0 por L (indecisas = travadas) |   menor | sem teto | p_c - p0
+   1.070 |        201: 0.4200, 401: 0.4200, 801: 0.3800, 1601: 0.3700 |  0.3700 |   0.3700 |   0.2227
+   1.290 |                      201: 0.4200, 401: 0.4000, 801: 0.3800 |  0.3800 |   0.3800 |   0.2127
+   1.367 |        201: 0.3000, 401: 0.2600, 801: 0.2400, 1601: 0.2300 |  0.2300 |   0.2600 |   0.3627
+   1.450 |        201: 0.3000, 401: 0.2600, 801: 0.2400, 1601: 0.2300 |  0.2300 |   0.3000 |   0.3627
+   1.550 | 101: 0.2200, 201: 0.2000, 401: 0.1700, 801: 0.1500, 1601: 0.1500 |  0.1500 |   0.1600 |   0.4427
+   1.633 | 101: 0.2200, 201: 0.2000, 401: 0.1700, 801: 0.1600, 1601: 0.1600 |  0.1600 |   0.2200 |   0.4327
+  p0 é o primeiro p a partir do qual nenhuma das n realizações alcança; ali, P_alc <= 1 - 0,05^(1/n) (0,0075 com n = 400) com 95%.
+
+[previsões] já guardadas em 2026-12-10 21:00:40; as de agora saem IGUAIS

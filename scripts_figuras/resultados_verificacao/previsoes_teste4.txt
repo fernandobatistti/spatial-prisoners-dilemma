@@ -1,0 +1,20 @@
+TESTE 4: OS DEGRAUS DEPOIS DE 4/3 E DE 3/2 COM L = 801 E 1601 (pré-registro de 08/12/2026: PREREGISTRO_teste4.md)
+dados novos: C:\Users\ferna\Documents\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\testes_degraus_moore1_eps1e-05_n09\resultados.jsonl (ainda não existe)
+
+====================================================================================================
+0. REPRODUÇÃO DA TABELA 5.1 (quatro tamanhos, L = 51 a 401, teto 3000) E PREVISÕES PARA L = 801
+====================================================================================================
+        b | inferior superior   psi | p*_c ± barra (analise_resumo.json) |                Tabela 5.1 | confere
+    1.367 |   0.1949   0.2111  1.37 |               0.2030 ± 0.0103 | 0.203 ± 0.010 (psi 1.37) | IGUAL
+    1.450 |   0.1997   0.2154  1.52 |               0.2076 ± 0.0106 | 0.208 ± 0.011 (psi 1.52) | IGUAL
+    1.550 |   0.1272   0.1346  1.08 |               0.1309 ± 0.0061 | 0.131 ± 0.006 (psi 1.08) | IGUAL
+    1.633 |   0.1356   0.1451  1.13 |               0.1403 ± 0.0064 | 0.140 ± 0.006 (psi 1.13) | IGUAL
+   -> os dados lidos são os da Tabela 5.1
+
+   Previsões (regra 4A): p_1/2(801) pelo ajuste p_1/2(L) = p*_c + a L^(-psi) com L = 51 a 401;
+   banda de 68% pelas reamostragens das sementes de L = 51 a 401 (nenhum dado de L = 801 entra)
+     b = 1.367: previsto p_1/2(801) = 0.2131  (68%: 0.2119 a 0.2147)
+     b = 1.450: previsto p_1/2(801) = 0.2168  (68%: 0.2153 a 0.2182)
+     b = 1.550: previsto p_1/2(801) = 0.1371  (68%: 0.1355 a 0.1386)
+     b = 1.633: previsto p_1/2(801) = 0.1468  (68%: 0.1461 a 0.1476)
+   previsões guardadas agora (08/12/2026 14:21:34), antes de existir qualquer dado do tamanho previsto

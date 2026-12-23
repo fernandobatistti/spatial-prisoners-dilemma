@@ -1,0 +1,311 @@
+O QUE FAZEM AS COLÔNIAS INDECISAS DO TESTE 4 (sem simular)
+arquivo: C:\Users\Fernando\OneDrive\Documentos\Mestrado\Projeto\Programas\Análise dissertação\Latex\scripts_figuras\testes_degraus_moore1_eps1e-05_n09\resultados.jsonl; 33600 realizações
+marcos: instante, número de indecisas; entre dois marcos: A = alcançaram, T = ancoraram (travaram)
+r = território no fim / território no marco anterior, para as indecisas no fim
+parada: r < 1,01; lenta: 1,01 <= r < 1,10; crescendo: r >= 1,10
+
+b = 1.367, L = 401, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 8, t = 6000: 5, t = 12000: 2, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 3 T; 6000 a 12000: 0 A, 3 T; 12000 a 20000: 0 A, 1 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 1.002 (quartis 1.002 e 1.002), máximo 1.002
+   território das indecisas no fim: mediana 0.0881, máximo 0.0881; tempo gasto com elas: 0.0 h de processador (média 54 s)
+
+b = 1.367, L = 401, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 16, t = 6000: 7, t = 12000: 5, t = 20000: 3
+   decididas entre marcos: 3000 a 6000: 0 A, 9 T; 6000 a 12000: 0 A, 2 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (3), de t = 12000 a 20000: parada 3, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.001
+   território das indecisas no fim: mediana 0.1298, máximo 0.2084; tempo gasto com elas: 0.1 h de processador (média 99 s)
+
+b = 1.367, L = 401, p = 0.25: 400 realizações
+   indecisas nos marcos: t = 3000: 1, t = 6000: 0, t = 12000: 0, t = 20000: 0
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 0 T; 12000 a 20000: 0 A, 0 T
+
+b = 1.367, L = 801, p = 0.20: 400 realizações
+   indecisas nos marcos: t = 3000: 5, t = 6000: 4, t = 12000: 3, t = 20000: 2
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 1 T; 12000 a 20000: 0 A, 1 T
+   indecisas no fim (2), de t = 12000 a 20000: parada 2, lenta 0, crescendo 0; r: mediana 1.001 (quartis 1.000 e 1.002), máximo 1.003
+   território das indecisas no fim: mediana 0.0332, máximo 0.0530; tempo gasto com elas: 0.1 h de processador (média 108 s)
+
+b = 1.367, L = 801, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 44, t = 6000: 27, t = 12000: 24, t = 20000: 22
+   decididas entre marcos: 3000 a 6000: 0 A, 17 T; 6000 a 12000: 0 A, 3 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (22), de t = 12000 a 20000: parada 22, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.001), máximo 1.002
+   território das indecisas no fim: mediana 0.0976, máximo 0.2005; tempo gasto com elas: 2.2 h de processador (média 353 s)
+
+b = 1.367, L = 801, p = 0.22: 400 realizações
+   indecisas nos marcos: t = 3000: 85, t = 6000: 46, t = 12000: 33, t = 20000: 26
+   decididas entre marcos: 3000 a 6000: 0 A, 39 T; 6000 a 12000: 0 A, 13 T; 12000 a 20000: 0 A, 7 T
+   indecisas no fim (26), de t = 12000 a 20000: parada 26, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.001), máximo 1.005
+   território das indecisas no fim: mediana 0.0705, máximo 0.1666; tempo gasto com elas: 2.0 h de processador (média 281 s)
+
+b = 1.367, L = 801, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 30, t = 6000: 15, t = 12000: 10, t = 20000: 4
+   decididas entre marcos: 3000 a 6000: 0 A, 15 T; 6000 a 12000: 0 A, 5 T; 12000 a 20000: 0 A, 6 T
+   indecisas no fim (4), de t = 12000 a 20000: parada 4, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.001
+   território das indecisas no fim: mediana 0.0532, máximo 0.0700; tempo gasto com elas: 0.2 h de processador (média 194 s)
+
+b = 1.367, L = 801, p = 0.24: 400 realizações
+   indecisas nos marcos: t = 3000: 12, t = 6000: 8, t = 12000: 4, t = 20000: 2
+   decididas entre marcos: 3000 a 6000: 0 A, 4 T; 6000 a 12000: 0 A, 4 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (2), de t = 12000 a 20000: parada 2, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.000
+   território das indecisas no fim: mediana 0.0315, máximo 0.0335; tempo gasto com elas: 0.0 h de processador (média 87 s)
+
+b = 1.367, L = 801, p = 0.25: 400 realizações
+   indecisas nos marcos: t = 3000: 4, t = 6000: 2, t = 12000: 1, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 2 T; 6000 a 12000: 0 A, 1 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 1.001 (quartis 1.001 e 1.001), máximo 1.001
+   território das indecisas no fim: mediana 0.0189, máximo 0.0189; tempo gasto com elas: 0.0 h de processador (média 39 s)
+
+b = 1.367, L = 1601, p = 0.20: 400 realizações
+   indecisas nos marcos: t = 3000: 2, t = 6000: 1, t = 12000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 0 T
+   indecisas no fim (1), de t = 6000 a 12000: parada 1, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.000
+   território das indecisas no fim: mediana 0.0111, máximo 0.0111; tempo gasto com elas: 0.0 h de processador (média 71 s)
+
+b = 1.367, L = 1601, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 111, t = 6000: 88, t = 12000: 81
+   decididas entre marcos: 3000 a 6000: 9 A, 14 T; 6000 a 12000: 0 A, 7 T
+   indecisas no fim (81), de t = 6000 a 12000: parada 81, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.002
+   território das indecisas no fim: mediana 0.0479, máximo 0.2926; tempo gasto com elas: 13.1 h de processador (média 584 s)
+
+b = 1.367, L = 1601, p = 0.22: 400 realizações
+   indecisas nos marcos: t = 3000: 118, t = 6000: 71, t = 12000: 54
+   decididas entre marcos: 3000 a 6000: 1 A, 46 T; 6000 a 12000: 0 A, 17 T
+   indecisas no fim (54), de t = 6000 a 12000: parada 54, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.001
+   território das indecisas no fim: mediana 0.0276, máximo 0.0702; tempo gasto com elas: 4.5 h de processador (média 303 s)
+
+b = 1.367, L = 1601, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 33, t = 6000: 15, t = 12000: 8
+   decididas entre marcos: 3000 a 6000: 0 A, 18 T; 6000 a 12000: 0 A, 7 T
+   indecisas no fim (8), de t = 6000 a 12000: parada 8, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.001), máximo 1.001
+   território das indecisas no fim: mediana 0.0170, máximo 0.0317; tempo gasto com elas: 0.3 h de processador (média 136 s)
+
+b = 1.45, L = 401, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 12, t = 6000: 10, t = 12000: 8, t = 20000: 7
+   decididas entre marcos: 3000 a 6000: 0 A, 2 T; 6000 a 12000: 0 A, 2 T; 12000 a 20000: 0 A, 1 T
+   indecisas no fim (7), de t = 12000 a 20000: parada 7, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.003
+   território das indecisas no fim: mediana 0.0960, máximo 0.1625; tempo gasto com elas: 0.1 h de processador (média 56 s)
+
+b = 1.45, L = 401, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 61, t = 6000: 48, t = 12000: 38, t = 20000: 30
+   decididas entre marcos: 3000 a 6000: 0 A, 13 T; 6000 a 12000: 0 A, 10 T; 12000 a 20000: 0 A, 8 T
+   indecisas no fim (30), de t = 12000 a 20000: parada 30, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.006
+   território das indecisas no fim: mediana 0.0819, máximo 0.1398; tempo gasto com elas: 0.5 h de processador (média 56 s)
+
+b = 1.45, L = 401, p = 0.25: 400 realizações
+   indecisas nos marcos: t = 3000: 19, t = 6000: 10, t = 12000: 6, t = 20000: 4
+   decididas entre marcos: 3000 a 6000: 0 A, 9 T; 6000 a 12000: 0 A, 4 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (4), de t = 12000 a 20000: parada 4, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.002), máximo 1.007
+   território das indecisas no fim: mediana 0.0634, máximo 0.1571; tempo gasto com elas: 0.1 h de processador (média 54 s)
+
+b = 1.45, L = 801, p = 0.20: 400 realizações
+   indecisas nos marcos: t = 3000: 6, t = 6000: 4, t = 12000: 4, t = 20000: 4
+   decididas entre marcos: 3000 a 6000: 0 A, 2 T; 6000 a 12000: 0 A, 0 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (4), de t = 12000 a 20000: parada 4, lenta 0, crescendo 0; r: mediana 1.001 (quartis 1.000 e 1.001), máximo 1.003
+   território das indecisas no fim: mediana 0.0350, máximo 0.0932; tempo gasto com elas: 0.2 h de processador (média 141 s)
+
+b = 1.45, L = 801, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 46, t = 6000: 35, t = 12000: 30, t = 20000: 28
+   decididas entre marcos: 3000 a 6000: 0 A, 11 T; 6000 a 12000: 0 A, 5 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (28), de t = 12000 a 20000: parada 28, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.004
+   território das indecisas no fim: mediana 0.0586, máximo 0.2039; tempo gasto com elas: 1.7 h de processador (média 217 s)
+
+b = 1.45, L = 801, p = 0.22: 400 realizações
+   indecisas nos marcos: t = 3000: 172, t = 6000: 141, t = 12000: 133, t = 20000: 121
+   decididas entre marcos: 3000 a 6000: 0 A, 31 T; 6000 a 12000: 0 A, 8 T; 12000 a 20000: 0 A, 12 T
+   indecisas no fim (121), de t = 12000 a 20000: parada 121, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.005
+   território das indecisas no fim: mediana 0.0525, máximo 0.1600; tempo gasto com elas: 7.6 h de processador (média 226 s)
+
+b = 1.45, L = 801, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 106, t = 6000: 79, t = 12000: 59, t = 20000: 48
+   decididas entre marcos: 3000 a 6000: 0 A, 27 T; 6000 a 12000: 0 A, 20 T; 12000 a 20000: 0 A, 11 T
+   indecisas no fim (48), de t = 12000 a 20000: parada 48, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.001), máximo 1.005
+   território das indecisas no fim: mediana 0.0292, máximo 0.0740; tempo gasto com elas: 1.6 h de processador (média 120 s)
+
+b = 1.45, L = 801, p = 0.24: 400 realizações
+   indecisas nos marcos: t = 3000: 46, t = 6000: 31, t = 12000: 22, t = 20000: 19
+   decididas entre marcos: 3000 a 6000: 0 A, 15 T; 6000 a 12000: 0 A, 9 T; 12000 a 20000: 0 A, 3 T
+   indecisas no fim (19), de t = 12000 a 20000: parada 19, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.002), máximo 1.003
+   território das indecisas no fim: mediana 0.0253, máximo 0.0559; tempo gasto com elas: 0.5 h de processador (média 102 s)
+
+b = 1.45, L = 801, p = 0.25: 400 realizações
+   indecisas nos marcos: t = 3000: 20, t = 6000: 16, t = 12000: 9, t = 20000: 6
+   decididas entre marcos: 3000 a 6000: 0 A, 4 T; 6000 a 12000: 0 A, 7 T; 12000 a 20000: 0 A, 3 T
+   indecisas no fim (6), de t = 12000 a 20000: parada 6, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.002), máximo 1.006
+   território das indecisas no fim: mediana 0.0077, máximo 0.0173; tempo gasto com elas: 0.0 h de processador (média 24 s)
+
+b = 1.45, L = 1601, p = 0.20: 400 realizações
+   indecisas nos marcos: t = 3000: 3, t = 6000: 2, t = 12000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 1 T
+   indecisas no fim (1), de t = 6000 a 12000: parada 1, lenta 0, crescendo 0; r: mediana 0.999 (quartis 0.999 e 0.999), máximo 0.999
+   território das indecisas no fim: mediana 0.0076, máximo 0.0076; tempo gasto com elas: 0.0 h de processador (média 46 s)
+
+b = 1.45, L = 1601, p = 0.21: 400 realizações
+   indecisas nos marcos: t = 3000: 89, t = 6000: 78, t = 12000: 73
+   decididas entre marcos: 3000 a 6000: 5 A, 6 T; 6000 a 12000: 0 A, 5 T
+   indecisas no fim (73), de t = 6000 a 12000: parada 73, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.001
+   território das indecisas no fim: mediana 0.0341, máximo 0.1746; tempo gasto com elas: 8.6 h de processador (média 424 s)
+
+b = 1.45, L = 1601, p = 0.22: 400 realizações
+   indecisas nos marcos: t = 3000: 217, t = 6000: 195, t = 12000: 177
+   decididas entre marcos: 3000 a 6000: 0 A, 22 T; 6000 a 12000: 0 A, 18 T
+   indecisas no fim (177), de t = 6000 a 12000: parada 177, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.003
+   território das indecisas no fim: mediana 0.0194, máximo 0.0897; tempo gasto com elas: 11.2 h de processador (média 227 s)
+
+b = 1.45, L = 1601, p = 0.23: 400 realizações
+   indecisas nos marcos: t = 3000: 118, t = 6000: 81, t = 12000: 66
+   decididas entre marcos: 3000 a 6000: 0 A, 37 T; 6000 a 12000: 0 A, 15 T
+   indecisas no fim (66), de t = 6000 a 12000: parada 66, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.002
+   território das indecisas no fim: mediana 0.0085, máximo 0.0247; tempo gasto com elas: 1.5 h de processador (média 81 s)
+
+b = 1.55, L = 401, p = 0.13: 400 realizações
+   indecisas nos marcos: t = 3000: 1, t = 6000: 1, t = 12000: 1, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 0 T; 6000 a 12000: 0 A, 0 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.000
+   território das indecisas no fim: mediana 0.0870, máximo 0.0870; tempo gasto com elas: 0.0 h de processador (média 47 s)
+
+b = 1.55, L = 401, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 16, t = 6000: 11, t = 12000: 7, t = 20000: 2
+   decididas entre marcos: 3000 a 6000: 0 A, 5 T; 6000 a 12000: 0 A, 4 T; 12000 a 20000: 0 A, 5 T
+   indecisas no fim (2), de t = 12000 a 20000: parada 2, lenta 0, crescendo 0; r: mediana 1.003 (quartis 1.003 e 1.003), máximo 1.004
+   território das indecisas no fim: mediana 0.0547, máximo 0.0648; tempo gasto com elas: 0.0 h de processador (média 37 s)
+
+b = 1.55, L = 401, p = 0.17: 400 realizações
+   indecisas nos marcos: t = 3000: 2, t = 6000: 2, t = 12000: 1, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 0 T; 6000 a 12000: 0 A, 1 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.000
+   território das indecisas no fim: mediana 0.0560, máximo 0.0560; tempo gasto com elas: 0.0 h de processador (média 35 s)
+
+b = 1.55, L = 801, p = 0.13: 400 realizações
+   indecisas nos marcos: t = 3000: 10, t = 6000: 9, t = 12000: 6, t = 20000: 5
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 3 T; 12000 a 20000: 0 A, 1 T
+   indecisas no fim (5), de t = 12000 a 20000: parada 5, lenta 0, crescendo 0; r: mediana 1.001 (quartis 1.000 e 1.002), máximo 1.002
+   território das indecisas no fim: mediana 0.0372, máximo 0.0567; tempo gasto com elas: 0.2 h de processador (média 121 s)
+
+b = 1.55, L = 801, p = 0.14: 400 realizações
+   indecisas nos marcos: t = 3000: 112, t = 6000: 84, t = 12000: 63, t = 20000: 60
+   decididas entre marcos: 3000 a 6000: 0 A, 28 T; 6000 a 12000: 0 A, 21 T; 12000 a 20000: 0 A, 3 T
+   indecisas no fim (60), de t = 12000 a 20000: parada 60, lenta 0, crescendo 0; r: mediana 1.000 (quartis 0.999 e 1.000), máximo 1.002
+   território das indecisas no fim: mediana 0.0731, máximo 0.2050; tempo gasto com elas: 4.9 h de processador (média 292 s)
+
+b = 1.55, L = 801, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 30, t = 6000: 14, t = 12000: 9, t = 20000: 6
+   decididas entre marcos: 3000 a 6000: 0 A, 16 T; 6000 a 12000: 0 A, 5 T; 12000 a 20000: 0 A, 3 T
+   indecisas no fim (6), de t = 12000 a 20000: parada 6, lenta 0, crescendo 0; r: mediana 1.001 (quartis 0.999 e 1.001), máximo 1.002
+   território das indecisas no fim: mediana 0.0178, máximo 0.0529; tempo gasto com elas: 0.1 h de processador (média 72 s)
+
+b = 1.55, L = 801, p = 0.16: 400 realizações
+   indecisas nos marcos: t = 3000: 4, t = 6000: 1, t = 12000: 1, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 3 T; 6000 a 12000: 0 A, 0 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 0.999 (quartis 0.999 e 0.999), máximo 0.999
+   território das indecisas no fim: mediana 0.0109, máximo 0.0109; tempo gasto com elas: 0.0 h de processador (média 26 s)
+
+b = 1.55, L = 801, p = 0.17: 400 realizações
+   indecisas nos marcos: t = 3000: 2, t = 6000: 2, t = 12000: 1, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 0 T; 6000 a 12000: 0 A, 1 T; 12000 a 20000: 0 A, 0 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 1, lenta 0, crescendo 0; r: mediana 1.002 (quartis 1.002 e 1.002), máximo 1.002
+   território das indecisas no fim: mediana 0.0065, máximo 0.0065; tempo gasto com elas: 0.0 h de processador (média 22 s)
+
+b = 1.55, L = 801, p = 0.18: 400 realizações
+   indecisas nos marcos: t = 3000: 1, t = 6000: 1, t = 12000: 0, t = 20000: 0
+   decididas entre marcos: 3000 a 6000: 0 A, 0 T; 6000 a 12000: 0 A, 1 T; 12000 a 20000: 0 A, 0 T
+
+b = 1.55, L = 1601, p = 0.13: 400 realizações
+   indecisas nos marcos: t = 3000: 5, t = 6000: 5, t = 12000: 3
+   decididas entre marcos: 3000 a 6000: 0 A, 0 T; 6000 a 12000: 0 A, 2 T
+   indecisas no fim (3), de t = 6000 a 12000: parada 3, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.001
+   território das indecisas no fim: mediana 0.0330, máximo 0.0799; tempo gasto com elas: 0.3 h de processador (média 306 s)
+
+b = 1.55, L = 1601, p = 0.14: 400 realizações
+   indecisas nos marcos: t = 3000: 171, t = 6000: 141, t = 12000: 117
+   decididas entre marcos: 3000 a 6000: 1 A, 29 T; 6000 a 12000: 0 A, 24 T
+   indecisas no fim (117), de t = 6000 a 12000: parada 117, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.000), máximo 1.001
+   território das indecisas no fim: mediana 0.0297, máximo 0.1084; tempo gasto com elas: 9.8 h de processador (média 301 s)
+
+b = 1.55, L = 1601, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 26, t = 6000: 14, t = 12000: 10
+   decididas entre marcos: 3000 a 6000: 0 A, 12 T; 6000 a 12000: 0 A, 4 T
+   indecisas no fim (10), de t = 6000 a 12000: parada 10, lenta 0, crescendo 0; r: mediana 1.000 (quartis 1.000 e 1.001), máximo 1.002
+   território das indecisas no fim: mediana 0.0072, máximo 0.0112; tempo gasto com elas: 0.2 h de processador (média 55 s)
+
+b = 1.55, L = 1601, p = 0.16: 400 realizações
+   indecisas nos marcos: t = 3000: 1, t = 6000: 0, t = 12000: 0
+   decididas entre marcos: 3000 a 6000: 0 A, 1 T; 6000 a 12000: 0 A, 0 T
+
+b = 1.633, L = 401, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 110, t = 6000: 97, t = 12000: 92, t = 20000: 88
+   decididas entre marcos: 3000 a 6000: 5 A, 8 T; 6000 a 12000: 1 A, 4 T; 12000 a 20000: 1 A, 3 T
+   indecisas no fim (88), de t = 12000 a 20000: parada 74, lenta 13, crescendo 1; r: mediana 1.000 (quartis 0.993 e 1.007), máximo 1.105
+   território das indecisas no fim: mediana 0.0571, máximo 0.1643; tempo gasto com elas: 1.1 h de processador (média 45 s)
+
+b = 1.633, L = 401, p = 0.17: 400 realizações
+   indecisas nos marcos: t = 3000: 91, t = 6000: 70, t = 12000: 54, t = 20000: 45
+   decididas entre marcos: 3000 a 6000: 0 A, 21 T; 6000 a 12000: 0 A, 16 T; 12000 a 20000: 0 A, 9 T
+   indecisas no fim (45), de t = 12000 a 20000: parada 31, lenta 14, crescendo 0; r: mediana 1.000 (quartis 0.991 e 1.014), máximo 1.058
+   território das indecisas no fim: mediana 0.0210, máximo 0.0430; tempo gasto com elas: 0.2 h de processador (média 16 s)
+
+b = 1.633, L = 401, p = 0.19: 400 realizações
+   indecisas nos marcos: t = 3000: 16, t = 6000: 7, t = 12000: 3, t = 20000: 1
+   decididas entre marcos: 3000 a 6000: 0 A, 9 T; 6000 a 12000: 0 A, 4 T; 12000 a 20000: 0 A, 2 T
+   indecisas no fim (1), de t = 12000 a 20000: parada 0, lenta 1, crescendo 0; r: mediana 1.025 (quartis 1.025 e 1.025), máximo 1.025
+   território das indecisas no fim: mediana 0.0072, máximo 0.0072; tempo gasto com elas: 0.0 h de processador (média 4 s)
+
+b = 1.633, L = 801, p = 0.14: 400 realizações
+   indecisas nos marcos: t = 3000: 5, t = 6000: 2, t = 12000: 0, t = 20000: 0
+   decididas entre marcos: 3000 a 6000: 1 A, 2 T; 6000 a 12000: 1 A, 1 T; 12000 a 20000: 0 A, 0 T
+
+b = 1.633, L = 801, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 207, t = 6000: 186, t = 12000: 174, t = 20000: 171
+   decididas entre marcos: 3000 a 6000: 16 A, 5 T; 6000 a 12000: 3 A, 9 T; 12000 a 20000: 0 A, 3 T
+   indecisas no fim (171), de t = 12000 a 20000: parada 150, lenta 21, crescendo 0; r: mediana 1.000 (quartis 0.995 e 1.005), máximo 1.095
+   território das indecisas no fim: mediana 0.0283, máximo 0.1291; tempo gasto com elas: 7.4 h de processador (média 156 s)
+
+b = 1.633, L = 801, p = 0.16: 400 realizações
+   indecisas nos marcos: t = 3000: 206, t = 6000: 176, t = 12000: 158, t = 20000: 151
+   decididas entre marcos: 3000 a 6000: 0 A, 30 T; 6000 a 12000: 0 A, 18 T; 12000 a 20000: 0 A, 7 T
+   indecisas no fim (151), de t = 12000 a 20000: parada 128, lenta 23, crescendo 0; r: mediana 1.000 (quartis 0.995 e 1.006), máximo 1.070
+   território das indecisas no fim: mediana 0.0086, máximo 0.0386; tempo gasto com elas: 1.5 h de processador (média 37 s)
+
+b = 1.633, L = 801, p = 0.17: 400 realizações
+   indecisas nos marcos: t = 3000: 96, t = 6000: 74, t = 12000: 50, t = 20000: 41
+   decididas entre marcos: 3000 a 6000: 0 A, 22 T; 6000 a 12000: 0 A, 24 T; 12000 a 20000: 0 A, 9 T
+   indecisas no fim (41), de t = 12000 a 20000: parada 31, lenta 10, crescendo 0; r: mediana 1.001 (quartis 0.991 e 1.009), máximo 1.037
+   território das indecisas no fim: mediana 0.0038, máximo 0.0169; tempo gasto com elas: 0.2 h de processador (média 14 s)
+
+b = 1.633, L = 801, p = 0.18: 400 realizações
+   indecisas nos marcos: t = 3000: 37, t = 6000: 29, t = 12000: 16, t = 20000: 11
+   decididas entre marcos: 3000 a 6000: 0 A, 8 T; 6000 a 12000: 0 A, 13 T; 12000 a 20000: 0 A, 5 T
+   indecisas no fim (11), de t = 12000 a 20000: parada 5, lenta 5, crescendo 1; r: mediana 1.011 (quartis 0.997 e 1.019), máximo 1.113
+   território das indecisas no fim: mediana 0.0031, máximo 0.0050; tempo gasto com elas: 0.0 h de processador (média 12 s)
+
+b = 1.633, L = 801, p = 0.19: 400 realizações
+   indecisas nos marcos: t = 3000: 16, t = 6000: 7, t = 12000: 5, t = 20000: 4
+   decididas entre marcos: 3000 a 6000: 0 A, 9 T; 6000 a 12000: 0 A, 2 T; 12000 a 20000: 0 A, 1 T
+   indecisas no fim (4), de t = 12000 a 20000: parada 4, lenta 0, crescendo 0; r: mediana 0.987 (quartis 0.984 e 0.993), máximo 1.001
+   território das indecisas no fim: mediana 0.0033, máximo 0.0041; tempo gasto com elas: 0.0 h de processador (média 14 s)
+
+b = 1.633, L = 1601, p = 0.14: 400 realizações
+   indecisas nos marcos: t = 3000: 20, t = 6000: 5, t = 12000: 3
+   decididas entre marcos: 3000 a 6000: 14 A, 1 T; 6000 a 12000: 1 A, 1 T
+   indecisas no fim (3), de t = 6000 a 12000: parada 3, lenta 0, crescendo 0; r: mediana 1.003 (quartis 0.941 e 1.005), máximo 1.008
+   território das indecisas no fim: mediana 0.0014, máximo 0.0020; tempo gasto com elas: 0.0 h de processador (média 9 s)
+
+b = 1.633, L = 1601, p = 0.15: 400 realizações
+   indecisas nos marcos: t = 3000: 309, t = 6000: 287, t = 12000: 269
+   decididas entre marcos: 3000 a 6000: 13 A, 9 T; 6000 a 12000: 8 A, 10 T
+   indecisas no fim (269), de t = 6000 a 12000: parada 211, lenta 48, crescendo 10; r: mediana 1.001 (quartis 0.995 e 1.007), máximo 2.153
+   território das indecisas no fim: mediana 0.0120, máximo 0.0795; tempo gasto com elas: 14.1 h de processador (média 189 s)
+
+b = 1.633, L = 1601, p = 0.16: 400 realizações
+   indecisas nos marcos: t = 3000: 205, t = 6000: 178, t = 12000: 153
+   decididas entre marcos: 3000 a 6000: 0 A, 27 T; 6000 a 12000: 0 A, 25 T
+   indecisas no fim (153), de t = 6000 a 12000: parada 129, lenta 23, crescendo 1; r: mediana 1.001 (quartis 0.995 e 1.007), máximo 3.482
+   território das indecisas no fim: mediana 0.0020, máximo 0.0091; tempo gasto com elas: 0.9 h de processador (média 22 s)
+
+b = 1.633, L = 1601, p = 0.17: 400 realizações
+   indecisas nos marcos: t = 3000: 101, t = 6000: 79, t = 12000: 53
+   decididas entre marcos: 3000 a 6000: 0 A, 22 T; 6000 a 12000: 0 A, 26 T
+   indecisas no fim (53), de t = 6000 a 12000: parada 45, lenta 8, crescendo 0; r: mediana 0.996 (quartis 0.993 e 1.005), máximo 1.055
+   território das indecisas no fim: mediana 0.0011, máximo 0.0027; tempo gasto com elas: 0.2 h de processador (média 10 s)
+
+TOTAL das indecisas no fim: 1986; parada 1807, lenta 166, crescendo 13; 97.2 h de processador gastas com elas

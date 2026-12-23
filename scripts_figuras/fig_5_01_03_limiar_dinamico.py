@@ -1,9 +1,13 @@
 """
-Figuras 5.1, 5.2 e 5.3 e Tabela 5.1 — o limiar dinâmico de invasão p*_c(b).
+Figura 5.1 — o limiar dinâmico de invasão p*_c(b), com os quatro tamanhos da varredura fina.
 
     5.1  analise_3_alcance.pdf         probabilidade de alcance P_alc(p) para três valores de b
-    5.2  analise_1_convergencia_L.pdf  convergência das duas cotas contra 1/L
-    5.3  analise_2_diagrama_pc_b.pdf   a escada p*_c(b)
+
+Ainda grava analise_1_convergencia_L.pdf e analise_2_diagrama_pc_b.pdf, que eram as Figuras 5.2 e 5.3
+de uma versão anterior do texto e não são mais usadas. Desde a entrega de 18/12/2026, as Figuras 5.2 e
+5.3 saem de fig_5_02_diagrama_limiar.py e fig_5_03_estimadores_L.py, e as Tabelas 5.1, 5.4 e 5.5, com
+os sete tamanhos, de tabelas_limiar.py. A tabela de analise_tabela.txt é a de quatro tamanhos (a última
+coluna da Tabela 5.1).
 
 Lê os JSON de limiar_dinamico_v3_moore1_eps1e-05_n09/ (gerados por
 varredura_limiar_dinamico.py) e não simula nada. A análise --- cruzamento, meia altura,
@@ -154,13 +158,16 @@ def analisar_b(d, indecisos_como_alcance=False):
     if inf['p'] is not None and np.isfinite(sup):
         res['pc'] = 0.5 * (inf['p'] + sup)
         res['sist'] = 0.5 * abs(sup - inf['p'])
-        est = [x for x in [inf['hi'] - inf['p'] if np.isfinite(inf['hi']) else np.nan,
-                           sup_hi - sup if np.isfinite(sup_hi) else np.nan] if np.isfinite(x)]
+        # parte estatística: a maior das meias larguras das bandas de 68% (percentis 16 e 84) das
+        # duas estimativas. Até 19/11/2026 usava só o lado de cima de cada banda; com a meia largura
+        # simétrica, nenhum valor arredondado da Tabela 5.1 muda.
+        est = [0.5 * (hi - lo) for lo, hi in ((inf['lo'], inf['hi']), (sup_lo, sup_hi))
+               if np.isfinite(lo) and np.isfinite(hi)]
         res['estat'] = float(np.max(est)) if est else np.nan
     else:
         res['pc'] = sup
         res['sist'] = np.nan
-        res['estat'] = sup_hi - sup if np.isfinite(sup_hi) else np.nan
+        res['estat'] = 0.5 * (sup_hi - sup_lo) if np.isfinite(sup_hi) and np.isfinite(sup_lo) else np.nan
     res['indecisos'] = float(np.mean([np.mean(d['alc'][(L, p)] == 2) for L in Ls for p in ps]))
     return res
 
@@ -174,7 +181,7 @@ def intervalo_km(b):
 
 
 # ==============================================================================
-# FIGURA 5.2 — as duas cotas contra 1/L
+# FIGURA 5.2 — as duas estimativas contra 1/L
 # ==============================================================================
 def fig_convergencia(res):
     bs = [b for b in sorted(res) if not res[b]['sem_invasao']]
@@ -222,11 +229,11 @@ def fig_convergencia(res):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     alcas = [Line2D([], [], marker='s', mfc='white', color=E.VERMELHO, ls='', ms=3,
-                    label=r'$p_{1/2}(L)$ (cota superior)'),
+                    label=r'$p_{1/2}(L)$ (estimativa superior)'),
              Line2D([], [], color=E.VERMELHO, lw=0.9, ls='--',
                     label=r'ajuste $p_{1/2}=p^*_c+aL^{-\psi}$'),
              Line2D([], [], marker='o', color=E.AZUL, ls='', ms=3,
-                    label=r'cruzamento do território' '\n' r'(cota inferior)'),
+                    label=r'cruzamento do território' '\n' r'(estimativa inferior)'),
              Line2D([], [], color=E.PRETO, lw=0.8, ls=':', label=r'$p^*_c(b)$'),
              Patch(color=E.CINZA, alpha=0.3, lw=0, label=r'incerteza sistemática')]
     livres = axs[len(bs):]
@@ -275,10 +282,10 @@ def fig_diagrama(res):
             continue
         if r['inferior']['p'] is not None:
             ax.plot(b, r['inferior']['p'], '_', color=E.AZUL, ms=8, mew=1.4, zorder=3,
-                    label='cota inferior (cruzamento)' if prim else None)
+                    label='estimativa inferior (cruzamento)' if prim else None)
         if np.isfinite(r['superior']['p']):
             ax.plot(b, r['superior']['p'], '_', color=E.VERMELHO, ms=8, mew=1.4, zorder=3,
-                    label=r'cota superior ($p_{1/2}$ extrapolado)' if prim else None)
+                    label=r'estimativa superior ($p_{1/2}$ extrapolado)' if prim else None)
         prim = False
     ax.errorbar(xs, ys, yerr=es, fmt='o', color=E.PRETO, ms=3.5, zorder=4,
                 label=r'$p_c^*(b)$ (barra larga: intervalo $k/m$)')
@@ -380,10 +387,10 @@ def tabela(res, res_alt):
     linhas += ["-" * len(cab),
                "inferior = cruzamento do território entre os dois maiores L (sobe com L)",
                "superior = extrapolação de p_{1/2}(L) = p*_c + a L^(-x) (desce com L)",
-               "p*_c = ponto médio; incerteza = sistemática (metade da distância) + estatística",
+               "p*_c = ponto médio; incerteza = sistemática (metade da distância) + estatística (maior meia largura 16-84%)",
                f"x (16%-84%): percentis do expoente sobre {N_BOOT} reamostragens de sementes;",
                "borda: fração das reamostragens em que x bate no limite da grade [0,2; 3,0]",
-               "última coluna: mesma estimativa contando os indecisos como alcance (cota)",
+               "última coluna: mesma estimativa contando os indecisos como alcance (caso extremo)",
                "=" * len(cab)]
     txt = "\n".join(linhas)
     print(txt)

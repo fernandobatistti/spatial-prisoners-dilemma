@@ -29,7 +29,7 @@ exatamente, com as transições nos valores previstos $6/5$, $7/5$ e $8/5$.
 
 \begin{table}[htbp]
     \centering
-    \caption{Destino de um único desertor numa rede $81\times81$ de cooperadores, com
+    \caption[O destino de um desertor único]{Destino de um único desertor numa rede $81\times81$ de cooperadores, com
     $\epsP=10^{-4}$. A previsão vem do Apêndice~\ref{ap:desertor-unico}; a sequência
     mostra o número de desertores nos primeiros passos.
     \codigo{verificacoes\_apendices.py}}
@@ -94,7 +94,7 @@ A Figura~\ref{fig:validacao-rho} e a Tabela~\ref{tab:val-desfechos} mostram o re
 
 \begin{table}[htbp]
     \centering
-    \caption{Estado final das $300$ realizações de cada valor de $\Tent$, com condição inicial
+    \caption[Os estados finais com condição inicial aleatória]{Estado final das $300$ realizações de cada valor de $\Tent$, com condição inicial
     aleatória ($L=100$, metade de cooperadores, $2000$ passos). $\rhoC$ é a média dos $500$
     passos finais, sobre todas as realizações e sobre as classificadas como cooperação.
     \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
@@ -125,7 +125,7 @@ A Figura~\ref{fig:validacao-rho} e a Tabela~\ref{tab:val-desfechos} mostram o re
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{validacao_rho_b}
-    \caption{
+    \caption[Validação com condição inicial aleatória]{
     Validação com condição inicial aleatória ($L=100$, $300$ realizações por $\Tent$). (a)~Fração
     estacionária de cooperadores: realizações individuais (cinza), média de todas (círculos) e das
     classificadas como cooperação (quadrados); as linhas verticais marcam os limiares $k/m$.
@@ -183,7 +183,7 @@ livro não quantifica: aqui, a partir de $L\approx200$.
 
 \begin{table}[htbp]
     \centering
-    \caption{Tamanho finito, com $300$ realizações em cada $L$. A extinção prevista vem da
+    \caption[O tamanho finito com condição inicial aleatória]{Tamanho finito, com $300$ realizações em cada $L$. A extinção prevista vem da
     Eq.~\eqref{eq:val-extincao} com o $\lambda$ estimado só em $L=100$; o ajuste conjunto dos
     quatro tamanhos dá $\lambda=(1{,}26\pm0{,}07)\times10^{-4}$ em $\Tent=1{,}65$ e
     $\lambda=(5{,}0\pm0{,}3)\times10^{-4}$ em $\Tent=1{,}55$. $\sigma_t(\rhoC)$: desvio padrão de
@@ -214,7 +214,7 @@ livro não quantifica: aqui, a partir de $L\approx200$.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{validacao_aleatoria}
-    \caption{
+    \caption[Três realizações com condição inicial aleatória]{
     Condição inicial aleatória com $\Tent=1{,}65$ ($L=100$, metade desertores,
     $\epsP=10^{-4}$): três realizações com destinos diferentes,
     coexistência, extinção e caminhante. Os círculos marcam os cooperadores quando restam
@@ -282,7 +282,7 @@ provável é que a legenda troque cooperadores por desertores. O erro padrão da
 
 \begin{table}[htbp]
     \centering
-    \caption{
+    \caption[As três leituras da condição inicial da Figura 9.2 de Nowak (2006)]{
     As três leituras da condição inicial da Figura~9.2 de \citet{nowak2006evolutionary}, com
     $100$ realizações por célula, $L=100$ e $300$ passos: fração média de cooperadores nos $100$
     passos finais (acima) e fração das realizações em que a cooperação se extingue (abaixo).
@@ -311,7 +311,7 @@ provável é que a legenda troque cooperadores por desertores. O erro padrão da
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{nowak_fig9_2}
-    \caption{Reprodução da Figura~9.2 de \citet{nowak2006evolutionary}: o estado em $t=300$
+    \caption[Reprodução da Figura 9.2 de Nowak (2006)]{Reprodução da Figura~9.2 de \citet{nowak2006evolutionary}: o estado em $t=300$
     numa rede $100\times100$ a partir de uma configuração aleatória com $90\%$ de
     cooperadores, para sete valores de $\Tent$, no código de cores do livro.
     \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
@@ -336,7 +336,7 @@ figura não é reproduzida.
 
 \begin{table}[htbp]
     \centering
-    \caption{O painel de $\Tent=1{,}70$ da Figura~9.2 de \citet{nowak2006evolutionary}, com
+    \caption[O painel de $\Tent=1{,}70$ da Figura 9.2 de Nowak (2006)]{O painel de $\Tent=1{,}70$ da Figura~9.2 de \citet{nowak2006evolutionary}, com
     $1000$ realizações, $L=100$ e $2000$ passos. Os ciclos curtos têm período $3$ a $5$; os
     cooperadores são a média sobre as realizações em que algum sobrevive.
     \codigo[validacao\_ampliada.py]{tab\_4\_tabelas.py}}
@@ -366,7 +366,7 @@ e mudando em $t=20\,000$.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{nowak_fig9_7}
-    \caption{Reprodução da Figura~9.7 de \citet{nowak2006evolutionary}: o caleidoscópio
+    \caption[Reprodução da Figura 9.7 de Nowak (2006)]{Reprodução da Figura~9.7 de \citet{nowak2006evolutionary}: o caleidoscópio
     gerado por um único desertor com $\Tent=1{,}65$ numa rede $69\times69$ com contorno
     periódico, vizinhança de Moore.
     \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
@@ -383,7 +383,7 @@ cooperadores viram $12\,396$ e $20\,901$, respectivamente.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{nowak_fig9_10_11}
-    \caption{Reprodução das Figuras~9.10 e 9.11 de \citet{nowak2006evolutionary}: um quadrado
+    \caption[Reprodução das Figuras 9.10 e 9.11 de Nowak (2006)]{Reprodução das Figuras~9.10 e 9.11 de \citet{nowak2006evolutionary}: um quadrado
         $3\times3$ de cooperadores num mar de desertores, numa rede $301\times301$, em $t=151$.
     (a)~$\Tent=1{,}65$, no intervalo $8/5<\Tent<5/3$. (b)~$\Tent=1{,}55$, no intervalo
     $3/2<\Tent<8/5$.
@@ -395,7 +395,7 @@ cooperadores viram $12\,396$ e $20\,901$, respectivamente.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{nowak_fig9_12}
-    \caption{Reprodução da Figura~9.12 de \citet{nowak2006evolutionary}: o caleidoscópio
+    \caption[Reprodução da Figura 9.12 de Nowak (2006)]{Reprodução da Figura~9.12 de \citet{nowak2006evolutionary}: o caleidoscópio
     gerado por um único desertor com $\Tent=1{,}35$ numa rede $69\times69$ com contorno
     periódico e vizinhança de von Neumann.
     \codigo{fig\_4\_03\_06\_nowak\_livro.py}}
@@ -435,7 +435,7 @@ desembrulhadas e o cálculo do raio de giração.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{controle_balistico}
-    \caption{Controle balístico: colônia $9\times9$ de cooperadores numa rede $201\times201$
+    \caption[O controle balístico]{Controle balístico: colônia $9\times9$ de cooperadores numa rede $201\times201$
     sem buracos, $\Tent=1{,}07$, simulada pelo próprio motor, até o fim da janela de
     validade. (a)~$\Rg^2$ e $R^2$ da simulação e a Eq.~\eqref{eq:balistico}. (b)~Expoente
     efetivo da simulação e a expressão exata, que tende a $2$. (c)~Frente química, sobre a
@@ -452,13 +452,17 @@ desembrulhadas e o cálculo do raio de giração.
 Os testes abaixo verificam a implementação, e não a física. Todos são automatizados e
 foram repetidos após cada modificação do programa.
 
-O primeiro teste é a equivalência com uma implementação independente: os núcleos compilados foram comparados, passo a passo, com uma implementação vetorizada escrita de forma independente
-em NumPy. Em redes $31\times31$ e $41\times41$, com taxas de mutação $0$, $10^{-3}$ e
+O primeiro teste é a equivalência com uma segunda implementação: os núcleos compilados foram
+comparados, passo a passo, com uma implementação vetorizada em NumPy, escrita à parte. Em redes $31\times31$ e $41\times41$, com taxas de mutação $0$, $10^{-3}$ e
 $2\times10^{-2}$ e com $\Tent=1{,}15$, $1{,}45$ e $1{,}65$, as duas recebem os mesmos números
 aleatórios para a mutação e produzem \emph{a mesma sequência de configurações}, bit a bit, em
 todos os $300$ passos das $18$ combinações, e portanto os mesmos observáveis. Essa
-implementação independente é a usada nos programas de apoio do
-Apêndice~\apref[ap:codigo]{ap:codigo}.
+segunda implementação é a usada nos programas de apoio do
+Apêndice~\apref[ap:codigo]{ap:codigo}. As duas foram escritas com o auxílio da mesma ferramenta
+de inteligência artificial (Apêndice~\apref[ap:codigo]{ap:codigo}). Por isso, a equivalência
+mostra que os núcleos compilados fazem o mesmo que a versão vetorizada, mas não exclui um erro de
+leitura da regra comum às duas. A leitura da regra é verificada pelos testes de resposta conhecida
+deste capítulo, que não dependem do código.
 
 Quanto à reprodutibilidade, duas execuções com a mesma semente produzem arquivos de
 dados idênticos, inclusive com a regra de Fermi ativa, o que confirma que nenhum sorteio
@@ -489,7 +493,7 @@ $\rho$ tem período detectado, esse período divide o do estado.
 
 \begin{table}[htbp]
     \centering
-    \caption{Períodos dos atratores com condição inicial aleatória: $30$ realizações por valor de
+    \caption[Os períodos dos atratores]{Períodos dos atratores com condição inicial aleatória: $30$ realizações por valor de
     $\Tent$, $L=100$, detecção de qualquer período num horizonte de $20\,000$ passos. O
     transiente é o número de passos até o estado entrar no ciclo (mediana).
     \codigo[periodos\_atratores.py]{tab\_4\_tabelas.py}}
@@ -535,7 +539,7 @@ saída acompanha os dados.
 
 \begin{table}[htbp]
     \centering
-    \caption{Custo por passo do motor, numa única execução do programa de medida. O protocolo
+    \caption[O custo por passo do motor]{Custo por passo do motor, numa única execução do programa de medida. O protocolo
     de invasão calcula os observáveis geométricos; o de condição inicial aleatória, não; a
     última coluna é a fração do custo da invasão gasta com esses observáveis.
     \codigo[benchmark\_engine.py]{tab\_4\_tabelas.py}}

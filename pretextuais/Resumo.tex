@@ -13,32 +13,34 @@ desordenado. Uma colônia compacta de cooperadores é colocada num mar de desert
 quadrada diluída, com vizinhança de Moore sem autointeração, atualização síncrona e imitação do
 melhor vizinho, e mede-se se a frente atravessa o sistema. Define-se o limiar dinâmico de invasão
 $\pcdin(\Tent)$ como a fração de buracos acima da qual a invasão deixa de propagar-se, e
-compara-se com o limiar geométrico de percolação $\pc = 0{,}592746$. A partir de $156\,800$
-realizações, em quatro tamanhos de rede e onze valores da tentação, o limiar é cercado por duas
-medidas de tamanho finito que convergem por lados opostos, o cruzamento das curvas de território
-entre tamanhos e a meia altura da probabilidade de alcance, com uma incerteza que inclui a
-distância entre elas e a sensibilidade à forma da extrapolação. O limiar cai em degraus:
-$0{,}356 \pm 0{,}008$ para $\Tent < 5/4$, $0{,}347 \pm 0{,}006$ até $\Tent = 4/3$, cerca de
-$0{,}20$ até $3/2$ e cerca de $0{,}13$ a $0{,}14$ até $5/3$; acima de $5/3$, a colônia não invade
-nem na rede sem buracos. A invasão cessa, portanto, com o substrato ainda amplamente conectado, e
-a desigualdade $\pcdin \le \pc$, demonstrada analiticamente, é estrita por larga margem. Os
-degraus localizam-se sobre razões $k/m$ entre números de vizinhos: dos nove limiares racionais que
-a varredura atravessa, três produzem degraus grandes e outros dois, deslocamentos pequenos, e a
-constância por partes da dinâmica é verificada realização a realização, em substratos idênticos.
+compara-se com o limiar geométrico de percolação $\pc = 0{,}592746$. Com $156\,800$
+realizações, em quatro tamanhos de rede e onze valores da tentação, e três tamanhos maiores, até
+$L=3201$, em seis desses valores, o limiar é delimitado sem ajuste. Em $\Tent=1{,}07$, nenhuma das
+$400$ realizações de $L=3201$ alcança a borda a partir de $\pbur=0{,}3675$, a $0{,}2252$ de $\pc$. Ali, o
+cruzamento das curvas de território e um teste sem ajuste põem o limiar perto de $0{,}36$, entre
+$0{,}350$ e $0{,}3675$. O limiar cai em degraus. Como valor
+convencional, o ponto médio entre o cruzamento e a meia altura extrapolada da probabilidade de alcance
+vale $0{,}359$ até $8/7$, $0{,}352$ de $5/4$ a $4/3$, $0{,}205$ e $0{,}208$ dos dois lados de $7/5$ e
+$0{,}133$ e $0{,}146$ dos dois lados de $8/5$; acima de $5/3$, a colônia não invade nem na rede sem
+buracos. Testada fora da amostra, a extrapolação errou seis das dezoito previsões, e o
+sinal do viés desse valor não está estabelecido. A invasão cessa, portanto, com o
+substrato ainda amplamente conectado, e a desigualdade $\pcdin \le \pc$, demonstrada
+analiticamente, é estrita na resolução de $400$ realizações, e por larga margem. Os degraus caem sobre razões $k/m$ entre números de
+vizinhos: dos nove limiares racionais atravessados, três produzem degraus grandes, dois deslocam o
+limiar pouco, mas de forma significativa, o efeito de um terceiro não se confirmou, e três não o
+deslocam; a constância por partes é verificada realização a realização.
 Com mutação tratada como erro de cópia, a frente aprisionada volta a propagar-se: num horizonte de
-cerca de trinta mutações por sítio, a fronteira de invasão sobe para cerca de $0{,}46$, $0{,}42$ e
+vinte a trinta mutações por sítio, a fronteira de invasão sobe para cerca de $0{,}46$, $0{,}42$ e
 $0{,}21$ em $\Tent=1{,}07$, $1{,}45$ e $1{,}55$, e continua subindo quando o horizonte cresce, sem
 sinal de saturação; taxas altas dissolvem a cooperação, pelos erros de cooperadores em desertores.
-Um segundo protocolo aplica mutações isoladas a uma frente já ancorada e mede a fração de mutações
-que a destravam e a duração da avalanche que se segue, ambas independentes do tamanho da rede com
-a frente no mesmo estágio; as avalanches têm cauda pesada, e o $1\%$ maior carrega de $17\%$ a
-$33\%$ da massa ganha. Com taxas de $3\times10^{-2}$ até $10^{-4}$, o tempo de alcance passa a
-escalar como $1/\taxamut$ nas taxas baixas, mas a previsão sem parâmetros livres superestima esse
-tempo por um fator de $1{,}1$ a $2{,}2$, e de até $4$ perto do limiar sem mutação: a hipótese da
-escala $1/\taxamut$ é compatível com os dados, mas a sua previsão quantitativa não se confirma.
-Conclui-se que a conectividade do substrato é condição necessária, mas não suficiente, para a
-propagação da cooperação: entre os dois limiares existe um regime em que há caminho aberto e a
-cooperação não passa.
+Um segundo protocolo aplica mutações isoladas a uma frente ancorada: a fração de mutações que a
+destravam e a duração da avalanche seguinte não dependem do tamanho da rede com a frente no mesmo
+estágio; as avalanches têm cauda pesada, e o $1\%$ maior carrega de $17\%$ a $33\%$ da massa
+ganha. Nas taxas baixas, o tempo de alcance das colônias aprisionadas escala como $1/\taxamut$, mas a
+previsão sem parâmetros livres o superestima por um fator de $1{,}1$ a $4{,}0$ e não se confirma.
+Conclui-se que, sob imitação determinística, a conectividade do substrato é condição necessária,
+mas não suficiente, para a propagação da cooperação: entre os dois limiares existe um regime em que
+há caminho aberto e a cooperação não passa.
 
 \vspace{0.8cm}
 \noindent\textbf{Palavras-chave:} dilema do prisioneiro; jogos evolutivos espaciais;

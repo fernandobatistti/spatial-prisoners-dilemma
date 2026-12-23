@@ -1,0 +1,87 @@
+================================================================================================================
+CONFRONTO PAREADO AO CRUZAR CADA LIMIAR k/m (experimento do limiar, 400 sementes comuns por célula)
+desfecho: alcançou = 1; ancorou e indeciso contam como não alcançou (convenção da dissertação)
+================================================================================================================
+
+--- 8/7: b = 1.07 -> 1.155   (36 células comuns; 0 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   101  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   201  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   401  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 0
+
+--- 7/6: b = 1.155 -> 1.183   (36 células comuns; 4 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   101  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   201  0.34 |   390    391 |      1      0 |     1.00 |     1 x 0     p =     1.00
+   401  0.36 |   306    306 |      1      1 |     1.00 |     1 x 1     p =     1.00
+  menor valor-p: 1.00 (L = 201, p = 0.34); com Bonferroni sobre as 4 células: 1.00
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 5
+
+--- 6/5: b = 1.183 -> 1.225   (36 células comuns; 16 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.38 |   361    358 |      0      3 |     0.25 |     0 x 3     p =     0.25
+   101  0.38 |   259    258 |      4      5 |     1.00 |     4 x 5     p =     1.00
+   201  0.38 |   131    135 |      9      5 |     0.42 |     9 x 5     p =     0.42
+   401  0.36 |   306    305 |      7      8 |     1.00 |     7 x 8     p =     1.00
+  menor valor-p: 0.25 (L = 51, p = 0.38); com Bonferroni sobre as 16 células: 1.00
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 77
+
+--- nenhum (controle): b = 1.225 -> 1.24   (36 células comuns; 0 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   101  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   201  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+   401  0.28 |   400    400 |      0      0 |     1.00 |     0 x 0     p =     1.00
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 0
+
+--- 5/4: b = 1.24 -> 1.29   (36 células comuns; 22 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.42 |   202    187 |      6     21 |    0.006 |     6 x 21    p =    0.006
+   101  0.38 |   258    240 |     16     34 |    0.015 |    16 x 34    p =    0.015
+   201  0.36 |   346    285 |      7     68 |    1e-13 |     7 x 68    p =    1e-13
+   401  0.36 |   305    196 |     14    123 |    6e-23 |    14 x 121   p =    2e-22
+  menor valor-p: 6e-23 (L = 401, p = 0.36); com Bonferroni sobre as 22 células: 1e-21
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 573
+
+--- 7/5: b = 1.367 -> 1.45   (44 células comuns; 29 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.26 |   302    313 |     23     12 |    0.090 |    23 x 12    p =    0.090
+   101  0.24 |   220    225 |     40     35 |     0.64 |    40 x 35    p =     0.64
+   201  0.22 |   251    257 |     56     50 |     0.63 |    56 x 51    p =     0.70
+   401  0.22 |   147    185 |    101     63 |    0.004 |    93 x 66    p =    0.039
+  menor valor-p: 0.004 (L = 401, p = 0.22); com Bonferroni sobre as 29 células: 0.11
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 916
+
+--- 8/5: b = 1.55 -> 1.633   (32 células comuns; 20 com pares discordantes)
+     L     p | antes depois | ganhou perdeu |  McNemar |    pior caso dos indecisos
+    51  0.18 |   218    223 |     33     28 |     0.61 |    33 x 28    p =     0.61
+   101  0.16 |   183    230 |     71     24 |     1e-6 |    71 x 24    p =     1e-6
+   201  0.14 |   273    372 |    107      8 |    3e-23 |   104 x 8     p =    2e-22
+   401  0.14 |   197    357 |    167      7 |    7e-41 |   141 x 7     p =    2e-33
+  menor valor-p: 7e-41 (L = 401, p = 0.14); com Bonferroni sobre as 20 células: 1e-39
+  realizações que mudam de desfecho (alcançou/não), somadas sobre as células: 805
+
+================================================================================================================
+Linhas da tabela em LaTeX (limiar, L, p, invasões antes, depois, ganhou, perdeu, valor-p, valor-p no pior caso dos indecisos):
+        $5/4$ & $51$ & $0{,}42$ & $202$ & $187$ & $6$ & $21$ & $0{,}006$ & $0{,}006$ \\
+        $5/4$ & $101$ & $0{,}38$ & $258$ & $240$ & $16$ & $34$ & $0{,}015$ & $0{,}015$ \\
+        $5/4$ & $201$ & $0{,}36$ & $346$ & $285$ & $7$ & $68$ & $<0{,}001$ & $<0{,}001$ \\
+        $5/4$ & $401$ & $0{,}36$ & $305$ & $196$ & $14$ & $123$ & $<0{,}001$ & $<0{,}001$ \\
+        \addlinespace
+        $7/5$ & $51$ & $0{,}26$ & $302$ & $313$ & $23$ & $12$ & $0{,}090$ & $0{,}090$ \\
+        $7/5$ & $101$ & $0{,}24$ & $220$ & $225$ & $40$ & $35$ & $0{,}64$ & $0{,}64$ \\
+        $7/5$ & $201$ & $0{,}22$ & $251$ & $257$ & $56$ & $50$ & $0{,}63$ & $0{,}70$ \\
+        $7/5$ & $401$ & $0{,}22$ & $147$ & $185$ & $101$ & $63$ & $0{,}004$ & $0{,}039$ \\
+        \addlinespace
+        $8/5$ & $51$ & $0{,}18$ & $218$ & $223$ & $33$ & $28$ & $0{,}61$ & $0{,}61$ \\
+        $8/5$ & $101$ & $0{,}16$ & $183$ & $230$ & $71$ & $24$ & $<0{,}001$ & $<0{,}001$ \\
+        $8/5$ & $201$ & $0{,}14$ & $273$ & $372$ & $107$ & $8$ & $<0{,}001$ & $<0{,}001$ \\
+        $8/5$ & $401$ & $0{,}14$ & $197$ & $357$ & $167$ & $7$ & $<0{,}001$ & $<0{,}001$ \\
+        \addlinespace
+        $6/5$ & $51$ & $0{,}38$ & $361$ & $358$ & $0$ & $3$ & $0{,}25$ & $0{,}25$ \\
+        $6/5$ & $101$ & $0{,}38$ & $259$ & $258$ & $4$ & $5$ & $1{,}00$ & $1{,}00$ \\
+        $6/5$ & $201$ & $0{,}38$ & $131$ & $135$ & $9$ & $5$ & $0{,}42$ & $0{,}42$ \\
+        $6/5$ & $401$ & $0{,}36$ & $306$ & $305$ & $7$ & $8$ & $1{,}00$ & $1{,}00$ \\
