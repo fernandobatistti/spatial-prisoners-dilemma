@@ -1,8 +1,7 @@
 """
 analise_teste5.py — análise do Teste 5 (a cota sem ajuste e as causas da inversão). Não simula nada. As
-regras de decisão estão no pré-registro (claude/preregistro_teste5.md; cópia em
-_revisao_2026-12-10_teste5/PREREGISTRO_teste5.md, 10/12/2026), escritas antes de existir qualquer dado
-novo; este script só as aplica.
+regras de decisão estão no pré-registro (PREREGISTRO_teste5.md, nesta pasta, 10/12/2026), escritas antes de
+existir qualquer dado novo; este script só as aplica.
 
     python analise_teste5.py --previsoes   # ANTES de rodar: guarda as previsões de p_1/2(3201) e os valores
                                            # de antes (minutos)

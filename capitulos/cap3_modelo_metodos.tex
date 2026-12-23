@@ -194,10 +194,18 @@ simulação; e, opcionalmente, imagens da rede.
 
 A Tabela~\ref{tab:verificacoes-codigo} reúne as conferências do código em que se apoiam os
 resultados do limiar. Cada uma compara duas maneiras de obter o mesmo resultado, e a última coluna dá
-o número de diferenças encontradas. As conferências gerais do motor, contra uma implementação
-independente e contra resultados da literatura, estão no Capítulo~\ref{cap:validacao}.
+o número de diferenças encontradas. As conferências gerais do motor, contra uma segunda implementação
+e contra resultados da literatura, estão no Capítulo~\ref{cap:validacao}.
 
-\begin{table}[htbp]
+Uma das conferências da tabela refaz as $2400$ realizações de $\Tent=1{,}07$ em $L=3201$, que dão a cota
+da Seção~\ref{subsec:res-limiar-diagrama}. O programa não usa o motor nem a janela: a cada passo, recalcula
+só os sítios a até duas casas dos que acabaram de mudar, pela razão crítica do
+Apêndice~\apref[ap:razao-critica]{ap:razao-critica} e sem calcular ganhos. O desfecho, o território e o
+instante da decisão coincidem em todas. Os dois programas foram escritos com versões da mesma ferramenta de
+inteligência artificial (Apêndice~\apref[ap:codigo]{ap:codigo}): a conferência compara algoritmos, e não
+autores.
+
+\begin{table}[htb]
     \centering
     \caption[Conferências do código]{Conferências do código usado nos resultados do limiar. Janela: o
     cálculo restrito à colônia; motor: o cálculo na rede inteira. Programas de \texttt{scripts\_figuras},
@@ -224,6 +232,7 @@ independente e contra resultados da literatura, estão no Capítulo~\ref{cap:val
         \enspace realizações gravadas, refeitas & \texttt{testes\_degraus} & $19$ realizações & $0$ \\
         \enspace realizações gravadas, refeitas & \texttt{teste5} & $8$ realizações & $0$ \\
         \enspace $L=801$, comuns a duas rodadas & \texttt{analise\_testes\_degraus} & $2400$ realizações & $0$ \\
+        \enspace $\Tent=1{,}07$, $L=3201$, outro algoritmo & \texttt{verif\_limiar\_3201} & $2400$ realizações & $0$ \\
         \addlinespace
         \multicolumn{4}{@{}l}{\textit{A regra local e os intervalos entre limiares}} \\
         \enspace regra $\hat{k}_i>\Tent\hat{m}_i$ contra o motor & \texttt{verif\_razao\_critica} & $8\,977\,200$ sítios & $0$ \\

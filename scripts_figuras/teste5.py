@@ -1,7 +1,7 @@
 """
 teste5.py — Teste 5: a cota superior sem ajuste e as causas da inversão do colchete, com as regras de
-decisão fixadas antes de rodar (claude/preregistro_teste5.md no projeto; cópia em
-_revisao_2026-12-10_teste5/PREREGISTRO_teste5.md, 10/12/2026). Só simula; a análise é analise_teste5.py.
+decisão fixadas antes de rodar (PREREGISTRO_teste5.md, nesta pasta, 10/12/2026). Só simula; a análise é
+analise_teste5.py.
 
 Quatro partes (400 sementes por ponto, s = 0 a 399, as mesmas 2000 + s de sempre; colônia 9 x 9; mesmos
 testes de parada; a realização é a de testes_degraus.uma_rodada_marcos, com marcos em t = 3000, 6000,

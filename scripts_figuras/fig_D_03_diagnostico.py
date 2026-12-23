@@ -8,11 +8,11 @@ engine_v2 (fig_D_02_projeto_anterior.py confere). Imprime os números citados no
 mesmos dados), agora vetorial, no tamanho final, com vírgula decimal e sem o título geral
 (que passou para a legenda da figura).
 
-PRECISA DE DADOS QUE NÃO ESTÃO NO REPOSITÓRIO (ver LEIA-ME, seção "Diagnóstico"):
-    diagnostico/diag_s44.npz        <- diagnostico/run_diag.py  (engine.py ORIGINAL)
-    diagnostico/diag_mu0_p0.npz     <- diagnostico/run_mu.py 0 300 0.0
+Lê dados gravados antes, que estão no repositório (ver LEIA-ME.md, "Apêndice D"); entre parênteses, quem os gravou:
+    diagnostico/diag_s44.npz        (diagnostico/run_diag.py, com o engine.py original)
+    diagnostico/diag_mu0_p0.npz     (diagnostico/run_mu.py 0 300 0.0)
     PASTA_V2/v2_b1.2000_eps0.01_mutC{mu}_mutD{mu}_pbur0.4073*/data/L_201/log_semente_44.csv
-                                    <- diagnostico/run_v2.py (engine_v2.py, mu = 0, 1e-5, 1e-4, 1e-3)
+                                    (diagnostico/run_v2.py, com o engine_v2.py, mu = 0, 1e-5, 1e-4, 1e-3)
 Por padrão PASTA_V2 é esta pasta (scripts_figuras/), onde diagnostico/run_v2.py grava.
 """
 import glob

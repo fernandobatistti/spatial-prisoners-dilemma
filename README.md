@@ -9,7 +9,7 @@ desertores, no Dilema do Prisioneiro espacial com vizinhança de Moore, atualiza
 imitação do melhor vizinho, e compara esse limiar dinâmico com o limiar geométrico de percolação.
 O PDF da dissertação está em `Dissertacao.pdf`.
 
-A versão correspondente a este texto é a etiqueta **v1.2**.
+A versão correspondente a este texto é a etiqueta **v1.3**.
 
 ## Estrutura
 

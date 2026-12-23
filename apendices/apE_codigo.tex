@@ -10,7 +10,8 @@ ferramenta foi usada na revisão crítica das versões anteriores deste trabalho
 desta dissertação foi revisto também pelo Claude Opus 5.6 e pelo Claude Sonnet 5.6, da Anthropic, e pelo
 Gemini 4 Neon, do Google, usados como revisores críticos; cada ponto que levantaram foi conferido contra
 os dados antes de qualquer mudança. A última revisão do texto, e da parte de seis programas que analisa
-os dados gravados, foi feita com o Claude Opus 5.6. O modelo, os protocolos e os testes foram discutidos
+os dados gravados, foi feita com o Claude Opus 5.6, com que foi escrito também o programa que refaz as
+realizações de $L=3201$ (\texttt{verif\_limiar\_3201.py}). O modelo, os protocolos e os testes foram discutidos
 com essas ferramentas e decididos pelo autor, que responde pelos resultados e pelo texto. Os programas
 foram verificados contra resultados conhecidos da literatura e contra uma segunda implementação, escrita
 à parte também com o Claude Opus 5.5 (Capítulo~\ref{cap:validacao}). Por isso, a verificação independente
@@ -165,6 +166,9 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           da colônia, com o mesmo desfecho, o mesmo território e o mesmo instante de decisão de
           \texttt{varredura\_limiar\_dinamico.py}, conferidos passo a passo e realização a
           realização (Seção~\ref{sec:implementacao});
+    \item \texttt{verif\_limiar\_3201.py}: refaz, por outro algoritmo e sem usar o motor nem a janela, as
+          $2400$ realizações de $\Tent=1{,}07$ em $L=3201$ e compara cada uma com a gravada
+          (Tabela~\ref{tab:verificacoes-codigo}), em $10$ a $20$ minutos;
     \item \texttt{testes\_estresse.py}: o sexto tamanho, $L=1601$, e o confronto em $7/5$ em
           $L=801$ (Seções~\ref{subsec:res-limiar-validacao} e~\ref{subsec:res-limiar-quais}), em
           paralelo; a opção \texttt{-{}-conferir} compara o cálculo na janela com o motor e com
@@ -309,7 +313,7 @@ O repositório está em
 \begin{center}
     \url{https://github.com/fernandobatistti/spatial-prisoners-dilemma},
 \end{center}
-e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.2}.
+e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.3}.
 
 Os dados brutos de todos os experimentos, com o resultado de cada realização, somam
 cerca de $340$~MB; os maiores são os do catálogo das razões ($109$~MB), do evento raro

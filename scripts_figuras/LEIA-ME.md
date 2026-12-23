@@ -69,7 +69,7 @@ imitar o melhor (`K_FERMI = 0`). Quatro chamam o próprio motor: `fig_4_03_06_no
 | 5.6 | O mesmo substrato dos dois lados de 8/5 | `fig_5_04b_decisao_local.py` | `par_8_5.pdf` | `mecanismo_fronteira.py` | s |
 | 5.7 | A frente comparada à queima | `fig_5_05_frente_queima.py` | `espalhamento_1_series.pdf` | `espalhamento_frente.py` | s |
 | 5.8 | O espalhamento da colônia nos três degraus | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_3_expoente.pdf` | `espalhamento_rmedio.py` | s |
-| 5.9 | O expoente efetivo perto do limiar | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_4_critico.pdf` | `espalhamento_rmedio.py` | s |
+| 5.9 | O expoente efetivo perto do limiar | `fig_5_05b_expoente_espalhamento.py --critico-dissertacao` | `espalhamento_4_critico.pdf` | `espalhamento_rmedio.py` | s |
 | 5.10 | A probabilidade de alcance com mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2_alcance.pdf` | `mutacao_v2.py` | s |
 | 5.11 | Os alcances antes de qualquer nucleação | `fig_5_06_mutacao_v2.py` | `mutacao_v2_diagrama.pdf` | `mutacao_v2.py` | s |
 | 5.12 | O nascimento de um núcleo | `fig_5_06b_nucleo.py` | `mutacao_v2_nucleo.pdf` | `mutacao_v2.py` | ~1 min |
@@ -104,7 +104,7 @@ As tabelas sem programa são de definições, de contas à mão ou resumos de ou
 | 2.1 | Limiares de percolação de sítios na rede quadrada | — | — |
 | 2.2 | Expoentes críticos da percolação | — | — |
 | 3.1 | Parâmetros do modelo | — | — |
-| 3.2 | Conferências do código | — | — |
+| 3.2 | Conferências do código | os programas citados em cada linha | — |
 | 3.3 | Os outros experimentos sem mutação | — | — |
 | 3.4 | Os experimentos com mutação | — | — |
 | 4.1 | O destino de um desertor único | `verificacoes_apendices.py` | — |
@@ -196,7 +196,8 @@ retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz
 `mutacao_v1_moore1_eps1e-05_n09/` e `evento_raro_v1_moore1_eps1e-05_n09/` são versões anteriores dos dois experimentos com
 mutação; usam-nas as opções `--conferir` de `mutacao_v2.py` e de `final_55.py` e a conferência `verif_5_4_mutacao.py`.
 `rodada_janela.py` é o cálculo restrito à colônia, usado por `testes_estresse.py`, `testes_degraus.py` e `teste5.py`;
-`python rodada_janela.py --conferir` o compara com o motor.
+`python rodada_janela.py --conferir` o compara com o motor. `verif_limiar_3201.py` refaz por outro algoritmo, sem o motor nem a
+janela, as 2400 realizações de b = 1,07 em L = 3201 e as compara com as gravadas.
 
 Os tamanhos maiores custam caro: os degraus levaram 246 h de processador, e L = 3201, cerca de 1640 h, com até 3,9 h por
 realização. O cabeçalho de cada programa dá a sua estimativa de tempo com 15 processos.
@@ -241,6 +242,7 @@ Estes programas dão os números do texto que não acompanham uma figura. Quase 
 | `verif_5_4_mutacao.py` | os horizontes e a estacionariedade da Seção 5.4; a nucleação do Apêndice B | não; `--diagnostico` refaz um evento | s |
 | `verif_4_2_nucleos.py` | os primeiros passos da validação (Seção 4.2) | sim | ~10 s |
 | `verif_razao_critica.py` | o critério da razão crítica contra o motor (Seção 5.2.1) | sim | ~1 min |
+| `verif_limiar_3201.py` | as 2400 realizações de b = 1,07 em L = 3201, refeitas por outro algoritmo (Tabela 3.2) | sim | 10 a 20 min |
 | `verifica_eps0.py` | o dilema estrito contra o fraco (Seção 3.1) | sim | ~10 min |
 | `periodos_atratores.py` | os períodos dos atratores (Seção 4.5) | sim | 5 a 20 min |
 | `mecanismo_pareado.py` | os dois lados de 7/5 e 8/5; `--resumo` só relê o que gravou | sim, 2400 pares | ~30 min |

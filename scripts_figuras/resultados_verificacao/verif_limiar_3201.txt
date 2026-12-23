@@ -1,0 +1,10 @@
+b = 1,07, L = 3201: as realizações gravadas (teste5.py) e as refeitas (verif_limiar_3201.py)
+     p     realizações   alcançam: gravadas  refeitas   indecisas   diferenças: desfecho  território  instante
+  0,3500           400                  373       373           0                      0           0         0
+  0,3550           400                  346       346           0                      0           0         0
+  0,3600           400                  222       222           0                      0           0         0
+  0,3650           400                    4         4           0                      0           0         0
+  0,3675           400                    0         0           0                      0           0         0
+  0,3700           400                    0         0           0                      0           0         0
+   todos          2400                  945       945           0                      0           0         0
+iguais nas três grandezas: 2400 de 2400

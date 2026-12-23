@@ -37,7 +37,8 @@ redesenha.
     \caption[O diagrama de fases da V3]{
     O diagrama de fases da V3: fração de cooperadores em $t=1000$, média de $50$ realizações
     em $L=100$ a partir de uma colônia $9\times9$; pontilhado: os limiares $4/3$, $3/2$ e $5/3$.
-    (a)~Sem mutação, com o $\pcdin(\Tent)$ do Capítulo~\ref{cap:resultados} (barras: da estimativa
+    (a)~Sem mutação, com a estimativa de ponto de $\pcdin(\Tent)$ com quatro tamanhos
+    (Tabela~\ref{tab:res-limiar}, última coluna; barras: da estimativa
     inferior à superior). (b)~Com mutação de taxa $0{,}001$. Dados gravados pela V3, sem
     simulação nova.
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
@@ -54,8 +55,9 @@ Capítulo~\ref{cap:resultados} (Tabela~\ref{tab:diag-v3}).
 \begin{table}[htbp]
     \centering
     \caption[A fronteira da invasão no diagrama da V3]{A fronteira da invasão no diagrama da V3 ($\pbur$ em que a fração de
-    cooperadores cai abaixo de $1/2$, média sobre as linhas de $\Tent$ de cada intervalo) e o
-    limiar dinâmico do Capítulo~\ref{cap:resultados} nos mesmos intervalos.
+    cooperadores cai abaixo de $1/2$, média sobre as linhas de $\Tent$ de cada intervalo) e a
+    estimativa de ponto de quatro tamanhos do Capítulo~\ref{cap:resultados} nos mesmos intervalos
+    (Tabela~\ref{tab:res-limiar}, última coluna).
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
     \label{tab:diag-v3}
     \begin{tabular}{@{}lcc@{}}
@@ -83,7 +85,7 @@ o resultado depende do desempate, e o desempate favorecia o cooperador, e não a
 regra desta dissertação. A linha que o programa desenhava como limiar de percolação estava em
 $0{,}407$, que é o limiar da vizinhança de von Neumann (Seção~\ref{ap:diag-problemas}). E as
 taxas de mutação não tinham critério. O Capítulo~\ref{cap:resultados} responde à mesma pergunta
-com a probabilidade de alcance e o território como estimativas, quatro tamanhos de rede e valores de
+com a probabilidade de alcance e o território como estimativas, de quatro a sete tamanhos de rede e valores de
 $\Tent$ no interior de cada intervalo entre limiares.
 
 \section{As análises da V4}
