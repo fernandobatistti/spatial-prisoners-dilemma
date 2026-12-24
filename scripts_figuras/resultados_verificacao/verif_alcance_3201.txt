@@ -1,0 +1,23 @@
+O ALCANCE MÁXIMO DO TESTE 7 REFEITO POR FORÇA BRUTA: L = 3201, ganhos somados jogo a jogo, sem critério de ciclo
+
+      b       p   refeitas   iguais   alcançam a borda   passam de r = 800   seguidas por mais 5000 passos
+  1.070  0.3550         20       20                 18                  18                              2
+  1.070  0.3575         20       20                 18                  18                              2
+  1.070  0.3600         20       20                 13                  16                              7
+  1.290  0.3500        400      400                323                 323                             77
+  1.290  0.3525         20       20                 16                  16                              4
+  1.290  0.3550         19       19                  9                  11                             10
+  1.367  0.2000         20       20                 19                  19                              1
+  1.367  0.2050         20       20                 17                  18                              3
+  1.367  0.2100         20       20                  5                   9                             15
+  1.450  0.2000         20       20                 19                  19                              1
+  1.450  0.2050         20       20                 17                  17                              3
+  1.450  0.2100         20       20                 10                  12                             10
+  1.550  0.1325         20       20                 15                  15                              5
+  1.550  0.1340         20       20                 12                  12                              8
+  1.550  0.1350         20       20                  5                   9                             15
+  1.633  0.1450         14       14                  8                   8                              6
+  1.633  0.1460         18       18                 12                  12                              6
+  1.633  0.1475          9        9                  1                   1                              8
+
+720 de 720 iguais às gravadas em desfecho, alcance máximo e passo

@@ -72,8 +72,11 @@ e duas delas, de $L=801$, não eram cegas. As duas restantes, também de $L=801$
 programa entregue antes da simulação, com a regra de decisão escrita depois
 (Tabela~\ref{tab:res-limiar-validacao}). A extrapolação errou a meia altura do tamanho seguinte em seis
 das dezoito previsões e, por isso, entra só na estimativa de ponto. Em $\Tent=1{,}29$, a probabilidade de
-alcance ainda cai de $L=1601$ para $3201$ abaixo do cruzamento, e a ponta de baixo do intervalo sem
-ajuste não está estabelecida ali. O colchete entre o cruzamento e a extrapolação chegou a se inverter em
+alcance caía de $L=1601$ para $3201$ já abaixo do cruzamento, o que punha em dúvida a ponta de baixo do
+intervalo sem ajuste. Um teste com sementes novas e regras publicadas antes desfez essa dúvida: em
+$\pbur=0{,}350$, todas as frentes que passam da distância $800$ chegam à borda de $L=3201$, em $1599$. Nos seis
+valores de $\Tent$, o mesmo teste põe o limiar em casas de largura $0{,}0015$ a $0{,}005$, que contêm a
+estimativa de ponto (Tabela~\ref{tab:res-limiar-alcance}). O colchete entre o cruzamento e a extrapolação chegou a se inverter em
 $\Tent=1{,}55$ e $1{,}633$. Um teste fixado antes mostrou que a inversão vinha da interpolação dentro de
 uma casa da grade, e não do teto de passos: nesses dois valores, com uma grade quatro vezes mais fina,
 ela desaparece. Com os sete tamanhos, o colchete vale nos seis valores de $\Tent$. Em $\Tent=1{,}367$ e
@@ -175,10 +178,10 @@ tamanhos e não é aqui interpretado como $1/\nu^*$: nenhum expoente crítico é
 de espalhamento, que perto do limiar fica entre $1{,}5$ e $1{,}75$ por uma década de tempo, sem
 patamar resolvido, nem a dimensão de massa da colônia, que ali fica perto de $1{,}9$, ambos num
 teste com $60$ realizações por ponto (Seção~\ref{subsec:res-frente-critico}). A estimativa de ponto
-depende da forma da extrapolação, que os sete tamanhos não fixam. O teste sem ajuste não separa,
-sozinho, um ponto acima do limiar de uma rede ainda pequena, e, em $\Tent=1{,}29$, a ponta de baixo do
-intervalo não está estabelecida. Separar as duas leituras pediria um tamanho maior, como $L=6401$, e mais
-realizações perto do limiar, que não foram simulados.
+depende da forma da extrapolação, que os sete tamanhos não fixam. Os testes sem ajuste só
+veem a saturação até a borda de $L=3201$, e uma frente que chega a ela ainda pode parar mais adiante. Em
+$\Tent=1{,}633$, a ponta de cima da casa em que o último deles põe o limiar vale só para o teto de $100\,000$
+passos. Uma rede maior, como $L=6401$, não foi simulada.
 
 O experimento de mutação única trunca
 em seiscentas mutações por realização no menor tamanho e duas mil no maior, e por isso as
@@ -212,20 +215,20 @@ $\Tent=1{,}55$ e $1{,}633$. Esses dados delimitam o limiar sem ajuste, mas não 
 expoentes $\nu^*$ e $\beta^*$ dessa transição. Sem eles, fica sem resposta a pergunta natural: a
 transição de aprisionamento pertence à classe de universalidade da percolação bidimensional, ou a
 dinâmica determinística a coloca em outra, como a do desancoramento de interfaces? Para isso, seriam precisos
-mais tamanhos perto de $\pcdin$, e os dados já gravados são suficientes para orientar onde refinar.
+mais tamanhos perto de $\pcdin$, e as casas da Tabela~\ref{tab:res-limiar-alcance} já indicam onde refinar.
 
 O teste da Seção~\ref{subsec:res-frente-critico} indica o outro caminho para essa pergunta, o protocolo
 de espalhamento da Seção~\ref{subsec:grassberger} aplicado exatamente em $\pcdin$, e também o que falta
-para segui-lo. O código já existe. O programa dos ciclos locais (Apêndice~\apref[ap:ciclos-locais]{ap:ciclos-locais})
-atualiza, a cada passo, só a vizinhança dos sítios que mudaram no passo anterior, e o custo por passo é
-proporcional ao número desses sítios, e não à rede. Ele já refez $18\,176$ realizações, $13\,600$ delas em
-$L=3201$, e permitiria milhares em redes de lado $4000$ ou mais, que não foram simuladas. Falta, primeiro, uma
+para segui-lo. O custo do cálculo já não é o obstáculo (Seção~\ref{sec:implementacao}). Falta, primeiro, uma
 definição de atividade ligada à frente, como o número de sítios conquistados pela primeira vez a cada passo,
 o análogo da camada da queima. Em $\Tent=1{,}07$, a repetição do estado detecta bem a parada da frente, mas
 nos valores maiores de $\Tent$ os ciclos longos a atrasam por milhares de passos. Falta, segundo, medir
 grandezas estáticas, que não dependem da escala de tempo, como a dimensão de massa da colônia em $\pcdin$ e a
 probabilidade de a colônia alcançar a distância $r$: elas testam a classe da percolação mesmo que a frente
-não avance uma camada por passo. A primeira estimativa da dimensão de massa, na Seção~\ref{subsec:res-frente-critico},
+não avance uma camada por passo. Os Testes~6 e~7 (Apêndice~\apref[ap:registro]{ap:registro}) gravaram o alcance
+máximo de cada realização de $L=3201$ e o passo do seu último sítio conquistado, de que se podem tirar essa
+probabilidade e a sobrevivência da frente. Até aqui, esses dados só foram usados para comparar duas distâncias
+(Tabela~\ref{tab:res-limiar-alcance}). A primeira estimativa da dimensão de massa, na Seção~\ref{subsec:res-frente-critico},
 fica perto de $1{,}9$, o valor da percolação, mas o estimador ainda tem desvios do tamanho da diferença
 para $2$. Com isso, os expoentes de $\Ps$, de $N_{\mathrm{at}}$ e de $\Rdois$ poderiam ser comparados
 diretamente com os da queima (Figura~\ref{fig:espalhamento-queima}), nos três degraus.

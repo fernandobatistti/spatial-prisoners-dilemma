@@ -12,7 +12,8 @@ Gemini 4 Neon, do Google, usados como revisores críticos; cada ponto que levant
 os dados antes de qualquer mudança. A última revisão do texto e dos programas de análise foi feita com o
 Claude Opus 5.6, com que foram escritos também os programas que refazem realizações por outros algoritmos
 (\texttt{verif\_limiar\_3201.py}, \texttt{dinamica\_local.py}, \texttt{teste6.py} e
-\texttt{analise\_teste6.py}). O modelo, os protocolos e os testes foram discutidos
+\texttt{analise\_teste6.py}), os do teste com sementes novas (\texttt{teste7.py}, \texttt{analise\_teste7.py} e
+\texttt{verif\_alcance\_3201.py}) e o que mede o custo das realizações (\texttt{custo\_realizacoes.py}). O modelo, os protocolos e os testes foram discutidos
 com essas ferramentas e decididos pelo autor, que responde pelos resultados e pelo texto. Os programas
 foram verificados contra resultados conhecidos da literatura e contra uma segunda implementação, escrita
 à parte também com o Claude Opus 5.5 (Capítulo~\ref{cap:validacao}). Por isso, a verificação independente
@@ -29,17 +30,60 @@ as vizinhanças, as regras de imitação, a mutação, a rotulagem de aglomerado
 estático de distância química e os observáveis da colônia
 (Seções~\ref{sec:modelo} a~\ref{sec:observaveis}). Os laços numéricos são compilados por
 Numba. Todos os sorteios são feitos em NumPy e passados aos núcleos compilados, pela razão
-explicada na Seção~\ref{sec:implementacao}.
+explicada na Seção~\ref{sec:implementacao}. Outros dois programas calculam a mesma invasão sem mutação, com o
+mesmo resultado e a um custo menor (Seção~\ref{sec:implementacao}). O \texttt{rodada\_janela.py} faz o cálculo
+só em volta da colônia, e a opção \texttt{-{}-conferir} o compara com o motor, passo a passo e realização a
+realização. O \texttt{dinamica\_local.py} atualiza só em volta dos sítios que mudaram e decide as colônias por
+ciclos locais (Apêndice~\ref{ap:ciclos-locais}). A sua opção \texttt{-{}-validar} refaz realizações gravadas e
+as compara, semente a semente, e \texttt{-{}-indecisas}, as que \texttt{diagnostico\_indecisos.py} tinha
+seguido.
 
-Cada experimento é um programa que configura o motor, varre os
+Cada experimento é um programa que configura o motor, ou um desses dois programas, varre os
 parâmetros e grava os resultados por semente:
 
 \begin{itemize}
     \item \texttt{varredura\_limiar\_dinamico.py}: protocolo de invasão determinística
-          (Seção~\ref{subsec:protocolo-deterministico}), origem dos dados da
+          (Seção~\ref{subsec:protocolo-deterministico}), origem dos dados de $L=51$ a $401$ da
           Seção~\ref{sec:res-limiar};
+    \item \texttt{limiar\_400\_paralelo.py}: completa o experimento principal até $400$
+          realizações em cada tamanho, em paralelo, gravando nos mesmos arquivos e na ordem das
+          sementes;
+    \item \texttt{varredura\_grosseira.py}: a varredura grosseira da
+          Seção~\ref{sec:res-limiar}, em paralelo, com o mesmo protocolo do experimento principal;
+    \item \texttt{varredura\_L801.py}: o quinto tamanho, $L=801$, em $\Tent=1{,}07$ e $1{,}29$
+          (Seção~\ref{subsec:res-limiar-validacao}), com o protocolo do experimento do limiar e teto de
+          $6000$ passos, em $4800$ realizações; a opção \texttt{-{}-conferir} refaz realizações já
+          gravadas e compara, semente a semente;
+    \item \texttt{testes\_estresse.py}: o sexto tamanho, $L=1601$, e o confronto em $7/5$ em
+          $L=801$ (Seções~\ref{subsec:res-limiar-validacao} e~\ref{subsec:res-limiar-quais}), em
+          paralelo; a opção \texttt{-{}-conferir} compara o cálculo na janela com o motor e com
+          realizações já gravadas, semente a semente;
+    \item \texttt{testes\_degraus.py}: os degraus depois de $4/3$ e de $3/2$ com $L=801$ e $1601$ e o
+          controle acima de $5/3$ (Seção~\ref{subsec:res-limiar-validacao}), em paralelo, com o
+          estado de cada realização anotado em $3000$, $6000$ e $12\,000$ passos; a opção
+          \texttt{-{}-conferir} compara esses estados com rodadas completas e com realizações já
+          gravadas, semente a semente;
+    \item \texttt{teste5.py}: a cauda de $P_{\mathrm{alc}}$ em $L=1601$, a grade de passo $0{,}0025$
+          nas casas em que a de $0{,}01$ não bastava, o teto de $48\,000$ passos para as realizações
+          indecisas de $\Tent=1{,}633$ em $L=1601$ e o sétimo tamanho, $L=3201$, em paralelo, com o
+          estado de cada realização anotado em $3000$, $6000$, $12\,000$ e $24\,000$ passos; a opção
+          \texttt{-{}-teste} refaz realizações já gravadas e compara, semente a semente;
+    \item \texttt{juntar\_teste5.py} e \texttt{teste5\_maquina2.py}: a divisão da última parte do
+          Teste~5 entre dois computadores, com as mesmas realizações de \texttt{teste5.py}; o primeiro
+          conta o que falta, confere campo a campo as realizações feitas nas duas máquinas e junta os
+          arquivos;
+    \item \texttt{teste6.py}: refaz por ciclos locais as $6886$ realizações que o motor deixou indecisas, com teto de
+          $100\,000$ passos, e as outras $11\,290$ de $L=3201$, em paralelo;
+    \item \texttt{teste7.py}: as $7200$ realizações de $L=3201$ com sementes novas da
+          Tabela~\ref{tab:res-limiar-alcance}, por ciclos locais e em paralelo; a opção \texttt{-{}-teste} refaz
+          realizações já gravadas e compara, semente a semente;
+    \item \texttt{testes\_banca.py}: a grade mais fina, as colônias iniciais de $5\times5$ e
+          $15\times15$ (Tabela~\ref{tab:res-limiar-robustez}) e os horizontes de $10/\taxamut$ e
+          $100/\taxamut$ da fronteira com mutação (Tabela~\ref{tab:res-mutacao-horizonte}), em paralelo;
     \item \texttt{mecanismo\_fronteira.py}: catálogo das razões críticas da fronteira,
           origem dos dados da Seção~\ref{sec:res-mecanismo};
+    \item \texttt{mecanismo\_1000\_paralelo.py}: completa o catálogo das razões da
+          Seção~\ref{sec:res-mecanismo} até $1000$ realizações por ponto, em paralelo;
     \item \texttt{espalhamento\_frente.py}: invasão comparada à queima do mesmo substrato,
           origem dos dados da Seção~\ref{sec:res-frente};
     \item \texttt{espalhamento\_rmedio.py} e \texttt{fig\_5\_05b\_expoente\_espalhamento.py}: o
@@ -64,13 +108,23 @@ parâmetros e grava os resultados por semente:
           limiar sem mutação lido da saída de \texttt{tabelas\_limiar.py}, e o nascimento de um
           núcleo, refeito a partir de uma realização;
     \item \texttt{evento\_raro.py}: protocolo quase-estático de mutação única, usado por
-          \texttt{final\_55.py} para gerar os dados da Seção~\ref{sec:res-evento-raro}.
+          \texttt{final\_55.py} para gerar os dados da Seção~\ref{sec:res-evento-raro};
+    \item \texttt{teste\_nucleacao.py}: refaz as realizações de $L=101$ da varredura com mutação, com
+          as sementes de $0$ a $99$, registrando a nucleação com critérios de $5$, $9$ e $15$ sítios, e
+          aplica as regras fixadas antes no arquivo \texttt{PREREGISTRO\_teste\_nucleacao.md}
+          (Seção~\ref{subsec:res-mut-janela}); a opção \texttt{-{}-conferir} compara o critério de
+          $9$ sítios com as realizações já gravadas;
+    \item \texttt{validacao\_ampliada.py}: as rodadas de validação do Capítulo~\ref{cap:validacao}
+          (as $300$ realizações por $\Tent$, o tamanho finito, as $1000$ de $\Tent=1{,}70$, a
+          Tabela~\ref{tab:val-livro-ci}, o caminhante, o controle balístico e a equivalência entre
+          os núcleos), todas pelo próprio motor.
 \end{itemize}
 
-Todos gravam incrementalmente, um arquivo por valor de $\Tent$, com o desfecho de cada
-semente. Podem ser interrompidos e retomados: ao recomeçar, cada um lê o que já existe e
-continua das sementes que faltam. Cada arquivo carrega um registro dos parâmetros com que foi
-gerado, e o programa recusa-se a misturar resultados de configurações diferentes.
+Os experimentos gravam os resultados aos poucos, à medida que as realizações terminam, e podem ser
+interrompidos e retomados: ao recomeçar, cada um lê o que já existe e continua das sementes que faltam. Os mais antigos, como o do
+experimento principal e o do catálogo, gravam um arquivo por valor de $\Tent$, com um registro dos parâmetros
+com que foi gerado, e recusam-se a misturar resultados de configurações diferentes. Os outros gravam uma linha
+por realização, com os seus parâmetros, a semente e o desfecho ou a série.
 
 Nos protocolos que gravam séries temporais, cada realização gera também um arquivo com uma linha
 por passo e as colunas da Tabela~\ref{tab:colunas} (Seção~\ref{sec:implementacao}).
@@ -130,13 +184,6 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
 \begin{itemize}
     \item \texttt{tab\_5\_02\_efeito\_limiares.py}: a Tabela~\ref{tab:res-limiares-efeito},
           a partir dos dados da Seção~\ref{sec:res-limiar}, sem simular;
-    \item \texttt{varredura\_grosseira.py}: a varredura grosseira da
-          Seção~\ref{sec:res-limiar}, em paralelo, com o mesmo protocolo do experimento principal;
-    \item \texttt{limiar\_400\_paralelo.py}: completa o experimento principal até $400$
-          realizações em cada tamanho, em paralelo, gravando nos mesmos arquivos e na ordem das
-          sementes;
-    \item \texttt{mecanismo\_1000\_paralelo.py}: completa o catálogo das razões da
-          Seção~\ref{sec:res-mecanismo} até $1000$ realizações por ponto, em paralelo;
     \item \texttt{busca\_canal\_retirada.py} e \texttt{fig\_5\_04b\_decisao\_local.py}: procuram,
           nas realizações do catálogo, o avanço e a retirada das Figuras~\ref{fig:decisao-avanco}
           e~\ref{fig:par-8-5}, contam os eventos da Tabela~\ref{tab:res-retirada-local}, citados na
@@ -152,36 +199,27 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           Apêndice~\ref{ap:cotas-limiar}, com os quatro critérios de saturação e as duas
           convenções para os indecisos, sem simular;
     \item \texttt{tab\_5\_03\_pareado\_limiares.py}: o confronto pareado ao cruzar cada limiar
-          $k/m$, nos quatro tamanhos, com o pior caso dos indecisos e a correção de Bonferroni
-          (Tabela~\ref{tab:res-pareado-L}), sem simular;
+          $k/m$, nos quatro tamanhos, com o pior caso dos indecisos, a correção de Bonferroni
+          (Tabela~\ref{tab:res-pareado-L}) e as mesmas células com as indecisas refeitas por
+          \texttt{teste6.py}, sem simular;
+    \item \texttt{custo\_realizacoes.py}: em quantos passos as realizações se decidem, as horas de
+          processador de $L=3201$ e o ganho da atualização local (Seção~\ref{sec:implementacao}), a partir
+          dos tempos gravados em cada realização, sem simular;
     \item \texttt{fig\_A\_mcnemar.py}: a distribuição binomial e o valor-p da
           Figura~\ref{fig:mcnemar-binomial}, conferido contra o de \texttt{binomtest}, sem ler dados;
-    \item \texttt{varredura\_L801.py}: o quinto tamanho, $L=801$, em $\Tent=1{,}07$ e $1{,}29$
-          (Seção~\ref{subsec:res-limiar-validacao}), com o protocolo do experimento do limiar e teto de
-          $6000$ passos, em $4800$ realizações; a opção \texttt{--conferir} refaz realizações já
-          gravadas e compara, semente a semente;
     \item \texttt{analise\_L801.py}: o teste fora da amostra de $L=801$ em $\Tent=1{,}07$ e $1{,}29$
           (Tabela~\ref{tab:res-limiar-validacao}), as estimativas com cinco tamanhos e a sensibilidade
           ao teto, sem simular;
-    \item \texttt{rodada\_janela.py}: a realização do experimento do limiar calculada só em volta
-          da colônia, com o mesmo desfecho, o mesmo território e o mesmo instante de decisão de
-          \texttt{varredura\_limiar\_dinamico.py}, conferidos passo a passo e realização a
-          realização (Seção~\ref{sec:implementacao});
     \item \texttt{verif\_limiar\_3201.py}: refaz, por outro algoritmo e sem usar o motor nem a janela, as
           $2400$ realizações de $\Tent=1{,}07$ em $L=3201$ e compara cada uma com a gravada
           (Tabela~\ref{tab:verificacoes-codigo}), em $10$ a $20$ minutos;
-    \item \texttt{dinamica\_local.py}: a invasão determinística atualizada só em volta dos sítios que
-          mudaram, com a decisão por ciclos locais, sem teto (Apêndice~\ref{ap:ciclos-locais}); a opção
-          \texttt{-{}-validar} refaz realizações gravadas e compara, semente a semente, e
-          \texttt{-{}-indecisas}, as que \texttt{diagnostico\_indecisos.py} tinha seguido;
-    \item \texttt{teste6.py}: refaz com ele as $6886$ realizações que o motor deixou indecisas, com teto de
-          $100\,000$ passos, e as outras $11\,290$ de $L=3201$, em paralelo;
     \item \texttt{analise\_teste6.py}: aplica as regras de \texttt{PREREGISTRO\_teste6.md}, escritas antes
           da rodada (Tabela~\ref{tab:res-limiar-teto} e Seção~\ref{subsec:res-limiar-quais}), sem simular;
-    \item \texttt{testes\_estresse.py}: o sexto tamanho, $L=1601$, e o confronto em $7/5$ em
-          $L=801$ (Seções~\ref{subsec:res-limiar-validacao} e~\ref{subsec:res-limiar-quais}), em
-          paralelo; a opção \texttt{-{}-conferir} compara o cálculo na janela com o motor e com
-          realizações já gravadas, semente a semente;
+    \item \texttt{analise\_teste7.py}: aplica as regras de \texttt{PREREGISTRO\_teste7.md}, escritas antes
+          da rodada (Tabela~\ref{tab:res-limiar-alcance}), sem simular;
+    \item \texttt{verif\_alcance\_3201.py}: refaz por força bruta, sem usar \texttt{dinamica\_local.py}, $720$ das
+          realizações de \texttt{teste7.py} e compara o alcance máximo de cada uma com o gravado
+          (Tabela~\ref{tab:verificacoes-codigo}), em cerca de duas horas de processador;
     \item \texttt{analise\_testes\_estresse.py}: aplica as previsões e as regras de decisão
           fixadas antes da simulação no arquivo \texttt{PREREGISTRO\_testes.md}
           (Tabela~\ref{tab:res-limiar-validacao}), sem simular;
@@ -191,21 +229,11 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
     \item \texttt{teste\_sem\_ajuste\_3201.py}: o mesmo teste com $L=1601$ e $3201$
           (Tabela~\ref{tab:teste-sem-ajuste-3201}), com as regras escritas antes no arquivo
           \texttt{PREREGISTRO\_saturacao\_3201.md}, sem simular;
-    \item \texttt{testes\_degraus.py}: os degraus depois de $4/3$ e de $3/2$ com $L=801$ e $1601$ e o
-          controle acima de $5/3$ (Seção~\ref{subsec:res-limiar-validacao}), em paralelo, com o
-          estado de cada realização anotado em $3000$, $6000$ e $12\,000$ passos; a opção
-          \texttt{-{}-conferir} compara esses estados com rodadas completas e com realizações já
-          gravadas, semente a semente;
     \item \texttt{analise\_testes\_degraus.py}: aplica as previsões e as regras de decisão fixadas
           antes da simulação no arquivo \texttt{PREREGISTRO\_teste4.md}, grava as previsões e a
           grade de $L=1601$ antes de existir dado desse tamanho e faz o teste sem ajuste com os
           pares novos (Tabelas~\ref{tab:res-limiar-validacao} e~\ref{tab:teste-sem-ajuste-degraus}), sem
           simular;
-    \item \texttt{teste5.py}: a cauda de $P_{\mathrm{alc}}$ em $L=1601$, a grade de passo $0{,}0025$
-          nas casas em que a de $0{,}01$ não bastava, o teto de $48\,000$ passos para as realizações
-          indecisas de $\Tent=1{,}633$ em $L=1601$ e o sétimo tamanho, $L=3201$, em paralelo, com o
-          estado de cada realização anotado em $3000$, $6000$, $12\,000$ e $24\,000$ passos; a opção
-          \texttt{-{}-teste} refaz realizações já gravadas e compara, semente a semente;
     \item \texttt{analise\_teste5.py}: aplica as previsões e as regras de decisão fixadas antes da
           simulação no arquivo \texttt{PREREGISTRO\_teste5.md} e grava as previsões e a grade de
           $L=3201$ antes de existir dado desse tamanho (Tabela~\ref{tab:res-limiar-validacao}), sem simular;
@@ -222,18 +250,9 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           uma mesma semente em tamanhos vizinhos guardam alguma relação, com a regra fixada antes no
           arquivo \texttt{PREREGISTRO\_independencia\_tamanhos.md} (Seção~\ref{sec:estatistica}),
           sem simular a dinâmica;
-    \item \texttt{juntar\_teste5.py} e \texttt{teste5\_maquina2.py}: a divisão da última parte do
-          Teste~5 entre dois computadores, com as mesmas realizações de \texttt{teste5.py}; o primeiro
-          conta o que falta, confere campo a campo as realizações feitas nas duas máquinas e junta os
-          arquivos;
     \item \texttt{cota\_suporte.py}: a cota sem ajuste de cada tamanho, com os dados até $L=1601$,
           e a distância entre a cota e o limiar, com o limiar abaixo ou acima dela, para alguns valores de
           $\beta$ (Apêndice~\ref{ap:cotas-superior}), sem simular;
-    \item \texttt{teste\_nucleacao.py}: refaz as realizações de $L=101$ da varredura com mutação, com
-          as sementes de $0$ a $99$, registrando a nucleação com critérios de $5$, $9$ e $15$ sítios, e
-          aplica as regras fixadas antes no arquivo \texttt{PREREGISTRO\_teste\_nucleacao.md}
-          (Seção~\ref{subsec:res-mut-janela}); a opção \texttt{-{}-conferir} compara o critério de
-          $9$ sítios com as realizações já gravadas;
     \item \texttt{verifica\_eps0.py}: a comparação entre o dilema estrito, $\epsP=10^{-5}$, e o
           fraco, $\epsP=0$, num passo de configurações sorteadas e em trajetórias completas, com o
           controle sobre os limiares $k/m$ (Seção~\ref{sec:modelo} e
@@ -261,10 +280,6 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           opção \texttt{-{}-resumo}, só relê o que gravou;
     \item \texttt{periodos\_atratores.py}: os períodos dos atratores com detector sem
           limite de período (Seção~\ref{sec:val-consistencia});
-    \item \texttt{validacao\_ampliada.py}: as rodadas de validação do Capítulo~\ref{cap:validacao}
-          (as $300$ realizações por $\Tent$, o tamanho finito, as $1000$ de $\Tent=1{,}70$, a
-          Tabela~\ref{tab:val-livro-ci}, o caminhante, o controle balístico e a equivalência entre
-          os núcleos), todas pelo próprio motor;
     \item \texttt{fig\_4\_03\_06\_nowak\_livro.py}: configura o motor para reproduzir as figuras
           do capítulo de jogos espaciais de \citet{nowak2006evolutionary} e confere o que o
           livro afirma sobre cada uma (Seção~\ref{sec:val-livro});
@@ -274,7 +289,8 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
 
 \noindent O programa \texttt{rodar\_verificacoes.py} executa sete deles em sequência. Os arquivos
 \texttt{PREREGISTRO\_*.md}, com as regras dos testes do Apêndice~\apref[ap:registro]{ap:registro},
-ficam na mesma pasta dos programas.
+ficam na mesma pasta dos programas. Nela está também o guia \texttt{LEIA-ME.md}, que dá, para cada figura e
+cada tabela, o programa, os dados de origem e o tempo que leva.
 
 \section{Reprodução}
 \label{sec:ap-cod-reproducao}
@@ -296,7 +312,9 @@ partir dos arquivos gravados, em cerca de dois minutos (o tempo do \emph{bootstr
 limiar, que reúnem também os tamanhos maiores, saem de \texttt{tabelas\_limiar.py}. Os tamanhos
 maiores, $L=801$, $1601$ e $3201$, têm programas próprios, listados acima, e custam muito mais: só o teste
 dos degraus da Seção~\ref{subsec:res-limiar-validacao} consumiu $4{,}5$, $66{,}4$ e $174{,}9$ horas de
-processador em $L=401$, $801$ e $1601$, divididas entre processos paralelos. O mesmo vale para os outros quatro experimentos, com os tempos indicados
+processador em $L=401$, $801$ e $1601$, divididas entre processos paralelos. As $13\,600$ realizações de
+$L=3201$ consumiram $1642$ horas na janela, em dois computadores, e $85$ quando refeitas por
+\texttt{teste6.py}. As $7200$ de \texttt{teste7.py}, com sementes novas, consumiram $47$. Os outros quatro experimentos se refazem do mesmo modo, com os tempos indicados
 no cabeçalho de cada programa.
 
 Cada \emph{script} traz, no próprio cabeçalho, a descrição do protocolo que implementa, o significado
@@ -321,13 +339,13 @@ O repositório está em
 \begin{center}
     \url{https://github.com/fernandobatistti/spatial-prisoners-dilemma},
 \end{center}
-e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.4}.
+e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.5}.
 
 Os dados brutos de todos os experimentos, com o resultado de cada realização, somam
-cerca de $340$~MB; os maiores são os do catálogo das razões ($109$~MB), do evento raro
+cerca de $350$~MB; os maiores são os do catálogo das razões ($109$~MB), do evento raro
 ($89$~MB) e da mutação ($59$~MB). Os do experimento principal, com o desfecho de cada uma das
-$156\,800$ realizações, ocupam cerca de $6$~MB, e os dos tamanhos $L=801$, $1601$ e $3201$, cerca de
-$14$~MB. Eles acompanham o código, de modo que as análises podem ser refeitas sem repetir a simulação. Eles
+$156\,800$ realizações, ocupam cerca de $6$~MB; os dos tamanhos $L=801$, $1601$ e $3201$, cerca de
+$14$~MB; e os dos Testes~6 e~7, cerca de $6$~MB. Eles acompanham o código, de modo que as análises podem ser refeitas sem repetir a simulação. Eles
 guardam o resultado semente a semente, e não médias, o que é o que torna possíveis os
 testes pareados usados nas Seções~\ref{sec:res-limiar} e~\ref{sec:res-mecanismo}: a mesma
 realização do substrato comparada entre dois valores de $\Tent$, no mesmo tamanho. Como

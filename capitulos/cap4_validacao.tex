@@ -478,7 +478,7 @@ Verificou-se também que o estado gravado no ponto de retomada corresponde à fa
 do instante final, de modo que uma continuação posterior não fica defasada.
 
 A detecção de ciclos fornece, como subproduto, a distribuição dos períodos dos atratores
-(Tabela~\ref{tab:val-periodos}). Para medi-la sem o limite de período usado nas séries, trinta realizações em $L=100$, foram reprocessadas por um programa de
+(Tabela~\ref{tab:val-periodos}). Para medi-la sem o limite de período usado nas séries, trinta realizações em $L=100$ foram reprocessadas por um programa de
 verificação (Apêndice~\apref[ap:codigo]{ap:codigo}) que guarda a assinatura de cada estado e
 detecta repetições de qualquer período num horizonte de $20\,000$ passos. Abaixo de $8/5$,
 todas as realizações entram em ciclo, com períodos que podem chegar a centenas de passos e
@@ -525,6 +525,10 @@ Seção~\ref{sec:implementacao} foram testados com valores que os disparam ($\Te
 o limiar $6/5$; $\epsP=0{,}05$; e $\pbur=0{,}407254$ com a vizinhança de Moore), e cada um
 disparou; um caso de controle, sem nenhum desses problemas, não disparou nenhum.
 
+À parte desses testes, as próprias realizações do limiar foram conferidas. Um programa com outro algoritmo
+refez $117\,600$ da varredura fina e $11\,290$ de $L=3201$, e nenhum desfecho mudou
+(Seção~\ref{sec:implementacao} e Tabela~\ref{tab:verificacoes-codigo}).
+
 Quanto ao custo computacional, na máquina usada (processador Intel de 16 \emph{threads},
 Windows 11, Python 3.12, NumPy 2.5 e Numba 0.67), a compilação inicial leva cerca de $5$~s,
 e o custo por passo está na Tabela~\ref{tab:val-custo}. O custo por sítio diminui com $L$, de
@@ -533,9 +537,10 @@ um custo $\order{L^2}$, e os observáveis geométricos respondem por $27\%$ a $4
 protocolo de invasão. Uma realização de $20\,000$ passos em $L=201$ leva cerca de $2$~min. No
 protocolo determinístico com parada antecipada, cada realização custa cerca de $0{,}4$~s, tanto
 em $L=101$ quanto em $L=201$, porque trava em poucas dezenas de passos (mediana de $46$ em dez
-realizações), o que torna viáveis as varreduras do Capítulo~\ref{cap:resultados}. Os tempos
+realizações), o que torna viável a varredura fina do Capítulo~\ref{cap:resultados}, até $L=401$. Os tempos
 são de uma única execução do programa de medida (Apêndice~\apref[ap:codigo]{ap:codigo}), cuja
-saída acompanha os dados.
+saída acompanha os dados. Os tamanhos maiores custam mais, e os programas que os tornaram viáveis estão na
+Seção~\ref{sec:implementacao}, com o tempo de cada um.
 
 \begin{table}[htbp]
     \centering

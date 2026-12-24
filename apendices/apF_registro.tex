@@ -10,22 +10,31 @@ teste, sem ajuste depois de ver os dados, e é relatado como saiu, inclusive qua
 Tabela~\ref{tab:registro} lista as regras e os vereditos, e os parágrafos seguintes dizem o que cada
 teste perguntava e o que já se sabia quando as regras foram escritas.
 
-\begin{table}[htbp]
-    \centering
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lc>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.7cm}%
+        >{\raggedright\arraybackslash}p{2.6cm}@{}}
     \caption[Os testes com regras fixadas antes]{As regras fixadas antes de cada teste e os seus
     vereditos. Data: quando as regras foram escritas, sempre em 2026. No primeiro teste fora da
     amostra, a data é a do programa que calcula a previsão, entregue antes da simulação; a regra só
     foi escrita em 08/12 e aplicada a ele depois. No teste da independência e no teste sem ajuste, os
     dados já existiam; o segundo não é cego. No Teste~6, as realizações são as já gravadas, refeitas por
-    ciclos locais.}
-    \label{tab:registro}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.7cm}%
-        >{\raggedright\arraybackslash}p{2.6cm}@{}}
+    ciclos locais; no Teste~7, são novas.}
+    \label{tab:registro} \\
         \toprule
         teste & data & regra & veredito & onde \\
         \midrule
+    \endfirsthead
+        \multicolumn{5}{@{}l}{Tabela~\ref{tab:registro} (continuação)} \\[2pt]
+        \toprule
+        teste & data & regra & veredito & onde \\
+        \midrule
+    \endhead
+        \bottomrule
+    \endfoot
+        \bottomrule
+        \multicolumn{5}{c}{Fonte: o autor.} \\
+    \endlastfoot
         quinto tamanho & 27/11 & previsão de $L=801$, $\Tent=1{,}07$ e $1{,}29$ & confirmada nos dois &
             Tabela~\ref{tab:res-limiar-validacao} \\
         \addlinespace
@@ -78,10 +87,12 @@ teste perguntava e o que já se sabia quando as regras foram escritas.
           & & deslocamento em $7/5$, sem indecisas & confirmado & Seção~\ref{subsec:res-limiar-quais} \\
           & & meia altura, com os desfechos novos & muda menos que meia banda &
             Seção~\ref{subsec:res-limiar-validacao} \\
-        \bottomrule
-    \end{tabular}
-    \par\smallskip\footnotesize Fonte: o autor.
-\end{table}
+        \addlinespace
+        7 & 24/12 & razão entre os alcances, $14$ previsões & as $14$ confirmadas &
+            Tabela~\ref{tab:res-limiar-alcance} \\
+          & & casa do limiar em cada $\Tent$ & há uma nos seis & Seção~\ref{subsec:res-limiar-validacao} \\
+          & & ponta de baixo em $1{,}29$ & estabelecida & Seção~\ref{subsec:res-limiar-diagrama} \\
+\end{longtable}}
 
 O primeiro teste fora da amostra, com o quinto tamanho em $\Tent=1{,}07$ e $1{,}29$, veio antes desse
 procedimento. O programa da simulação, \texttt{varredura\_L801.py}, e o da análise,
@@ -144,7 +155,8 @@ fazê-lo e como cada resultado entraria no texto. Em $\Tent=1{,}07$, $\pbur=0{,}
 critérios, e saíram do texto a leitura de $P_\infty^{\mathrm{din}}(0{,}360)$ perto de $0{,}69$ e o limite
 da separação que dependia dela. Em $\Tent=1{,}29$, os dois diagnósticos sem ajuste discordaram. A decisão
 de não redefinir a ponta de baixo do intervalo sem ajuste e de dizer que ela não está estabelecida ali
-foi tomada depois de ver o resultado (Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}).
+foi tomada depois de ver o resultado (Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}). O Teste~7 voltou a
+essa pergunta.
 
 O Teste~6 foi escrito em 23/12/2026, no arquivo \texttt{PREREGISTRO\_teste6.md}, antes de refazer por ciclos
 locais qualquer realização gravada com $L\ge801$. Ele perguntava o destino das $6886$ que o teto deixara
@@ -156,4 +168,15 @@ previsões escritas antes se cumpriram. Nenhuma das $11\,290$ saiu diferente, e,
 indecisas ancoram. Em $\Tent=1{,}633$, nenhuma alcança a borda na cota, mas $56$ das $400$ seguem sem decisão
 nela. O deslocamento em $7/5$ passa na regra do Teste~2, sobre as mesmas realizações; o veredito do Teste~2 fica
 como saiu. A conferência gravou ainda o alcance máximo de cada realização de $L=3201$, declarado exploratório
-no registro, que não decide nada.
+no registro, que não decide nada, mas de que nasceu o teste seguinte.
+
+O Teste~7 foi escrito em 24/12/2026, no arquivo \texttt{PREREGISTRO\_teste7.md}, publicado com os seus programas
+na versão 1.4 do repositório, antes da rodada. A pergunta, se a frente que passa de $r=800$ chega a $r=1599$, e
+a regra que a responde nasceram dos números exploratórios do Teste~6, que o registro reproduz. Por isso, o teste
+usa $400$ sementes novas por ponto, de $2400$ a $2799$, que nenhum outro experimento tinha usado em $L=3201$.
+São $18$ pontos, três em cada um dos seis valores de $\Tent$ com os sete tamanhos. Quatorze tinham previsão, e
+todas se cumpriram. Os outros quatro, dentro da barra da estimativa de ponto, foram declarados sem previsão: um
+satura, um decai e dois não decidem. Pela regra escrita para $\Tent=1{,}29$, a ponta de baixo do intervalo sem
+ajuste ficou estabelecida, e a ressalva saiu do texto. O registro fixou também o que não mudaria: o cruzamento,
+a cota, a extrapolação e a estimativa de ponto. Em $\Tent=1{,}633$, o veredito de $\pbur=0{,}1475$ mudaria se as
+$125$ indecisas alcançassem a borda, e vale só para o teto de $100\,000$ passos.

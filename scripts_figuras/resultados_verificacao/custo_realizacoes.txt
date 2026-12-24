@@ -1,0 +1,33 @@
+1. QUANDO AS REALIZAÇÕES SE DECIDEM
+
+Varredura fina, L = 51 a 401, teto de 3000 passos: 156800 realizações
+  desfecho                n   fração   passo da decisão: mediana   percentil 90
+  ancoram             61500   0,392                          34            155
+  alcançam a borda    94721   0,604                          66            263
+  indecisas no teto     579   0,004                        3000           3000
+  todas: mediana 53, percentil 90 248; decididas em até 250 passos: 90,3%
+
+L = 3201, seis valores de b, teto de 24 000 passos: 13600 realizações
+  desfecho                n   fração   passo da decisão: mediana   percentil 90
+  ancoram              6600   0,485                         416           3455
+  alcançam a borda     4690   0,345                        3578           6381
+  indecisas no teto    2310   0,170                       24000          24000
+  todas: mediana 2888, percentil 90 24000; decididas em até 250 passos: 19,2%
+
+2. AS HORAS DE PROCESSADOR DE L = 3201 NA JANELA (Teste 5, Parte D, nos dois computadores)
+  ancoram: 38,0 h; alcançam a borda: 974,9 h; indecisas no teto: 628,9 h; todas: 1641,8 h
+  a mais longa: 3,85 h
+  as mesmas 13 600 por ciclos locais, com teto de 100 000 passos: 84,8 h
+  as 7200 do Teste 7, com sementes novas, no mesmo teto: 47,0 h
+
+3. O GANHO, NAS REALIZAÇÕES DE L = 3201 FEITAS DUAS VEZES NO MESMO COMPUTADOR
+  divisão conferida pelos tempos das que param antes de 200 passos: sementes 0 a 198, de 6,5 a 14,1 s; 222 a 399, de 1,6 a 4,1 s
+  realizações com as sementes de 222 a 399: 6052
+  b       realizações   janela (h)   ciclos locais (h)   razão   mediana das que alcançam: janela (s)   ciclos locais (s)
+  1,070         1068         57,2                 0,7    84,4                                   458                 3,6
+  1,290          890         81,7                 0,9    90,0                                   467                 7,1
+  1,367          890         71,4                 0,9    81,5                                   528                11,9
+  1,450          890         72,5                 1,7    43,1                                   564                24,1
+  1,550         1246        132,4                 1,6    85,0                                   624                11,6
+  1,633         1068        189,4                33,0     5,7                                   922               170,9
+  todos         6052        604,6                38,7    15,6                                   544                10,5

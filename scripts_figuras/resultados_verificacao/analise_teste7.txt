@@ -1,0 +1,38 @@
+TESTE 7 — a frente que passou de r = 800 chega a r = 1599? (regras em PREREGISTRO_teste7.md)
+L = 3201, 400 sementes novas por ponto. razão = n(1599)/n(800); S satura, D decai, ? não decide (regra 1)
+
+1. OS PONTOS
+      b       p   n(400)   n(800)   n(1599)    razão   intervalo de 95%   regra 1   indecisas   no pior caso   sementes 0 a 399: n(800), n(1599), regra 1
+  1,070  0,3550      344      344       344   1,0000    0,9893 a 1,0000         S           0            ---                   346, 346, S
+  1,070  0,3575      325      316       314   0,9937    0,9773 a 0,9992         S           0            ---                   ---
+  1,070  0,3600      292      276       247   0,8949    0,8526 a 0,9285         D           0            ---                   258, 222, D
+  1,290  0,3500      324      323       323   1,0000    0,9886 a 1,0000         S           0            ---                   318, 318, S
+  1,290  0,3525      302      279       267   0,9570    0,9261 a 0,9776         ?           0            ---                   ---
+  1,290  0,3550      248      191       126   0,6597    0,5878 a 0,7265         D           0            ---                   205, 136, D
+  1,367  0,2000      350      350       350   1,0000    0,9895 a 1,0000         S           0            ---                   359, 359, S
+  1,367  0,2050      315      305       302   0,9902    0,9715 a 0,9980         S           0            ---                   ---
+  1,367  0,2100      231      161        79   0,4907    0,4112 a 0,5706         D           0            ---                   153, 71, D
+  1,450  0,2000      367      367       367   1,0000    0,9900 a 1,0000         S           0            ---                   364, 364, S
+  1,450  0,2050      331      329       329   1,0000    0,9889 a 1,0000         S           0            ---                   ---
+  1,450  0,2100      253      217       182   0,8387    0,7829 a 0,8850         D           0            ---                   239, 189, D
+  1,550  0,1325      310      301       299   0,9934    0,9762 a 0,9992         S           0            ---                   309, 307, S
+  1,550  0,1340      267      248       214   0,8629    0,8137 a 0,9032         D           0            ---                   ---
+  1,550  0,1350      246      207       130   0,6280    0,5583 a 0,6940         D           0            ---                   198, 137, D
+  1,633  0,1450      306      305       303   0,9934    0,9765 a 0,9992         S           8              S                   315, 314, S
+  1,633  0,1460      281      266       257   0,9662    0,9367 a 0,9844         ?          37              S                   ---
+  1,633  0,1475      217      167       113   0,6766    0,6000 a 0,7469         D         125              S                   196, 117, D
+
+2. A CASA DO LIMIAR EM CADA b (regra 2): entre o maior p que satura e o menor que decai
+  1,070: entre 0,3575 e 0,3600; cruzamento 0,3579 dentro, estimativa de ponto 0,3590 dentro
+  1,290: entre 0,3500 e 0,3550; cruzamento 0,3508 dentro, estimativa de ponto 0,3516 dentro
+  1,367: entre 0,2050 e 0,2100; cruzamento 0,2053 dentro, estimativa de ponto 0,2054 dentro
+  1,450: entre 0,2050 e 0,2100; cruzamento 0,2066 dentro, estimativa de ponto 0,2080 dentro
+  1,550: entre 0,1325 e 0,1340; cruzamento 0,1323 FORA, estimativa de ponto 0,1330 dentro
+  1,633: entre 0,1450 e 0,1475; cruzamento 0,1459 dentro, estimativa de ponto 0,1461 dentro
+
+3. A PONTA DE BAIXO EM b = 1,29 (regra 3)
+  p = 0,350 satura: a ponta de baixo do intervalo sem ajuste, o cruzamento em 0,3508, FICA ESTABELECIDA
+
+4. AS PREVISÕES (seção 4 do pré-registro)
+  14 de 14 certas
+  sem previsão: b = 1,290, p = 0,3525: ?, b = 1,367, p = 0,2050: S, b = 1,550, p = 0,1340: D, b = 1,633, p = 0,1460: ?

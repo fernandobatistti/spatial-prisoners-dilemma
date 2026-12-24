@@ -89,8 +89,7 @@ Capítulo~\ref{cap:validacao}, onde os períodos observados são altos.
 Nas varreduras do Capítulo~\ref{cap:resultados}, em que
 interessa apenas o desfecho e não a série, guarda-se uma assinatura \emph{hash} de cada
 estado já visitado, num conjunto. A detecção passa a cobrir qualquer período, ao
-custo de memória proporcional ao número de estados distintos visitados, que é pequeno,
-porque a maioria das realizações ancora em poucas dezenas de passos. Isso é necessário,
+custo de uma assinatura por passo na memória. Isso é necessário,
 porque perto do limiar aparecem ciclos longos, que uma janela curta não enxerga e que fariam cada realização correr até
 $T_{\max}$.
 
@@ -98,7 +97,7 @@ Por acaso, duas configurações diferentes podem ter a mesma assinatura, e o pro
 num ciclo falso. Entre $n$ estados visitados há $n(n-1)/2\approx n^2/2$ pares, e cada par de
 configurações diferentes tem a mesma assinatura de $128$ bits com probabilidade $2^{-128}$. A chance
 de um ciclo falso é, portanto, cerca de $n^2/2^{129}$; com o \emph{hash} de $64$ bits do Python, cerca
-de $n^2/2^{65}$. No pior caso de cada um, $24\,000$ passos com o primeiro e $3000$ com o segundo, essas
+de $n^2/2^{65}$. No pior caso de cada um, $48\,000$ passos com o primeiro e $3000$ com o segundo, essas
 chances são da ordem de $10^{-30}$ e de $10^{-13}$. Exigir que as assinaturas coincidam também no passo
 seguinte elevaria ao quadrado a chance de coincidência de cada par; com esses números, essa
 confirmação não foi necessária.
@@ -123,12 +122,9 @@ com muitos sítios que mudam de estratégia, em pedaços que não influenciam un
 período. A rede só volta a um estado seu depois do mínimo múltiplo comum de todos os períodos, que cresce
 depressa com o número de pedaços. O programa \texttt{dinamica\_local.py} faz a mesma pergunta por partes.
 
-O primeiro ingrediente é a atualização local. A estratégia de um sítio no passo seguinte depende só dos
-sítios a até duas casas dele: dos vizinhos, que ele pode imitar, e dos vizinhos dos vizinhos, que decidem os
-ganhos. Um sítio que não tem, a até duas casas, nenhum que acabou de mudar também não muda. Basta, então,
-refazer as decisões em torno dos que mudaram, com a regra da razão crítica do
-Apêndice~\apref[ap:razao-critica]{ap:razao-critica}. O resultado é exato, e o custo de um passo é
-proporcional ao número de sítios que mudam, e não à rede.
+O primeiro ingrediente é a atualização local da Seção~\ref{sec:implementacao}. A cada passo, só se refazem
+as decisões dos sítios a até duas casas dos que acabaram de mudar, porque nenhuma outra depende deles. O
+resultado é exato, e o custo de um passo é proporcional ao número de sítios que mudam.
 
 O segundo são os grupos. Dois sítios que mudam ficam no mesmo grupo se a decisão de algum sítio depende dos
 dois. Enquanto nenhum outro sítio mudar por perto, cada grupo evolui sozinho, e um grupo que volta a um

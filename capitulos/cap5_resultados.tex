@@ -92,9 +92,8 @@ indecisas que restam, e por isso não é a incerteza do limiar.
     à cota $\pbur_0$, com as indecisas contadas como não alcance. Indecisas em $\pbur_0$: quantas das
     $400$ realizações seguem sem decisão ali, no tamanho que dá a cota, depois de refeitas por ciclos locais
     com teto de $100\,000$ passos; onde são zero, a cota vale para qualquer teto. Em $\Tent=1{,}633$, a cota
-    sem teto é $0{,}18$ e vem de $L=801$: nos tamanhos maiores, restam indecisas até o fim da grade. Em
-    $\Tent=1{,}29$, a ponta de baixo do intervalo não está estabelecida (ver texto). Extrapolação: o termo
-    constante da
+    sem teto é $0{,}18$ e vem de $L=801$: nos tamanhos maiores, restam indecisas até o fim da grade.
+    Extrapolação: o termo constante da
     Eq.~\eqref{eq:met-extrapolacao}, ajustada a todos os tamanhos; em $\Tent=1{,}367$ e $1{,}45$, a
     restrição do ajuste está ativa, e a extrapolação fica junto da menor meia altura
     (Seção~\ref{subsec:res-limiar-tamanho}). Estimativa de ponto: o ponto médio entre o cruzamento e a
@@ -160,7 +159,10 @@ fica dentro dessa faixa. Essa faixa é mais larga que o intervalo sem ajuste da 
 porque a sua ponta de baixo não é o cruzamento, e sim o último ponto que satura pelo critério mais
 estrito. Em $\pbur=0{,}350$, $P_{\mathrm{alc}}$ vale $0{,}9250$, $0{,}9425$ e $0{,}9325$ em $L=801$,
 $1601$ e $3201$, e em $0{,}355$, $0{,}8525$, $0{,}8950$ e $0{,}8650$. Nenhum dos dois cai ao longo de
-duas duplicações de $L$, enquanto em $0{,}360$ ele cai de $0{,}7125$ para $0{,}6875$ e $0{,}5550$.
+duas duplicações de $L$, enquanto em $0{,}360$ ele cai de $0{,}7125$ para $0{,}6875$ e $0{,}5550$. Um teste
+com sementes novas, o Teste~7, põe o limiar numa casa mais estreita dessa faixa, de $0{,}3575$ a $0{,}360$,
+mas por um critério só (Seção~\ref{subsec:res-limiar-validacao}). A faixa citada no resto do texto continua a
+ser a mais larga, que todos os critérios sustentam.
 
 Existe, assim, uma faixa larga na fração de buracos em que há caminho aberto de lado a lado e a
 cooperação não o percorre. O gargalo nessa faixa não é a geometria, e sim a condição local da
@@ -168,16 +170,18 @@ Seção~\ref{subsec:ancoramento}: um cooperador num corredor estreito tem poucos
 quem somar ganho, e nenhum vizinho tem motivo para imitá-lo. É a confirmação quantitativa da hipótese H1
 (Seção~\ref{sec:hipoteses}).
 
-Em $\Tent=1{,}29$, os diagnósticos sem ajuste discordam. O cruzamento de $L=1601$ e $3201$ fica em
-$0{,}3508$, mas, abaixo dele, $P_{\mathrm{alc}}$ ainda cai de um tamanho para o outro: de $0{,}9575$ para
-$0{,}9175$ em $\pbur=0{,}345$ e de $0{,}8625$ para $0{,}7950$ em $0{,}350$. O teste sem ajuste só vê
-saturação em $0{,}345$, e só pelo critério da razão. Como abaixo do limiar $P_{\mathrm{alc}}$ também cai
-com $L$ até se estabilizar, a queda pode vir de uma rede ainda pequena, ou de um limiar abaixo do
-cruzamento. Parte dela pode vir também de uma flutuação para cima em $L=1601$: nesses dois pontos, as
-redes de $L=801$ alcançam menos que as de $1601$, com $P_{\mathrm{alc}}$ de $0{,}9325$ e $0{,}8475$. Com
-os tamanhos simulados, a ponta de baixo do intervalo sem ajuste não está estabelecida nesse valor de
-$\Tent$. Nos outros quatro com os sete tamanhos, a casa da grade em que o teste põe o limiar, com as
-indecisas contadas como não alcance, contém a estimativa de ponto
+Em $\Tent=1{,}29$, a comparação entre os dois maiores tamanhos parecia contrariar o cruzamento, que fica em
+$0{,}3508$. Abaixo dele, $P_{\mathrm{alc}}$ ainda cai de $L=1601$ para $3201$: de $0{,}9575$ para $0{,}9175$ em
+$\pbur=0{,}345$ e de $0{,}8625$ para $0{,}7950$ em $0{,}350$. O teste sem ajuste só vê saturação em
+$0{,}345$, e só pelo critério da razão. Essa queda, porém, compara duas amostras de substratos. A colônia só
+sente o tamanho da rede quando chega à borda. Alcançar a borda de $L=1601$ e passar da distância $800$ em
+$L=3201$ têm, por isso, a mesma probabilidade, a menos de um sítio. O Teste~7 refez a pergunta dentro de uma
+só amostra, com $400$ sementes novas por ponto e as regras fixadas antes
+(Seção~\ref{subsec:res-limiar-validacao}). Em $\pbur=0{,}350$, as $323$ frentes que passam da distância $800$
+chegam todas à borda, em $1599$. Pela regra, a ponta de baixo do intervalo sem ajuste fica estabelecida também
+nesse valor de $\Tent$: o cruzamento está $0{,}0008$ acima de um ponto que satura e abaixo do primeiro que decai,
+$0{,}355$. Nos outros quatro com os sete tamanhos, a casa da grade em que o teste sem ajuste põe
+o limiar, com as indecisas contadas como não alcance, contém a estimativa de ponto
 (Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}).
 
 O limiar cai em degraus: $\pcdin$ fica entre cerca de $0{,}35$ e $0{,}36$ em todo o intervalo
@@ -198,8 +202,7 @@ produzem degraus grandes, e a Seção~\ref{subsec:res-limiar-quais} mostra o que
     valores de $\Tent$, de $\pbur=0$ a $\pc$; (b) e (c)~os mesmos dados perto dos degraus, entre $1$ e
     $4/3$ e entre $4/3$ e $5/3$. Barra cinza: o intervalo sem ajuste, do cruzamento do território dos
     dois maiores tamanhos à cota $\pbur_0$; pontilhado: o trecho até a cota sem teto, que só é maior em
-    $\Tent=1{,}633$; em (b) e (c), as barras que passam da janela são cortadas. Em $\Tent=1{,}29$, a ponta de baixo da
-    barra não está estabelecida (ver texto). Ponto preto: a estimativa de
+    $\Tent=1{,}633$; em (b) e (c), as barras que passam da janela são cortadas. Ponto preto: a estimativa de
     ponto com sete tamanhos, até $L=3201$; círculo aberto: a de quatro tamanhos, de $L=51$ a $401$, nos
     quatro valores de $\Tent$ simulados só até $L=401$ e, deslocada para a direita, em $\Tent=1{,}07$ e
     $1{,}29$, para comparar os degraus em $8/7$ e $5/4$ com o mesmo número de tamanhos; barra vertical: a
@@ -341,6 +344,10 @@ O destino dessas $147$ colônias foi decidido depois, por ciclos locais, com a l
 escrita antes (Teste~6, Apêndice~\apref[ap:registro]{ap:registro}). Todas ancoram. Sem indecisos, o pior
 caso é o próprio teste, $53$ contra $25$, e o deslocamento em $7/5$ está confirmado. São as mesmas
 realizações, e não um teste novo: o que mudou foi conhecer o destino das que faltavam.
+
+O Teste~6 decidiu também todas as indecisas das células da Tabela~\ref{tab:res-pareado-L}. Em $5/4$ e $7/5$,
+elas ancoram, e o pior caso passa a ser o próprio teste. Em $8/5$, duas alcançam a borda em $\Tent=1{,}633$:
+as que perdem a invasão passam de $24$ a $23$ em $L=101$ e de $7$ a $6$ em $L=401$, e a conclusão não muda.
 
 Nas células vizinhas, sem inferência, $\pbur=0{,}20$ dá o mesmo sentido: $33$ realizações passam a
 invadir e $17$ deixam de invadir (valor-p de $0{,}033$). Em $\pbur=0{,}24$, nenhuma realização invade dos
@@ -616,8 +623,8 @@ na borda de cima. O teste sem ajuste do Apêndice~\apref[ap:cotas-teste]{ap:cota
 $P_{\mathrm{alc}}$ ponto a ponto entre dois tamanhos, sem usar nenhuma das estimativas. Com o par
 $(1601,3201)$ e as indecisas contadas como não alcance, ele põe o limiar em casas da grade que contêm a
 estimativa de ponto em cinco dos seis valores de $\Tent$, em $1{,}07$ por três dos seus quatro critérios.
-Em $1{,}29$, ele vê $P_{\mathrm{alc}}$ ainda cair abaixo do cruzamento
-(Seção~\ref{subsec:res-limiar-diagrama}).
+Em $1{,}29$, ele vê $P_{\mathrm{alc}}$ ainda cair abaixo do cruzamento, uma queda entre duas amostras que o
+Teste~7, adiante, não encontra dentro de uma só.
 
 \begin{table}[htbp]
     \centering
@@ -706,6 +713,87 @@ passos, e o de $L=1601$ de $6000$ a $12\,000$, já movia as estimativas de ponto
     \par\smallskip\footnotesize Fonte: o autor.
 \end{table}
 
+O Teste~6 gravou também o alcance máximo $r$ de cada realização de $L=3201$, isto é, o maior valor que o
+alcance da Eq.~\eqref{eq:alcance} toma ao longo dela. Com ele, o teste sem ajuste pode ser feito dentro de uma
+só amostra: das frentes que passam de $r=800$, quantas chegam à borda, em $r=1599$? Como passar de $r=800$ em
+$L=3201$ e alcançar a borda de $L=1601$ têm a mesma probabilidade, a menos de um sítio, essa razão estima
+$P_{\mathrm{alc}}(3201)/P_{\mathrm{alc}}(1601)$ sem a flutuação entre dois conjuntos de substratos. Abaixo do
+limiar, ela tende a $1$ quando as distâncias crescem, e, acima dele, a $0$.
+
+A pergunta nasceu dos números do Teste~6, que eram exploratórios. O Teste~7 a repetiu, por isso, com
+realizações que não entraram neles, $400$ por ponto, em três valores de $\pbur$ para cada um dos seis valores
+de $\Tent$. As previsões e as regras foram publicadas antes da rodada
+(Apêndice~\apref[ap:registro]{ap:registro}). Um ponto satura se o intervalo exato de $95\%$ da razão
+(Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}) fica todo em $0{,}95$ ou acima, decai se fica
+todo abaixo e não decide nos outros casos. O corte é o do critério da razão no teste sem ajuste, e o
+Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste} o discute.
+
+A Tabela~\ref{tab:res-limiar-alcance} traz o resultado. Em $\Tent=1{,}29$ e $\pbur=0{,}350$, as $323$ frentes
+que passam de $r=800$ chegam todas à borda, e a ponta de baixo do intervalo sem ajuste fica, pela regra,
+estabelecida ali. A queda de $P_{\mathrm{alc}}$ que a punha em dúvida vinha da diferença entre amostras. Nas
+duas de $L=3201$, $318$ e $323$ das $400$ colônias passam de $r=800$, e na de $L=1601$, $345$ tinham alcançado
+a borda, que fica à mesma distância, a menos de um sítio. Nos seis valores de $\Tent$, os pontos que saturam ficam todos abaixo dos
+que decaem, e o limiar fica numa casa de largura $0{,}0015$ a $0{,}005$, que contém a estimativa de ponto. O
+cruzamento cai dentro dessa casa em cinco valores e, em $1{,}55$, logo abaixo dela, em $0{,}1323$ contra
+$0{,}1325$. Os oito pontos do teste que ficam abaixo dele saturam, como se espera de uma estimativa inferior.
+As $14$ previsões escritas antes se cumpriram. Dos quatro pontos sem previsão, todos dentro da barra da
+estimativa de ponto, dois não decidiram.
+
+Essas casas são mais estreitas que os intervalos da Tabela~\ref{tab:res-limiar}, mas não os substituem. Elas
+vêm de um critério só, com um corte escolhido, e o registro do teste manteve o cruzamento e a cota como
+resultado principal. Saturar quer dizer, aqui, que a probabilidade de alcance cai no máximo $5\%$ entre $r=800$
+e $1599$, com $95\%$ de confiança, e não que ela deixe de cair em distâncias maiores. Em $\Tent=1{,}633$, além disso, a ponta de cima da casa depende do teto: em
+$\pbur=0{,}1475$, $125$ das $400$ realizações seguem indecisas em $100\,000$ passos, e, com elas contadas
+como alcance, o ponto passaria a saturar.
+
+\begin{table}[htbp]
+    \centering
+    \caption[O teste sem ajuste dentro de uma só amostra]{O teste sem ajuste dentro de uma só amostra, em
+    $L=3201$: das frentes que passam de $r=800$, quantas chegam à borda, em $r=1599$. $n(r)$: quantas das $400$
+    realizações do ponto têm alcance máximo de ao menos $r$. Teste~7: sementes de $2400$ a $2799$, ciclos locais
+    e teto de $100\,000$ passos; as indecisas contam como não alcance. Razão: $n(1599)/n(800)$, com o seu
+    intervalo exato de $95\%$. S: satura, com o intervalo todo em $0{,}95$ ou acima; D: decai, com ele todo
+    abaixo; ?: não decide. Em $\Tent=1{,}633$, com todas as indecisas contadas como alcance, os três pontos
+    saturariam. À direita, os números do Teste~6, com as sementes de $2000$ a $2399$: são exploratórios, e deles
+    nasceu a pergunta.
+    \codigo[teste7.py e teste6.py]{analise\_teste7.py}}
+    \label{tab:res-limiar-alcance}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc@{}}
+        \toprule
+        & & \multicolumn{6}{c}{Teste~7} & \multicolumn{3}{c}{Teste~6 (exploratório)} \\
+        \cmidrule(lr){3-8}\cmidrule(l){9-11}
+        $\Tent$ & $\pbur$ & $n(800)$ & $n(1599)$ & razão & intervalo de $95\%$ & veredito & indecisas & $n(800)$ & $n(1599)$ & veredito \\
+        \midrule
+        $1{,}07$ & $0{,}355$ & $344$ & $344$ & $1{,}0000$ & $0{,}9893$ a $1{,}0000$ & S & $0$ & $346$ & $346$ & S \\
+                 & $0{,}3575$ & $316$ & $314$ & $0{,}9937$ & $0{,}9773$ a $0{,}9992$ & S & $0$ & --- & --- & --- \\
+                 & $0{,}360$ & $276$ & $247$ & $0{,}8949$ & $0{,}8526$ a $0{,}9285$ & D & $0$ & $258$ & $222$ & D \\
+        \addlinespace
+        $1{,}29$ & $0{,}350$ & $323$ & $323$ & $1{,}0000$ & $0{,}9886$ a $1{,}0000$ & S & $0$ & $318$ & $318$ & S \\
+                 & $0{,}3525$ & $279$ & $267$ & $0{,}9570$ & $0{,}9261$ a $0{,}9776$ & ? & $0$ & --- & --- & --- \\
+                 & $0{,}355$ & $191$ & $126$ & $0{,}6597$ & $0{,}5878$ a $0{,}7265$ & D & $0$ & $205$ & $136$ & D \\
+        \addlinespace
+        $1{,}367$ & $0{,}20$ & $350$ & $350$ & $1{,}0000$ & $0{,}9895$ a $1{,}0000$ & S & $0$ & $359$ & $359$ & S \\
+                 & $0{,}205$ & $305$ & $302$ & $0{,}9902$ & $0{,}9715$ a $0{,}9980$ & S & $0$ & --- & --- & --- \\
+                 & $0{,}21$ & $161$ & $79$ & $0{,}4907$ & $0{,}4112$ a $0{,}5706$ & D & $0$ & $153$ & $71$ & D \\
+        \addlinespace
+        $1{,}45$ & $0{,}20$ & $367$ & $367$ & $1{,}0000$ & $0{,}9900$ a $1{,}0000$ & S & $0$ & $364$ & $364$ & S \\
+                 & $0{,}205$ & $329$ & $329$ & $1{,}0000$ & $0{,}9889$ a $1{,}0000$ & S & $0$ & --- & --- & --- \\
+                 & $0{,}21$ & $217$ & $182$ & $0{,}8387$ & $0{,}7829$ a $0{,}8850$ & D & $0$ & $239$ & $189$ & D \\
+        \addlinespace
+        $1{,}55$ & $0{,}1325$ & $301$ & $299$ & $0{,}9934$ & $0{,}9762$ a $0{,}9992$ & S & $0$ & $309$ & $307$ & S \\
+                 & $0{,}134$ & $248$ & $214$ & $0{,}8629$ & $0{,}8137$ a $0{,}9032$ & D & $0$ & --- & --- & --- \\
+                 & $0{,}135$ & $207$ & $130$ & $0{,}6280$ & $0{,}5583$ a $0{,}6940$ & D & $0$ & $198$ & $137$ & D \\
+        \addlinespace
+        $1{,}633$ & $0{,}145$ & $305$ & $303$ & $0{,}9934$ & $0{,}9765$ a $0{,}9992$ & S & $8$ & $315$ & $314$ & S \\
+                 & $0{,}146$ & $266$ & $257$ & $0{,}9662$ & $0{,}9367$ a $0{,}9844$ & ? & $37$ & --- & --- & --- \\
+                 & $0{,}1475$ & $167$ & $113$ & $0{,}6766$ & $0{,}6000$ a $0{,}7469$ & D & $125$ & $196$ & $117$ & D \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip\footnotesize Fonte: o autor.
+\end{table}
+
 Três verificações feitas em $\Tent=1{,}07$, com os quatro tamanhos da varredura fina, testam a
 robustez da estimativa (Tabela~\ref{tab:res-limiar-robustez}). A primeira repete os dois maiores
 tamanhos com uma grade oito vezes mais fina, e a meia altura e o cruzamento do território mudam no
@@ -763,11 +851,11 @@ medida de $1/\nu^*$, em que $\nu^*$ seria o expoente do comprimento de correlaç
 invasão, o análogo do $\nu$ da percolação (Seção~\ref{subsec:perc-expoentes} e
 Tabela~\ref{tab:expoentes}). A quarta é que os três tamanhos maiores só foram simulados em seis dos dez
 valores de $\Tent$ com invasão. Nos outros quatro, entre $8/7$ e $5/4$, o limiar é o de quatro tamanhos,
-e os limiares $8/7$, $7/6$ e $6/5$ não o movem (Seção~\ref{subsec:res-limiar-quais}). A quinta é que o
-teste sem ajuste não separa, sozinho, um $\pbur$ acima do limiar de uma rede ainda pequena: em
-$\Tent=1{,}29$, a ponta de baixo do intervalo não está estabelecida
-(Seção~\ref{subsec:res-limiar-diagrama}). Separar as duas leituras pediria um tamanho maior, como
-$L=6401$, e mais realizações perto do limiar, que não foram simulados.
+e os limiares $8/7$, $7/6$ e $6/5$ não o movem (Seção~\ref{subsec:res-limiar-quais}). A quinta é que os
+testes sem ajuste só veem a saturação até a borda de $L=3201$, e uma frente que chega a ela ainda pode parar
+mais adiante. Em $\Tent=1{,}07$, $\pbur=0{,}360$ saturava entre $L=801$ e $1601$ e decai com $L=3201$
+(Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}). Estender o teste pediria uma rede maior, como $L=6401$, que
+não foi simulada.
 
 \section{Mecanismo microscópico do aprisionamento}
 \label{sec:res-mecanismo}
@@ -1486,7 +1574,7 @@ vazia e, em $\Tent=1{,}07$, as colônias praticamente não se extinguem. O anál
 apaga, na queima, é a frente que para, e em $\Tent=1{,}07$ a repetição do estado detecta bem essa
 parada: em nenhum dos instantes da Tabela~\ref{tab:res-frente-critico} houve realização sem ciclo
 detectado cuja frente química tenha deixado de avançar entre $t/2$ e $t$. As indecisas da
-Tabela~\ref{tab:res-indecisos} só aparecem nos valores maiores de $\Tent$. A fração de frentes ativas cai
+Tabela~\ref{tab:res-indecisos} só aparecem de $\Tent=1{,}29$ em diante. A fração de frentes ativas cai
 tanto mais depressa quanto maior é $\pbur$: em $L=2001$, entre $t\approx450$ e $t\approx1000$, ela
 quase não muda até $0{,}360$ (de $0{,}77$ para $0{,}75$ em $0{,}358$) e cai de $0{,}67$ para
 $0{,}58$ em $0{,}362$ e de $0{,}55$ para $0{,}43$ em $0{,}364$, o que concorda com a separação vista

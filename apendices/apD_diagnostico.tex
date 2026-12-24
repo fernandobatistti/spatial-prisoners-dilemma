@@ -37,10 +37,9 @@ redesenha.
     \caption[O diagrama de fases da V3]{
     O diagrama de fases da V3: fração de cooperadores em $t=1000$, média de $50$ realizações
     em $L=100$ a partir de uma colônia $9\times9$; pontilhado: os limiares $4/3$, $3/2$ e $5/3$.
-    (a)~Sem mutação, com a estimativa de ponto de $\pcdin(\Tent)$ com quatro tamanhos
-    (Tabela~\ref{tab:res-limiar}, última coluna; barras: da estimativa
-    inferior à superior). (b)~Com mutação de taxa $0{,}001$. Dados gravados pela V3, sem
-    simulação nova.
+    (a)~Sem mutação, com a estimativa de ponto de $\pcdin(\Tent)$ do Capítulo~\ref{cap:resultados}
+    (Tabela~\ref{tab:res-limiar}; barras: o intervalo sem ajuste, do cruzamento à cota $\pbur_0$).
+    (b)~Com mutação de taxa $0{,}001$. Dados gravados pela V3, sem simulação nova.
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
     \label{fig:diagrama-v3}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -49,24 +48,25 @@ redesenha.
 O diagrama sem mutação já mostra o resultado central desta dissertação
 (Figura~\ref{fig:diagrama-v3}a). A fronteira da invasão cai em degraus com $\Tent$, e os degraus
 estão nos limiares $4/3\approx1{,}33$, $3/2=1{,}5$ e $5/3\approx1{,}67$. Tomando como fronteira o valor de $\pbur$ em que a fração de cooperadores cai abaixo de $1/2$,
-ela fica, em cada intervalo, a um centésimo do limiar dinâmico medido no
-Capítulo~\ref{cap:resultados} (Tabela~\ref{tab:diag-v3}).
+ela fica, em cada intervalo, a menos de $0{,}015$ do limiar dinâmico medido no
+Capítulo~\ref{cap:resultados} (Tabela~\ref{tab:diag-v3}). De $8/5$ a $5/3$, essa fração fica
+abaixo de $1/2$ em todos os valores de $\pbur$, e o critério não dá fronteira.
 
 \begin{table}[htbp]
     \centering
     \caption[A fronteira da invasão no diagrama da V3]{A fronteira da invasão no diagrama da V3 ($\pbur$ em que a fração de
     cooperadores cai abaixo de $1/2$, média sobre as linhas de $\Tent$ de cada intervalo) e a
-    estimativa de ponto de quatro tamanhos do Capítulo~\ref{cap:resultados} nos mesmos intervalos
-    (Tabela~\ref{tab:res-limiar}, última coluna).
+    estimativa de ponto do Capítulo~\ref{cap:resultados}, com todos os tamanhos, nos mesmos intervalos
+    (Tabela~\ref{tab:res-limiar}).
     \codigo{fig\_D\_01\_diagrama\_v3.py}}
     \label{tab:diag-v3}
     \begin{tabular}{@{}lcc@{}}
         \toprule
         intervalo & fronteira na V3 & $\pcdin$ do Capítulo~\ref{cap:resultados} \\
         \midrule
-        $1<\Tent<4/3$ & $0{,}366$ & $0{,}347$ a $0{,}356$ \\
-        $4/3<\Tent<3/2$ & $0{,}207$ & $0{,}203$ a $0{,}208$ \\
-        $3/2<\Tent<5/3$ & $0{,}139$ & $0{,}131$ a $0{,}140$ \\
+        $1<\Tent<4/3$ & $0{,}366$ & $0{,}352$ a $0{,}359$ \\
+        $4/3<\Tent<3/2$ & $0{,}207$ & $0{,}205$ a $0{,}208$ \\
+        $3/2<\Tent<8/5$ & $0{,}139$ & $0{,}133$ \\
         \bottomrule
     \end{tabular}
     \par\smallskip\footnotesize Fonte: o autor.

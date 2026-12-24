@@ -1,5 +1,5 @@
 """
-Tabela do confronto pareado ao cruzar cada limiar k/m, nos quatro tamanhos (Seção 5.1.5).
+Tabela do confronto pareado ao cruzar cada limiar k/m, nos quatro tamanhos (Seção 5.1.3).
 
     python tab_5_03_pareado_limiares.py
 
@@ -12,6 +12,8 @@ comparada consigo mesma dos dois lados de um limiar. Para cada limiar e cada L:
   - o pior caso dos indecisos nessa célula: os indecisos recebem o desfecho que mais enfraquece a
     assimetria observada (a convenção da dissertação é indeciso = não alcançou);
   - quantas células têm ao menos um par discordante, e o menor valor-p corrigido por Bonferroni.
+24/12/2026: no fim, o mesmo confronto nas mesmas células com as indecisas refeitas por ciclos locais (teste6.py). A tabela do
+texto continua a do teto de 3000 passos, e as linhas de antes não mudam.
 Grava o que imprime em resultados_verificacao/tab_5_03_pareado_limiares.txt.
 """
 import glob
@@ -25,6 +27,7 @@ from scipy.stats import binomtest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PASTA = os.path.join(AQUI, 'limiar_dinamico_v3_moore1_eps1e-05_n09')
+TESTE6 = os.path.join(AQUI, 'teste6_moore1_eps1e-05_n09', 'resultados.jsonl')
 SAIDA = os.path.join(AQUI, 'resultados_verificacao', 'tab_5_03_pareado_limiares.txt')
 PARES = [(1.07, 1.155, '8/7'), (1.155, 1.183, '7/6'), (1.183, 1.225, '6/5'),
          (1.225, 1.24, 'nenhum (controle)'), (1.24, 1.29, '5/4'), (1.367, 1.45, '7/5'),
@@ -42,6 +45,16 @@ def carregar():
     if not D:
         sys.exit(f'[ERRO] nenhum resultados_b*.json em {PASTA}')
     return D
+
+
+def refeitas():
+    """O desfecho das indecisas refeitas por ciclos locais, por (b, L, p, semente)."""
+    if not os.path.exists(TESTE6):
+        sys.exit(f'[ERRO] falta {TESTE6}')
+    R = [json.loads(x) for x in open(TESTE6, encoding='utf-8') if x.strip()]
+    if len(R) != 18176:
+        sys.exit(f'[ERRO] {TESTE6} tem {len(R)} realizações, e não 18176')
+    return {(r['b'], r['L'], round(r['p'], 4), r['s']): r['alc'] for r in R if r['parte'] == 'A'}
 
 
 def mcnemar(g, l):
@@ -79,7 +92,7 @@ def main():
     out('CONFRONTO PAREADO AO CRUZAR CADA LIMIAR k/m (experimento do limiar, 400 sementes comuns por célula)')
     out('desfecho: alcançou = 1; ancorou e indeciso contam como não alcançou (convenção da dissertação)')
     out('=' * 112)
-    linhas_tex = {}
+    linhas_tex, mostradas = {}, []
     for b1, b2, nome in PARES:
         comuns = sorted(set(D[b1]) & set(D[b2]))
         celulas = []
@@ -105,6 +118,8 @@ def main():
             out(f"  {L:4d} {c['p']:5.2f} | {c['antes']:5d} {c['depois']:6d} | {c['g']:6d} {c['l']:6d} | "
                 f"{fmt_p(c['pv']):>8} | {gw:5d} x {lw:<5d} p = {fmt_p(pw):>8}")
             if nome in ORDEM_TEX:
+                mostradas.append((nome, b1, b2, L, c['p'], c['n']))
+
                 def fp(v):
                     if v < 1e-3:
                         return '$<0{,}001$'
@@ -127,6 +142,24 @@ def main():
             out('        \\addlinespace')
         for s in linhas_tex.get(nome, []):
             out(s)
+    novo = refeitas()
+    out('\n' + '=' * 112)
+    out('AS MESMAS CÉLULAS COM AS INDECISAS REFEITAS POR CICLOS LOCAIS, teto de 100 000 passos (Teste 6)')
+    out('=' * 112)
+    out('  limiar     L      p   indecisas dos dois lados: antes   agora   ganhou perdeu: antes   agora    valor-p: antes      agora')
+    for nome in ORDEM_TEX:
+        for n_, b1, b2, L, p, n in mostradas:
+            if n_ != nome:
+                continue
+            A = [D[b][(L, p)][:n] for b in (b1, b2)]
+            N = [np.array([novo[(b, L, p, s)] if x == 2 else x for s, x in enumerate(a)]) for b, a in zip((b1, b2), A)]
+            ind, gl, pv = [], [], []
+            for a1, a2 in (A, N):
+                ind.append(f'{int((a1 == 2).sum())} e {int((a2 == 2).sum())}')
+                g, l = int(((a1 != 1) & (a2 == 1)).sum()), int(((a1 == 1) & (a2 != 1)).sum())
+                gl.append(f'{g} e {l}')
+                pv.append(fmt_p(mcnemar(g, l)))
+            out(f'  {nome:>6} {L:5d}  {p:5.2f} {ind[0]:>33} {ind[1]:>7} {gl[0]:>22} {gl[1]:>8} {pv[0]:>16} {pv[1]:>10}')
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     open(SAIDA, 'w', encoding='utf-8').write(buf.getvalue())
     print(f'\n(gravado em {SAIDA})')

@@ -2,7 +2,8 @@
 
 Esta pasta tem o motor (`engine_v2.py`), os programas dos experimentos, os programas de análise, os scripts das figuras e
 tabelas e, em subpastas, os dados gravados. Os números de figuras, tabelas e seções abaixo são os da dissertação
-(`../Dissertacao.pdf`). O Apêndice E descreve cada programa, e o Apêndice F, os testes com regras fixadas antes.
+(`../Dissertacao.pdf`). Dentro dos programas e dos pré-registros, eles são os da versão do texto em que cada um foi escrito. O
+Apêndice E descreve cada programa, e o Apêndice F, os testes com regras fixadas antes.
 
     pip install -r ../requirements.txt
     python gerar_figuras.py            # refaz todas as figuras a partir dos dados gravados
@@ -88,7 +89,7 @@ imitar o melhor (`K_FERMI = 0`). Quatro chamam o próprio motor: `fig_4_03_06_no
 | A.8 | O valor-p do teste de McNemar | `fig_A_mcnemar.py` | `mcnemar_binomial.pdf` | — | s |
 | B.1 | Os ganhos na evolução de um desertor único | `fig_B_01_02_ganhos.py` | `ganhos_desertor_unico.pdf` | — | s |
 | B.2 | Ganhos em volta de um aglomerado 3x3 de cooperadores | `fig_B_01_02_ganhos.py` | `ganhos_aglomerado_3x3.pdf` | — | s |
-| D.1 | O diagrama de fases da V3 | `fig_D_01_diagrama_v3.py` | `diagrama_v3.pdf` | — | s |
+| D.1 | O diagrama de fases da V3 | `fig_D_01_diagrama_v3.py` | `diagrama_v3.pdf` | a V3 (`diagnostico/v3/`) e `tabelas_limiar.py` | s |
 | D.2 | As três análises da V4 | `fig_D_02_projeto_anterior.py` | `projeto_anterior.pdf` | — | s |
 | D.3 | O diagnóstico da medida anterior | `fig_D_03_diagnostico.py` | `diagnostico_semente44_L201.pdf` | — | s |
 
@@ -116,33 +117,34 @@ As tabelas sem programa são de definições, de contas à mão ou resumos de ou
 | 4.7 | O custo por passo do motor | `tab_4_tabelas.py` | `benchmark_engine.py` |
 | 5.1 | O limiar dinâmico de invasão | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py`, `teste5.py` e `teste6.py` |
 | 5.2 | O efeito de cada limiar k/m sobre a invasão | `tab_5_02_efeito_limiares.py` | `varredura_limiar_dinamico.py` |
-| 5.3 | O confronto pareado nos quatro tamanhos | `tab_5_03_pareado_limiares.py` | `varredura_limiar_dinamico.py` |
+| 5.3 | O confronto pareado nos quatro tamanhos | `tab_5_03_pareado_limiares.py` | `varredura_limiar_dinamico.py`; o bloco final da saída, também `teste6.py` |
 | 5.4 | Os degraus do limiar | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py`, `teste5.py` e `teste6.py` |
 | 5.5 | A extrapolação com outras escolhas | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
 | 5.6 | A meia altura e o cruzamento por tamanho | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
 | 5.7 | Os testes fora da amostra | `analise_L801.py`, `analise_testes_estresse.py`, `analise_testes_degraus.py` e `analise_teste5.py` | `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
 | 5.8 | O destino das realizações indecisas | `analise_teste6.py` | `teste6.py` |
-| 5.9 | As verificações da estimativa com quatro tamanhos | `fig_5_01_robustez.py` | `testes_banca.py` |
-| 5.10 | As razões decisivas | `fig_5_04_razoes_criticas.py` | `mecanismo_fronteira.py` |
-| 5.11 | De que lado da fronteira caem os buracos | `buracos_fronteira.py` | `mecanismo_fronteira.py` |
-| 5.12 | A primeira divergência entre as trajetórias | `mecanismo_pareado.py` | — |
-| 5.13 | A frente no estado ancorado | `mecanismo_pareado.py` | — |
-| 5.14 | O mecanismo local da retirada em 8/5 | `busca_canal_retirada.py` | `mecanismo_fronteira.py` |
-| 5.15 | O confronto pareado em L=101 | `mecanismo_pareado.py` | — |
-| 5.16 | A dinâmica da frente | `fig_5_05_frente_queima.py` | `espalhamento_frente.py` |
-| 5.17 | Os expoentes efetivos em t ≈ 100 | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
-| 5.18 | O expoente efetivo perto do limiar, por instante | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
-| 5.19 | A fronteira com mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
-| 5.20 | A fronteira com mutação e o horizonte de cada realização | `fig_5_01_robustez.py` | `testes_banca.py` e `mutacao_v2.py` |
-| 5.21 | A altura dos degraus com e sem mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
-| 5.22 | A fronteira só com a mutação dos desertores | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
-| 5.23 | O tamanho dos núcleos ao nascer | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
-| 5.24 | O evento raro por célula | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
-| 5.25 | φ e τ_a com a frente no mesmo estágio | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
-| 5.26 | A massa ganha nas avalanches | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
-| 5.27 | O número de mutações até o alcance | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
-| 5.28 | O teste decisivo | `analise_h3_estimador.py` | `final_55.py` e `mutacao_v2.py` |
-| 5.29 | O tempo de alcance previsto contra o medido | `fig_5_07_evento_raro_v2.py` | `final_55.py` e `mutacao_v2.py` |
+| 5.9 | O teste sem ajuste dentro de uma só amostra | `analise_teste7.py` | `teste7.py` e `teste6.py` |
+| 5.10 | As verificações da estimativa com quatro tamanhos | `fig_5_01_robustez.py` | `testes_banca.py` |
+| 5.11 | As razões decisivas | `fig_5_04_razoes_criticas.py` | `mecanismo_fronteira.py` |
+| 5.12 | De que lado da fronteira caem os buracos | `buracos_fronteira.py` | `mecanismo_fronteira.py` |
+| 5.13 | A primeira divergência entre as trajetórias | `mecanismo_pareado.py` | — |
+| 5.14 | A frente no estado ancorado | `mecanismo_pareado.py` | — |
+| 5.15 | O mecanismo local da retirada em 8/5 | `busca_canal_retirada.py` | `mecanismo_fronteira.py` |
+| 5.16 | O confronto pareado em L=101 | `mecanismo_pareado.py` | — |
+| 5.17 | A dinâmica da frente | `fig_5_05_frente_queima.py` | `espalhamento_frente.py` |
+| 5.18 | Os expoentes efetivos em t ≈ 100 | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
+| 5.19 | O expoente efetivo perto do limiar, por instante | `fig_5_05b_expoente_espalhamento.py` | `espalhamento_rmedio.py` |
+| 5.20 | A fronteira com mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.21 | A fronteira com mutação e o horizonte de cada realização | `fig_5_01_robustez.py` | `testes_banca.py` e `mutacao_v2.py` |
+| 5.22 | A altura dos degraus com e sem mutação | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.23 | A fronteira só com a mutação dos desertores | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.24 | O tamanho dos núcleos ao nascer | `fig_5_06_mutacao_v2.py` | `mutacao_v2.py` |
+| 5.25 | O evento raro por célula | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.26 | φ e τ_a com a frente no mesmo estágio | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.27 | A massa ganha nas avalanches | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.28 | O número de mutações até o alcance | `fig_5_07_evento_raro_v2.py` | `final_55.py` |
+| 5.29 | O teste decisivo | `analise_h3_estimador.py` | `final_55.py` e `mutacao_v2.py` |
+| 5.30 | O tempo de alcance previsto contra o medido | `fig_5_07_evento_raro_v2.py` | `final_55.py` e `mutacao_v2.py` |
 | 6.1 | As hipóteses e o que a dissertação mediu | — | — |
 | A.1 | O maior valor admissível de ε | `verificacoes_apendices.py` | — |
 | A.2 | A dimensão por escala de objetos comuns e de fractais | — | — |
@@ -158,19 +160,19 @@ As tabelas sem programa são de definições, de contas à mão ou resumos de ou
 | A.12 | As quatro casas do confronto pareado | — | — |
 | B.1 | Ganhos em t=1 com o quadrado de desertores | — | — |
 | B.2 | Ganhos em t=2 com a cruz de desertores | — | — |
-| D.1 | A fronteira da invasão no diagrama da V3 | `fig_D_01_diagrama_v3.py` | — |
+| D.1 | A fronteira da invasão no diagrama da V3 | `fig_D_01_diagrama_v3.py` | a V3 (`diagnostico/v3/`) e `tabelas_limiar.py` |
 | E.1 | Colunas do arquivo de dados | — | — |
 | F.1 | Os testes com regras fixadas antes | — | — |
 
 As tabelas do limiar saem todas de `tabelas_limiar.py`, que calcula cada estimativa uma única vez, grava os números em
-`resultados_verificacao/tabelas_limiar.json` (lido pelas Figuras 5.2 e 5.3 e pela Seção 5.4) e, com `--conferir`, compara as
+`resultados_verificacao/tabelas_limiar.json` (lido pelas Figuras 5.2, 5.3 e D.1 e pela Seção 5.4) e, com `--conferir`, compara as
 tabelas do texto com as que acabou de gerar.
 
 ## Experimentos e dados
 
 Os arquivos guardam o resultado de cada realização, e não médias. A semente da realização s é 2000 + s em todos os experimentos
 do Capítulo 5: com o mesmo L e a mesma fração de buracos p, é o mesmo substrato. Quase todos os executores são paralelos e
-retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz realizações gravadas e compara, semente a semente.
+retomáveis e têm a opção `--conferir` (em `teste5.py`, `teste6.py` e `teste7.py`, `--teste`), que refaz realizações gravadas e compara, semente a semente.
 
 | experimento | programa | pasta | realizações | tamanho |
 |---|---|---|---|---|
@@ -181,7 +183,8 @@ retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz
 | os degraus com L = 801 e 1601; controle em b = 1,70 | `testes_degraus.py` | `testes_degraus_moore1_eps1e-05_n09/` | 33 600 | 7 MB |
 | cauda e grade fina em L = 1601, teto de 48 000 passos e L = 3201 | `teste5.py` (com `teste5_maquina2.py` e `juntar_teste5.py`) | `teste5_moore1_eps1e-05_n09/` | 28 078 | 6 MB |
 | as realizações indecisas com teto de 20 000 passos | `diagnostico_indecisos.py` | `diagnostico_indecisos_moore1_eps1e-05_n09/` | 282 | 0,1 MB |
-| as indecisas dos seis b com sete tamanhos e as outras de L = 3201, refeitas por ciclos locais (Teste 6) | `teste6.py` (com `dinamica_local.py`) | `teste6_moore1_eps1e-05_n09/` | 18 176 | 5 MB |
+| as indecisas dos seis b com sete tamanhos e as outras de L = 3201, refeitas por ciclos locais (Teste 6) | `teste6.py` (com `dinamica_local.py`) | `teste6_moore1_eps1e-05_n09/` | 18 176 | 4 MB |
+| L = 3201 com as sementes 2400 a 2799, três p em cada um dos seis b (Teste 7) | `teste7.py` (com `dinamica_local.py`) | `teste7_moore1_eps1e-05_n09/` | 7200 | 1,5 MB |
 | grade fina, colônia inicial e horizonte da mutação | `testes_banca.py` | `testes_banca_moore1_eps1e-05/` | 30 150 | 3 MB |
 | catálogo das razões críticas (Seção 5.2) | `mecanismo_fronteira.py`, completado por `mecanismo_1000_paralelo.py` | `mecanismo_v1_moore1_eps1e-05_n09/` | 1000 por ponto | 109 MB |
 | frente e queima (Seção 5.3) | `espalhamento_frente.py` | `espalhamento_v1_b1.0700_moore1_n09/` | | 6 MB |
@@ -200,10 +203,12 @@ mutação; usam-nas as opções `--conferir` de `mutacao_v2.py` e de `final_55.p
 `python rodada_janela.py --conferir` o compara com o motor. `verif_limiar_3201.py` refaz por outro algoritmo, sem o motor nem a
 janela, as 2400 realizações de b = 1,07 em L = 3201 e as compara com as gravadas. `dinamica_local.py` atualiza só a vizinhança dos
 sítios que mudaram e decide as colônias por ciclos locais, sem teto de passos (Apêndice C); `teste6.py` o usa para decidir as
-realizações que o motor deixou indecisas.
+realizações que o motor deixou indecisas, e `teste7.py`, para as realizações com sementes novas. `verif_alcance_3201.py` refaz por força
+bruta, sem usar `dinamica_local.py`, 720 das realizações do Teste 7 e compara o alcance máximo de cada uma.
 
-Os tamanhos maiores custam caro: os degraus levaram 246 h de processador, e L = 3201, cerca de 1640 h, com até 3,9 h por
-realização. O cabeçalho de cada programa dá a sua estimativa de tempo com 15 processos.
+Os tamanhos maiores custam caro: os degraus levaram 246 h de processador, e L = 3201, cerca de 1640 h na janela, com até 3,9 h por
+realização. As mesmas realizações de L = 3201, refeitas por ciclos locais, levaram 85 h, e as 7200 do Teste 7, 47 h
+(`custo_realizacoes.py`). O cabeçalho de cada programa dá a sua estimativa de tempo com 15 processos.
 
 ## Testes com regras fixadas antes
 
@@ -219,7 +224,7 @@ os dados já existiam, antes da análise. Os vereditos estão no Apêndice F.
 | `PREREGISTRO_independencia_tamanhos.md` | 16/12/2026 | `verif_independencia_tamanhos.py` |
 | `PREREGISTRO_saturacao_3201.md` | 22/12/2026 | `teste_sem_ajuste_3201.py` |
 | `PREREGISTRO_teste6.md` | 23/12/2026, com adendo de 24/12 | `analise_teste6.py` |
-| `PREREGISTRO_teste7.md` | 24/12/2026 | `analise_teste7.py`, depois de `teste7.py`; ainda não rodado na versão 1.4 |
+| `PREREGISTRO_teste7.md` | 24/12/2026, publicado na versão 1.4, antes da rodada | `analise_teste7.py` |
 
 As previsões e as grades fixadas antes estão em `resultados_verificacao/` (`previsoes_teste4.json`, `previsoes_teste5.json`,
 `grade_1601_teste4.json` e `grade_3201_teste5.json`), com a data e a hora em que foram gravadas. Duas ressalvas:
@@ -238,9 +243,10 @@ Estes programas dão os números do texto que não acompanham uma figura. Quase 
 | programa | o que dá | simula? | tempo |
 |---|---|---|---|
 | `verificacoes_apendices.py` | as contas dos Apêndices A e B; `python verificacoes_apendices.py A5` roda uma seção | não | ~2 min |
-| `analise_h3_estimador.py` | a Tabela 5.28 e os números da Seção 5.5.6 | não | ~10 s |
+| `analise_h3_estimador.py` | a Tabela 5.29 e os números da Seção 5.5.6 | não | ~10 s |
 | `teste_sem_ajuste.py`, `teste_sem_ajuste_1601.py`, `teste_sem_ajuste_3201.py` | o teste sem ajuste do Apêndice A | não | s |
 | `cota_suporte.py` | a distância entre a cota e o limiar | não | s |
+| `custo_realizacoes.py` | em quantos passos as realizações se decidem, as horas de L = 3201 e o ganho da atualização local (Seção 3.2) | não | s |
 | `verif_ajuste_nao_linear.py` | o exemplo do ajuste não linear do Apêndice A | não | s |
 | `diagnostico_critico.py` | o erro das curvas perto do limiar e a dimensão de massa | não | |
 | `indecisos_degraus.py` | o estado das realizações indecisas dos degraus | não | s |
@@ -248,6 +254,7 @@ Estes programas dão os números do texto que não acompanham uma figura. Quase 
 | `verif_4_2_nucleos.py` | os primeiros passos da validação (Seção 4.2) | sim | ~10 s |
 | `verif_razao_critica.py` | o critério da razão crítica contra o motor (Seção 5.2.1) | sim | ~1 min |
 | `verif_limiar_3201.py` | as 2400 realizações de b = 1,07 em L = 3201, refeitas por outro algoritmo (Tabela 3.2) | sim | 10 a 20 min |
+| `verif_alcance_3201.py` | o alcance máximo de 720 realizações do Teste 7, refeito por força bruta (Tabela 3.2) | sim | 10 a 20 min |
 | `dinamica_local.py --validar 51 101 201` | as 117 600 realizações desses tamanhos, refeitas por ciclos locais (Tabela 3.2) | sim | ~6 min |
 | `dinamica_local.py --indecisas` | as 282 de `diagnostico_indecisos.py`, refeitas por ciclos locais (Apêndice C) | sim | ~5 min |
 | `verifica_eps0.py` | o dilema estrito contra o fraco (Seção 3.1) | sim | ~10 min |

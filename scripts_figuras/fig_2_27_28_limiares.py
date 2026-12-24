@@ -5,8 +5,8 @@ Figuras 2.27 e 2.28 — Os dois limiares e os três regimes.
                                  o limiar geométrico p_c e os três valores de p da Figura 2.28
     2.28  limiares_exemplos.pdf  o estado final de uma realização em cada regime
 
-O valor de p*_c marcado é o medido no Capítulo 5 para b < 5/4 (Tabela 5.1: 0,356);
-p_c = 0,592746 (Tabela 2.2). As realizações usam b = 1,07, colônia inicial 9 x 9 no centro de
+O valor de p*_c marcado é a estimativa de ponto do Capítulo 5 para b = 1,07, com sete tamanhos (Tabela 5.1:
+0,359; até 24/12/2026, a de quatro tamanhos, 0,356); p_c = 0,592746 (Tabela 2.1). As realizações usam b = 1,07, colônia inicial 9 x 9 no centro de
 uma rede 101 x 101 com contorno periódico, sem mutação, e a dinâmica de nucleo_numpy.py
 (imitar o melhor, síncrona, Moore, epsilon = 1e-5). Cada realização para quando um
 cooperador alcança a distância L/2 - 1 do centro, quando um estado se repete ou em t = 600.
@@ -26,7 +26,7 @@ from nucleo_numpy import passo_racional
 E.aplicar()
 
 B, EPS, L, LADO, SEMENTE, T_MAX = 1.07, 1e-5, 101, 9, 2000, 600
-PCDIN, PC = 0.356, 0.592746
+PCDIN, PC = 0.359, 0.592746
 CASOS = [(0.30, '(a)', 'a invasão avança'),
          (0.45, '(b)', 'o substrato percola,\nmas a invasão para'),
          (0.66, '(c)', 'o substrato se fragmenta')]

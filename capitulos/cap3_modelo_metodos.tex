@@ -39,8 +39,8 @@ centro da rede, que são cooperadores: é a \emph{colônia inicial}. Os buracos 
 sobre a rede inteira, inclusive sobre esse bloco: a colônia inicial não é protegida da
 diluição, e em $\pbur$ alto ela já nasce perfurada e, por vezes, partida. O lado $n_0=9$ foi escolhido
 para que a colônia resistisse aos buracos nos primeiros passos sem ocupar parte apreciável da rede;
-colônias de $5\times5$ e $15\times15$ mudam a meia altura em $L=201$ menos que a metade da incerteza de
-$\pcdin$ (Seção~\ref{subsec:res-limiar-ressalvas}). A origem
+colônias de $5\times5$ e $15\times15$ mudam a meia altura em $L=201$ menos que a metade da incerteza da
+estimativa com quatro tamanhos (Seção~\ref{subsec:res-limiar-ressalvas}). A origem
 $\bm{r}_0$ é o centro desse bloco, e serve de referência para todas as medidas
 geométricas. Alternativamente, para reproduzir os resultados clássicos do
 Capítulo~\ref{cap:validacao}, os sítios ativos podem receber estratégias sorteadas com uma
@@ -133,8 +133,8 @@ horizontes proporcionais a $L$ (Seção~\ref{sec:experimentos}).
 \label{sec:implementacao}
 
 O programa foi escrito em Python, com os núcleos numéricos compilados por Numba, no arquivo
-\texttt{engine\_v2.py} (Apêndice~\apref[ap:codigo]{ap:codigo}). Cada passo custa $\order{L^2}$
-operações: o cálculo dos ganhos e a regra de imitação percorrem a
+\texttt{engine\_v2.py} (Apêndice~\apref[ap:codigo]{ap:codigo}), chamado aqui de \emph{motor}. Cada passo
+custa $\order{L^2}$ operações: o cálculo dos ganhos e a regra de imitação percorrem a
 rede uma vez, e a rotulagem de aglomerados, usada nos observáveis, é uma busca em largura
 que visita cada sítio uma vez.
 
@@ -149,6 +149,28 @@ realizações de $L=801$ refeitas na conferência, em $\Tent=1{,}07$ e $1{,}29$,
 de $0{,}1$ a $2{,}2$ segundos, contra $168$ a $443$ segundos das rodadas originais no motor. O
 resultado foi o mesmo, passo a passo e realização a realização
 (Tabela~\ref{tab:verificacoes-codigo}). As realizações que seguem indecisas até o teto levam mais.
+
+Um terceiro programa, \texttt{dinamica\_local.py}, restringe ainda mais o cálculo e refaz, a cada passo,
+só as decisões que podem mudar. A estratégia de um sítio no passo seguinte depende apenas dos sítios a até
+duas casas dele: dos vizinhos, que ele pode imitar, e dos vizinhos dos vizinhos, que decidem os ganhos. Um
+sítio que não tem, a até duas casas, nenhum que acabou de mudar repete, portanto, a decisão do passo
+anterior. O programa guarda em cada sítio o número dos seus vizinhos cooperadores, corrige esse número
+quando um vizinho troca de estratégia e decide pela razão crítica do
+Apêndice~\apref[ap:razao-critica]{ap:razao-critica}, sem calcular ganhos. Nada é aproximado, e o custo de um
+passo é proporcional ao número de sítios que mudaram, e não à rede nem à janela. O programa supõe imitação do
+melhor sem mutação e atualização síncrona.
+
+O ganho foi medido em realizações feitas duas vezes no mesmo computador, as $6052$ de $L=3201$ com as $178$
+últimas das $400$ sementes de cada ponto. Na janela, com teto de $24\,000$ passos, elas consumiram $604{,}6$
+horas de processador. No terceiro programa, com os ciclos locais descritos adiante e teto de $100\,000$
+passos, foram $38{,}7$ horas (\texttt{custo\_realizacoes.py}). A razão entre os dois tempos vai de $5{,}7$
+em $\Tent=1{,}633$, em que parte das frentes segue ativa por dezenas de milhares de passos, a $90{,}0$ em
+$\Tent=1{,}29$. Nas que alcançam a borda, que levam o mesmo número de passos nos dois programas, a mediana
+do tempo de uma realização cai de $544$ para $10{,}5$ segundos. As estimativas do limiar vêm das rodadas
+originais, feitas com o motor e com a janela. O terceiro programa veio depois: ele refez parte dessas
+rodadas, como conferência, e todas as realizações que elas tinham deixado indecisas nos seis valores de
+$\Tent$ com os sete tamanhos. São dele também as $7200$ realizações do último teste do limiar, com sementes
+novas (Seção~\ref{subsec:res-limiar-validacao}).
 
 Para que os resultados sejam reprodutíveis, cada realização é identificada por uma semente, que
 inicializa o gerador de números aleatórios do NumPy. Todos os sorteios, inclusive os usados
@@ -180,18 +202,17 @@ cooperadores e do seu conteúdo, que determinam a rede inteira. Nos demais exper
 por ciclo, é o \emph{hash} de $64$ bits do próprio Python. Para $n$ estados visitados, a chance de duas configurações diferentes
 terem a mesma assinatura é da ordem de $n^2/2^{129}$ no primeiro caso e de $n^2/2^{65}$ no
 segundo, desprezível nos dois (Apêndice~\apref[ap:ciclos]{ap:ciclos}). Como, sem mutação, o estado
-seguinte depende só da rede, basta comparar a rede. Em ambos os casos, a economia é de ordens
-de grandeza, pois a maioria das realizações ancora em poucas dezenas de passos.
+seguinte depende só da rede, basta comparar a rede. A economia é grande nos dois casos: na varredura fina
+do limiar, metade das colônias que ancoram repete um estado em até $34$ passos, contra um teto de $3000$.
 
 Em redes grandes, a repetição da rede inteira demora a reconhecer uma colônia parada. Ela continua com
 sítios que oscilam, em pedaços que não influenciam uns aos outros, cada um com o seu período, e a rede só
-se repete depois do mínimo múltiplo comum de todos. As realizações que chegaram ao teto sem decisão foram,
-por isso, refeitas pelo programa \texttt{dinamica\_local.py}, que procura a repetição por partes, os
-\emph{ciclos locais}. A cada passo, ele recalcula só as decisões a até duas casas dos sítios que acabaram
-de mudar, e o custo é proporcional ao número desses sítios, e não à rede. Quando cada grupo de sítios que
-ainda mudam repete um estado seu, sem que nenhum outro sítio mude, a colônia está ancorada, qualquer que
-seja o teto. O critério é exato, e a demonstração está no
-Apêndice~\apref[ap:ciclos-locais]{ap:ciclos-locais}.
+se repete depois do mínimo múltiplo comum de todos. O programa \texttt{dinamica\_local.py} procura, por
+isso, a repetição por partes, os \emph{ciclos locais}. Quando cada grupo de sítios que ainda mudam repete um
+estado seu, sem que nenhum outro sítio mude, a colônia está ancorada, qualquer que seja o teto. Um grupo que
+já se repetiu também sai da conta, e o custo passa a ser o da parte da colônia que ainda não se repete. O
+critério é exato, e a demonstração está no Apêndice~\apref[ap:ciclos-locais]{ap:ciclos-locais}. A
+Seção~\ref{subsec:res-limiar-validacao} dá o destino das realizações indecisas, refeitas assim.
 
 Antes de cada execução, o programa avisa se
 $\Tent$ coincide com um limiar $k/m$, se $\epsP$ viola a condição~\eqref{eq:cond-eps} e se
@@ -207,13 +228,16 @@ resultados do limiar. Cada uma compara duas maneiras de obter o mesmo resultado,
 o número de diferenças encontradas. As conferências gerais do motor, contra uma segunda implementação
 e contra resultados da literatura, estão no Capítulo~\ref{cap:validacao}.
 
-Três das conferências da tabela refazem realizações por outros algoritmos, sem o motor nem a janela. A cada
-passo, eles recalculam só os sítios a até duas casas dos que acabaram de mudar, pela razão crítica do
-Apêndice~\apref[ap:razao-critica]{ap:razao-critica} e sem calcular ganhos. A primeira refaz as $2400$ de
-$\Tent=1{,}07$ em $L=3201$, que dão a cota da Seção~\ref{subsec:res-limiar-diagrama}. As outras duas usam o
-programa dos ciclos locais e refazem as $117\,600$ de $L=51$, $101$ e $201$ da varredura fina e as
-$11\,290$ de $L=3201$ que o motor decidiu. O desfecho coincide em todas e, nas que alcançam a borda, também
-o território e o instante. Esses programas foram escritos com versões da mesma ferramenta de inteligência
+Três das conferências da tabela refazem realizações por outros algoritmos, sem o motor nem a janela, com a
+atualização só em torno dos sítios que mudaram. A primeira usa um programa à parte e refaz as $2400$ de
+$\Tent=1{,}07$ em $L=3201$, que dão a cota da Seção~\ref{subsec:res-limiar-diagrama}. As outras duas usam
+\texttt{dinamica\_local.py} e refazem as $117\,600$ de $L=51$, $101$ e $201$ da varredura fina e as
+$11\,290$ de $L=3201$ que se decidiram na janela. O desfecho coincide em todas e, nas que alcançam a borda, também
+o território e o instante. Uma quarta trata do alcance máximo, a maior distância a que a colônia chegou, que
+só \texttt{dinamica\_local.py} calcula e de que depende a Tabela~\ref{tab:res-limiar-alcance}. Ela refaz por
+força bruta $720$ das $7200$ realizações dessa tabela, com os ganhos somados jogo a jogo em toda a caixa da
+colônia e sem ciclos locais. O desfecho, o alcance máximo e o passo em que ele foi atingido coincidem em
+todas. Esses programas foram escritos com versões da mesma ferramenta de inteligência
 artificial (Apêndice~\apref[ap:codigo]{ap:codigo}): a conferência compara algoritmos, e não autores.
 
 \begin{table}[htb]
@@ -246,6 +270,7 @@ artificial (Apêndice~\apref[ap:codigo]{ap:codigo}): a conferência compara algo
         \enspace $\Tent=1{,}07$, $L=3201$, outro algoritmo & \texttt{verif\_limiar\_3201} & $2400$ realizações & $0$ \\
         \enspace $L=51$, $101$ e $201$, por ciclos locais & \texttt{dinamica\_local} & $117\,600$ realizações & $0$ \\
         \enspace $L=3201$, por ciclos locais & \texttt{teste6} & $11\,290$ realizações & $0$ \\
+        \enspace alcance máximo, por força bruta & \texttt{verif\_alcance\_3201} & $720$ realizações & $0$ \\
         \addlinespace
         \multicolumn{4}{@{}l}{\textit{A regra local e os intervalos entre limiares}} \\
         \enspace regra $\hat{k}_i>\Tent\hat{m}_i$ contra o motor & \texttt{verif\_razao\_critica} & $8\,977\,200$ sítios & $0$ \\
@@ -433,9 +458,10 @@ instante da decisão é o do alcance, e não o do estado que a colônia atingiri
 Sobre um ensemble de realizações, estimam-se a probabilidade de alcance
 $P_{\mathrm{alc}}(\pbur,\Tent,L)$, a fração das realizações invasoras, e o território médio
 $\media{\mathcal{T}}$, a média do território sobre as realizações. Varrendo $\pbur$ para vários $L$ e vários $\Tent$, obtém-se o diagrama do
-Capítulo~\ref{cap:resultados}. Como a maioria das realizações ancora em poucas dezenas de
-passos, este protocolo é barato, e ensembles de centenas de realizações por ponto são
-viáveis.
+Capítulo~\ref{cap:resultados}. Na varredura fina, com $L$ até $401$, nove em cada dez realizações se
+decidem em até $250$ passos, o que torna viáveis ensembles de centenas de realizações por ponto. Em
+$L=3201$, as que alcançam a borda levam milhares de passos, e são elas e as indecisas que dominam o custo
+(Seção~\ref{sec:implementacao}).
 
 A classificação como ancorada é definitiva: sem mutação, um estado que se repete se repete para
 sempre, e uma colônia extinta não renasce. Apenas a classificação como indecisa depende do teto, e é
@@ -589,7 +615,8 @@ mutação.
     $478$ realizações de $L=1601$, somadas nos quatro valores de $\pbur$, que seguiam indecisas em
     $12\,000$ passos, refeitas com teto de $48\,000$. Ciclos locais: as $6886$ realizações que o motor
     deixou indecisas nos seis valores de $\Tent$ com os sete tamanhos e, para conferência, as outras
-    $11\,290$ de $L=3201$.}
+    $11\,290$ de $L=3201$. Sementes novas: três valores de $\pbur$ em cada um desses seis valores de $\Tent$,
+    com as sementes de $2400$ a $2799$; no limiar, as outras rodadas usam as de $2000$ a $2399$.}
     \label{tab:experimentos}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -619,6 +646,7 @@ mutação.
         colônia $5\times5$ e $15\times15$ & \ref{subsec:res-limiar-ressalvas} & $1{,}07$ & $0{,}30$--$0{,}40$ ($0{,}02$) & $201$ ($400$) & $3000$ \\
         teto longo & \ref{subsec:res-limiar-degraus} & $1{,}633$ & $0{,}14$--$0{,}17$ ($0{,}01$) & $1601$ & $48\,000$ \\
         ciclos locais & \ref{subsec:res-limiar-ressalvas} & $6$ valores & os da Figura~\ref{fig:grades-limiar} & $51$ a $3201$ & $100\,000$ \\
+        sementes novas & \ref{subsec:res-limiar-validacao} & $6$ valores & os da Tabela~\ref{tab:res-limiar-alcance} & $3201$ ($400$) & $100\,000$ \\
         \bottomrule
     \end{tabular*}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -702,10 +730,11 @@ quando importa que o mesmo substrato se repete, em vários valores de $\pbur$ e 
 reamostragem. Sendo
 $n_r$ o número de realizações do ensemble, sorteiam-se, com reposição, $n_r$ sementes do conjunto das $n_r$
 disponíveis, recalcula-se a curva inteira e repete-se o procedimento $B=1000$ vezes; as bandas
-mostradas são os percentis $16$ e $84$ dessa distribuição. Duas exceções dão, em vez disso, o
-desvio-padrão das reamostragens: os expoentes efetivos das Seções~\ref{subsec:res-frente-expoente}
-e~\ref{subsec:res-frente-critico}, com $200$ reamostragens das sementes, e os expoentes da queima da
-Seção~\ref{subsec:grassberger}, com $1000$ reamostragens das redes. O número $B$ não muda a incerteza,
+mostradas são os percentis $16$ e $84$ dessa distribuição. Quatro medidas dão, em vez disso, o
+desvio-padrão das reamostragens. São os expoentes efetivos das Seções~\ref{subsec:res-frente-expoente}
+e~\ref{subsec:res-frente-critico}, com $B=200$; as fronteiras com mutação da Seção~\ref{sec:res-mutacao}, com
+$B=400$; $\varphi$, $\tau_a$ e a massa média das avalanches da Seção~\ref{sec:res-evento-raro}, com $B$ de
+$200$ a $1000$; e os expoentes da queima da Seção~\ref{subsec:grassberger}, com $1000$ reamostragens das redes. O número $B$ não muda a incerteza,
 que é fixada por $n_r$; ele só reduz o ruído da própria estimativa
 (Apêndice~\apref[ap:binomial-bootstrap]{ap:binomial-bootstrap}).
 Reamostrar sementes, e não pontos no tempo, é essencial: os pontos de uma mesma
@@ -783,9 +812,9 @@ dele, nos dados, o território cresce com $L$. Nos tamanhos simulados, o cruzame
 par $(801,1601)$ e fica abaixo da meia altura do maior tamanho do par. No último par, com $L=3201$, ele
 ainda sobe em quatro valores de $\Tent$ e desce um pouco em $\Tent=1{,}07$ e $1{,}29$
 (Seção~\ref{subsec:res-limiar-tamanho}). Não está demonstrado que o cruzamento fique sempre
-abaixo de $\pcdin$ (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}). É o que os dados sugerem, salvo em
-$\Tent=1{,}29$ (Seção~\ref{subsec:res-limiar-diagrama}), e por isso o cruzamento dos dois maiores tamanhos
-é chamado aqui de \emph{estimativa inferior}.
+abaixo de $\pcdin$ (Apêndice~\apref[ap:cotas-limiar]{ap:cotas-limiar}). É o que os dados sugerem nos seis
+valores de $\Tent$ com os sete tamanhos (Seção~\ref{subsec:res-limiar-validacao}), e por isso o cruzamento
+dos dois maiores tamanhos é chamado aqui de \emph{estimativa inferior}.
 
 O segundo é o ponto de meia altura $\pbur_{1/2}(L)$, o valor em que $P_{\mathrm{alc}}=1/2$
 (Figura~\ref{fig:estimadores}c). Numa
@@ -871,7 +900,9 @@ do critério de nucleação (Seção~\ref{subsec:res-mut-janela}) e no do destin
 \texttt{PREREGISTRO\_independencia\_tamanhos.md}, \texttt{PREREGISTRO\_teste\_nucleacao.md} e
 \texttt{PREREGISTRO\_teste6.md}. No da independência, os dados já existiam, e a regra foi escrita antes de
 o programa lê-los. No das indecisas, as realizações são as já gravadas, refeitas por ciclos locais, e a
-regra foi escrita antes de refazer assim qualquer uma com $L\ge801$. O
+regra foi escrita antes de refazer assim qualquer uma com $L\ge801$. O último teste do limiar usa sementes
+novas em $L=3201$ (Seção~\ref{subsec:res-limiar-validacao}), e as suas previsões e regras, no arquivo
+\texttt{PREREGISTRO\_teste7.md}, foram publicadas com o código antes da rodada. O
 Apêndice~\apref[ap:registro]{ap:registro} reúne esses testes, com a data das regras, o que cada um previu
 e o que saiu. A exceção é o primeiro teste fora da amostra, o quinto tamanho em $\Tent=1{,}07$ e
 $1{,}29$, que veio antes desse procedimento. O programa que calcula a sua previsão, só com os tamanhos

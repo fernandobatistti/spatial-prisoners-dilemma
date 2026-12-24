@@ -9,7 +9,7 @@ desertores, no Dilema do Prisioneiro espacial com vizinhança de Moore, atualiza
 imitação do melhor vizinho, e compara esse limiar dinâmico com o limiar geométrico de percolação.
 O PDF da dissertação está em `Dissertacao.pdf`.
 
-A versão correspondente a este texto é a etiqueta **v1.4**.
+A versão correspondente a este texto é a etiqueta **v1.5**.
 
 ## Estrutura
 
@@ -39,7 +39,7 @@ Para compilar o texto: `latexmk -pdf Dissertacao.tex`.
 
 ## Dados
 
-As pastas de dados ficam dentro de `scripts_figuras/` (cerca de 340 MB no total) e guardam o
+As pastas de dados ficam dentro de `scripts_figuras/` (cerca de 350 MB no total) e guardam o
 resultado de cada realização, e não médias. Por isso os testes pareados podem ser refeitos sem
 simular de novo. A semente de cada realização é a mesma em todos os experimentos do Capítulo 5.
 

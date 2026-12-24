@@ -1489,6 +1489,11 @@ chance fica abaixo de $0{,}05$ são excluídos com $95\%$ de confiança, e sobra
 \end{equation}
 que dá $0{,}0075$ para $n_r=400$. É a cota da Seção~\ref{subsec:met-estimadores}.
 
+O mesmo raciocínio dá um intervalo para qualquer contagem. Com $k$ sucessos em $n$ tentativas independentes, o
+extremo de baixo do intervalo exato de $95\%$ \citep{clopper1934use} é a probabilidade para a qual $k$ ou mais
+sucessos teriam chance de $2{,}5\%$. O de cima é aquela para a qual $k$ ou menos teriam essa chance. Se $k=n$, o
+extremo de cima é $1$, e, se $k=0$, o de baixo é $0$. É o intervalo da Tabela~\ref{tab:res-limiar-alcance}.
+
 A Eq.~\eqref{ap:eq-binomial} vale para um ponto isolado, mas não descreve a incerteza de uma
 grandeza que combina vários pontos, como o cruzamento de duas curvas ou a meia altura de
 $P_{\mathrm{alc}}$. A realização $\alpha$ usa o mesmo sorteio em todo $\pbur$, e os buracos de
@@ -1514,8 +1519,8 @@ $\hat P$, de variância $\hat P(1-\hat P)/n_r$.
 A aproximação é boa quando $n_r$ é grande e $\hat\theta$ depende suavemente dos dados, como
 médias, cruzamentos e meias alturas; ela falha para grandezas como o máximo de uma amostra e para
 ensembles muito pequenos. O número $B$ de sorteios não muda a incerteza, que é fixada por $n_r$:
-ele só reduz o ruído da própria estimativa da dispersão. Com $B=1000$, usado em todas as incertezas reportadas nesta
-dissertação, os percentis $16$ e $84$ ficam estáveis.
+ele só reduz o ruído da própria estimativa da dispersão. Com $B=1000$, usado nas estimativas do limiar, os
+percentis $16$ e $84$ ficam estáveis; a Seção~\ref{sec:estatistica} dá o $B$ das outras medidas.
 
 No teste perto do limiar (Seção~\ref{subsec:res-frente-critico}), cada ponto tem só $60$
 realizações, e a média é ponderada pela massa. Por isso, a reamostragem foi conferida de três
@@ -1598,9 +1603,10 @@ e~\ref{tab:teste-sem-ajuste-degraus}, entre $L=401$ e $801$ e entre $801$ e $160
 $P_{\mathrm{alc}}$ cai no máximo $1{,}6$ desvio-padrão e sobe no máximo $2{,}0$, o que é compatível
 com a saturação em $P_\infty^{\mathrm{din}}>0$. Da desigualdade e dessa queda segue que
 $\pbur_{1/2}(L)$ decresce com $L$ e permanece acima do valor $\pbur_{1/2}(\infty)$ definido por
-$P_\infty^{\mathrm{din}}(\pbur_{1/2}(\infty))=1/2$. Com o par $(1601,3201)$, porém, $P_{\mathrm{alc}}$
+$P_\infty^{\mathrm{din}}(\pbur_{1/2}(\infty))=1/2$. Com o par $(1601,3201)$, $P_{\mathrm{alc}}$
 cai mais de dois desvios-padrão em $\Tent=1{,}29$ já abaixo do cruzamento
-(Tabela~\ref{tab:teste-sem-ajuste-3201}), e ali não se sabe se esses pontos estão abaixo do limiar.
+(Tabela~\ref{tab:teste-sem-ajuste-3201}), mas essa queda é entre duas amostras, e a comparação dentro de uma só
+não a encontra (Seção~\ref{subsec:res-limiar-validacao}).
 
 Convém ser exato quanto ao que a meia altura estima. Quando $L\to\infty$, $P_{\mathrm{alc}}$
 não vira um degrau: tende ao parâmetro de ordem $P_\infty^{\mathrm{din}}$, que se anula acima do
@@ -1949,9 +1955,20 @@ O par maior torna visível uma ambiguidade do teste. Abaixo do limiar, $P_{\math
 $L$ até se estabilizar em $P_\infty^{\mathrm{din}}$. Um ponto que decai entre dois tamanhos pode,
 portanto, estar acima do limiar ou numa rede ainda pequena demais, e só a saturação é evidência de estar
 abaixo dele. Mesmo ela vale só entre os tamanhos comparados, como mostra $\pbur=0{,}360$ em
-$\Tent=1{,}07$. Em $\Tent=1{,}29$, os tamanhos simulados não separam as duas leituras, nem excluem que
-parte da queda venha de uma flutuação para cima em $L=1601$. A ponta de baixo do intervalo sem ajuste não
-está estabelecida ali (Seção~\ref{subsec:res-limiar-diagrama}).
+$\Tent=1{,}07$. Em $\Tent=1{,}29$ há ainda a flutuação entre as amostras. Nos dois pontos que decaem abaixo do
+cruzamento, as redes de $L=1601$ alcançam mais que as de $L=3201$, mas também mais que as de $L=801$. Como os
+substratos de um mesmo tamanho são aninhados em $\pbur$, os dois pontos vêm das mesmas $400$ sementes e não são
+duas evidências.
+
+A flutuação entre amostras sai da conta quando a comparação é feita dentro de uma só. A colônia só sente o
+tamanho da rede quando chega à borda, e passar da distância $r=800$ em $L=3201$ tem, a menos de um sítio, a
+probabilidade de alcançar a borda de $L=1601$. O critério da razão pode então ser aplicado às realizações de
+$L=3201$ sozinhas, à razão entre as que chegam a $r=1599$ e as que passam de $r=800$. No limiar, se
+$P_{\mathrm{alc}}$ decair com a distância como a grandeza análoga da percolação, $r^{-\beta/\nu}$, essa razão vale
+$2^{-\beta/\nu}$, que é $0{,}93$ com $\beta=5/36$ e $\nu=4/3$. O corte de $0{,}95$ fica acima desse valor, mas os
+expoentes da transição de invasão não foram medidos, e o corte continua a ser uma convenção. O Teste~7 aplica o
+critério a sementes novas, com um intervalo de confiança no lugar da tolerância, e a
+Seção~\ref{subsec:res-limiar-validacao} dá o resultado.
 
 \begin{table}[htbp]
     \centering
