@@ -9,9 +9,10 @@ ferramenta foi usada na revisão crítica das versões anteriores deste trabalho
 (Apêndice~\ref{ap:diagnostico}), no planejamento das análises e na redação do texto. O artigo tirado
 desta dissertação foi revisto também pelo Claude Opus 5.6 e pelo Claude Sonnet 5.6, da Anthropic, e pelo
 Gemini 4 Neon, do Google, usados como revisores críticos; cada ponto que levantaram foi conferido contra
-os dados antes de qualquer mudança. A última revisão do texto, e da parte de seis programas que analisa
-os dados gravados, foi feita com o Claude Opus 5.6, com que foi escrito também o programa que refaz as
-realizações de $L=3201$ (\texttt{verif\_limiar\_3201.py}). O modelo, os protocolos e os testes foram discutidos
+os dados antes de qualquer mudança. A última revisão do texto e dos programas de análise foi feita com o
+Claude Opus 5.6, com que foram escritos também os programas que refazem realizações por outros algoritmos
+(\texttt{verif\_limiar\_3201.py}, \texttt{dinamica\_local.py}, \texttt{teste6.py} e
+\texttt{analise\_teste6.py}). O modelo, os protocolos e os testes foram discutidos
 com essas ferramentas e decididos pelo autor, que responde pelos resultados e pelo texto. Os programas
 foram verificados contra resultados conhecidos da literatura e contra uma segunda implementação, escrita
 à parte também com o Claude Opus 5.5 (Capítulo~\ref{cap:validacao}). Por isso, a verificação independente
@@ -169,6 +170,14 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
     \item \texttt{verif\_limiar\_3201.py}: refaz, por outro algoritmo e sem usar o motor nem a janela, as
           $2400$ realizações de $\Tent=1{,}07$ em $L=3201$ e compara cada uma com a gravada
           (Tabela~\ref{tab:verificacoes-codigo}), em $10$ a $20$ minutos;
+    \item \texttt{dinamica\_local.py}: a invasão determinística atualizada só em volta dos sítios que
+          mudaram, com a decisão por ciclos locais, sem teto (Apêndice~\ref{ap:ciclos-locais}); a opção
+          \texttt{-{}-validar} refaz realizações gravadas e compara, semente a semente, e
+          \texttt{-{}-indecisas}, as que \texttt{diagnostico\_indecisos.py} tinha seguido;
+    \item \texttt{teste6.py}: refaz com ele as $6886$ realizações que o motor deixou indecisas, com teto de
+          $100\,000$ passos, e as outras $11\,290$ de $L=3201$, em paralelo;
+    \item \texttt{analise\_teste6.py}: aplica as regras de \texttt{PREREGISTRO\_teste6.md}, escritas antes
+          da rodada (Tabela~\ref{tab:res-limiar-teto} e Seção~\ref{subsec:res-limiar-quais}), sem simular;
     \item \texttt{testes\_estresse.py}: o sexto tamanho, $L=1601$, e o confronto em $7/5$ em
           $L=801$ (Seções~\ref{subsec:res-limiar-validacao} e~\ref{subsec:res-limiar-quais}), em
           paralelo; a opção \texttt{-{}-conferir} compara o cálculo na janela com o motor e com
@@ -190,8 +199,8 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
     \item \texttt{analise\_testes\_degraus.py}: aplica as previsões e as regras de decisão fixadas
           antes da simulação no arquivo \texttt{PREREGISTRO\_teste4.md}, grava as previsões e a
           grade de $L=1601$ antes de existir dado desse tamanho e faz o teste sem ajuste com os
-          pares novos (Tabelas~\ref{tab:res-limiar-validacao}, \ref{tab:res-limiar-teto}
-          e~\ref{tab:teste-sem-ajuste-degraus}), sem simular;
+          pares novos (Tabelas~\ref{tab:res-limiar-validacao} e~\ref{tab:teste-sem-ajuste-degraus}), sem
+          simular;
     \item \texttt{teste5.py}: a cauda de $P_{\mathrm{alc}}$ em $L=1601$, a grade de passo $0{,}0025$
           nas casas em que a de $0{,}01$ não bastava, o teto de $48\,000$ passos para as realizações
           indecisas de $\Tent=1{,}633$ em $L=1601$ e o sétimo tamanho, $L=3201$, em paralelo, com o
@@ -199,12 +208,11 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           \texttt{-{}-teste} refaz realizações já gravadas e compara, semente a semente;
     \item \texttt{analise\_teste5.py}: aplica as previsões e as regras de decisão fixadas antes da
           simulação no arquivo \texttt{PREREGISTRO\_teste5.md} e grava as previsões e a grade de
-          $L=3201$ antes de existir dado desse tamanho (Tabelas~\ref{tab:res-limiar-validacao}
-          e~\ref{tab:res-limiar-teto}), sem simular;
+          $L=3201$ antes de existir dado desse tamanho (Tabela~\ref{tab:res-limiar-validacao}), sem simular;
     \item \texttt{tabelas\_limiar.py}: as grades da Figura~\ref{fig:grades-limiar}, conferidas
           contra os parâmetros dos programas que rodaram, e as Tabelas~\ref{tab:res-limiar},
           \ref{tab:res-degraus}, \ref{tab:res-limiar-forma} e~\ref{tab:res-limiar-tamanho}, com cada estimativa calculada uma
-          única vez; grava os números das Figuras~\ref{fig:res-diagrama} e~\ref{fig:res-convergencia}
+          única vez e os desfechos de \texttt{teste6.py} na contagem das indecisas; grava os números das Figuras~\ref{fig:res-diagrama} e~\ref{fig:res-convergencia}
           e o limiar usado nas Seções~\ref{sec:res-frente} e~\ref{sec:res-mutacao}, e confere as três
           tabelas do texto contra as que acabou de gerar, sem simular;
     \item \texttt{fig\_5\_02\_diagrama\_limiar.py} e \texttt{fig\_5\_03\_estimadores\_L.py}: as
@@ -239,8 +247,8 @@ programas próprios, que gravam o que imprimem em \texttt{resultados\_verificaca
           ponderada pela massa, avanço da frente e dimensão de massa das colônias), sem simular;
     \item \texttt{diagnostico\_indecisos.py}: refaz com teto de $20\,000$ passos as realizações
           indecisas do experimento do limiar, todas as de $L=101$ e $201$ e $80$ sorteadas em
-          $L=401$, e registra ciclos, períodos e o último avanço da frente
-          (Tabela~\ref{tab:res-limiar-teto});
+          $L=401$, e registra ciclos, períodos e o último avanço da frente; serve de conferência a
+          \texttt{dinamica\_local.py};
     \item \texttt{verif\_4\_2\_nucleos.py}: os primeiros passos das realizações da validação
           com $\Tent=1{,}65$ (Seção~\ref{sec:val-fracao});
     \item \texttt{verif\_razao\_critica.py}: a conferência da
@@ -313,7 +321,7 @@ O repositório está em
 \begin{center}
     \url{https://github.com/fernandobatistti/spatial-prisoners-dilemma},
 \end{center}
-e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.3}.
+e a versão correspondente a esta dissertação é a etiqueta (\emph{tag}) \texttt{v1.4}.
 
 Os dados brutos de todos os experimentos, com o resultado de cada realização, somam
 cerca de $340$~MB; os maiores são os do catálogo das razões ($109$~MB), do evento raro

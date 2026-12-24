@@ -114,14 +114,14 @@ As tabelas sem programa são de definições, de contas à mão ou resumos de ou
 | 4.5 | O painel de b=1,70 da Figura 9.2 de Nowak (2006) | `tab_4_tabelas.py` | `validacao_ampliada.py` |
 | 4.6 | Os períodos dos atratores | `tab_4_tabelas.py` | `periodos_atratores.py` |
 | 4.7 | O custo por passo do motor | `tab_4_tabelas.py` | `benchmark_engine.py` |
-| 5.1 | O limiar dinâmico de invasão | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.1 | O limiar dinâmico de invasão | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py`, `teste5.py` e `teste6.py` |
 | 5.2 | O efeito de cada limiar k/m sobre a invasão | `tab_5_02_efeito_limiares.py` | `varredura_limiar_dinamico.py` |
 | 5.3 | O confronto pareado nos quatro tamanhos | `tab_5_03_pareado_limiares.py` | `varredura_limiar_dinamico.py` |
-| 5.4 | Os degraus do limiar | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
+| 5.4 | Os degraus do limiar | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py`, `teste5.py` e `teste6.py` |
 | 5.5 | A extrapolação com outras escolhas | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
 | 5.6 | A meia altura e o cruzamento por tamanho | `tabelas_limiar.py` | `varredura_limiar_dinamico.py`, `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
 | 5.7 | Os testes fora da amostra | `analise_L801.py`, `analise_testes_estresse.py`, `analise_testes_degraus.py` e `analise_teste5.py` | `varredura_L801.py`, `testes_estresse.py`, `testes_degraus.py` e `teste5.py` |
-| 5.8 | As realizações indecisas refeitas com tetos maiores | `diagnostico_indecisos.py`, `analise_testes_degraus.py` e `analise_teste5.py` | `varredura_limiar_dinamico.py`, `testes_degraus.py` e `teste5.py` |
+| 5.8 | O destino das realizações indecisas | `analise_teste6.py` | `teste6.py` |
 | 5.9 | As verificações da estimativa com quatro tamanhos | `fig_5_01_robustez.py` | `testes_banca.py` |
 | 5.10 | As razões decisivas | `fig_5_04_razoes_criticas.py` | `mecanismo_fronteira.py` |
 | 5.11 | De que lado da fronteira caem os buracos | `buracos_fronteira.py` | `mecanismo_fronteira.py` |
@@ -181,6 +181,7 @@ retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz
 | os degraus com L = 801 e 1601; controle em b = 1,70 | `testes_degraus.py` | `testes_degraus_moore1_eps1e-05_n09/` | 33 600 | 7 MB |
 | cauda e grade fina em L = 1601, teto de 48 000 passos e L = 3201 | `teste5.py` (com `teste5_maquina2.py` e `juntar_teste5.py`) | `teste5_moore1_eps1e-05_n09/` | 28 078 | 6 MB |
 | as realizações indecisas com teto de 20 000 passos | `diagnostico_indecisos.py` | `diagnostico_indecisos_moore1_eps1e-05_n09/` | 282 | 0,1 MB |
+| as indecisas dos seis b com sete tamanhos e as outras de L = 3201, refeitas por ciclos locais (Teste 6) | `teste6.py` (com `dinamica_local.py`) | `teste6_moore1_eps1e-05_n09/` | 18 176 | 5 MB |
 | grade fina, colônia inicial e horizonte da mutação | `testes_banca.py` | `testes_banca_moore1_eps1e-05/` | 30 150 | 3 MB |
 | catálogo das razões críticas (Seção 5.2) | `mecanismo_fronteira.py`, completado por `mecanismo_1000_paralelo.py` | `mecanismo_v1_moore1_eps1e-05_n09/` | 1000 por ponto | 109 MB |
 | frente e queima (Seção 5.3) | `espalhamento_frente.py` | `espalhamento_v1_b1.0700_moore1_n09/` | | 6 MB |
@@ -197,7 +198,9 @@ retomáveis e têm a opção `--conferir` (em `teste5.py`, `--teste`), que refaz
 mutação; usam-nas as opções `--conferir` de `mutacao_v2.py` e de `final_55.py` e a conferência `verif_5_4_mutacao.py`.
 `rodada_janela.py` é o cálculo restrito à colônia, usado por `testes_estresse.py`, `testes_degraus.py` e `teste5.py`;
 `python rodada_janela.py --conferir` o compara com o motor. `verif_limiar_3201.py` refaz por outro algoritmo, sem o motor nem a
-janela, as 2400 realizações de b = 1,07 em L = 3201 e as compara com as gravadas.
+janela, as 2400 realizações de b = 1,07 em L = 3201 e as compara com as gravadas. `dinamica_local.py` atualiza só a vizinhança dos
+sítios que mudaram e decide as colônias por ciclos locais, sem teto de passos (Apêndice C); `teste6.py` o usa para decidir as
+realizações que o motor deixou indecisas.
 
 Os tamanhos maiores custam caro: os degraus levaram 246 h de processador, e L = 3201, cerca de 1640 h, com até 3,9 h por
 realização. O cabeçalho de cada programa dá a sua estimativa de tempo com 15 processos.
@@ -215,6 +218,8 @@ os dados já existiam, antes da análise. Os vereditos estão no Apêndice F.
 | `PREREGISTRO_teste_nucleacao.md` | 14/12/2026 | `teste_nucleacao.py` |
 | `PREREGISTRO_independencia_tamanhos.md` | 16/12/2026 | `verif_independencia_tamanhos.py` |
 | `PREREGISTRO_saturacao_3201.md` | 22/12/2026 | `teste_sem_ajuste_3201.py` |
+| `PREREGISTRO_teste6.md` | 23/12/2026, com adendo de 24/12 | `analise_teste6.py` |
+| `PREREGISTRO_teste7.md` | 24/12/2026 | `analise_teste7.py`, depois de `teste7.py`; ainda não rodado na versão 1.4 |
 
 As previsões e as grades fixadas antes estão em `resultados_verificacao/` (`previsoes_teste4.json`, `previsoes_teste5.json`,
 `grade_1601_teste4.json` e `grade_3201_teste5.json`), com a data e a hora em que foram gravadas. Duas ressalvas:
@@ -243,6 +248,8 @@ Estes programas dão os números do texto que não acompanham uma figura. Quase 
 | `verif_4_2_nucleos.py` | os primeiros passos da validação (Seção 4.2) | sim | ~10 s |
 | `verif_razao_critica.py` | o critério da razão crítica contra o motor (Seção 5.2.1) | sim | ~1 min |
 | `verif_limiar_3201.py` | as 2400 realizações de b = 1,07 em L = 3201, refeitas por outro algoritmo (Tabela 3.2) | sim | 10 a 20 min |
+| `dinamica_local.py --validar 51 101 201` | as 117 600 realizações desses tamanhos, refeitas por ciclos locais (Tabela 3.2) | sim | ~6 min |
+| `dinamica_local.py --indecisas` | as 282 de `diagnostico_indecisos.py`, refeitas por ciclos locais (Apêndice C) | sim | ~5 min |
 | `verifica_eps0.py` | o dilema estrito contra o fraco (Seção 3.1) | sim | ~10 min |
 | `periodos_atratores.py` | os períodos dos atratores (Seção 4.5) | sim | 5 a 20 min |
 | `mecanismo_pareado.py` | os dois lados de 7/5 e 8/5; `--resumo` só relê o que gravou | sim, 2400 pares | ~30 min |

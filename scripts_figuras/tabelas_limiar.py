@@ -13,9 +13,11 @@ tabelas_limiar.py — as tabelas do limiar dinâmico, montadas a partir dos dado
    arquivos de dados, pela mesma leitura de analise_teste5.py. Os dois modos têm de dar o mesmo resultado;
    a tabela impressa é a dos dados, quando existem.
 2. O limiar: para cada b, o cruzamento do território dos dois maiores tamanhos (estimativa inferior), a cota
-   p0 nas duas convenções, quantas das 400 realizações seguem indecisas em p0, no tamanho que dá a cota (onde
-   são zero, a cota vale para qualquer teto), a extrapolação da meia altura e a estimativa de ponto (ponto
-   médio ± barra). A
+   p0, quantas das 400 realizações seguem indecisas em p0, no tamanho que dá a cota (onde são zero, a cota
+   vale para qualquer teto), a cota para qualquer teto, a extrapolação da meia altura e a estimativa de ponto
+   (ponto médio ± barra). As indecisas e a cota para qualquer teto usam os desfechos do Teste 6 (teste6.py),
+   que refez, por ciclos locais e com teto de 100 000 passos, todas as que o motor deixou indecisas nos seis b
+   com sete tamanhos. A cota sem teto de antes, só com os desfechos do motor, continua impressa e no JSON. A
    restrição do ajuste (0 <= p_1/2(inf) <= min_L p_1/2(L) e a > 0) é dada como ativa quando o melhor ajuste na
    mesma grade de psi, sem ela, a viola: a extrapolação fica então no limite permitido, junto da menor meia
    altura. Cada estimativa é calculada uma
@@ -27,7 +29,7 @@ tabelas_limiar.py — as tabelas do limiar dinâmico, montadas a partir dos dado
 4. Os degraus: em cada limiar k/m que separa dois valores de b com os sete tamanhos (5/4 com b = 1,07 e 1,29,
    como em analise_teste5.py), a diferença das estimativas de ponto contra a soma das barras (com veredito só
    em 4/3 e 3/2, como na regra 4G do Teste 4; nos outros, descritiva) e a folga entre os intervalos sem
-   ajuste [a1, b1] e [a2, b2], nas duas convenções da cota: max(a1, a2) - min(b1, b2), a distância entre eles
+   ajuste [a1, b1] e [a2, b2], com a cota p0 e com a de qualquer teto: max(a1, a2) - min(b1, b2), a distância entre eles
    quando se separam e menos a sobreposição quando se sobrepõem. Até 21/12/2026 era max(a1 - b2, a2 - b1),
    que só difere quando um intervalo contém o outro (em 5/4, sem teto).
 
@@ -42,6 +44,7 @@ Capítulo 5 (os blocos entre "% INÍCIO: gerado por tabelas_limiar.py (nome)" e 
 acabou de gerar: IGUAL, DIFERENTE ou AUSENTE.
 """
 import collections
+import glob
 import io
 import json
 import os
@@ -53,6 +56,7 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 VERIF = os.path.join(AQUI, 'resultados_verificacao')
+PASTA_T6 = os.path.join(AQUI, 'teste6_moore1_eps1e-05_n09')      # os desfechos do Teste 6 (teste6.py)
 MARCA_INI = '% INÍCIO: gerado por tabelas_limiar.py --experimentos'
 MARCA_FIM = '% FIM: gerado por tabelas_limiar.py --experimentos'
 
@@ -378,32 +382,62 @@ def banda_meia(AT5, Db, L, rng):
     return F.banda([ATD.pmeia(Db[L], gr, rng.choice(idx, len(idx)), TETO_L[L]) for _ in range(ATD.N_BOOT)])
 
 
+def ler_teste6():
+    """{(b, L): {p: {s: desfecho}}} das realizações que o motor deixou indecisas, refeitas no Teste 6 (Parte A): 0 ancorou,
+    1 alcançou, 2 segue indecisa depois de 100 000 passos."""
+    d = {}
+    for arq in sorted(glob.glob(os.path.join(PASTA_T6, 'resultados*.jsonl'))):
+        for linha in open(arq, encoding='utf-8'):
+            if linha.strip():
+                r = json.loads(linha)
+                if r['parte'] == 'A':
+                    d.setdefault((r['b'], r['L']), {}).setdefault(round(r['p'], 4), {})[r['s']] = r['alc']
+    return d
+
+
+def faltam_no_teste6(dd, T6):
+    """Quantas das realizações que o motor deixou indecisas nos seis b com sete tamanhos não estão no Teste 6."""
+    return sum(int(s) not in T6.get((b, L), {}).get(p, {})
+               for b in B_SEIS if b in dd['D'] for L in dd['D'][b] for p, e in dd['D'][b][L].items()
+               for s in np.where(e['alc'] == 2)[0])
+
+
 def cotas(dd, b):
-    """p0 por L e a cota (o menor) nas duas convenções, como cota_suporte.py e analise_teste5.py; na
-    convenção sem teto, as realizações da Parte C (teto 48 000) substituem as de b = 1,633 em L = 1601."""
+    """p0 por L e a cota (o menor), com as indecisas como não alcance (trav), sem teto só com os desfechos do motor (sem) e
+    para qualquer teto, com os do Teste 6 (qq). Como cota_suporte.py e analise_teste5.py; em 'sem', as realizações da Parte
+    C do Teste 5 (teto 48 000) substituem as de b = 1,633 em L = 1601."""
     AT5, Db = dd['AT5'], dd['D'][b]
     troca = {}
     for (bb, L, p), regs in dd['C'].items():
         if bb == b and L == 1601:
             troca.setdefault(1601, {})[p] = {s: r['alc'] for s, r in regs.items()}
-    por_L, trav, sem = {}, None, None
+    por_L, trav, sem, qq = {}, None, None, None
     for L in sorted(Db):
         if not Db[L] or min(AT5.sementes(e) for e in Db[L].values()) < N:
             continue                                           # só tamanhos com as 400 sementes em todo p
         q, nq = AT5.p0_de(Db[L], 'trav')
         q2, _ = AT5.p0_de(Db[L], 'sem', troca.get(L))
-        por_L[L] = (q, q2, nq)
+        q3, _ = AT5.p0_de(Db[L], 'sem', dd['T6'].get((b, L)))
+        por_L[L] = (q, q2, nq, q3)
         if q is not None and (trav is None or q < trav[0] or (q == trav[0] and L > trav[1])):
             trav = (q, L)
         if q2 is not None and (sem is None or q2 < sem[0] or (q2 == sem[0] and L > sem[1])):
             sem = (q2, L)
-    # indecisas em p0, no tamanho que dá a cota e com o teto das estimativas: podem alcançar depois do teto
-    indecisas = None
+        if q3 is not None and (qq is None or q3 < qq[0] or (q3 == qq[0] and L > qq[1])):
+            qq = (q3, L)
+    # indecisas em p0, no tamanho que dá a cota: no teto das estimativas (motor) e depois do Teste 6. As segundas ainda podem
+    # alcançar depois de 100 000 passos; se alguma tiver alcançado antes, p0 só vale para o teto das estimativas
+    antes = indecisas = None
     if trav is not None:
         a, _ = AT5.ATD.estado(Db[trav[1]][trav[0]], TETO_L[trav[1]])
         assert not (a == 1).any(), (b, trav)
+        antes = int((a == 2).sum())
+        a = Db[trav[1]][trav[0]]['alc'].copy()
+        for s, c in dd['T6'].get((b, trav[1]), {}).get(trav[0], {}).items():
+            a[s] = c
+        assert not (a == 1).any(), f'b = {b}: o Teste 6 tem alcance em p0 = {trav[0]}'
         indecisas = int((a == 2).sum())
-    return dict(por_L=por_L, trav=trav, sem=sem, indecisas=indecisas)
+    return dict(por_L=por_L, trav=trav, sem=sem, qq=qq, indecisas_antes=antes, indecisas=indecisas)
 
 
 def restricao_ativa(F, Ls, y):
@@ -475,12 +509,12 @@ def limiar(dd):
         r['restricao'] = restricao_ativa(F, r['Ls'], [r['y'].get(L) for L in r['Ls']])
     f4 = lambda v: '   n/d' if v is None or not np.isfinite(v) else f'{v:.4f}'
     rs = lambda r: 'n/d' if r['restricao'][0] is None else ('ativa' if r['restricao'][0] else 'não')
-    out(f"  {'b':>6} | {'L máx':>5} | {'cruzamento':>10} | {'p0':>7} | {'p0 sem teto':>11} | "
+    out(f"  {'b':>6} | {'L máx':>5} | {'cruzamento':>10} | {'p0':>7} | {'qualquer teto':>13} | "
         f"{'extrapolação':>12} | {'restrição':>9} | {'ponto ± barra (estatística)':>30} | {'psi':>5} | código")
     for b, r in res.items():
-        tv, sm = r['cota']['trav'], r['cota']['sem']
+        tv, qq = r['cota']['trav'], r['cota']['qq']
         out(f"  {b:6.3f} | {max(r['Ls']):5d} | {f4(r['cz']):>10} | {f4(tv[0] if tv else None):>7} | "
-            f"{f4(sm[0] if sm else None):>11} | {f4(r['sup']):>12} | {rs(r):>9} | {f4(r['pc']):>9} ± "
+            f"{f4(qq[0] if qq else None):>13} | {f4(r['sup']):>12} | {rs(r):>9} | {f4(r['pc']):>9} ± "
             f"{f4(r['barra'])} ({f4(r['estat'])}) | {r['psi']:5.2f} | {r['codigo']}")
     out('  restrição: ativa quando o melhor ajuste na mesma grade de psi, sem a restrição 0 <= p_1/2(inf) <='
         ' min_L p_1/2(L) e a > 0, a viola; a extrapolação fica então no limite permitido.')
@@ -490,10 +524,14 @@ def limiar(dd):
             out(f"  restrição ativa em b = {b:g}: sem ela, o ajuste poria p_1/2(inf) em {r['restricao'][1]:.4f}, acima"
                 f" da menor meia altura, {r['y'][Lm]:.4f} (L = {Lm}); a extrapolação fica em {r['sup']:.4f}")
     out('  p0: primeiro p da grade a partir do qual nenhuma das 400 realizações alcança, nele e acima (indecisas'
-        ' = travadas); sem teto: nem alcança nem segue indecisa. Ali, P_alc <= 1 - 0,05^(1/400) = 0,0075 (95%).'
-        ' Só entram tamanhos com as 400 sementes em todos os pontos.')
-    out('  indecisas em p0, das 400, no tamanho que dá a cota: ' + '; '.join(
-        f"{b:g}: {r['cota']['indecisas']} (L = {r['cota']['trav'][1]})" for b, r in res.items() if r['cota']['trav']))
+        ' = travadas); qualquer teto: nem alcança nem segue indecisa, com os desfechos do Teste 6. Ali, P_alc <='
+        ' 1 - 0,05^(1/400) = 0,0075 (95%). Só entram tamanhos com as 400 sementes em todos os pontos.')
+    out('  indecisas em p0, das 400, no tamanho que dá a cota, no teto das estimativas -> depois do Teste 6: ' + '; '.join(
+        f"{b:g}: {r['cota']['indecisas_antes']} -> {r['cota']['indecisas']} (L = {r['cota']['trav'][1]})"
+        for b, r in res.items() if r['cota']['trav']))
+    out('  a cota sem teto, só com o motor -> para qualquer teto, com o Teste 6: ' + '; '.join(
+        f"{b:g}: {f4(r['cota']['sem'][0])} (L = {r['cota']['sem'][1]}) -> {f4(r['cota']['qq'][0])} (L = {r['cota']['qq'][1]})"
+        for b, r in res.items() if r['cota']['sem'] and r['cota']['qq']))
     out(f'  p_c - p0 (1,07): {f4(P_C - res[1.07]["cota"]["trav"][0]) if 1.07 in res and res[1.07]["cota"]["trav"] else "n/d"}')
     out('\n3. POR TAMANHO: meia altura p_1/2(L) e cruzamento de cada par consecutivo, com a banda de 68%')
     out('=' * 100)
@@ -502,8 +540,8 @@ def limiar(dd):
         out(f"  b = {b}: p_1/2: " + ', '.join(f'{L}: {fb(v, r["y_banda"][L])}' for L, v in r['y'].items()))
         out(f"           cruzamentos: " + ', '.join(f'({a}, {c}): {fb(v, r["cz_banda"][(a, c)])}'
                                                    for (a, c), v in r['cz_par'].items()))
-        out(f"           p0 por L (travadas / sem teto): " + ', '.join(
-            f'{L}: {f4(v[0])}/{f4(v[1])}' for L, v in r['cota']['por_L'].items()))
+        out(f"           p0 por L (travadas / sem teto, só com o motor / qualquer teto): " + ', '.join(
+            f'{L}: {f4(v[0])}/{f4(v[1])}/{f4(v[3])}' for L, v in r['cota']['por_L'].items()))
         lo, hi = r['psi_banda'] if r.get('psi_banda') is not None else (np.nan, np.nan)
         out(f"           psi = {r['psi']:.3f} (banda de 68%: {f4(lo)} a {f4(hi)}); "
             f"com L <= 401: {f4(r['quatro'][0])} ± {f4(r['quatro'][1])}")
@@ -511,34 +549,34 @@ def limiar(dd):
             out(f'           nota: {nota}')
     out('\n4. OS DEGRAUS: estimativas de ponto (regra 4G do Teste 4, só em 4/3 e 3/2: resolvido se a diferença passa')
     out('   da soma das barras; nos outros, descritivo) e folga entre os intervalos sem ajuste (positiva: separados;')
-    out('   negativa: menos a sobreposição), nas duas convenções da cota')
+    out('   negativa: menos a sobreposição), com a cota p0 e com a cota para qualquer teto')
     out('=' * 100)
     for d in degraus(res):
         ver = ('resolvido' if d['dif'] > d['soma'] else 'não resolvido') if d['nome'] in REGRA_4G else 'descritivo'
         out(f"  {d['nome']}: b = {d['b1']} e {d['b2']}: diferença {d['dif']:.5f} contra soma das barras "
             f"{d['soma']:.5f} -> {ver}; folga dos intervalos {d['folga']:+.4f} "
-            f"({'SEPARADOS' if d['folga'] > 0 else 'sobrepostos'}); sem teto {d['folga_sem']:+.4f} "
-            f"({'SEPARADOS' if d['folga_sem'] > 0 else 'sobrepostos'})")
+            f"({'SEPARADOS' if d['folga'] > 0 else 'sobrepostos'}); qualquer teto {d['folga_qq']:+.4f} "
+            f"({'SEPARADOS' if d['folga_qq'] > 0 else 'sobrepostos'})")
     return res
 
 
 def degraus(res):
     """Para cada degrau de DEGRAUS com os dois lados em res: diferença das estimativas de ponto, soma das
-    barras e a folga entre os intervalos sem ajuste [cruzamento, p0] nas duas convenções da cota."""
+    barras e a folga entre os intervalos sem ajuste [cruzamento, p0], com a cota p0 e com a de qualquer teto."""
     lista = []
     for nome, b1, b2 in DEGRAUS:
         if b1 not in res or b2 not in res:
             continue
         r1, r2 = res[b1], res[b2]
         folgas = []
-        for conv in ('trav', 'sem'):
+        for conv in ('trav', 'qq'):
             p1, p2 = r1['cota'][conv], r2['cota'][conv]
             # [a1, b1] e [a2, b2]: max(a1, a2) - min(b1, b2) é a distância entre os intervalos quando se separam
             # e menos a sobreposição quando se sobrepõem (antes: max(a1 - b2, a2 - b1), que difere se um contém
             # o outro)
             folgas.append(max(r1['cz'], r2['cz']) - min(p1[0], p2[0]) if p1 and p2 else np.nan)
         lista.append(dict(nome=nome, b1=b1, b2=b2, dif=abs(r1['pc'] - r2['pc']), soma=r1['barra'] + r2['barra'],
-                          folga=folgas[0], folga_sem=folgas[1]))
+                          folga=folgas[0], folga_qq=folgas[1]))
     return lista
 
 
@@ -552,22 +590,22 @@ def tex_limiar(res):
     """Os corpos das três tabelas do limiar do Capítulo 5; devolve {nome: [linhas]}, que também vão para
     tabelas_limiar.tex entre as marcas que o Capítulo 5 usa."""
     blocos = {}
-    # 1. a tabela final: b, intervalo k/m, L máximo, cruzamento, p0, indecisas em p0, p0 sem teto, extrapolação,
-    #    estimativa de ponto e a de quatro tamanhos (L de 51 a 401; nos b só com esses tamanhos, as duas coincidem)
+    # 1. a tabela final: b, intervalo k/m, L máximo, cruzamento, p0, indecisas em p0 (depois do Teste 6), extrapolação,
+    #    estimativa de ponto e a de quatro tamanhos (L de 51 a 401; nos b só com esses tamanhos, as duas coincidem).
+    #    A cota para qualquer teto só difere de p0 onde sobram indecisas, e a legenda a dá
     linhas = []
     for b in B_TODOS:
         if b == 1.70:
-            linhas.append(f"        ${bnum(b)}$ & {INTERVALO_KM[b]} & $801$ & --- & --- & --- & --- & --- & --- & --- \\\\")
+            linhas.append(f"        ${bnum(b)}$ & {INTERVALO_KM[b]} & $801$ & --- & --- & --- & --- & --- & --- \\\\")
             continue
         if b not in res:
             continue
         r = res[b]
         casas = 3 if max(r['Ls']) == 401 else 4
-        tv, sm = r['cota']['trav'], r['cota']['sem']
+        tv = r['cota']['trav']
         q = r['quatro']
         linhas.append(f"        ${bnum(b)}$ & {INTERVALO_KM[b]} & ${max(r['Ls'])}$ & {_cel(r['cz'], casas)} & "
-                      f"{_cel(tv[0] if tv else None)} & ${r['cota']['indecisas']}$ & "
-                      f"{_cel(sm[0] if sm else None)} & {_cel(r['sup'], casas)} & "
+                      f"{_cel(tv[0] if tv else None)} & ${r['cota']['indecisas']}$ & {_cel(r['sup'], casas)} & "
                       f"${num(r['pc'], casas)} \\pm {num(r['barra'], casas)}$ & "
                       f"${num(q[0], 3)} \\pm {num(q[1], 3)}$ \\\\")
     blocos['limiar'] = linhas
@@ -589,11 +627,13 @@ def tex_limiar(res):
             cz = [_cel(r['cz_par'].get((La, Lb)), 4) for La, Lb in zip(Ls[:-1], Ls[1:])]
             l1.append("         & cruzamento & --- & " + ' & '.join(cz) + r' & \\')
         blocos['tamanho'] = l1
-    # 3. os degraus
+    # 3. os degraus. A folga é uma coluna só enquanto for a mesma com a cota p0 e com a de qualquer teto, como diz a legenda
     l3 = []
     for d in degraus(res):
+        if abs(d['folga'] - d['folga_qq']) > 1e-9:
+            out(f"  [ATENÇÃO] {d['nome']}: a folga muda com a cota para qualquer teto; a legenda da tabela diz que não muda")
         l3.append(f"        ${d['nome']}$ & ${bnum(d['b1'])}$ e ${bnum(d['b2'])}$ & ${num(d['dif'], 4)}$ & "
-                  f"${num(d['soma'], 4)}$ & ${sinal(d['folga'])}$ & ${sinal(d['folga_sem'])}$ \\\\")
+                  f"${num(d['soma'], 4)}$ & ${sinal(d['folga'])}$ \\\\")
     blocos['degraus'] = l3
     for nome in BLOCOS:
         if nome in blocos:
@@ -613,18 +653,21 @@ def gravar_json(res):
         return None if v is None or not np.isfinite(float(v)) else float(v)
     d = {}
     for b, r in res.items():
-        tv, sm = r['cota']['trav'], r['cota']['sem']
+        tv, sm, qq = r['cota']['trav'], r['cota']['sem'], r['cota']['qq']
         d[f'{b:g}'] = dict(
             Ls=list(r['Ls']), cruzamento_final=f(r['cz']), extrapolacao=f(r['sup']), amplitude=f(r.get('a')),
             psi=f(r['psi']), psi_banda=[f(x) for x in (r.get('psi_banda') or (None, None))],
             ponto=f(r['pc']), barra=f(r['barra']), estatistica=f(r['estat']),
             quatro_tamanhos=[f(x) for x in r['quatro']],
+            # cota_sem_teto: só com o motor, como publicada até a v1.3 (analise_teste6.py a lê como "antes")
             cota=f(tv[0]) if tv else None, cota_sem_teto=f(sm[0]) if sm else None,
+            cota_qualquer_teto=f(qq[0]) if qq else None, indecisas_em_p0=r['cota']['indecisas'],
             meia_altura={str(L): f(v) for L, v in r['y'].items()},
             meia_altura_banda={str(L): [f(x) for x in v] for L, v in r['y_banda'].items()},
             cruzamento={f'{a}-{c}': f(v) for (a, c), v in r['cz_par'].items()},
             cruzamento_banda={f'{a}-{c}': [f(x) for x in v] for (a, c), v in r['cz_banda'].items()},
             p0={str(L): [f(v[0]), f(v[1])] for L, v in r['cota']['por_L'].items()},
+            p0_qualquer_teto={str(L): f(v[3]) for L, v in r['cota']['por_L'].items()},
             codigo=str(r['codigo']))
     arq = os.path.join(VERIF, 'tabelas_limiar.json')
     json.dump(dict(gerado_por='tabelas_limiar.py', p_c=P_C, b=d), open(arq, 'w', encoding='utf-8'),
@@ -687,6 +730,11 @@ def main():
         if dd is None:
             out('\n[sem dados: as tabelas do limiar precisam dos arquivos de dados]')
         else:
+            dd['T6'] = ler_teste6()
+            falta = faltam_no_teste6(dd, dd['T6'])
+            if falta:
+                sys.exit(f'\nFaltam {falta} das realizações que o motor deixou indecisas em {os.path.basename(PASTA_T6)}/'
+                         'resultados.jsonl (o arquivo está vazio ou incompleto?). Nada foi gravado.')
             res = limiar(dd)
             blocos = tex_limiar(res)
             out(f'\n[gravado] {os.path.relpath(gravar_json(res), AQUI)}')

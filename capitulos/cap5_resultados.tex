@@ -74,14 +74,14 @@ está contida em uma única casa da grade.
 
 A Tabela~\ref{tab:res-limiar} e a Figura~\ref{fig:res-diagrama} reúnem o resultado. Para cada
 $\Tent$, a tabela traz o intervalo sem ajuste da Seção~\ref{subsec:met-estimadores}, que vai do
-cruzamento do território dos dois maiores tamanhos à cota $\pbur_0$. Traz também a cota sem teto, a
-extrapolação da meia altura e a estimativa de ponto, com todos os tamanhos e só com $L$ de $51$ a
-$401$. Nos seis valores de $\Tent$ com os sete tamanhos, o intervalo sem ajuste é mais estreito que
+cruzamento do território dos dois maiores tamanhos à cota $\pbur_0$. Traz também quantas realizações
+seguem indecisas na cota, a extrapolação da meia altura e a estimativa de ponto, com todos os tamanhos e só
+com $L$ de $51$ a $401$. Nos seis valores de $\Tent$ com os sete tamanhos, o intervalo sem ajuste é mais estreito que
 $0{,}015$, e a estimativa de ponto tem barras de $0{,}0006$ a $0{,}0019$. A estimativa de ponto é um
 valor convencional, e não o centro do intervalo. Ela fica perto da ponta de baixo em todos os valores
 de $\Tent$, porque a extrapolação fica perto do cruzamento. A sua barra não inclui a incerteza da forma
-da extrapolação, que a Seção~\ref{subsec:res-limiar-tamanho} mede, nem a das indecisas, e por isso não
-é a incerteza do limiar.
+da extrapolação, que a Seção~\ref{subsec:res-limiar-tamanho} mede, nem, em $\Tent=1{,}633$, a das
+indecisas que restam, e por isso não é a incerteza do limiar.
 
 \begin{table}[htbp]
     \centering
@@ -90,8 +90,9 @@ da extrapolação, que a Seção~\ref{subsec:res-limiar-tamanho} mede, nem a das
     $L=401$, $6000$ em $801$, $12\,000$ em $1601$ e $24\,000$ em $3201$. Intervalo sem ajuste
     (Seção~\ref{subsec:met-estimadores}): do cruzamento do território entre os dois maiores tamanhos
     à cota $\pbur_0$, com as indecisas contadas como não alcance. Indecisas em $\pbur_0$: quantas das
-    $400$ realizações seguem indecisas ali, no tamanho que dá a cota; onde são zero, a cota vale para
-    qualquer teto. Na cota sem teto, só as realizações ancoradas contam como não alcance. Em
+    $400$ realizações seguem sem decisão ali, no tamanho que dá a cota, depois de refeitas por ciclos locais
+    com teto de $100\,000$ passos; onde são zero, a cota vale para qualquer teto. Em $\Tent=1{,}633$, a cota
+    sem teto é $0{,}18$ e vem de $L=801$: nos tamanhos maiores, restam indecisas até o fim da grade. Em
     $\Tent=1{,}29$, a ponta de baixo do intervalo não está estabelecida (ver texto). Extrapolação: o termo
     constante da
     Eq.~\eqref{eq:met-extrapolacao}, ajustada a todos os tamanhos; em $\Tent=1{,}367$ e $1{,}45$, a
@@ -101,32 +102,30 @@ da extrapolação, que a Seção~\ref{subsec:res-limiar-tamanho} mede, nem a das
     Seção~\ref{subsec:met-estimadores}, com todos os tamanhos e só com $L$ de $51$ a $401$; onde
     $L_{\max}=401$, as duas coincidem. A barra soma a metade da distância entre o cruzamento e a
     extrapolação à incerteza das sementes; não inclui a da forma da extrapolação
-    (Tabela~\ref{tab:res-limiar-forma}) nem a das indecisas. A cota sem teto vem de $L=3201$ em
-    $\Tent=1{,}07$, de $L=1601$ em $1{,}29$ e $1{,}55$ e de $L\le401$ em $1{,}367$, $1{,}45$ e $1{,}633$:
-    nos tamanhos maiores, restam indecisas até o fim da grade. Em $\Tent=1{,}70$, nenhuma realização invade, nem com
-    $\pbur=0$, em $L=51$ a $401$ e $801$.
-    \codigo[varredura\_limiar\_dinamico.py, varredura\_L801.py, testes\_estresse.py, testes\_degraus.py e teste5.py]{tabelas\_limiar.py}}
+    (Tabela~\ref{tab:res-limiar-forma}) nem, em $\Tent=1{,}633$, a das indecisas que restam. Em
+    $\Tent=1{,}70$, nenhuma realização invade, nem com $\pbur=0$, em $L=51$ a $401$ e $801$.
+    \codigo[varredura\_limiar\_dinamico.py, varredura\_L801.py, testes\_estresse.py, testes\_degraus.py, teste5.py e teste6.py]{tabelas\_limiar.py}}
     \label{tab:res-limiar}
     \footnotesize
     \setlength{\tabcolsep}{2pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccccc@{}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccc@{}}
         \toprule
-        & & & \multicolumn{2}{c}{intervalo sem ajuste} & & & & \multicolumn{2}{c}{estimativa de ponto} \\
-        \cmidrule(lr){4-5}\cmidrule(l){9-10}
-        $\Tent$ & \shortstack{intervalo\\ $k/m$} & $L_{\max}$ & cruzamento & $\pbur_0$ & \shortstack{indecisas\\ em $\pbur_0$} & \shortstack{$\pbur_0$\\ sem teto} & \shortstack{extrapo-\\ lação} & todos os $L$ & $L\le401$ \\
+        & & & \multicolumn{2}{c}{intervalo sem ajuste} & & & \multicolumn{2}{c}{estimativa de ponto} \\
+        \cmidrule(lr){4-5}\cmidrule(l){8-9}
+        $\Tent$ & \shortstack{intervalo\\ $k/m$} & $L_{\max}$ & cruzamento & $\pbur_0$ & \shortstack{indecisas\\ em $\pbur_0$} & \shortstack{extrapo-\\ lação} & todos os $L$ & $L\le401$ \\
         \midrule
 % INÍCIO: gerado por tabelas_limiar.py (limiar)
-        $1{,}07$ & $1$--$8/7$ & $3201$ & $0{,}3579$ & $0{,}3675$ & $0$ & $0{,}3675$ & $0{,}3602$ & $0{,}3590 \pm 0{,}0015$ & $0{,}356 \pm 0{,}008$ \\
-        $1{,}155$ & $8/7$--$7/6$ & $401$ & $0{,}350$ & $0{,}42$ & $0$ & $0{,}42$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $0{,}356 \pm 0{,}008$ \\
-        $1{,}183$ & $7/6$--$6/5$ & $401$ & $0{,}350$ & $0{,}42$ & $0$ & $0{,}42$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $0{,}356 \pm 0{,}008$ \\
-        $1{,}225$ & $6/5$--$5/4$ & $401$ & $0{,}350$ & $0{,}40$ & $0$ & $0{,}40$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $0{,}356 \pm 0{,}007$ \\
-        $1{,}24$ & $6/5$--$5/4$ & $401$ & $0{,}350$ & $0{,}40$ & $0$ & $0{,}40$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $0{,}356 \pm 0{,}007$ \\
-        $1{,}29$ & $5/4$--$4/3$ & $3201$ & $0{,}3508$ & $0{,}36$ & $36$ & $0{,}375$ & $0{,}3524$ & $0{,}3516 \pm 0{,}0016$ & $0{,}347 \pm 0{,}006$ \\
-        $1{,}367$ & $4/3$--$7/5$ & $3201$ & $0{,}2053$ & $0{,}22$ & $55$ & $0{,}26$ & $0{,}2054$ & $0{,}2054 \pm 0{,}0007$ & $0{,}203 \pm 0{,}010$ \\
-        $1{,}45$ & $7/5$--$3/2$ & $3201$ & $0{,}2066$ & $0{,}22$ & $175$ & $0{,}30$ & $0{,}2093$ & $0{,}2080 \pm 0{,}0019$ & $0{,}208 \pm 0{,}011$ \\
-        $1{,}55$ & $3/2$--$8/5$ & $3201$ & $0{,}1323$ & $0{,}14$ & $125$ & $0{,}16$ & $0{,}1336$ & $0{,}1330 \pm 0{,}0011$ & $0{,}131 \pm 0{,}006$ \\
-        $1{,}633$ & $8/5$--$5/3$ & $3201$ & $0{,}1459$ & $0{,}1525$ & $257$ & $0{,}22$ & $0{,}1464$ & $0{,}1461 \pm 0{,}0006$ & $0{,}140 \pm 0{,}006$ \\
-        $1{,}70$ & $5/3$--$7/4$ & $801$ & --- & --- & --- & --- & --- & --- & --- \\
+        $1{,}07$ & $1$--$8/7$ & $3201$ & $0{,}3579$ & $0{,}3675$ & $0$ & $0{,}3602$ & $0{,}3590 \pm 0{,}0015$ & $0{,}356 \pm 0{,}008$ \\
+        $1{,}155$ & $8/7$--$7/6$ & $401$ & $0{,}350$ & $0{,}42$ & $0$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $0{,}356 \pm 0{,}008$ \\
+        $1{,}183$ & $7/6$--$6/5$ & $401$ & $0{,}350$ & $0{,}42$ & $0$ & $0{,}362$ & $0{,}356 \pm 0{,}008$ & $0{,}356 \pm 0{,}008$ \\
+        $1{,}225$ & $6/5$--$5/4$ & $401$ & $0{,}350$ & $0{,}40$ & $0$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $0{,}356 \pm 0{,}007$ \\
+        $1{,}24$ & $6/5$--$5/4$ & $401$ & $0{,}350$ & $0{,}40$ & $0$ & $0{,}362$ & $0{,}356 \pm 0{,}007$ & $0{,}356 \pm 0{,}007$ \\
+        $1{,}29$ & $5/4$--$4/3$ & $3201$ & $0{,}3508$ & $0{,}36$ & $0$ & $0{,}3524$ & $0{,}3516 \pm 0{,}0016$ & $0{,}347 \pm 0{,}006$ \\
+        $1{,}367$ & $4/3$--$7/5$ & $3201$ & $0{,}2053$ & $0{,}22$ & $0$ & $0{,}2054$ & $0{,}2054 \pm 0{,}0007$ & $0{,}203 \pm 0{,}010$ \\
+        $1{,}45$ & $7/5$--$3/2$ & $3201$ & $0{,}2066$ & $0{,}22$ & $0$ & $0{,}2093$ & $0{,}2080 \pm 0{,}0019$ & $0{,}208 \pm 0{,}011$ \\
+        $1{,}55$ & $3/2$--$8/5$ & $3201$ & $0{,}1323$ & $0{,}14$ & $0$ & $0{,}1336$ & $0{,}1330 \pm 0{,}0011$ & $0{,}131 \pm 0{,}006$ \\
+        $1{,}633$ & $8/5$--$5/3$ & $3201$ & $0{,}1459$ & $0{,}1525$ & $56$ & $0{,}1464$ & $0{,}1461 \pm 0{,}0006$ & $0{,}140 \pm 0{,}006$ \\
+        $1{,}70$ & $5/3$--$7/4$ & $801$ & --- & --- & --- & --- & --- & --- \\
 % FIM: gerado por tabelas_limiar.py (limiar)
         \bottomrule
     \end{tabular*}
@@ -141,11 +140,15 @@ $0{,}0075$ com $95\%$ de confiança (Seção~\ref{subsec:met-estimadores}). Na r
 realizações, a desigualdade do Apêndice~\apref[ap:limiar-desigualdade]{ap:limiar-desigualdade} é,
 portanto, \emph{estrita}, e por larga margem.
 
-Nos outros cinco valores de $\Tent$ com os sete tamanhos, de $36$ a $257$ das $400$ realizações seguem
-indecisas em $\pbur_0$ (Tabela~\ref{tab:res-limiar}). Ali, a cota vale para o teto de $24\,000$ passos, e
-só a cota sem teto, que vem de tamanhos menores, vale para qualquer teto. Em $L=3201$, a grade termina
-logo acima da cota, que se apoia em dois pontos em $\Tent=1{,}07$ e $1{,}29$, em três em $1{,}367$,
-$1{,}45$ e $1{,}55$ e num só em $1{,}633$.
+Nos outros cinco valores de $\Tent$ com os sete tamanhos, de $36$ a $257$ das $400$ realizações chegaram
+ao teto de $24\,000$ passos sem decisão em $\pbur_0$. Refeitas por ciclos locais, todas as de $1{,}29$,
+$1{,}367$, $1{,}45$ e $1{,}55$ ancoram (Seção~\ref{subsec:res-limiar-validacao}). Nesses valores, como em
+$1{,}07$, a cota vale, portanto, para qualquer teto, e o parâmetro de ordem fica abaixo de $0{,}0075$ a
+partir dela. Em $\Tent=1{,}633$, nenhuma das $400$ alcança a borda em $\pbur_0=0{,}1525$ em $100\,000$
+passos, mas $56$ seguem sem decisão. Contadas como alcance, elas dariam $P_{\mathrm{alc}}=0{,}14$ ali, e a
+cota sem teto, que vem de $L=801$, é $0{,}18$. Em $L=3201$, a grade termina logo acima da cota, que se apoia
+em dois pontos em $\Tent=1{,}07$ e $1{,}29$, em três em $1{,}367$, $1{,}45$ e $1{,}55$ e num só em
+$1{,}633$.
 
 Em $\Tent=1{,}07$, os outros diagnósticos sem ajuste põem o limiar perto de $0{,}36$. O cruzamento do
 território de $L=1601$ e $3201$ fica em $0{,}3579$. O teste sem ajuste do
@@ -194,8 +197,8 @@ produzem degraus grandes, e a Seção~\ref{subsec:res-limiar-quais} mostra o que
     Tabela~\ref{tab:res-limiar}, com $400$ realizações por ponto em cada tamanho: (a)~todos os
     valores de $\Tent$, de $\pbur=0$ a $\pc$; (b) e (c)~os mesmos dados perto dos degraus, entre $1$ e
     $4/3$ e entre $4/3$ e $5/3$. Barra cinza: o intervalo sem ajuste, do cruzamento do território dos
-    dois maiores tamanhos à cota $\pbur_0$; pontilhado: o trecho até a cota sem teto, quando ela é
-    maior; em (b) e (c), as barras que passam da janela são cortadas. Em $\Tent=1{,}29$, a ponta de baixo da
+    dois maiores tamanhos à cota $\pbur_0$; pontilhado: o trecho até a cota sem teto, que só é maior em
+    $\Tent=1{,}633$; em (b) e (c), as barras que passam da janela são cortadas. Em $\Tent=1{,}29$, a ponta de baixo da
     barra não está estabelecida (ver texto). Ponto preto: a estimativa de
     ponto com sete tamanhos, até $L=3201$; círculo aberto: a de quatro tamanhos, de $L=51$ a $401$, nos
     quatro valores de $\Tent$ simulados só até $L=401$ e, deslocada para a direita, em $\Tent=1{,}07$ e
@@ -330,20 +333,19 @@ Para decidir, o confronto em $7/5$ foi repetido em $L=801$, com a regra fixada a
 sementes dos dois lados e teto de $20\,000$ passos. O deslocamento contaria como confirmado se o teste
 desse um valor-p menor que $0{,}05$, no mesmo sentido, também no pior caso dos indecisos. Com os
 indecisos como não invasão, a assimetria reaparece, no mesmo sentido: $53$ realizações passam a invadir e
-$25$ deixam de invadir (valor-p de $0{,}002$). Mas $26$ realizações seguem indecisas em $\Tent=1{,}367$ e
-$121$ em $\Tent=1{,}45$. O pior caso conta as $26$ de $\Tent=1{,}367$ como invasão. Isso tira $6$ das que
-passam a invadir e acrescenta $20$ às que deixam de invadir, e a contagem vira $47$ contra $45$ (valor-p
-de $0{,}92$). As $121$ de $\Tent=1{,}45$ já contam como não invasão e só poderiam reforçar a assimetria.
-Pela regra fixada, o deslocamento em $7/5$ não se confirma: ele depende do destino daquelas $26$
-colônias, que seguem ativas por $20\,000$ passos sem alcançar a borda nem repetir um estado. Em todas, a
-frente está parada de $t=12\,000$ ao teto, com o território crescendo no máximo $0{,}5\%$
-(\texttt{indecisos\_degraus.py}), mas a regra as trata como indecisas, e essas rodadas não resolvem o
-deslocamento.
+$25$ deixam de invadir (valor-p de $0{,}002$). Mas $26$ realizações seguiam indecisas em $\Tent=1{,}367$ e
+$121$ em $\Tent=1{,}45$. No pior caso, com as $26$ contadas como invasão, a contagem virava $47$ contra
+$45$ (valor-p de $0{,}92$), e, pela regra, o deslocamento não se confirmou.
+
+O destino dessas $147$ colônias foi decidido depois, por ciclos locais, com a leitura do resultado também
+escrita antes (Teste~6, Apêndice~\apref[ap:registro]{ap:registro}). Todas ancoram. Sem indecisos, o pior
+caso é o próprio teste, $53$ contra $25$, e o deslocamento em $7/5$ está confirmado. São as mesmas
+realizações, e não um teste novo: o que mudou foi conhecer o destino das que faltavam.
 
 Nas células vizinhas, sem inferência, $\pbur=0{,}20$ dá o mesmo sentido: $33$ realizações passam a
-invadir e $17$ deixam de invadir (valor-p de $0{,}033$; no pior caso, $0{,}059$). Em $\pbur=0{,}24$,
-nenhuma realização invade dos dois lados. As estimativas de ponto e os intervalos sem ajuste dizem o
-mesmo por outros caminhos (Tabela~\ref{tab:res-degraus}, adiante). O limiar $6/5$ serve de controle: muda
+invadir e $17$ deixam de invadir (valor-p de $0{,}033$). Em $\pbur=0{,}24$, nenhuma realização invade dos
+dois lados. As estimativas de ponto e os intervalos sem ajuste não chegam a separar os dois lados
+(Tabela~\ref{tab:res-degraus}, adiante). O limiar $6/5$ serve de controle: muda
 o desfecho de algumas dezenas de realizações, mas os ganhos e as perdas se equilibram em todos os
 tamanhos, como se espera de um limiar que não desloca $\pcdin$.
 
@@ -357,27 +359,24 @@ constância por partes e da implementação.
 A Tabela~\ref{tab:res-degraus} compara os dois lados de cada degrau pelas estimativas de ponto e pelos
 intervalos sem ajuste da Tabela~\ref{tab:res-limiar}. Em $4/3$ e $3/2$, os dois caminhos separam os lados
 por larga margem. A diferença das estimativas passa muito da soma das barras, como a regra fixada antes
-exigia, e os intervalos ficam separados com as duas convenções da cota. Em $8/5$, a diferença das
-estimativas, $0{,}0132$, também passa da soma das barras, $0{,}0016$, no sentido do confronto pareado. Os
-intervalos ficam separados por $0{,}0059$ com a cota da Tabela~\ref{tab:res-limiar}, mas se sobrepõem com
-a cota sem teto, que conta as indecisas como possível alcance. Em $5/4$, as estimativas separam
+exigia, e os intervalos ficam separados. Em $8/5$, a diferença das estimativas, $0{,}0132$, também passa da
+soma das barras, $0{,}0016$, no sentido do confronto pareado, e os intervalos ficam separados por
+$0{,}0059$. Nos três, a separação vale para qualquer teto, porque a cota que a decide é a do lado de limiar
+menor, em que nenhuma realização segue indecisa. Em $5/4$, as estimativas separam
 $\Tent=1{,}07$ e $1{,}29$, mas os intervalos se sobrepõem, e o confronto pareado da
 Tabela~\ref{tab:res-pareado-L} continua sendo a evidência mais direta. Em $7/5$, a diferença das
-estimativas é do tamanho da soma das barras, e os intervalos se sobrepõem: o deslocamento, se existe, é
-menor do que estes tamanhos de rede resolvem.
+estimativas é do tamanho da soma das barras, e os intervalos se sobrepõem: o deslocamento que o confronto
+pareado confirma é menor do que essas estimativas resolvem.
 
 Nos maiores tamanhos, os deslocamentos de $8/5$ e $5/4$ aparecem com mais nitidez
 (Tabela~\ref{tab:teste-sem-ajuste-3201}). Em $L=3201$ e $\pbur=0{,}140$, sobre os mesmos substratos,
 $P_{\mathrm{alc}}$ vale $0{,}9075$ em $\Tent=1{,}633$ e $0{,}0000$ em $1{,}55$; em $0{,}1425$, vale
 $0{,}8750$ e $0{,}0000$. De $L=1601$ para $3201$, esses valores quase não mudam em $1{,}633$, que tinha
-$0{,}9050$ e $0{,}8725$, enquanto em $1{,}55$ caem a zero, a partir de $0{,}0175$ e $0{,}0025$. Mesmo
-contando como alcance as $125$ indecisas de $\Tent=1{,}55$ em $\pbur=0{,}140$, $P_{\mathrm{alc}}$ ali
-seria $0{,}3125$. Ao cruzar $5/4$, em $L=3201$ e $\pbur=0{,}360$, $P_{\mathrm{alc}}$ cai de $0{,}5550$
-para $0{,}0000$, ou para $0{,}0900$ com as $36$ indecisas de $\Tent=1{,}29$ contadas como alcance. Em
-$7/5$, a ordem é a do deslocamento para cima, mas não está decidida. Em $\pbur=0{,}21$,
-$P_{\mathrm{alc}}$ é maior em $\Tent=1{,}45$ que em $1{,}367$: $0{,}6100$ contra $0{,}4250$ em $L=1601$ e
-$0{,}4725$ contra $0{,}1775$ em $L=3201$. Com as indecisas de $1{,}367$ contadas como alcance, porém,
-esse $0{,}1775$ passaria a $0{,}5600$, acima de $0{,}4725$.
+$0{,}9050$ e $0{,}8725$, enquanto em $1{,}55$ caem a zero, a partir de $0{,}0175$ e $0{,}0025$. Ao cruzar
+$5/4$, em $L=3201$ e $\pbur=0{,}360$, $P_{\mathrm{alc}}$ cai de $0{,}5550$ para $0{,}0000$. Em $7/5$, a
+ordem é a do deslocamento para cima. Em $\pbur=0{,}21$, $P_{\mathrm{alc}}$ é maior em $\Tent=1{,}45$ que em
+$1{,}367$: $0{,}6100$ contra $0{,}4250$ em $L=1601$ e $0{,}4725$ contra $0{,}1775$ em $L=3201$. Nesses
+pontos, fora de $\Tent=1{,}633$, nenhuma realização segue indecisa, e os valores não dependem do teto.
 
 \begin{table}[htbp]
     \centering
@@ -386,26 +385,24 @@ esse $0{,}1775$ passaria a $0{,}5600$, acima de $0{,}4725$.
     dois valores de $\Tent$; soma das barras: das suas incertezas. Folga:
     $\max(a_1,a_2)-\min(b_1,b_2)$, para os intervalos sem ajuste $[a_1,b_1]$ e $[a_2,b_2]$ dos dois
     valores, isto é, a distância entre eles quando se separam e menos a sobreposição quando se
-    sobrepõem, com a cota $\pbur_0$ e com a cota sem teto. Diferenças e somas calculadas antes do
+    sobrepõem; com a cota sem teto, as folgas são as mesmas. Diferenças e somas calculadas antes do
     arredondamento. Em $5/4$, o lado de baixo é
     $\Tent=1{,}07$, que tem os sete tamanhos; os limiares $8/7$, $7/6$ e $6/5$, entre $1{,}07$ e
     $1{,}24$, não movem $\pcdin$ (Tabela~\ref{tab:res-limiares-efeito}). Só em $4/3$ e $3/2$ a
     comparação das estimativas tinha regra fixada antes; nos outros degraus, ela é descritiva.
-    \codigo[varredura\_limiar\_dinamico.py, varredura\_L801.py, testes\_estresse.py, testes\_degraus.py e teste5.py]{tabelas\_limiar.py}}
+    \codigo[varredura\_limiar\_dinamico.py, varredura\_L801.py, testes\_estresse.py, testes\_degraus.py, teste5.py e teste6.py]{tabelas\_limiar.py}}
     \label{tab:res-degraus}
     \small
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccc@{}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccc@{}}
         \toprule
-        & & & & \multicolumn{2}{c}{folga dos intervalos} \\
-        \cmidrule(l){5-6}
-        limiar & $\Tent$ & diferença & soma das barras & com $\pbur_0$ & sem teto \\
+        limiar & $\Tent$ & diferença & soma das barras & folga dos intervalos \\
         \midrule
 % INÍCIO: gerado por tabelas_limiar.py (degraus)
-        $5/4$ & $1{,}07$ e $1{,}29$ & $0{,}0075$ & $0{,}0032$ & $-0{,}0021$ & $-0{,}0096$ \\
-        $4/3$ & $1{,}29$ e $1{,}367$ & $0{,}1462$ & $0{,}0023$ & $+0{,}1308$ & $+0{,}0908$ \\
-        $7/5$ & $1{,}367$ e $1{,}45$ & $0{,}0026$ & $0{,}0026$ & $-0{,}0134$ & $-0{,}0534$ \\
-        $3/2$ & $1{,}45$ e $1{,}55$ & $0{,}0750$ & $0{,}0030$ & $+0{,}0666$ & $+0{,}0466$ \\
-        $8/5$ & $1{,}55$ e $1{,}633$ & $0{,}0132$ & $0{,}0016$ & $+0{,}0059$ & $-0{,}0141$ \\
+        $5/4$ & $1{,}07$ e $1{,}29$ & $0{,}0075$ & $0{,}0032$ & $-0{,}0021$ \\
+        $4/3$ & $1{,}29$ e $1{,}367$ & $0{,}1462$ & $0{,}0023$ & $+0{,}1308$ \\
+        $7/5$ & $1{,}367$ e $1{,}45$ & $0{,}0026$ & $0{,}0026$ & $-0{,}0134$ \\
+        $3/2$ & $1{,}45$ e $1{,}55$ & $0{,}0750$ & $0{,}0030$ & $+0{,}0666$ \\
+        $8/5$ & $1{,}55$ e $1{,}633$ & $0{,}0132$ & $0{,}0016$ & $+0{,}0059$ \\
 % FIM: gerado por tabelas_limiar.py (degraus)
         \bottomrule
     \end{tabular*}
@@ -660,42 +657,50 @@ Em $1{,}29$, ele vê $P_{\mathrm{alc}}$ ainda cair abaixo do cruzamento
     \par\smallskip\footnotesize Fonte: o autor.
 \end{table}
 
-O teto de passos quase não pesa nas estimativas, mas não decide o destino de todas as colônias
-(Tabela~\ref{tab:res-limiar-teto}). Até $L=401$, as realizações indecisas da varredura fina, refeitas com
-teto de $20\,000$ passos, terminam em ciclo ou seguem indecisas, e só três alcançam a borda; nas que não
-alcançam, a frente quase sempre parou antes de $t=1000$. As que terminam em ciclo são frentes ancoradas
-com atividade interna de período longo, e as que seguem indecisas são frentes paradas cuja atividade
-interna dura mais que o teto. Nos tamanhos maiores, as indecisas se concentram perto do limiar. Em
-$L=1601$ e $\Tent=1{,}633$, das $1600$ realizações dos quatro valores de $\pbur$ da
-Tabela~\ref{tab:res-limiar-teto}, $478$ seguem indecisas depois de $12\,000$ passos. Com teto de
-$48\,000$, só duas delas alcançam a borda, $65$ ancoram e $411$ seguem ativas. Nos testes do teto, levar
-o de $L=801$ de $6000$ a $20\,000$ passos, e o de $L=1601$ de $6000$ a $12\,000$, move as estimativas de
-ponto em no máximo $0{,}0001$. A convenção, porém, importa onde as indecisas são muitas. Em
-$\Tent=1{,}45$ e $1{,}633$, a cota sem teto fica bem acima da cota (Tabela~\ref{tab:res-limiar}), e, com
-seis tamanhos, contar as indecisas como alcance levava $\pcdin$ de $0{,}1450$ a $0{,}1511$ em
-$\Tent=1{,}633$.
+O teto de passos quase não pesa nas estimativas, e o destino das indecisas está quase todo resolvido
+(Tabela~\ref{tab:res-limiar-teto}). Nos seis valores de $\Tent$ com os sete tamanhos, $6886$ realizações
+chegaram ao teto da sua rodada sem decisão. O Teste~6, com as regras fixadas antes
+(Apêndice~\apref[ap:registro]{ap:registro}), refez todas por ciclos locais, com teto de $100\,000$ passos:
+$6118$ ancoram, $22$ alcançam a borda e $746$ seguem indecisas. Até $\Tent=1{,}55$, todas ancoram: o que o
+motor deixava sem decisão era uma frente parada, com tantos sítios oscilando que a rede inteira demora a se
+repetir.
+As que alcançam e as que seguem indecisas são todas de $\Tent=1{,}633$, onde parte das frentes ainda avança
+depois de dezenas de milhares de passos. Em $L=3201$, $279$ das $344$ que seguem indecisas conquistaram
+algum sítio novo depois do passo $50\,000$.
+
+Com os desfechos novos, a meia altura dos três maiores tamanhos não muda até $\Tent=1{,}55$. Em $1{,}633$,
+ela sobe no máximo $0{,}00011$, menos que a metade da banda de $68\%$. No pior caso, com as que seguem
+indecisas contadas como alcance, ela passaria de $0{,}1482$, $0{,}1472$ e $0{,}1464$ a $0{,}1493$,
+$0{,}1486$ e $0{,}1487$ em $L=801$, $1601$ e $3201$. As estimativas deste capítulo mantêm, por isso, os
+tetos da Tabela~\ref{tab:res-limiar}. Nos testes anteriores, levar o teto de $L=801$ de $6000$ a $20\,000$
+passos, e o de $L=1601$ de $6000$ a $12\,000$, já movia as estimativas de ponto em no máximo $0{,}0001$.
 
 \begin{table}[htbp]
     \centering
-    \caption[As realizações indecisas refeitas com tetos maiores]{Realizações indecisas no teto de
-    passos, refeitas ou acompanhadas com um teto maior. Até $L=401$, as da varredura fina: todas as de
-    $L=101$ e $201$ e $80$ sorteadas nas duas células de $L=401$ com mais indecisas. Em $L=801$, as de
-    $\Tent=1{,}633$ e $\pbur=0{,}15$, cujo estado foi anotado até $20\,000$ passos. Em $L=1601$, as de
-    $\Tent=1{,}633$ nos quatro valores de $\pbur$ da grade de passo $0{,}01$ com indecisas. Ancoram: o
-    estado se repete antes do novo teto.
-    \codigo[varredura\_limiar\_dinamico.py, testes\_degraus.py e teste5.py]{diagnostico\_indecisos.py, analise\_testes\_degraus.py e analise\_teste5.py}}
+    \caption[O destino das realizações indecisas]{O destino das $6886$ realizações que o motor deixou
+    indecisas no teto da sua rodada, nos seis valores de $\Tent$ com os sete tamanhos, refeitas por ciclos
+    locais com teto de $100\,000$ passos (Seção~\ref{sec:implementacao}). De $\Tent=1{,}29$ a $1{,}55$,
+    somam-se os quatro valores; em $1{,}07$, nenhuma ficou indecisa. Seguem: não alcançam a borda nem ancoram
+    até o novo teto.
+    \codigo[teste6.py]{analise\_teste6.py}}
     \label{tab:res-limiar-teto}
     \label{tab:res-indecisos}
     \small
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrrc@{}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
         \toprule
-        $L$ & $\Tent$ & indecisas & teto & novo teto & alcançam & ancoram & seguem indecisas \\
+        & \multicolumn{2}{c}{$\Tent$ de $1{,}29$ a $1{,}55$} & \multicolumn{4}{c}{$\Tent=1{,}633$} \\
+        \cmidrule(lr){2-3}\cmidrule(l){4-7}
+        $L$ & indecisas & ancoram & indecisas & ancoram & alcançam & seguem \\
         \midrule
-        $101$ & --- & $36$ & $3000$ & $20\,000$ & $1$ & $31$ & $4$ \\
-        $201$ & --- & $166$ & $3000$ & $20\,000$ & $2$ & $91$ & $73$ \\
-        $401$ & --- & $80$ & $3000$ & $20\,000$ & $0$ & $24$ & $56$ \\
-        $801$ & $1{,}633$ & $186$ & $6000$ & $20\,000$ & $3$ & $12$ & $171$ \\
-        $1601$ & $1{,}633$ & $478$ & $12\,000$ & $48\,000$ & $2$ & $65$ & $411$ \\
+        $51$ & $0$ & $0$ & $2$ & $2$ & $0$ & $0$ \\
+        $101$ & $1$ & $1$ & $35$ & $34$ & $1$ & $0$ \\
+        $201$ & $26$ & $26$ & $140$ & $137$ & $2$ & $1$ \\
+        $401$ & $206$ & $206$ & $427$ & $395$ & $3$ & $29$ \\
+        $801$ & $455$ & $455$ & $503$ & $411$ & $4$ & $88$ \\
+        $1601$ & $1421$ & $1421$ & $1360$ & $1069$ & $7$ & $284$ \\
+        $3201$ & $1521$ & $1521$ & $789$ & $440$ & $5$ & $344$ \\
+        \midrule
+        todos & $3630$ & $3630$ & $3256$ & $2488$ & $22$ & $746$ \\
         \bottomrule
     \end{tabular*}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -744,9 +749,9 @@ menos que a incerteza final, $0{,}0015$. As três verificações foram feitas s�
 Cinco limitações acompanham os números da Tabela~\ref{tab:res-limiar}. A primeira é que o cruzamento é
 uma estimativa inferior apenas no sentido empírico: ele fica abaixo das meias alturas em todos os
 tamanhos simulados, mas não está demonstrado que fique abaixo de $\pcdin$, e a sua subida com $L$ deixou
-de ser monotônica em dois valores de $\Tent$. A segunda é que a cota depende da grade e do teto. Ela só
-pode cair num ponto da grade, e, onde muitas colônias seguem ativas no teto, a cota sem teto fica bem
-acima dela, como em $\Tent=1{,}45$ e $1{,}633$; o destino dessas colônias segue em aberto. A terceira é
+de ser monotônica em dois valores de $\Tent$. A segunda é que a cota só pode cair num ponto da grade e, em
+$\Tent=1{,}633$, ainda depende do teto: ali, $56$ das $400$ colônias seguem sem decisão depois de
+$100\,000$ passos. A terceira é
 que a estimativa de ponto depende da extrapolação, que não previu o tamanho seguinte em seis dos dezoito
 testes. A extrapolação também dá o mesmo peso a todos os tamanhos e, em $\Tent=1{,}367$ e $1{,}45$, fica
 presa pela restrição do ajuste à menor meia altura. A forma da Eq.~\eqref{eq:met-extrapolacao} não está
@@ -1122,17 +1127,15 @@ enfraquecimento dos desertores de outras consequências da mesma retirada.
     \par\smallskip\footnotesize Fonte: o autor.
 \end{table}
 
-A conclusão a que os dados autorizam é, portanto, assimétrica entre os dois limiares. Para
+Os dados autorizam, portanto, conclusões de forças diferentes para os dois limiares. Para
 $8/5$, o deslocamento de $\pcdin$ para cima está estabelecido e começa sempre por uma retirada;
 a leitura mais simples, compatível com os dados mas não isolada por eles, é que essa retirada
-enfraquece os desertores mais bem alimentados da fronteira. Para $7/5$, a diferença entre as
-estimativas de ponto dos dois lados é do tamanho da soma das suas barras
+enfraquece os desertores mais bem alimentados da fronteira. Para $7/5$, o deslocamento tem o mesmo sentido
+e é menor. A diferença entre as estimativas de ponto dos dois lados é do tamanho da soma das suas barras
 (Tabela~\ref{tab:res-degraus}), e o confronto pareado em $L=101$ não o detecta. Nos dados do experimento do limiar,
 que usam em cada tamanho os mesmos substratos dos dois lados do limiar, a assimetria aparece em
-$L=401$ (Tabela~\ref{tab:res-pareado-L}). O confronto repetido em $L=801$, com a regra fixada antes,
-não a confirma, porque o resultado depende de $26$ colônias que seguem indecisas em
-$\Tent=1{,}367$ (Seção~\ref{subsec:res-limiar-quais}). O deslocamento em $7/5$, se existe, tem o mesmo sentido do de
-$8/5$ e é menor que ele, mas não está estabelecido.
+$L=401$ (Tabela~\ref{tab:res-pareado-L}). Ela se confirma em $L=801$, numa célula escolhida antes, conhecido
+o destino das colônias que o teto deixara indecisas (Seção~\ref{subsec:res-limiar-quais}).
 
 \subsection{O que o catálogo mostra}
 \label{subsec:res-mec-sintese}
@@ -1141,7 +1144,7 @@ O catálogo é compatível com três fatos da Seção~\ref{sec:res-limiar}. Ele 
 cada mudança de estratégia, mas não isola a causa do efeito de cada limiar sobre $\pcdin$, nem prevê o
 tamanho desse efeito. Logo acima de si mesmas, $7/5$ e $8/5$ decidem frações parecidas das mudanças,
 $6{,}17\%$ e $7{,}11\%$ (Tabela~\ref{tab:res-razoes}). As estimativas de ponto dos dois lados, porém,
-diferem por $0{,}0026$ em $7/5$, um deslocamento não confirmado, e por $0{,}0132$ em $8/5$
+diferem por $0{,}0026$ em $7/5$ e por $0{,}0132$ em $8/5$
 (Tabela~\ref{tab:res-degraus}).
 
 Primeiro, a irrelevância de $8/7$, $7/6$ e $6/5$. As duas primeiras quase nunca decidem perto dos
@@ -1155,10 +1158,9 @@ cruzá-las redefine o destino de uma fração grande dos sítios da fronteira, o
 degraus grandes do diagrama.
 
 Terceiro, o comportamento de $7/5$ e $8/5$: abaixo de si mesmas, a primeira decide poucas mudanças e a
-segunda, nenhuma, e as duas ligam um canal de retirada ao serem cruzadas. No caso de $8/5$, o resultado
-líquido desse canal é favorável à invasão; no de $7/5$, o efeito visto em $L=401$
-(Tabela~\ref{tab:res-pareado-L}) não se confirmou num teste fixado de antemão em $L=801$
-(Seção~\ref{subsec:res-limiar-quais}); a explicação proposta, de que ele enfraquece os desertores da
+segunda, nenhuma, e as duas ligam um canal de retirada ao serem cruzadas. Nos dois casos, o resultado
+líquido desse canal é favorável à invasão, e o efeito de $7/5$ é menor
+(Seção~\ref{subsec:res-limiar-quais}). A explicação proposta, de que ele enfraquece os desertores da
 fronteira mais do que a colônia, é compatível com os dados, mas não foi isolada.
 
 \section{Dinâmica e geometria da frente}
@@ -1483,8 +1485,8 @@ Seção~\ref{subsec:grassberger}, ela quase não decai, porque uma colônia anco
 vazia e, em $\Tent=1{,}07$, as colônias praticamente não se extinguem. O análogo do fogo que se
 apaga, na queima, é a frente que para, e em $\Tent=1{,}07$ a repetição do estado detecta bem essa
 parada: em nenhum dos instantes da Tabela~\ref{tab:res-frente-critico} houve realização sem ciclo
-detectado cuja frente química tenha deixado de avançar entre $t/2$ e $t$. Os ciclos longos da
-Tabela~\ref{tab:res-indecisos} aparecem nos valores maiores de $\Tent$. A fração de frentes ativas cai
+detectado cuja frente química tenha deixado de avançar entre $t/2$ e $t$. As indecisas da
+Tabela~\ref{tab:res-indecisos} só aparecem nos valores maiores de $\Tent$. A fração de frentes ativas cai
 tanto mais depressa quanto maior é $\pbur$: em $L=2001$, entre $t\approx450$ e $t\approx1000$, ela
 quase não muda até $0{,}360$ (de $0{,}77$ para $0{,}75$ em $0{,}358$) e cai de $0{,}67$ para
 $0{,}58$ em $0{,}362$ e de $0{,}55$ para $0{,}43$ em $0{,}364$, o que concorda com a separação vista
@@ -1512,8 +1514,8 @@ limiar de percolação, $2/\dmin\approx1{,}77$, mas sem se distinguir de valores
 e a colônia tem dimensão de massa efetiva perto de $1{,}9$. Tudo isso é compatível com uma
 transição contínua na classe da percolação, mas não a demonstra. A igualdade do expoente com
 $2/\dmin$ exigiria, além da classe, que o tempo que a frente leva para avançar ao longo de cada
-caminho fique limitado, como na queima, que avança uma camada por passo; as pausas de milhares de
-passos observadas nos valores maiores de $\Tent$ (Tabela~\ref{tab:res-indecisos}) mostram que essa
+caminho fique limitado, como na queima, que avança uma camada por passo; as frentes de $\Tent=1{,}633$ que
+ainda avançam depois de $50\,000$ passos (Seção~\ref{subsec:res-limiar-validacao}) mostram que essa
 condição não é automática. O expoente no limiar e a classe de universalidade da transição continuam em aberto
 (Seção~\ref{sec:perspectivas}).
 

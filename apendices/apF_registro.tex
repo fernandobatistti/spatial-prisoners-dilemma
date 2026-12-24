@@ -16,7 +16,8 @@ teste perguntava e o que já se sabia quando as regras foram escritas.
     vereditos. Data: quando as regras foram escritas, sempre em 2026. No primeiro teste fora da
     amostra, a data é a do programa que calcula a previsão, entregue antes da simulação; a regra só
     foi escrita em 08/12 e aplicada a ele depois. No teste da independência e no teste sem ajuste, os
-    dados já existiam; o segundo não é cego.}
+    dados já existiam; o segundo não é cego. No Teste~6, as realizações são as já gravadas, refeitas por
+    ciclos locais.}
     \label{tab:registro}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
@@ -68,6 +69,15 @@ teste perguntava e o que já se sabia quando as regras foram escritas.
         \addlinespace
         sem ajuste & 22/12 & teste com $L=1601$ e $3201$ & $\pbur=0{,}360$ decai em
             $1{,}07$; ponta de baixo não estabelecida em $1{,}29$ & Apêndice \ref{ap:cotas-teste} \\
+        \addlinespace
+        6 & 23/12 & $L=3201$ refeito por outro algoritmo & nenhuma diferença &
+            Tabela~\ref{tab:verificacoes-codigo} \\
+          & & cota para qualquer teto & igual a $\pbur_0$, menos em $1{,}633$ &
+            Seção~\ref{subsec:res-limiar-diagrama} \\
+          & & intervalos de $8/5$, qualquer teto & separados & Tabela~\ref{tab:res-degraus} \\
+          & & deslocamento em $7/5$, sem indecisas & confirmado & Seção~\ref{subsec:res-limiar-quais} \\
+          & & meia altura, com os desfechos novos & muda menos que meia banda &
+            Seção~\ref{subsec:res-limiar-validacao} \\
         \bottomrule
     \end{tabular}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -113,7 +123,7 @@ três dos seis valores de $\Tent$, o colchete de sete tamanhos valeu nos seis, e
 de sete tamanhos ficaram dentro dos intervalos de seis. Das expectativas escritas antes, uma falhou: o
 cruzamento do novo maior par não subiu em $\Tent=1{,}07$ e $1{,}29$.
 
-Os dois últimos testes não tratam do limiar. O do critério de nucleação foi escrito em 14/12/2026, no
+Dois testes não tratam do limiar. O do critério de nucleação foi escrito em 14/12/2026, no
 arquivo \texttt{PREREGISTRO\_teste\_nucleacao.md}. Ele refez as realizações de $L=101$ da varredura
 com mutação, com as sementes de $0$ a $99$, registrando a nucleação com critérios de $5$, $9$ e $15$
 sítios. A leitura de que, nas duas taxas menores, o alcance é obra da frente ficou de pé. A de que, em
@@ -135,3 +145,15 @@ critérios, e saíram do texto a leitura de $P_\infty^{\mathrm{din}}(0{,}360)$ p
 da separação que dependia dela. Em $\Tent=1{,}29$, os dois diagnósticos sem ajuste discordaram. A decisão
 de não redefinir a ponta de baixo do intervalo sem ajuste e de dizer que ela não está estabelecida ali
 foi tomada depois de ver o resultado (Apêndice~\apref[ap:cotas-teste]{ap:cotas-teste}).
+
+O Teste~6 foi escrito em 23/12/2026, no arquivo \texttt{PREREGISTRO\_teste6.md}, antes de refazer por ciclos
+locais qualquer realização gravada com $L\ge801$. Ele perguntava o destino das $6886$ que o teto deixara
+indecisas e refez também, como conferência, as outras $11\,290$ de $L=3201$. Não é cego em tudo. Das de
+$L\le401$, $282$ já tinham sido refeitas, e pilotos com sementes fora das $400$ tinham sido rodados em $L=1601$
+e $3201$. Um adendo de 24/12/2026, também anterior a qualquer resultado, mudou só o modo de dividir o trabalho
+entre os processos, depois de uma primeira tentativa parar por falta de memória sem gravar nada. As cinco
+previsões escritas antes se cumpriram. Nenhuma das $11\,290$ saiu diferente, e, até $\Tent=1{,}55$, todas as
+indecisas ancoram. Em $\Tent=1{,}633$, nenhuma alcança a borda na cota, mas $56$ das $400$ seguem sem decisão
+nela. O deslocamento em $7/5$ passa na regra do Teste~2, sobre as mesmas realizações; o veredito do Teste~2 fica
+como saiu. A conferência gravou ainda o alcance máximo de cada realização de $L=3201$, declarado exploratório
+no registro, que não decide nada.

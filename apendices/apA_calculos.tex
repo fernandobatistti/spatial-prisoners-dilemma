@@ -1892,8 +1892,8 @@ principal com $L=201$ e $401$ apontava $0{,}08$ a $0{,}10$ (Tabela~\ref{tab:test
 queda lenta abaixo do limiar não reaparece: entre os tamanhos maiores, $P_{\mathrm{alc}}$ cai ali no
 máximo $0{,}51$ desvio-padrão, e os quatro critérios dão o mesmo intervalo. Contando os indecisos
 como alcance, quase todos os intervalos de $\Tent=1{,}45$ e $1{,}633$, os dois valores com mais
-indecisos, sobem $0{,}01$ ou $0{,}02$, como sobe a própria estimativa nessa convenção
-(Seção~\ref{subsec:res-limiar-degraus}).
+indecisos, sobem $0{,}01$ ou $0{,}02$. Em $1{,}45$, porém, sabe-se agora que todos ancoram
+(Seção~\ref{subsec:res-limiar-validacao}), e essa convenção não se aplica.
 
 \begin{table}[htbp]
     \centering
@@ -1942,8 +1942,8 @@ casa da grade, que contém a estimativa de ponto: de $0{,}20$ a $0{,}21$ em $1{,
 $0{,}1325$ a $0{,}135$ em $1{,}55$ e de $0{,}145$ a $0{,}1475$ em $1{,}633$. Na cauda, onde só uma ou duas
 realizações de $L=1601$ alcançam, a sobreposição dos intervalos de Wilson e a queda menor que $2\sigma$
 contam alguns pontos como saturados. A classificação deixa de ser monotônica ali, sem mudar a casa
-do limiar. Contando os indecisos como alcance, $\Tent=1{,}45$ e $1{,}633$ não têm ponto que decaia na grade,
-como se espera onde as indecisas são muitas (\texttt{teste\_sem\_ajuste\_3201.txt}).
+do limiar. Até $\Tent=1{,}55$, contar os indecisos como não alcance não é mais uma escolha: refeitos por ciclos
+locais, todos ancoram (Seção~\ref{subsec:res-limiar-validacao}).
 
 O par maior torna visível uma ambiguidade do teste. Abaixo do limiar, $P_{\mathrm{alc}}$ também cai com
 $L$ até se estabilizar em $P_\infty^{\mathrm{din}}$. Um ponto que decai entre dois tamanhos pode,
@@ -2021,8 +2021,8 @@ maior das meias larguras dessas bandas, metade da distância entre os percentis 
 tomada entre as duas estimativas; a parte sistemática é a metade da distância entre elas, e a
 incerteza total é a soma das duas. Essa é a incerteza da estimativa de ponto, e ela não inclui três
 coisas. A primeira é a separação entre o limite da meia altura e o limiar
-(Seção~\ref{ap:cotas-superior}). A segunda é o efeito das realizações que seguem indecisas no teto de
-passos, que a cota sem teto mede. A terceira é o erro de interpolar dentro de uma casa da grade, que
+(Seção~\ref{ap:cotas-superior}). A segunda é o efeito das realizações que seguem indecisas, que só resta em
+$\Tent=1{,}633$ (Seção~\ref{subsec:res-limiar-validacao}). A terceira é o erro de interpolar dentro de uma casa da grade, que
 inverteu o colchete com a grade de passo $0{,}01$ e desaparece com a de $0{,}0025$ em $\Tent=1{,}55$ e
 $1{,}633$ (Seção~\ref{subsec:res-limiar-validacao}). Em $1{,}367$ e $1{,}45$, a queda ainda é amostrada com
 passo $0{,}01$. O intervalo sem ajuste não depende da primeira, e a cota que
@@ -2132,7 +2132,8 @@ $6/5$ em $L=401$ dá o caso oposto, com sete ganhos e oito perdas e valor-p $1$.
     Eq.~\eqref{ap:eq-mcnemar-binomial}, e o valor-p como a soma das barras escuras, os placares tão
     ou mais desequilibrados que o observado. (a)~O limiar $5/4$ em $L=51$ e $\pbur=0{,}42$, a primeira
     linha da Tabela~\ref{tab:res-pareado-L}: $6$ ganhos e $21$ perdas. (b)~O limiar $7/5$ em $L=801$
-    e $\pbur=0{,}22$, no pior caso das indecisas: $47$ ganhos e $45$ perdas. Os eixos mostram a parte
+    e $\pbur=0{,}22$, no pior caso das indecisas, antes de se conhecer o destino delas: $47$ ganhos e $45$
+    perdas. Os eixos mostram a parte
     visível de cada distribuição; as barras de fora somam menos de $10^{-5}$.
     \codigo{fig\_A\_mcnemar.py}}
     \label{fig:mcnemar-binomial}
@@ -2153,8 +2154,9 @@ repetido no pior caso, em que cada indecisa recebe o desfecho que mais enfraquec
 observada. Se $g\ge l$, as indecisas de antes contam como invasão e as de depois, como não invasão,
 o que tira ganhos e acrescenta perdas; se $g<l$, faz-se o contrário. Um efeito que resiste ao pior
 caso não depende do destino das indecisas. No confronto em $7/5$ em $L=801$, por exemplo, $53$
-ganhos e $25$ perdas, com valor-p $0{,}002$, viram $47$ e $45$ no pior caso, com valor-p $0{,}92$
-(Figura~\ref{fig:mcnemar-binomial}b).
+ganhos e $25$ perdas, com valor-p $0{,}002$, viravam $47$ e $45$ no pior caso, com valor-p $0{,}92$
+(Figura~\ref{fig:mcnemar-binomial}b). Depois, refeitas por ciclos locais, todas as indecisas dessa célula
+ancoraram, e vale a primeira contagem (Seção~\ref{subsec:res-limiar-quais}).
 
 Em cada tamanho, a Tabela~\ref{tab:res-pareado-L} mostra a fração de buracos com mais pares
 discordantes. A escolha usa só o número $N$ de cada célula, e não o sentido dos pares, e o teste é

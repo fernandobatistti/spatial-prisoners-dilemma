@@ -14,7 +14,7 @@ retomam cada resultado.
     \caption[As hipóteses e o que a dissertação mediu]{As hipóteses da Seção~\ref{sec:hipoteses} e o que a dissertação mediu. H1: em $\Tent=1{,}07$,
     a cota sem ajuste, o último $\pbur$ que satura entre $L=1601$ e $3201$, $0{,}355$ por três critérios e
     $0{,}350$ pelo de um desvio-padrão, e o limiar geométrico. H2: quantos dos nove limiares $k/m$ atravessados produzem degraus grandes, deslocam o
-    limiar pouco, mas de forma significativa, têm efeito não confirmado ou não o deslocam. H3, nas
+    limiar pouco, mas de forma significativa, ou não o deslocam. H3, nas
     colônias que ancoram sem mutação: a razão entre $\taxamut\times$ mediana de $t_{\mathrm{alc}}$ em
     $10^{-4}$ e em $3\times10^{-4}$, que é $1$ se a escala é $1/\taxamut$, e a razão entre o tempo previsto e
     o medido, onde $\Gamma\tau_a<0{,}1$.}
@@ -31,8 +31,7 @@ retomam cada resultado.
         \addlinespace
         H2 & limiares com degrau grande & $3$ & confirmada para os degraus grandes; não no sentido
             literal & Seções~\ref{sec:res-limiar} e~\ref{sec:res-mecanismo} \\
-           & com deslocamento pequeno & $2$ & & \\
-           & com efeito não confirmado & $1$ & & \\
+           & com deslocamento pequeno & $3$ & & \\
            & sem efeito & $3$ & & \\
         \addlinespace
         H3 & razão entre as duas menores taxas & $0{,}82$ a $1{,}13$ & compatível; previsão quantitativa não
@@ -59,9 +58,9 @@ sem ajuste, que vai do cruzamento das curvas de território dos dois maiores tam
 (Tabela~\ref{tab:res-limiar}). A cota é a menor fração de buracos a partir da qual nenhuma realização
 alcança a borda. Nenhum dos dois extremos depende de ajuste, mas nenhum é uma cota demonstrada. O de
 baixo é empírico, e o de cima marca onde a probabilidade de alcançar a borda dentro do teto de passos
-fica abaixo de $0{,}0075$. Ele só limita o parâmetro de ordem onde nenhuma realização fica indecisa,
-abaixo de $5/4$; nos outros cinco valores de $\Tent$ com os sete tamanhos, de $36$ a $257$ das $400$
-seguem indecisas na cota. A estimativa de ponto, que usa a extrapolação da meia altura de
+fica abaixo de $0{,}0075$. A cota vale para qualquer teto, e limita também o parâmetro de ordem, em todos os
+valores de $\Tent$, menos em $1{,}633$. Ali, $56$ das $400$ colônias de $L=3201$ seguem sem decisão na cota
+depois de $100\,000$ passos. A estimativa de ponto, que usa a extrapolação da meia altura de
 $P_{\mathrm{alc}}$, é um valor convencional, e o sinal do seu viés não está estabelecido. Os sete
 tamanhos não fixam a forma da extrapolação, e outra forma, que acompanha as meias alturas dos maiores
 tamanhos, põe o limite abaixo do cruzamento dos dois maiores tamanhos nos seis valores
@@ -94,19 +93,18 @@ desfecho de nenhuma das $14\,400$ realizações comparadas, e cruzar $7/6$ ou $6
 ganhos e perdas se desequilibrem. Os limiares $5/4$, $7/5$ e $8/5$ ficam num meio-termo. Nos testes
 pareados sobre os mesmos substratos, $5/4$ e $8/5$ deslocam $\pcdin$ de forma inequívoca, para baixo e
 para cima. As estimativas de sete tamanhos confirmam: $\pcdin$ cai de $0{,}3590$ para $0{,}3516$ em $5/4$
-e sobe de $0{,}1330$ para $0{,}1461$ em $8/5$. O de $7/5$ talvez também, para cima: o efeito aparece em
-$L=401$ (Tabela~\ref{tab:res-pareado-L}), mas não se confirmou num teste fixado de antemão em $L=801$.
-Nesse teste, o pior caso depende de $26$ colônias de $\Tent=1{,}367$ que seguem ativas, sem decisão,
-depois de $20\,000$ passos, e as estimativas de sete tamanhos diferem pelo tamanho da soma das suas
-barras. A Seção~\ref{sec:res-mecanismo} mostra um catálogo compatível com o modo como $8/5$, e
-possivelmente $7/5$, agem. Abaixo de si mesma, a primeira não decide mudança alguma, e a segunda decide
+e sobe de $0{,}1330$ para $0{,}1461$ em $8/5$. O de $7/5$ também o desloca para cima, mas menos: o efeito
+aparece em $L=401$ (Tabela~\ref{tab:res-pareado-L}) e se confirma em $L=801$, numa célula escolhida antes.
+Na primeira rodada desse teste, a resposta dependia de $26$ colônias de $\Tent=1{,}367$ ainda sem decisão
+depois de $20\,000$ passos; refeitas por ciclos locais, todas ancoraram, e o deslocamento ficou confirmado.
+As estimativas de sete tamanhos dos dois lados, porém, diferem só pelo tamanho da soma das suas barras. A
+Seção~\ref{sec:res-mecanismo} mostra um catálogo compatível com o modo como $8/5$ e $7/5$ agem. Abaixo de si mesma, a primeira não decide mudança alguma, e a segunda decide
 poucas. As duas ligam um canal de retirada ao serem cruzadas. O catálogo não prevê, porém, o tamanho de
 cada deslocamento. Em $8/5$, aumentar a tentação ajuda a invasão a tolerar mais diluição; a leitura
 proposta, compatível com os dados mas não isolada por eles, é que a retirada enfraquece os desertores
 mais bem alimentados da fronteira. A hipótese H2 se confirma, assim, no sentido de que só três limiares
 produzem degraus grandes e três não deslocam $\pcdin$; no sentido literal em que foi formulada, de que só
-uma minoria desloca o limiar de forma mensurável, ela não se sustenta, porque cinco dos nove o deslocam,
-e talvez seis.
+uma minoria desloca o limiar de forma mensurável, ela não se sustenta, porque seis dos nove o deslocam.
 
 A constância por partes foi demonstrada e também verificada. Dois valores de $\Tent$ escolhidos dentro de um mesmo intervalo entre limiares produziram
 resultados idênticos semente a semente em $14\,400$ de $14\,400$ realizações, como exige o
@@ -166,10 +164,11 @@ números reportados. Os três tamanhos maiores, $L=801$, $1601$ e $3201$, foram 
 dez valores de $\Tent$ com invasão, dois em cada intervalo entre os degraus grandes. Nos outros quatro,
 todos abaixo de $5/4$, o limiar é o de quatro tamanhos, e a sua incerteza é dominada por resíduo
 sistemático, não por estatística. O cruzamento só é estimativa inferior no sentido empírico, e a cota
-só pode cair num ponto da grade. Onde muitas colônias seguem ativas no teto de passos, como em
-$\Tent=1{,}45$ e $1{,}633$, a cota sem teto fica bem acima da cota
-(Tabela~\ref{tab:res-limiar-teto}), e o destino dessas colônias segue em aberto. Em $7/5$, é o destino de $26$
-colônias de $\Tent=1{,}367$ que deixa o deslocamento sem decisão. A extrapolação dá o mesmo peso a
+só pode cair num ponto da grade. Em $\Tent=1{,}633$, ela ainda depende do teto de passos: depois de
+$100\,000$, $746$ colônias seguem sem decisão, $56$ delas na própria cota
+(Tabelas~\ref{tab:res-limiar} e~\ref{tab:res-limiar-teto}). Em $7/5$, o
+deslocamento está confirmado, mas as estimativas dos dois lados diferem só pela soma das suas barras, e o seu
+tamanho não está medido. A extrapolação dá o mesmo peso a
 todos os tamanhos e, em $\Tent=1{,}367$ e $1{,}45$, fica presa à menor meia altura medida, pela
 restrição do ajuste (Seção~\ref{subsec:res-limiar-tamanho}). O expoente da extrapolação não é determinado com precisão por quatro a sete
 tamanhos e não é aqui interpretado como $1/\nu^*$: nenhum expoente crítico é reivindicado, nem o
@@ -178,9 +177,8 @@ patamar resolvido, nem a dimensão de massa da colônia, que ali fica perto de $
 teste com $60$ realizações por ponto (Seção~\ref{subsec:res-frente-critico}). A estimativa de ponto
 depende da forma da extrapolação, que os sete tamanhos não fixam. O teste sem ajuste não separa,
 sozinho, um ponto acima do limiar de uma rede ainda pequena, e, em $\Tent=1{,}29$, a ponta de baixo do
-intervalo não está estabelecida. Separar as duas leituras pediria um tamanho maior, como $L=6401$, mais
-realizações perto do limiar, um tratamento das indecisas que não dependa do teto e grandezas como o
-alcance máximo de cada realização, que os dados gravados não trazem. Nada disso foi simulado.
+intervalo não está estabelecida. Separar as duas leituras pediria um tamanho maior, como $L=6401$, e mais
+realizações perto do limiar, que não foram simulados.
 
 O experimento de mutação única trunca
 em seiscentas mutações por realização no menor tamanho e duas mil no maior, e por isso as
@@ -213,22 +211,21 @@ cálculo restrito à colônia (Seção~\ref{sec:implementacao}), e a grade de pa
 $\Tent=1{,}55$ e $1{,}633$. Esses dados delimitam o limiar sem ajuste, mas não bastam para determinar os
 expoentes $\nu^*$ e $\beta^*$ dessa transição. Sem eles, fica sem resposta a pergunta natural: a
 transição de aprisionamento pertence à classe de universalidade da percolação bidimensional, ou a
-dinâmica determinística a coloca em outra, como a do desancoramento de interfaces? Para isso, seriam precisos mais tamanhos perto de $\pcdin$ e um tratamento das
-colônias indecisas que não dependa do teto de passos. Os dados já gravados são suficientes para orientar
-onde refinar.
+dinâmica determinística a coloca em outra, como a do desancoramento de interfaces? Para isso, seriam precisos
+mais tamanhos perto de $\pcdin$, e os dados já gravados são suficientes para orientar onde refinar.
 
 O teste da Seção~\ref{subsec:res-frente-critico} indica o outro caminho para essa pergunta, o protocolo
 de espalhamento da Seção~\ref{subsec:grassberger} aplicado exatamente em $\pcdin$, e também o que falta
-para segui-lo. Primeiro, um código que atualize, a cada passo, só a vizinhança dos sítios que mudaram no
-passo anterior: como o estado de um sítio no passo seguinte depende apenas dos sítios a até duas casas
-dele, isso é exato, e o custo por passo passa a ser proporcional à frente, e não à rede, o que permitiria
-milhares de realizações em redes de lado $4000$ ou mais. Segundo, uma definição de atividade ligada à
-frente, como o número de sítios conquistados pela primeira vez a cada passo, o análogo da camada da
-queima: em $\Tent=1{,}07$, a repetição do estado detecta bem a parada da frente, mas nos valores maiores
-de $\Tent$ os ciclos longos a atrasam por milhares de passos. Terceiro, grandezas estáticas, que não
-dependem da escala de tempo, como a dimensão de massa da colônia em $\pcdin$ e a probabilidade de a
-colônia alcançar a distância $r$: elas testam a classe da percolação mesmo que a frente não avance uma
-camada por passo. A primeira estimativa da dimensão de massa, na Seção~\ref{subsec:res-frente-critico},
+para segui-lo. O código já existe. O programa dos ciclos locais (Apêndice~\apref[ap:ciclos-locais]{ap:ciclos-locais})
+atualiza, a cada passo, só a vizinhança dos sítios que mudaram no passo anterior, e o custo por passo é
+proporcional ao número desses sítios, e não à rede. Ele já refez $18\,176$ realizações, $13\,600$ delas em
+$L=3201$, e permitiria milhares em redes de lado $4000$ ou mais, que não foram simuladas. Falta, primeiro, uma
+definição de atividade ligada à frente, como o número de sítios conquistados pela primeira vez a cada passo,
+o análogo da camada da queima. Em $\Tent=1{,}07$, a repetição do estado detecta bem a parada da frente, mas
+nos valores maiores de $\Tent$ os ciclos longos a atrasam por milhares de passos. Falta, segundo, medir
+grandezas estáticas, que não dependem da escala de tempo, como a dimensão de massa da colônia em $\pcdin$ e a
+probabilidade de a colônia alcançar a distância $r$: elas testam a classe da percolação mesmo que a frente
+não avance uma camada por passo. A primeira estimativa da dimensão de massa, na Seção~\ref{subsec:res-frente-critico},
 fica perto de $1{,}9$, o valor da percolação, mas o estimador ainda tem desvios do tamanho da diferença
 para $2$. Com isso, os expoentes de $\Ps$, de $N_{\mathrm{at}}$ e de $\Rdois$ poderiam ser comparados
 diretamente com os da queima (Figura~\ref{fig:espalhamento-queima}), nos três degraus.
@@ -236,10 +233,9 @@ diretamente com os da queima (Figura~\ref{fig:espalhamento-queima}), nos três d
 Quanto ao mecanismo, o catálogo das razões críticas da Seção~\ref{sec:res-mecanismo} é compatível com o
 fato de poucos limiares $k/m$ terem efeito grande e identificou o canal de retirada que $7/5$ e $8/5$
 ligam. Restam duas
-pontas. A primeira é o próprio $7/5$: a assimetria aparece em $L=401$, numa única célula de $\pbur$
-e com muitos indecisos, e reaparece em $L=801$ com os indecisos contados como não invasão, mas não
-resiste ao pior caso (Seção~\ref{subsec:res-limiar-quais}); decidi-la exige um tratamento dos
-indecisos que não dependa do teto de passos. A segunda é passar do diagnóstico ao modelo: as razões
+pontas. A primeira é o tamanho do deslocamento em $7/5$. O confronto pareado o confirma, mas as estimativas
+de ponto dos dois lados ainda não se separam (Seção~\ref{subsec:res-limiar-quais}), e medi-lo pede redes
+maiores e uma grade mais fina de $\pbur$. A segunda é passar do diagnóstico ao modelo: as razões
 que dominam o total das mudanças de estratégia são as de denominador pequeno, o que sugere que a
 distribuição de $\hat{k}_i$ e $\hat{m}_i$ ao longo da frente possa ser derivada da estatística de vizinhanças
 num substrato diluído, e não apenas medida.

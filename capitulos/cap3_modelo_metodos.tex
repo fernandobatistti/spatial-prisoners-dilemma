@@ -90,7 +90,7 @@ condição inicial de invasão.
         $\epsP$ & punição & $10^{-5}$ & $0$; $10^{-4}$ \\
         $\pbur$ & fração de buracos & $0$ a $0{,}60$ & --- \\
         $\taxamut_{\estC},\taxamut_{\estD}$ & taxas de erro de cópia & $0$; $10^{-4}$ a $3\times10^{-2}$ & --- \\
-        $T_{\max}$ & teto de passos & $1000$ a $300\,000$ & até $48\,000$ \\
+        $T_{\max}$ & teto de passos & $1000$ a $300\,000$ & até $100\,000$ \\
         $n_0$ & lado da colônia inicial & $9$ & $5$; $15$ \\
         $\omega$ & fração atualizada por passo & $1$ & --- \\
         $h$ & profundidade da vizinhança & $1$ ($z=8$) & --- \\
@@ -183,6 +183,16 @@ segundo, desprezível nos dois (Apêndice~\apref[ap:ciclos]{ap:ciclos}). Como, s
 seguinte depende só da rede, basta comparar a rede. Em ambos os casos, a economia é de ordens
 de grandeza, pois a maioria das realizações ancora em poucas dezenas de passos.
 
+Em redes grandes, a repetição da rede inteira demora a reconhecer uma colônia parada. Ela continua com
+sítios que oscilam, em pedaços que não influenciam uns aos outros, cada um com o seu período, e a rede só
+se repete depois do mínimo múltiplo comum de todos. As realizações que chegaram ao teto sem decisão foram,
+por isso, refeitas pelo programa \texttt{dinamica\_local.py}, que procura a repetição por partes, os
+\emph{ciclos locais}. A cada passo, ele recalcula só as decisões a até duas casas dos sítios que acabaram
+de mudar, e o custo é proporcional ao número desses sítios, e não à rede. Quando cada grupo de sítios que
+ainda mudam repete um estado seu, sem que nenhum outro sítio mude, a colônia está ancorada, qualquer que
+seja o teto. O critério é exato, e a demonstração está no
+Apêndice~\apref[ap:ciclos-locais]{ap:ciclos-locais}.
+
 Antes de cada execução, o programa avisa se
 $\Tent$ coincide com um limiar $k/m$, se $\epsP$ viola a condição~\eqref{eq:cond-eps} e se
 $\pbur$ foi ajustado ao limiar de percolação da outra vizinhança.
@@ -197,13 +207,14 @@ resultados do limiar. Cada uma compara duas maneiras de obter o mesmo resultado,
 o número de diferenças encontradas. As conferências gerais do motor, contra uma segunda implementação
 e contra resultados da literatura, estão no Capítulo~\ref{cap:validacao}.
 
-Uma das conferências da tabela refaz as $2400$ realizações de $\Tent=1{,}07$ em $L=3201$, que dão a cota
-da Seção~\ref{subsec:res-limiar-diagrama}. O programa não usa o motor nem a janela: a cada passo, recalcula
-só os sítios a até duas casas dos que acabaram de mudar, pela razão crítica do
-Apêndice~\apref[ap:razao-critica]{ap:razao-critica} e sem calcular ganhos. O desfecho, o território e o
-instante da decisão coincidem em todas. Os dois programas foram escritos com versões da mesma ferramenta de
-inteligência artificial (Apêndice~\apref[ap:codigo]{ap:codigo}): a conferência compara algoritmos, e não
-autores.
+Três das conferências da tabela refazem realizações por outros algoritmos, sem o motor nem a janela. A cada
+passo, eles recalculam só os sítios a até duas casas dos que acabaram de mudar, pela razão crítica do
+Apêndice~\apref[ap:razao-critica]{ap:razao-critica} e sem calcular ganhos. A primeira refaz as $2400$ de
+$\Tent=1{,}07$ em $L=3201$, que dão a cota da Seção~\ref{subsec:res-limiar-diagrama}. As outras duas usam o
+programa dos ciclos locais e refazem as $117\,600$ de $L=51$, $101$ e $201$ da varredura fina e as
+$11\,290$ de $L=3201$ que o motor decidiu. O desfecho coincide em todas e, nas que alcançam a borda, também
+o território e o instante. Esses programas foram escritos com versões da mesma ferramenta de inteligência
+artificial (Apêndice~\apref[ap:codigo]{ap:codigo}): a conferência compara algoritmos, e não autores.
 
 \begin{table}[htb]
     \centering
@@ -233,6 +244,8 @@ autores.
         \enspace realizações gravadas, refeitas & \texttt{teste5} & $8$ realizações & $0$ \\
         \enspace $L=801$, comuns a duas rodadas & \texttt{analise\_testes\_degraus} & $2400$ realizações & $0$ \\
         \enspace $\Tent=1{,}07$, $L=3201$, outro algoritmo & \texttt{verif\_limiar\_3201} & $2400$ realizações & $0$ \\
+        \enspace $L=51$, $101$ e $201$, por ciclos locais & \texttt{dinamica\_local} & $117\,600$ realizações & $0$ \\
+        \enspace $L=3201$, por ciclos locais & \texttt{teste6} & $11\,290$ realizações & $0$ \\
         \addlinespace
         \multicolumn{4}{@{}l}{\textit{A regra local e os intervalos entre limiares}} \\
         \enspace regra $\hat{k}_i>\Tent\hat{m}_i$ contra o motor & \texttt{verif\_razao\_critica} & $8\,977\,200$ sítios & $0$ \\
@@ -426,7 +439,10 @@ viáveis.
 
 A classificação como ancorada é definitiva: sem mutação, um estado que se repete se repete para
 sempre, e uma colônia extinta não renasce. Apenas a classificação como indecisa depende do teto, e é
-por ela que o teto entra nas estimativas do limiar (Seção~\ref{subsec:met-estimadores}).
+por ela que o teto entra nas estimativas do limiar (Seção~\ref{subsec:met-estimadores}). Nos seis valores
+de $\Tent$ com os sete tamanhos, todas as indecisas foram refeitas por ciclos locais
+(Seção~\ref{sec:implementacao}), com teto de $100\,000$ passos, e a
+Seção~\ref{subsec:res-limiar-validacao} dá o destino delas.
 
 \subsection{Espalhamento com mutação}
 \label{subsec:protocolo-mutacao}
@@ -569,11 +585,11 @@ mutação.
     \caption[Os outros experimentos sem mutação]{Os experimentos sem mutação além da campanha do
     limiar, e as rodadas feitas apenas para conferir a robustez do limiar. Varredura grosseira:
     $\Tent=1{,}07$, $1{,}155$, $1{,}183$, $1{,}225$, $1{,}29$, $1{,}367$, $1{,}45$, $1{,}55$, $1{,}633$,
-    $1{,}708$ e $1{,}875$. Validação: doze valores de $\Tent$, de $1{,}07$ a $1{,}875$. Indecisos
-    refeitos: as realizações da varredura fina que atingiram o teto de $3000$ passos, todas em
-    $L=101$ e $201$ e $80$ em $401$, refeitas com horizonte maior. Teto longo: as $478$ realizações
-    de $L=1601$, somadas nos quatro valores de $\pbur$, que seguiam indecisas em $12\,000$ passos,
-    refeitas com teto de $48\,000$.}
+    $1{,}708$ e $1{,}875$. Validação: doze valores de $\Tent$, de $1{,}07$ a $1{,}875$. Teto longo: as
+    $478$ realizações de $L=1601$, somadas nos quatro valores de $\pbur$, que seguiam indecisas em
+    $12\,000$ passos, refeitas com teto de $48\,000$. Ciclos locais: as $6886$ realizações que o motor
+    deixou indecisas nos seis valores de $\Tent$ com os sete tamanhos e, para conferência, as outras
+    $11\,290$ de $L=3201$.}
     \label{tab:experimentos}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -601,8 +617,8 @@ mutação.
         \multicolumn{6}{@{}l}{\textit{Verificações do limiar}} \\
         grade fina & \ref{subsec:res-limiar-ressalvas} & $1{,}07$ & $0{,}33$--$0{,}38$ ($0{,}0025$) & $201$; $401$ ($400$) & $3000$ \\
         colônia $5\times5$ e $15\times15$ & \ref{subsec:res-limiar-ressalvas} & $1{,}07$ & $0{,}30$--$0{,}40$ ($0{,}02$) & $201$ ($400$) & $3000$ \\
-        indecisos refeitos & \ref{subsec:res-limiar-ressalvas} & --- & --- & $101$; $201$; $401$ & $20\,000$ \\
         teto longo & \ref{subsec:res-limiar-degraus} & $1{,}633$ & $0{,}14$--$0{,}17$ ($0{,}01$) & $1601$ & $48\,000$ \\
+        ciclos locais & \ref{subsec:res-limiar-ressalvas} & $6$ valores & os da Figura~\ref{fig:grades-limiar} & $51$ a $3201$ & $100\,000$ \\
         \bottomrule
     \end{tabular*}
     \par\smallskip\footnotesize Fonte: o autor.
@@ -802,20 +818,21 @@ exclui uma probabilidade pequena e positiva. Ela depende também do tratamento d
 é medida de dois modos. No primeiro, o das demais estimativas, as indecisas contam como não alcance.
 Como uma indecisa ainda poderia alcançar a borda depois do teto, a cota medida assim depende do teto e
 não limita o parâmetro de ordem. No segundo, chamado aqui de \emph{sem teto}, uma realização só conta
-como não alcance se ancorou. Como o ancoramento é definitivo
-(Seção~\ref{subsec:protocolo-deterministico}), a cota sem teto vale para qualquer teto. Ali, como
-$P_{\mathrm{alc}}\ge P_\infty^{\mathrm{din}}$ (Eq.~\eqref{ap:eq-desigualdade-alcance}), o parâmetro de
-ordem também fica abaixo de $0{,}0075$.
+como não alcance se ancorou, já com as indecisas refeitas por ciclos locais. Como o ancoramento é
+definitivo (Seção~\ref{subsec:protocolo-deterministico}), a cota sem teto vale para qualquer teto. Ali,
+como $P_{\mathrm{alc}}\ge P_\infty^{\mathrm{din}}$ (Eq.~\eqref{ap:eq-desigualdade-alcance}), o parâmetro
+de ordem também fica abaixo de $0{,}0075$. As duas cotas coincidem em todos os valores de $\Tent$, menos em
+$1{,}633$ (Seção~\ref{subsec:res-limiar-diagrama}).
 
 O resultado principal de cada $\Tent$ é o \emph{intervalo sem ajuste}, que vai do cruzamento dos dois
 maiores tamanhos até a cota. Nenhum dos dois extremos depende de um ajuste, mas nenhum é uma cota
 demonstrada do limiar. O de baixo é empírico, e o de cima marca onde a probabilidade de alcançar a borda
-dentro do teto de passos fica abaixo de $0{,}0075$. Ele só limita $P_\infty^{\mathrm{din}}$ onde coincide
-com a cota sem teto. Como valor convencional, dá-se também uma estimativa de ponto, que depende da
+dentro do teto de passos fica abaixo de $0{,}0075$. Ele também limita $P_\infty^{\mathrm{din}}$ onde
+coincide com a cota sem teto. Como valor convencional, dá-se também uma estimativa de ponto, que depende da
 extrapolação. Adota-se o ponto médio entre o cruzamento dos dois maiores tamanhos e a extrapolação e,
 como incerteza sistemática, a metade da distância entre eles, somada à incerteza estatística do
 \emph{bootstrap}, que é a maior das meias larguras das bandas de $68\%$ das duas estimativas. Essa
-incerteza não inclui a da forma da extrapolação nem a das indecisas. O ponto médio não está centrado
+incerteza não inclui a da forma da extrapolação nem, em $\Tent=1{,}633$, a das indecisas que restam. O ponto médio não está centrado
 no limiar. O cruzamento é uma estimativa inferior empírica, e a extrapolação estima
 $\pbur_{1/2}(\infty)$, que não passa de $\pcdin$: se ela acertasse o seu alvo, as duas ficariam abaixo
 do limiar. Mas a forma da Eq.~\eqref{eq:met-extrapolacao} é suposta, e a extrapolação pode ficar acima
@@ -848,10 +865,13 @@ tamanho novo foram algumas para medir o tempo, sem nenhuma estimativa calculada 
 e $1{,}45$ já existia, do confronto em $7/5$ (Seção~\ref{subsec:res-limiar-quais}). As previsões desses
 dois valores foram gravadas antes do teste, mas não são cegas.
 
-O mesmo procedimento foi seguido no teste da independência entre tamanhos (Seção~\ref{sec:estatistica}) e
-no do critério de nucleação (Seção~\ref{subsec:res-mut-janela}), com os arquivos
-\texttt{PREREGISTRO\_independencia\_tamanhos.md} e \texttt{PREREGISTRO\_teste\_nucleacao.md}. No da
-independência, os dados já existiam, e a regra foi escrita antes de o programa lê-los. O
+O mesmo procedimento foi seguido no teste da independência entre tamanhos (Seção~\ref{sec:estatistica}), no
+do critério de nucleação (Seção~\ref{subsec:res-mut-janela}) e no do destino das indecisas
+(Seção~\ref{subsec:res-limiar-validacao}), com os arquivos
+\texttt{PREREGISTRO\_independencia\_tamanhos.md}, \texttt{PREREGISTRO\_teste\_nucleacao.md} e
+\texttt{PREREGISTRO\_teste6.md}. No da independência, os dados já existiam, e a regra foi escrita antes de
+o programa lê-los. No das indecisas, as realizações são as já gravadas, refeitas por ciclos locais, e a
+regra foi escrita antes de refazer assim qualquer uma com $L\ge801$. O
 Apêndice~\apref[ap:registro]{ap:registro} reúne esses testes, com a data das regras, o que cada um previu
 e o que saiu. A exceção é o primeiro teste fora da amostra, o quinto tamanho em $\Tent=1{,}07$ e
 $1{,}29$, que veio antes desse procedimento. O programa que calcula a sua previsão, só com os tamanhos

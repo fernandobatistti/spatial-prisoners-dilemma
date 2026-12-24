@@ -112,3 +112,48 @@ Seção~\ref{sec:val-consistencia}.
 Quando o período excede o comprimento da janela, no primeiro esquema, o ciclo simplesmente
 não é detectado e a realização segue até o tempo final. Isso não introduz erro; apenas custa
 tempo de máquina.
+
+%==========================================================
+\section{Ciclos locais}
+\label{ap:ciclos-locais}
+\citadoem{ap:ciclos-locais}
+
+A repetição da rede inteira é um critério exato, mas lento em redes grandes. Uma colônia parada continua
+com muitos sítios que mudam de estratégia, em pedaços que não influenciam uns aos outros, cada um com o seu
+período. A rede só volta a um estado seu depois do mínimo múltiplo comum de todos os períodos, que cresce
+depressa com o número de pedaços. O programa \texttt{dinamica\_local.py} faz a mesma pergunta por partes.
+
+O primeiro ingrediente é a atualização local. A estratégia de um sítio no passo seguinte depende só dos
+sítios a até duas casas dele: dos vizinhos, que ele pode imitar, e dos vizinhos dos vizinhos, que decidem os
+ganhos. Um sítio que não tem, a até duas casas, nenhum que acabou de mudar também não muda. Basta, então,
+refazer as decisões em torno dos que mudaram, com a regra da razão crítica do
+Apêndice~\apref[ap:razao-critica]{ap:razao-critica}. O resultado é exato, e o custo de um passo é
+proporcional ao número de sítios que mudam, e não à rede.
+
+O segundo são os grupos. Dois sítios que mudam ficam no mesmo grupo se a decisão de algum sítio depende dos
+dois. Enquanto nenhum outro sítio mudar por perto, cada grupo evolui sozinho, e um grupo que volta a um
+estado seu repete o mesmo ciclo. O programa guarda esse grupo com o seu período e o tira da conta; se a
+frente volta a tocá-lo, ele é adiantado até o passo certo e retomado. Quando todos os grupos estão guardados,
+nada de novo pode acontecer, e a colônia está ancorada.
+
+Alguns grupos grandes não voltam por inteiro, mas são feitos de pedaços que voltam. Para eles, o critério é
+por sítio. Considere as estratégias $s_j(t)$ numa janela de tempo, $t_0\le t\le t_0+W$, e seja $P_j$ um
+período de cada sítio $j$ nela, isto é, $s_j(t)=s_j(t+P_j)$ sempre que os dois instantes estão na janela; nos
+sítios que não mudam, $P_j=1$. Para cada sítio $i$, seja $Q_i$ o mínimo múltiplo comum dos períodos dos
+sítios a até duas casas de $i$, ele incluído. Se $Q_i\le W$ para todo $i$, a colônia está ancorada.
+
+A demonstração consiste em continuar cada sítio com o seu período. Seja $\tilde s_j(t)$ essa continuação,
+que coincide com $s_j(t)$ na janela. Dado $t\ge t_0$, seja $t'$ o instante com $t_0\le t'<t_0+Q_i$ e
+$t'\equiv t \pmod{Q_i}$. Todos os sítios de que a decisão de $i$ depende têm, em $t$, a estratégia que
+tinham em $t'$, porque os seus períodos dividem $Q_i$. A regra dá a $i$, portanto, a estratégia $s_i(t'+1)$,
+que está na janela porque $t'+1\le t_0+W$. Como $P_i$ também divide $Q_i$, ela é igual a
+$\tilde s_i(t+1)$. A continuação obedece, assim, à regra em todos os sítios e em todos os passos, e, como a
+dinâmica é determinística, ela é a evolução da rede. Só mudam os sítios que já mudavam na janela, e a frente
+não sai do lugar. O caso dos grupos é o de um período só para todos os sítios de cada um.
+
+Se nenhum dos dois critérios se cumpre até o teto, a realização fica indecisa. Nenhuma das decisões é
+aproximada. Refeitas com o critério do motor, as $117\,600$ realizações de $L=51$, $101$ e $201$ da
+varredura fina repetem o desfecho, o território e o instante gravados. Com os ciclos locais, nenhum desfecho
+sai contrário. Além disso, $277$ colônias que o motor deixara indecisas e que os ciclos locais dão por
+ancoradas foram seguidas por mais $20\,000$ passos, sem nenhum critério de parada, e nenhuma conquistou um
+sítio novo.

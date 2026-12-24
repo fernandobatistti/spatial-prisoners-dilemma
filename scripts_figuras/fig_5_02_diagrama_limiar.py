@@ -8,7 +8,8 @@ Tabela 5.1, sobre os limiares k/m e o limiar geométrico p_c.
 (a) Todos os valores de b, de 1 a 7/4, com p de 0 a p_c. (b) e (c): os mesmos dados perto dos degraus, entre
 1 e 4/3 e entre 4/3 e 5/3. Para cada b:
   - barra cinza: o intervalo sem ajuste, do cruzamento do território do maior par de tamanhos à cota p0
-    (indecisas = travadas); pontilhado: até a cota sem teto, quando ela é maior;
+    (indecisas = travadas); pontilhado: até a cota sem teto, com os desfechos do Teste 6, quando ela é maior (só
+    em b = 1,633);
   - ponto preto (sete tamanhos) ou círculo aberto (só L = 51 a 401): a estimativa de ponto, com a sua barra;
     em b = 1,07 e 1,29, os dois b com sete tamanhos entre 1 e 4/3, também a estimativa com só L = 51 a 401
     (quatro tamanhos), em círculo aberto deslocado DX para a direita: os vizinhos deles têm só esses quatro
@@ -67,8 +68,8 @@ def desenhar(ax, xlim, ylim):
         ax.plot([a, c], [d['ponto']] * 2, '-', color=E.PRETO if sete else E.CINZA_MEDIO, lw=0.7, zorder=2)
         ax.plot([b, b], [d['cruzamento_final'], d['cota']], '-', color=E.CINZA, lw=3.2, solid_capstyle='butt',
                 zorder=1)
-        if d['cota_sem_teto'] is not None and d['cota_sem_teto'] > d['cota']:
-            ax.plot([b, b], [d['cota'], d['cota_sem_teto']], ':', color=E.CINZA_ESCURO, lw=0.9, zorder=1)
+        if d['cota_qualquer_teto'] is not None and d['cota_qualquer_teto'] > d['cota']:
+            ax.plot([b, b], [d['cota'], d['cota_qualquer_teto']], ':', color=E.CINZA_ESCURO, lw=0.9, zorder=1)
         ax.errorbar([b], [d['ponto']], yerr=[[d['barra']], [d['barra']]], fmt='o', ms=3.0,
                     color=E.PRETO if sete else E.CINZA_ESCURO, mfc=E.PRETO if sete else 'white', mew=0.9,
                     elinewidth=0.9, zorder=4)
@@ -115,7 +116,7 @@ ax_a.legend(h, rot, loc='upper right', bbox_to_anchor=(1.0, 0.9), fontsize=E.TAM
 for chave, d in sorted(J.items(), key=lambda kv: float(kv[0])):
     q = d.get('quatro_tamanhos') or [None, None]
     print(f"b = {float(chave):.3f}: intervalo sem ajuste {d['cruzamento_final']:.4f} a {d['cota']:.4f} "
-          f"(sem teto {d['cota_sem_teto']}); ponto {d['ponto']:.4f} ± {d['barra']:.4f}; L máximo {max(d['Ls'])}"
+          f"(qualquer teto {d['cota_qualquer_teto']}); ponto {d['ponto']:.4f} ± {d['barra']:.4f}; L máximo {max(d['Ls'])}"
           + (f"; quatro tamanhos {q[0]:.4f} ± {q[1]:.4f} (círculo aberto)"
              if any(abs(float(chave) - x) < 1e-9 for x in B_QUATRO) else ''))
 E.salvar(fig, 'limiar_diagrama')
