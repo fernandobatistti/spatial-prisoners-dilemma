@@ -144,19 +144,14 @@ for k, cor, rot in (('extincao', E.VERMELHO, 'extinção'), ('estatico', E.VERME
                     ('caminhante', E.CINZA, 'caminhante'), ('cooperacao', E.AZUL, 'cooperação')):
     b_.bar(bs, frac[k], width=w, bottom=base, color=cor, edgecolor=E.PRETO, lw=0.3, label=rot)
     base += frac[k]
-for x in (8/5, 5/3):
-    b_.axvline(x, color=E.CINZA_ESCURO, lw=0.8, ls='--')
-topo = b_.secondary_xaxis('top')                      # os rótulos das linhas, fora do gráfico
-topo.set_xticks([8/5, 5/3])
-topo.set_xticklabels([r'$\tfrac{8}{5}$', r'$\tfrac{5}{3}$'], fontsize=E.TAM_NUMERO)
-topo.tick_params(length=2, pad=1)
-for rot, ha in zip(topo.get_xticklabels(), ('right', 'left')):
-    rot.set_horizontalalignment(ha)
+for x, rot, ha in ((8/5, r'$\tfrac{8}{5}$', 'right'), (5/3, r'$\tfrac{5}{3}$', 'left')):
+    b_.plot([x, x], [0, 1.10], color=E.CINZA_ESCURO, lw=0.8, ls='--')      # abaixo da legenda
+    b_.text(x + (-0.008 if ha == 'right' else 0.008), 1.03, rot, ha=ha, va='bottom', fontsize=E.TAM_NUMERO)
 b_.set_xlabel(r'Tentação $b$')
 b_.set_ylabel(r'Fração das sementes')
-b_.set_xlim(0.98, 1.95); b_.set_ylim(0, 1.42)
+b_.set_xlim(0.98, 1.95); b_.set_ylim(0, 1.62)
 b_.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-b_.set_title(r'(b) Estado final de cada semente', pad=13)
+b_.set_title(r'(b) Estado final de cada semente')
 b_.legend(loc='upper left', ncol=2, fontsize=E.TAM_ANOTACAO, framealpha=0.95,
           handlelength=1.0, columnspacing=0.8, borderaxespad=0.3)
 E.virgula(b_)
@@ -191,7 +186,7 @@ d_.set_title(r'(d) Fração estacionária')
 d_.legend(loc='center right', fontsize=E.TAM_ANOTACAO)
 LL = np.array([50, 400])
 e_.loglog(LL, 0.0045 * 400 / LL, ':', lw=0.9, color=E.PRETO)
-e_.text(120, 0.0045 * 400 / 120 * 1.25, r'$\propto 1/L$', fontsize=E.TAM_ANOTACAO)
+e_.text(66, 0.0045 * 400 / 66 * 0.52, r'$\propto 1/L$', fontsize=E.TAM_ANOTACAO)
 e_.set_xticks([50, 100, 200, 400]); e_.set_xticklabels(['50', '100', '200', '400'])
 e_.minorticks_off()
 e_.set_xlabel(r'$L$'); e_.set_ylabel(r'$\sigma_t(\rho_{\mathsf{C}})$')

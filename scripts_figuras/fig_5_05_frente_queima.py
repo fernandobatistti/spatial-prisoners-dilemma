@@ -112,6 +112,7 @@ c.set_title(r'(c) Razão frente/queima')
 dd.set_ylabel(r'Pedaços da colônia')
 dd.set_title(r'(d) Fragmentação da colônia')
 E.virgula(c, dd, eixos='y')
+a.set_ylim(top=a.get_ylim()[1] * 12)                 # espaço para a legenda
 a.legend(loc='upper left', ncol=2)
 E.salvar(fig, 'espalhamento_1_series')
 

@@ -25,7 +25,8 @@ Saídas:
     nowak_livro/<figura>/v2_.../                o que o motor grava (CSV, estados, checkpoints e,
                                                 com --quadros, os quadros em PDF)
     ../figuras/nowak_<figura>.pdf               a figura, vetorial, no estilo da dissertação
-    resultados_verificacao/nowak_livro.txt      as conferências, com a página do livro
+    resultados_verificacao/nowak_livro.txt      as conferências, com a página do livro (só na rodada
+                                                completa, sem nomes de figura)
 """
 import csv
 import os
@@ -376,6 +377,9 @@ def main(nomes):
         FUNCOES[nome](CONFIG[nome])
         falhas += sum('[FALHOU]' in l for l in linhas_txt) - n0
     out(f'\n{"tudo conferido" if not falhas else f"{falhas} conferência(s) falharam"}.')
+    if list(nomes) != list(CONFIG):                 # rodada parcial: não apaga o registro das outras figuras
+        print('  rodada parcial: resultados_verificacao/nowak_livro.txt não foi mudado')
+        return
     os.makedirs(os.path.dirname(SAIDA_TXT), exist_ok=True)
     with open(SAIDA_TXT, 'w', encoding='utf-8') as f:
         f.write('\n'.join(linhas_txt) + '\n')

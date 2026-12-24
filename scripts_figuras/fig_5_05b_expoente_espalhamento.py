@@ -176,11 +176,14 @@ def _ep(bs_arr):
 _FUNDO = dict(bbox=dict(facecolor='white', edgecolor='none', pad=0.6, alpha=0.85), zorder=10)
 
 
-def _referencias(ax, rotulos=True, x_texto=1.2):
+def _referencias(ax, rotulos=True, x_texto=1.2, x_dir=None):
+    """As três linhas de referência; com x_dir, os rótulos das duas de baixo vão para a direita, fora das curvas."""
     for y, txt in ((2 / DMIN, r'queima, $2/d_{\min}$'), (1, 'difusivo'), (2 / DW, r'$2/d_w$')):
         ax.axhline(y, color=E.CINZA, ls=':', lw=0.7)
         if rotulos:
-            ax.text(x_texto, y + 0.03, txt, fontsize=E.TAM_ANOTACAO, color=E.CINZA_ESCURO, **_FUNDO)
+            dir_ = x_dir is not None and y <= 1
+            ax.text(x_dir if dir_ else x_texto, y + 0.03, txt, fontsize=E.TAM_ANOTACAO, color=E.CINZA_ESCURO,
+                    ha='right' if dir_ else 'left', **_FUNDO)
 
 
 # ==============================================================================
@@ -242,11 +245,13 @@ def rodar_dissertacao():
             axs[1, j].semilogx(tt, aa, color=c, lw=1.0)
         axs[0, j].loglog(T, R2_LIMPA, color=E.PRETO, ls='--', lw=0.8, zorder=0)
         axs[1, j].semilogx(tb, ab, color=E.PRETO, ls='--', lw=0.8, zorder=0)
-        _referencias(axs[1, j], rotulos=(j == 0))
+        _referencias(axs[1, j], rotulos=(j == 0), x_texto=0.64, x_dir=1500)
         if j == 0:
-            axs[1, j].text(1.2, 2.05, 'balístico, rede limpa', fontsize=E.TAM_ANOTACAO, color=E.CINZA_ESCURO,
+            axs[1, j].text(0.64, 2.05, 'balístico, rede limpa', fontsize=E.TAM_ANOTACAO, color=E.CINZA_ESCURO,
                            **_FUNDO)
-        axs[0, j].set_title(rf'$b={E.num(b, 2)}$, $p^*_c={E.num(PCS[b], 3)}$')
+        axs[0, j].set_title(rf'({"abc"[j]}) $b={E.num(b, 2)}$, $p^*_c={E.num(PCS[b], 3)}$')
+        axs[1, j].set_title(rf'({"def"[j]}) $b={E.num(b, 2)}$')
+        axs[1, j].set_xlim(0.58, 2.2e3)               # espaço para os rótulos à esquerda das curvas
         axs[0, j].set_xlabel(r'Tempo $t$')
         axs[1, j].set_xlabel(r'Tempo $t$')
         axs[0, j].set_ylim(5, 2e5)

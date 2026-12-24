@@ -408,7 +408,9 @@ def fig_massa_tamanho():
     ax.set_xlabel(r'Lado da rede $L$')
     ax.set_ylabel(r'Massa do maior aglomerado $M$')
     ax.set_title(r'$M\propto L^{d_f}$; teoria: $d_f=91/48\approx1{,}896$', fontsize=E.TAM_NUMERO)
-    ax.legend(loc='upper left'); ax.grid(ls=':', which='both')
+    ax.set_xticks(Ls); ax.set_xticklabels([str(L) for L in Ls])     # os cinco tamanhos; os rótulos menores se sobrepunham
+    ax.tick_params(axis='x', which='minor', length=0, labelbottom=False)
+    ax.legend(loc='upper left'); ax.grid(ls=':', which='major')
     E.salvar(fig, 'massa_tamanho')
     print('  M = ' + ', '.join(f'{m:.0f}' for m in Ms) + f'   d_f = {a:.3f}')
 

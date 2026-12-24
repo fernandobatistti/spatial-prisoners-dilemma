@@ -214,5 +214,5 @@ for j, (b, p) in enumerate(((1.07, 0.44), (1.45, 0.38), (1.55, 0.18))):
         ax.set_xlabel(r'Tempo $t$' if i == 0 else r'$\mu t$'); E.virgula(ax, eixos='y')
 for ax in axs[:, 0]:
     ax.set_ylabel(r'raio mediano / $(L/2-1)$')
-axs[0, 0].legend(title=r'$\mu$', fontsize=E.TAM_ANOTACAO, title_fontsize=E.TAM_ANOTACAO, loc='upper left')
+axs[0, 0].legend(title=r'$\mu$', fontsize=E.TAM_ANOTACAO, title_fontsize=E.TAM_ANOTACAO, loc='lower right')
 E.salvar(fig, 'mutacao_v2_colapso')

@@ -1,6 +1,63 @@
 
+fig9_2 — Figura 9.2 (p. 150-151)
+    [OK] b = 1,10: cooperadores dominam (ρ_C = 0,916; p. 151)
+    [OK] b = 1,15: cooperadores dominam (ρ_C = 0,867; p. 151)
+    [OK] b = 1,24: cooperadores dominam (ρ_C = 0,852; p. 151)
+    [OK] b = 1,35: cooperadores dominam (ρ_C = 0,799; p. 151)
+    [OK] b = 1,55: cooperadores dominam (ρ_C = 0,738; p. 151)
+    [OK] b = 1,65: frequência média de cooperadores = 0,295, "sempre muito próxima de 0,30" (p. 151)
+    [OK] b = 1,70: padrão estático, maioria de desertores, alguns aglomerados de cooperadores (ρ_C = 0,068; p. 151)
+    sensibilidade à condição inicial (ρ_C médio nos 100 últimos passos; * = ainda muda):
+      C inicial | b = 1,10 | b = 1,15 | b = 1,24 | b = 1,35 | b = 1,55 | b = 1,65 | b = 1,70
+            10% |   1,000  |   1,000  |   1,000  |   0,000  |   0,000  |   0,000  |   0,000 
+            50% |   0,937* |   0,892* |   0,900* |   0,883* |   0,895* |   0,301* |   0,001 
+            90% |   0,916* |   0,867* |   0,852* |   0,799* |   0,738* |   0,295* |   0,068 
+
+fig9_3 — Figura 9.3 (p. 152)
+    [OK] b = 1,10: período 2: 1D → 9D → 1D (b < 6/5); desertores em t = 0..3: [1, 9, 1, 9] (p. 152-153)
+    [OK] b = 1,30: período 3: 1D → 9D → 5D → 1D (6/5 < b < 7/5); desertores em t = 0..3: [1, 9, 5, 1] (p. 152-153)
+    [OK] b = 1,50: 9D estável (7/5 < b < 8/5); desertores em t = 0..3: [1, 9, 9, 9] (p. 152-153)
+    [OK] b = 1,65: o 9D cresce para 25 desertores e continua (8/5 < b; p. 153)
+
+fig9_4 — Figura 9.4 (p. 153)
+    [OK] b = 1,45: b < 3/2: o 9C cresce uniformemente; cooperadores em t = 0, 1, 2: [9, 25, 49] (p. 153-154)
+    [OK] b = 1,55: 3/2 < b < 5/3: cresce só ao longo das linhas; em t = 1, 21 cooperadores; cooperadores em t = 0, 1, 2: [9, 21, 37] (p. 153-154)
+    [OK] b = 2,00: 5/3 < b < 8/3: o 9C fica estável; cooperadores em t = 0, 1, 2: [9, 9, 9] (p. 153-154)
+    [OK] b = 2,70: b > 8/3: o 9C desaparece em dois passos; cooperadores em t = 0, 1, 2: [9, 1, 0] (p. 153-154)
+
+fig9_6 — Figura 9.6 (p. 156-157)
+    t = 64: região de desertores 129 × 129; fração D na borda 1,00
+    [OK] t = 64 (potência de 2): quadrado de lado 2t + 1 com bordas retas (p. 155, Fig. 9.6)
+    t = 124: região de desertores 249 × 249; fração D na borda 0,58
+    t = 128: região de desertores 257 × 257; fração D na borda 1,00
+    [OK] t = 128 (potência de 2): quadrado de lado 2t + 1 com bordas retas (p. 155, Fig. 9.6)
+    [OK] a simetria inicial não se quebra (p. 155)
+
+fig9_7 — Figura 9.7 (p. 158)
+    [OK] t = 2000: padrão ainda simétrico, "a simetria nunca se quebra" (p. 155)
+    [OK] t = 2000: o caleidoscópio ainda muda (p. 158)
+
+fig9_8 — Figura 9.8 (p. 159)
+    [OK] o caminhante mantém 10 cooperadores em t = [0, 1, 2, 3] (p. 159)
+
+fig9_9 — Figura 9.9 (p. 160)
+    [OK] a colisão de dois caminhantes gera o "big bang" (p. 159); contagens iguais às da Fig. 2.15
+
+fig9_10 — Figura 9.10 (p. 161)
+    [OK] um 3 × 3 de cooperadores invade (8/5 < b < 5/3): de 9 para 12396 cooperadores em t = 151 (p. 161)
+
+fig9_11 — Figura 9.11 (p. 161)
+    [OK] um 3 × 3 de cooperadores invade (3/2 < b < 8/5): de 9 para 20901 cooperadores em t = 151 (p. 161)
+
+fig9_10_11 — Figuras 9.10 e 9.11 juntas (p. 161)
+    (a) b = 1,65: 12396 cooperadores em t = 151
+    (b) b = 1,55: 20901 cooperadores em t = 151
+
 fig9_12 — Figura 9.12 (p. 163)
     [OK] von Neumann, t = 20000: padrão simétrico (p. 162)
     [OK] von Neumann, t = 20000: o caleidoscópio ainda muda (p. 162-163)
+
+b1_90 — fora do livro (7/4 < b < 2; Seção 4.1)
+    7/4 < b < 2 (fora do livro): cooperadores em t = [25, 50, 75, 100]: [9768, 9324, 9324, 9324] de 10201
 
 tudo conferido.

@@ -64,8 +64,8 @@ a.loglog(antigo['t'], antigo['rg2'], '.', ms=1.2, color=E.CINZA, label=r'$R_g^2$
 a.loglog(N4['step'], N4['rg2'], color=E.AZUL, lw=0.9, label=r'$R_g^2$ novo (colônia)')
 a.loglog(N4['step'], N4['R2_origem'], color=E.VERMELHO, lw=0.9, label=r'$R^2$ (colônia)')
 t_inv = int(N4['step'][N4['valido_geom'] == 0].min())
-a.axvline(t_inv, color=E.PRETO, ls='--', lw=0.8)
-a.text(t_inv * 1.2, 0.03, rf'alcança $L/2$' '\n' rf'($t={t_inv}$)', transform=a.get_xaxis_transform(),
+a.axvline(t_inv, ymax=0.62, color=E.PRETO, ls='--', lw=0.8)               # abaixo da legenda
+a.text(t_inv * 1.25, 0.03, 'alcança\n' rf'$L/2$ em' '\n' rf'$t={t_inv}$', transform=a.get_xaxis_transform(),
        fontsize=E.TAM_ANOTACAO, va='bottom')
 a.set_title('(a) Observáveis antigo e novo')
 a.set_xlabel(r'$t$'); a.set_ylabel('Tamanho quadrático')
