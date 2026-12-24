@@ -16,7 +16,8 @@ Uso, em Latex/scripts_figuras/:
     python teste6.py --processos 15
     python teste6.py --fatia 1/2          metade do trabalho; a outra metade, em outra máquina, com --fatia 2/2
     python teste6.py --resumo             quanto falta, sem mostrar nenhum desfecho
-Retomável: Ctrl+C e o mesmo comando continua de onde parou. Memória: até 1 GB por processo em L = 3201.
+Retomável: Ctrl+C e o mesmo comando continua de onde parou. Memória: cada processo reserva até 0,9 GB em L = 3201. Se faltar, o
+programa recomeça sozinho as que estavam em andamento, com um processo a menos; o que já terminou está gravado.
 Saída: teste6_moore1_eps1e-05_n09/resultados.jsonl (ou resultados_1de2.jsonl), uma linha por realização. Não altera nenhum
 arquivo existente.
 """
@@ -29,6 +30,7 @@ import signal
 import sys
 import time
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from concurrent.futures.process import BrokenProcessPool
 
 os.environ.setdefault('NUMBA_NUM_THREADS', '1')
 
@@ -56,16 +58,40 @@ def tarefas():
     return lista
 
 
+def custo(x):
+    """Segundos que a realização leva, em média, pelos pilotos. Só serve para prever o fim da rodada."""
+    _, b, L, p, _, antes = x
+    if b != 1.633:
+        c = {1.07: 2.5, 1.29: 12, 1.367: 18, 1.45: 25, 1.55: 17}[b] if antes[0] == 1 else 2.5
+        return c * (L / 3201) ** 2 + 0.05
+    if L == 3201:
+        return {0: 4, 1: 210 if p < 0.146 else 120, 2: 600 if p < 0.146 else 300 if p < 0.149 else 95 if p < 0.151 else 12}[antes[0]]
+    if L == 1601:
+        return 90 if p < 0.149 else 60 if p < 0.151 else 30 if p < 0.153 else 15 if p < 0.156 else 5
+    return 15 if L == 801 else 4
+
+
 def _iniciar():
     """Nos processos de trabalho, o Ctrl+C fica só com o principal, que os encerra."""
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
 
 def _faz(x):
+    """Uma realização; se der erro, devolve o texto dele em vez de derrubar a rodada."""
     parte, b, L, p, s, antes = x
     ini = time.time()
-    y = DL.realizacao(L, p, s, b, TETO)
+    try:
+        y = DL.realizacao(L, p, s, b, TETO)
+    except Exception as erro:
+        return dict(erro=f'{type(erro).__name__}: {erro}', memoria=isinstance(erro, MemoryError) and 'sítios' not in str(erro))
     return dict(parte=parte, b=b, L=L, p=p, s=s, antes=antes, **y, seg=round(time.time() - ini, 2))
+
+
+def _encerra(ex):
+    """Encerra os processos de trabalho na hora, com o que estiverem fazendo."""
+    for q in list((ex._processes or {}).values()):
+        q.terminate()
+    ex.shutdown(wait=False, cancel_futures=True)
 
 
 def difere(r):
@@ -97,7 +123,10 @@ def resumo(T, feitas):
 
 
 def teste(n_proc):
-    """Refaz 44 realizações de L = 201 e 401 já gravadas e cronometra duas de L = 3201 com sementes fora das 400."""
+    """Conta as realizações do teste nos dados desta máquina, refaz 44 de L = 201 e 401 já gravadas e cronometra duas de L = 3201
+    com sementes fora das 400."""
+    c = collections.Counter(x[0] for x in tarefas())
+    print(f"dados lidos: {c['A']} realizações na Parte A e {c['B']} na B", flush=True)
     DL.compila()
     alvo = []
     for arquivo in sorted(glob.glob(os.path.join(DL.GRAVADAS, 'resultados_b*.json'))):
@@ -108,7 +137,7 @@ def teste(n_proc):
             alvo += [('T', b, L, v['p'], s, (v['alc'][s], v['frac'][s], v['t'][s], 3000)) for s in (0, 1)]
     with ProcessPoolExecutor(n_proc) as ex:
         R = list(ex.map(_faz, alvo))
-    ruins = [r for r in R if difere(r)]
+    ruins = [r for r in R if 'erro' in r or difere(r)] + ([] if c == {'A': 6886, 'B': 11290} else ['faltam dados'])
     print(f'{len(R) - len(ruins)} de {len(R)} iguais às gravadas')
     for b, p in ((1.55, 0.1375), (1.29, 0.345)):
         r = _faz(('T', b, 3201, p, 1000, (2, 0, 0, 0)))
@@ -139,36 +168,75 @@ def main():
         return resumo(T, feitas)
     DL.compila()
     os.makedirs(PASTA, exist_ok=True)
-    ini, ultimo, ruins, feitos = time.time(), time.time(), 0, collections.Counter()
     saida = os.path.join(PASTA, 'resultados.jsonl' if n == 1 else f'resultados_{i}de{n}.jsonl')
     cortada = os.path.exists(saida) and os.path.getsize(saida) and open(saida, 'rb').read()[-1:] != b'\n'
+    ini = ultimo = time.time()
+    fila, rodando, falhas, feitos = collections.deque(faltam), {}, [], collections.Counter()
+    ruins, quebras, juntas = 0, 0, a.processos
+    total, pronto = sum(custo(x) for x in faltam), 0.0
     ex = ProcessPoolExecutor(a.processos, initializer=_iniciar)
     try:
         with open(saida, 'a', encoding='utf-8', newline='\n') as f:
             if cortada:                       # a última linha ficou pela metade numa interrupção: a próxima começa em outra
                 f.write('\n')
-            pendentes = {ex.submit(_faz, x) for x in faltam}
-            while pendentes:                  # o tempo curto deixa o Ctrl+C ser atendido e o andamento, aparecer
-                prontas, pendentes = wait(pendentes, timeout=5, return_when=FIRST_COMPLETED)
-                for x in prontas:
-                    r = x.result()
-                    f.write(json.dumps(r) + '\n')
-                    feitos[r['parte']] += 1
-                    if difere(r):
-                        ruins += 1
-                        print(f'  DIFERENTE do motor: {r}', flush=True)
+            while fila or rodando:
+                quebrou = ''
+                while fila and len(rodando) < juntas and not quebrou:
+                    x = fila.popleft()
+                    try:
+                        rodando[ex.submit(_faz, x)] = x
+                    except BrokenProcessPool:
+                        fila.appendleft(x)
+                        quebrou = 'um processo morreu'
+                # o tempo curto deixa o Ctrl+C ser atendido e o andamento, aparecer
+                for q in wait(rodando, timeout=5, return_when=FIRST_COMPLETED).done:
+                    x = rodando.pop(q)
+                    try:
+                        r = q.result()
+                    except BrokenProcessPool:
+                        fila.appendleft(x)
+                        quebrou = 'um processo morreu'
+                        continue
+                    if r.get('memoria'):
+                        fila.appendleft(x)
+                        quebrou = 'faltou memória'
+                    elif 'erro' in r:
+                        falhas.append(x)
+                        print(f'  FALHOU: {x[:5]}: {r["erro"]}', flush=True)
+                    else:
+                        f.write(json.dumps(r) + '\n')
+                        feitos[r['parte']] += 1
+                        pronto += custo(x)
+                        if r['parte'] == 'A' and feitos['A'] == c['A'] and n == 1:
+                            print('  Parte A completa: a análise já pode ser rodada, em outra janela (python analise_teste6.py)', flush=True)
+                        if difere(r):
+                            ruins += 1
+                            print(f'  DIFERENTE do motor: {r}', flush=True)
                 f.flush()
-                if time.time() - ultimo > 120 or not pendentes:
+                if quebrou:                   # abre outros processos, um a menos, o que também devolve a memória presa
+                    quebras += 1
+                    if quebras > a.processos + 10:
+                        sys.exit(f'{quebrou}, mesmo com {juntas} processo(s): mande esta saída. O que terminou está gravado.')
+                    fila.extendleft(rodando.values())
+                    rodando.clear()
+                    _encerra(ex)
+                    juntas = max(1, juntas - 1)
+                    print(f'  {quebrou}: recomeça as que estavam em andamento, com {juntas} processo(s)', flush=True)
+                    ex = ProcessPoolExecutor(juntas, initializer=_iniciar)
+                if time.time() - ultimo > 120 or not (fila or rodando):
                     ultimo = time.time()
-                    print(f"  {(time.time() - ini) / 60:6.1f} min: {feitos['A']} de {c['A']} da Parte A, {feitos['B']} de "
-                          f"{c['B']} da B; diferentes do motor: {ruins}", flush=True)
+                    h = (ultimo - ini) / 3600
+                    falta = f'; faltam cerca de {h * (total / pronto - 1):.1f} h' if pronto > 0.03 * total and (fila or rodando) else ''
+                    print(f"  {h:6.2f} h: {feitos['A']} de {c['A']} da Parte A, {feitos['B']} de {c['B']} da B; diferentes do motor: "
+                          f'{ruins}{falta}', flush=True)
     except KeyboardInterrupt:
         print('\n[interrompido] O que terminou está gravado; o mesmo comando continua de onde parou.', flush=True)
-        for q in list((ex._processes or {}).values()):
-            q.terminate()
-        ex.shutdown(wait=False, cancel_futures=True)
         sys.exit(1)
-    ex.shutdown()
+    finally:                                  # em qualquer saída, nenhum processo fica trabalhando sem gravar
+        _encerra(ex)
+    if falhas:
+        print(f'{len(falhas)} realizações falharam: mande esta saída. O mesmo comando tenta de novo só as que faltam.')
+        sys.exit(1)
     print('Fatia completa. ' + ('Agora: python analise_teste6.py' if n == 1 else 'Junte os arquivos resultados_*.jsonl na mesma '
                                                                                  'pasta e rode python analise_teste6.py'))
 

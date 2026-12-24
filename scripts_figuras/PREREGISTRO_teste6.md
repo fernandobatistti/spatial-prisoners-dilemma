@@ -90,3 +90,15 @@ erradas são ditas como erradas.
 
 Estimado nos pilotos: cerca de 100 h de processador, isto é, de 7 a 14 h com 15 processos. Até 1 GB de memória por processo. Pode ser
 interrompido e retomado, e pode ser dividido entre máquinas (`--fatia`).
+
+## 8. Adendo de 24/12/2026, 00h30 (antes de qualquer resultado)
+
+- A primeira tentativa, no notebook com 15 processos, parou por falta de memória logo no começo, pouco depois das 23h51 de 23/12.
+  Nenhuma realização foi gravada (o `resultados.jsonl` ficou vazio), e nenhum desfecho apareceu.
+- `teste6.py` mudou só no modo de distribuir o trabalho. Se faltar memória, ou se um processo morrer, ele recomeça as realizações em
+  andamento com um processo a menos; um erro numa realização não derruba a rodada; em qualquer saída, os processos são encerrados; e o
+  andamento traz uma previsão do fim. `dinamica_local.py` e `analise_teste6.py` são os mesmos, e as partes, o teto, as previsões e as
+  regras não mudam.
+- O teste passa a rodar no computador da faculdade (Ryzen 9 9950X, 64 GB), depois de `python teste6.py --teste` conferir ali.
+- O custo da seção 7 estava subestimado. Em L = 3201 e p de 0,14 a 0,145, uma realização de b = 1,633 que alcança levou de 145 a 258 s
+  (sementes 1000 e 1001), e não os 110 s que supus. A conta sobe para cerca de 130 h de processador, das quais 50 h na Parte A.
