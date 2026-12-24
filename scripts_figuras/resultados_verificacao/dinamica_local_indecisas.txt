@@ -1,0 +1,17 @@
+As realizações que o motor não decidiu em 3000 passos e que diagnostico_indecisos.py seguiu até 20 000 (L <= 401).
+Antes: o desfecho com o motor. Agora: o de dinamica_local.py, por ciclos locais, com teto de 100000 passos.
+    L       b   realizações   antes: ancoram  alcançam  indecisas   agora: ancoram  alcançam  indecisas   contrários
+  101    1,45             1                1         0          0                1         0          0            0
+  101   1,633            35               30         1          4               34         1          0            0
+  201    1,29             1                1         0          0                1         0          0            0
+  201   1,367             4                4         0          0                4         0          0            0
+  201    1,45            17               11         0          6               17         0          0            0
+  201    1,55             4                2         0          2                4         0          0            0
+  201   1,633           140               73         2         65              137         2          1            0
+  401    1,45            40               16         0         24               40         0          0            0
+  401   1,633            40                8         0         32               39         0          1            0
+todas                   282              146         3        133              277         3          2            0
+  segue indecisa: b = 1.633, L = 401, p = 0.16, s = 293: {'alc': 2, 'frac': 0.027422, 't': 100000, 'ext': 77, 't_ext': 361, 't_novo': 91753, 'como': 0, 'grupos': 1, 'periodo': 0, 'pendentes': 1337}
+  segue indecisa: b = 1.633, L = 201, p = 0.16, s = 161: {'alc': 2, 'frac': 0.08781, 't': 100000, 'ext': 68, 't_ext': 227, 't_novo': 19652, 'como': 0, 'grupos': 1, 'periodo': 0, 'pendentes': 1009}
+Ancoradas seguidas por mais 20000 passos, sem critério de parada: a frente não andou, nem houve sítio novo, em 277 de 277
+AS REALIZAÇÕES CONFEREM

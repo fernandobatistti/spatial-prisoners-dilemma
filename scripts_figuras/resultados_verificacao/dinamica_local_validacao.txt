@@ -1,0 +1,41 @@
+As realizações gravadas da varredura fina, refeitas por dinamica_local.py (teto de 3000 passos).
+Iguais: com o critério do motor, a repetição da rede inteira, desfecho, território e instante iguais aos gravados.
+Contrárias: com os ciclos locais, desfecho oposto, ou outro território ou instante num alcance, ou outro alcance máximo.
+As indecisas são as gravadas, e o seu desfecho, o dos ciclos locais, no mesmo teto.
+    L       b   realizações    iguais   contrárias   indecisas: gravadas   ancoram   alcançam   seguem
+   51    1,07          3600      3600            0                      0         0          0        0
+   51   1,155          3600      3600            0                      0         0          0        0
+   51   1,183          3600      3600            0                      0         0          0        0
+   51   1,225          3600      3600            0                      0         0          0        0
+   51    1,24          3600      3600            0                      0         0          0        0
+   51    1,29          4000      4000            0                      0         0          0        0
+   51   1,367          4400      4400            0                      0         0          0        0
+   51    1,45          4400      4400            0                      0         0          0        0
+   51    1,55          3600      3600            0                      0         0          0        0
+   51   1,633          3600      3600            0                      2         2          0        0
+   51     1,7          1200      1200            0                      0         0          0        0
+  101    1,07          3600      3600            0                      0         0          0        0
+  101   1,155          3600      3600            0                      0         0          0        0
+  101   1,183          3600      3600            0                      0         0          0        0
+  101   1,225          3600      3600            0                      0         0          0        0
+  101    1,24          3600      3600            0                      0         0          0        0
+  101    1,29          4000      4000            0                      0         0          0        0
+  101   1,367          4400      4400            0                      0         0          0        0
+  101    1,45          4400      4400            0                      1         1          0        0
+  101    1,55          3600      3600            0                      0         0          0        0
+  101   1,633          3600      3600            0                     35        23          0       12
+  101     1,7          1200      1200            0                      0         0          0        0
+  201    1,07          3600      3600            0                      0         0          0        0
+  201   1,155          3600      3600            0                      0         0          0        0
+  201   1,183          3600      3600            0                      0         0          0        0
+  201   1,225          3600      3600            0                      0         0          0        0
+  201    1,24          3600      3600            0                      0         0          0        0
+  201    1,29          4000      4000            0                      1         1          0        0
+  201   1,367          4400      4400            0                      4         4          0        0
+  201    1,45          4400      4400            0                     17        17          0        0
+  201    1,55          3600      3600            0                      4         4          0        0
+  201   1,633          3600      3600            0                    140        78          0       62
+  201     1,7          1200      1200            0                      0         0          0        0
+todos                117600    117600            0                    204       130          0       74
+decididas pelo motor que os ciclos locais ainda não decidem nesse teto: 8
+AS REALIZAÇÕES CONFEREM
